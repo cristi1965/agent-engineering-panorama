@@ -1,4 +1,4 @@
-import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.10.3';
+import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.10.4';
 
 function readStoredJSON(key, fallback, validate) {
   try {
@@ -91,7 +91,7 @@ function arrangeReader(){
   for(const [name,ids] of Object.entries(focusPanels)){
    const panel=document.createElement('div');panel.id='reader-panel-'+name;panel.className='reader-panel';panel.dataset.readerPanel=name;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','reader-tab-'+name);
    for(const id of ids)panel.append($('#'+id));
-   if(name==='read'){panel.append($('.concept-reference'));const next=document.createElement('button');next.className='primary-button practice-bridge';next.textContent='进入动手验收 →';next.onclick=()=>setReaderTab('practice',true);panel.append(next);}
+   if(name==='read'){panel.append($('.concept-reference'));const next=document.createElement('button');next.className='primary-button practice-bridge';next.textContent='打开本章练习 →';next.onclick=()=>setReaderTab('practice',true);panel.append(next);}
    view.insertBefore(panel,$('.unit-footer'));
   }
  }
@@ -103,7 +103,8 @@ function updateArticlePage(){
  const select=$('#articlePageSelect');if(select)select.value=String(articleIndex);
  const back=$('[data-article-prev]'),next=$('[data-article-next]');if(back)back.disabled=articleIndex===0;if(next)next.disabled=articleIndex>=sections.length-1;
  $('#articlePager')?.classList.toggle('hidden',readerAll);
- const toggle=$('[data-article-continuous]');if(toggle){toggle.setAttribute('aria-pressed',String(articleContinuous));toggle.textContent=articleContinuous?'恢复分节阅读':'连续阅读本章';}
+ const hint=$('#readerViewHint');if(hint&&readerTab==='read'&&!readerAll)hint.textContent=sections.length<2?'当前是正文，图解与对话都在这里。':articleContinuous?'当前显示整章正文。点击“每次只看一小节”可恢复分节浏览。':'当前是正文。下方每次显示一个小节，用“下一小节”继续。';
+ const toggle=$('[data-article-continuous]');if(toggle){toggle.setAttribute('aria-pressed',String(articleContinuous));toggle.textContent=articleContinuous?'每次只看一小节':'显示整章正文';}
  updateChapterProgress();
  syncArticleOutline();
 }
@@ -111,7 +112,7 @@ function setupArticlePager(){
  articleIndex=0;articleContinuous=false;
  const sections=[...document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')];if(sections.length<2)return;
  const pager=document.createElement('nav');pager.id='articlePager';pager.className='article-pager';pager.setAttribute('aria-label','正文分节');
- pager.innerHTML=`<div><span class="pager-label">本次读一节</span><select id="articlePageSelect" aria-label="选择正文小节">${sections.map((node,i)=>`<option value="${i}">${i+1} / ${sections.length} · ${esc(node.querySelector('h4').textContent.replace(/^\d+\s*/,''))}</option>`).join('')}</select></div><div class="pager-actions"><button data-article-prev aria-label="上一小节">←</button><button data-article-next aria-label="下一小节">→</button><button data-article-continuous aria-pressed="false">连续阅读本章</button></div>`;
+ pager.innerHTML=`<div><span class="pager-label">正文小节</span><select id="articlePageSelect" aria-label="选择正文小节">${sections.map((node,i)=>`<option value="${i}">${i+1} / ${sections.length} · ${esc(node.querySelector('h4').textContent.replace(/^\d+\s*/,''))}</option>`).join('')}</select></div><div class="pager-actions"><button data-article-prev aria-label="上一小节">← 上一小节</button><button data-article-next aria-label="下一小节">下一小节 →</button><button data-article-continuous aria-pressed="false" title="只展开正文小节，不展开练习与问答">显示整章正文</button></div>`;
  $('#technicalCard').prepend(pager);
  const change=i=>{articleIndex=Math.max(0,Math.min(sections.length-1,i));updateArticlePage();revealReaderTarget(sections[articleIndex]);};
  $('#articlePageSelect').onchange=e=>change(Number(e.target.value));$('[data-article-prev]').onclick=()=>change(articleIndex-1);$('[data-article-next]').onclick=()=>change(articleIndex+1);$('[data-article-continuous]').onclick=()=>{articleContinuous=!articleContinuous;updateArticlePage();};
@@ -123,6 +124,7 @@ function renderPrediction(unit){
 }
 function setReaderTab(tab,focus=false){
  if(!focusPanels[tab])return;readerTab=tab;
+ const guide=$('#readerViewHint');if(guide)guide.textContent=readerAll?'当前显示本章全部内容。点击“返回分页”恢复分开浏览。':({read:'当前是正文。下方每次显示一个小节，用“下一小节”继续。',practice:'当前是练习。这里提供任务、代码和结果检查；正文在左侧入口。',reference:'当前是问答。点击问题展开回答，参考资料在页面下方。'}[tab]);
  for(const panel of document.querySelectorAll('[data-reader-panel]'))panel.hidden=!readerAll&&panel.dataset.readerPanel!==tab;
  document.querySelectorAll('[data-reader-tab]').forEach(button=>{const active=button.dataset.readerTab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;});
  $('#unitView').dataset.readerTab=tab;$('#unitView').classList.toggle('reader-all',readerAll);updateArticlePage();
@@ -147,9 +149,10 @@ function renderReadingSections(){
  arrangeReader();const unit=state.units[state.currentIndex];readerAll=false;
  document.querySelectorAll('[data-reader-extra]').forEach(node=>node.remove());
  $('#technicalCard').querySelectorAll(':scope > .module-practice,:scope > .dev-agent-guide').forEach(node=>{node.dataset.readerExtra='';$('#reader-panel-practice').prepend(node);});
- $('#readingSections').innerHTML=`<div role="tablist" aria-label="章节内容"><button role="tab" id="reader-tab-read" aria-controls="reader-panel-read" data-reader-tab="read">原理与图解</button><button role="tab" id="reader-tab-practice" aria-controls="reader-panel-practice" data-reader-tab="practice">动手与验收</button><button role="tab" id="reader-tab-reference" aria-controls="reader-panel-reference" data-reader-tab="reference" data-reading-section="interviewSummary">追问与速查</button></div><button id="readerExpandAll" aria-pressed="false">全部展开</button>`;
+ $('#readingSections').innerHTML=`<div role="tablist" aria-label="章节内容"><button role="tab" id="reader-tab-read" aria-controls="reader-panel-read" data-reader-tab="read"><b>正文</b><small>文章、图解与对话</small></button><button role="tab" id="reader-tab-practice" aria-controls="reader-panel-practice" data-reader-tab="practice"><b>练习</b><small>写代码、运行与检查</small></button><button role="tab" id="reader-tab-reference" aria-controls="reader-panel-reference" data-reader-tab="reference" data-reading-section="interviewSummary"><b>问答</b><small>常见追问与参考资料</small></button></div><button id="readerExpandAll" aria-pressed="false" title="在一页显示正文、练习和问答，适合连续浏览或打印">全文浏览</button>`;
+ let hint=$('#readerViewHint');if(!hint){hint=document.createElement('p');hint.id='readerViewHint';hint.className='reader-view-hint';$('#readingSections').after(hint);}
  $('#readingSections').querySelectorAll('[data-reader-tab]').forEach(button=>{button.onclick=()=>setReaderTab(button.dataset.readerTab,true);button.onkeydown=e=>{const tabs=[...$('#readingSections').querySelectorAll('[role=tab]')],i=tabs.indexOf(button);if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const index=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;setReaderTab(tabs[index].dataset.readerTab);tabs[index].focus();}};});
- $('#readerExpandAll').onclick=e=>{readerAll=!readerAll;e.currentTarget.setAttribute('aria-pressed',String(readerAll));e.currentTarget.textContent=readerAll?'恢复聚焦':'全部展开';setReaderTab(readerTab);};
+ $('#readerExpandAll').onclick=e=>{readerAll=!readerAll;e.currentTarget.setAttribute('aria-pressed',String(readerAll));e.currentTarget.textContent=readerAll?'返回分页':'全文浏览';setReaderTab(readerTab);};
  setupArticlePager();renderPrediction(unit);setReaderTab(state.stage==='practice'?'practice':'read');
 }
 function collectReferences() {
@@ -374,12 +377,13 @@ function renderArchitecture(unit) {
   const map = unit.agentArchitecture;
   card.classList.toggle('hidden', !map);
   if (!map) { card.innerHTML = ''; return; }
-  card.innerHTML = `<h2>${esc(map.title)}</h2><div class="architecture-steps" role="group" aria-label="${esc(map.title)}">${map.nodes.map((node, index) => `<button type="button" class="architecture-step ${index === 0 ? 'active' : ''}" data-architecture-step="${index}" aria-pressed="${index === 0}"><span>${String(index + 1).padStart(2, '0')}</span><b>${esc(node.label)}</b></button>`).join('')}</div><div class="architecture-detail" aria-live="polite"><p id="architectureDetail">${esc(map.nodes[0].detail)}</p><button type="button" id="architectureJump" ${map.nodes[0].target && map.nodes[0].target !== unit.id ? '' : 'hidden'}>查看对应章节 →</button></div>`;
+  card.innerHTML = `<p class="card-kicker">流程总览 · 可点击</p><h2>${esc(map.title)}</h2><p class="architecture-help">按编号看这次请求的处理过程。点击步骤只更新下方说明，不会翻页。</p><div class="architecture-steps" role="group" aria-label="${esc(map.title)}">${map.nodes.map((node, index) => `<button type="button" class="architecture-step ${index === 0 ? 'active' : ''}" data-architecture-step="${index}" aria-pressed="${index === 0}"><span>${String(index + 1).padStart(2, '0')}</span><b>${esc(node.label)}</b></button>`).join('')}</div><div class="architecture-detail" aria-live="polite"><p id="architectureDetail">${esc(map.nodes[0].detail)}</p><button type="button" id="architectureJump" ${map.nodes[0].target && map.nodes[0].target !== unit.id ? '' : 'hidden'}>打开相关章节 →</button></div>`;
   const detail = card.querySelector('#architectureDetail');
   const jump = card.querySelector('#architectureJump');
   let active = 0;
+  const updateJump=()=>{const target=state.units.find(item=>item.id===map.nodes[active].target);jump.textContent=target?`另读：${displayTitle(target)} →`:'当前章节';};updateJump();
   card.querySelectorAll('[data-architecture-step]').forEach((button, index) => button.addEventListener('click', () => {
-    active = index;
+    active = index;updateJump();
     card.querySelectorAll('[data-architecture-step]').forEach((item, position) => { item.classList.toggle('active', position === index); item.setAttribute('aria-pressed', String(position === index)); });
     detail.textContent = map.nodes[index].detail;
     jump.hidden = !map.nodes[index].target || map.nodes[index].target === unit.id;
@@ -1093,7 +1097,7 @@ function renderSearch(query) {
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.10.3', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.10.4', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
   knowledgeSearch=createKnowledgeSearch(state.data.chapters.flatMap(chapter=>[chapter,...chapter.supplements]));

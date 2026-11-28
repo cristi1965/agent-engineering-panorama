@@ -442,3 +442,27 @@ body.dark .primary-button { background:#5eead4; color:#102a24; border-color:#5ee
 .search-result small { display:block; color:var(--blue); margin-block:4px; font-size:12px; line-height:1.6; }
 .search-result b,.search-result span { overflow-wrap:anywhere; }
 .search-match-count { margin:4px 10px 8px; font-size:12px; color:var(--muted); }
+
+/* Separate content areas, article paging and the interactive process overview. */
+.reading-sections [role=tab] { text-align:left; padding:10px 16px; }
+.reading-sections [role=tab] b { display:block; font-size:14px; font-weight:650; }
+.reading-sections [role=tab] small { display:block; font-size:11px; font-weight:400; color:var(--muted); margin-top:3px; }
+.reader-view-hint { font-size:12px; line-height:1.7; color:var(--muted); margin:-12px 0 26px; }
+.unit-actions .icon-button { width:auto; font-size:12px; min-height:36px; padding:7px 10px; white-space:nowrap; }
+.pager-actions { flex-wrap:wrap; }
+.pager-actions button { min-height:36px; }
+.architecture-help { color:var(--muted); font-size:13px; line-height:1.8; margin:8px 0 18px; }
+.architecture-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:8px; overflow:visible; }
+.architecture-step { min-width:0; padding:14px; min-height:66px; font-size:13px; }
+.architecture-step.active { box-shadow:none; outline:none; border-color:var(--blue); background:var(--teal); }
+.architecture-detail { display:block; padding:16px 0 0; border-left:0; }
+#architectureDetail { margin:0; padding:0 0 16px; }
+#architectureJump { margin-top:6px; font-size:12px; text-align:left; max-width:100%; overflow-wrap:anywhere; }
+@media(max-width:650px) {
+ .reading-sections [role=tab] { flex:1; padding:9px; }
+ .reading-sections [role=tab] small { font-size:10px; white-space:normal; }
+ .unit-actions { gap:5px; }
+ .unit-actions .icon-button { padding:6px; font-size:11px; }
+ .architecture-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .pager-actions button { padding-inline:9px; }
+}
