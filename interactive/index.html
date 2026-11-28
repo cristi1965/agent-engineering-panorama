@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f5f1e9">
   <title>Agent 工程全景 · Go 后端与 Agent 工程</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=19.10.2">
-  <link rel="stylesheet" href="reader-ui.css?v=19.10.2">
-  <link rel="stylesheet" href="diagram-playback.css?v=19.10.2">
+  <link rel="stylesheet" href="styles.css?v=19.10.3">
+  <link rel="stylesheet" href="reader-ui.css?v=19.10.3">
+  <link rel="stylesheet" href="diagram-playback.css?v=19.10.3">
 </head>
 <body>
   <header class="topbar">
@@ -25,7 +25,7 @@
   <div class="app-shell" id="top">
     <aside class="sidebar" id="chapterSidebar" aria-label="能力导航">
       <div class="sidebar-head"><span id="navCaption" class="sr-only">目录</span><button class="sidebar-collapse" id="sidebarCollapse" title="收起目录" aria-label="收起目录" aria-controls="chapterNav" aria-expanded="true">‹</button></div>
-      <div class="navigation-views" role="group" aria-label="目录视图"><button data-navigation-view="capability" aria-pressed="true">按能力模块</button><button data-navigation-view="progression" aria-pressed="false">按进阶顺序</button></div><div class="nav-filter"><label class="sr-only" for="navFilter">过滤目录</label><span aria-hidden="true">⌕</span><input id="navFilter" type="search" placeholder="过滤目录…" autocomplete="off"><button id="clearNavFilter" aria-label="清空目录过滤" hidden>×</button></div><p id="navFilterStatus" class="nav-filter-status" role="status" hidden></p><div id="chapterNav" class="chapter-nav"></div>
+      <div class="navigation-views" role="group" aria-label="目录视图"><button data-navigation-view="capability" aria-pressed="true">按能力模块</button><button data-navigation-view="progression" aria-pressed="false">按进阶顺序</button></div><div class="nav-filter"><label class="sr-only" for="navFilter">搜索章节与知识点</label><span aria-hidden="true">⌕</span><input id="navFilter" type="search" placeholder="搜索知识点，如 LangChain…" maxlength="200" autocomplete="off"><button id="clearNavFilter" aria-label="清空知识点搜索" hidden>×</button></div><p id="navFilterStatus" class="nav-filter-status" role="status" hidden></p><div id="chapterNav" class="chapter-nav"></div>
       <div class="sidebar-foot"><span class="status-dot"></span><span id="savedStatus">进度保存在本机</span></div>
     </aside>
     <button class="sidebar-overlay" id="sidebarOverlay" aria-label="关闭目录"></button>
@@ -74,11 +74,11 @@
     </main>
   </div>
 
-  <dialog id="searchDialog" class="search-dialog" aria-labelledby="dialogTitle"><form method="dialog" class="search-box"><h2 class="sr-only" id="dialogTitle">搜索教材</h2><div class="search-line"><span>⌕</span><input id="searchInput" autocomplete="off" placeholder="搜索 Go、事务、CallID、某句对话…"><button value="cancel" class="icon-button" aria-label="关闭">×</button></div><div id="searchResults" class="search-results"><p class="muted">输入关键词开始搜索</p></div></form></dialog>
+  <dialog id="searchDialog" class="search-dialog" aria-labelledby="dialogTitle"><form method="dialog" class="search-box"><h2 class="sr-only" id="dialogTitle">搜索教材</h2><div class="search-line"><span>⌕</span><input id="searchInput" autocomplete="off" placeholder="搜索知识点，如 LangChain、上下文压缩…" maxlength="200"><button value="cancel" class="icon-button" aria-label="关闭">×</button></div><div id="searchResults" class="search-results"><p class="muted">输入关键词开始搜索</p></div></form></dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="vendor/dagre/dagre-1.1.5.min.js"></script>
   <script src="vendor/mermaid/mermaid-10.9.3.min.js"></script>
-  <script src="diagrams.js?v=19.10.2"></script>
-  <script src="app.js?v=19.10.2" type="module"></script>
+  <script src="diagrams.js?v=19.10.3"></script>
+  <script src="app.js?v=19.10.3" type="module"></script>
 </body>
 </html>
