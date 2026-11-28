@@ -36910,7 +36910,7 @@
       },
       "mnemonic": "像查账：先认是哪笔，再看凭证；模型叙述不能代替执行回执。",
       "engineeringArticle": {
-        "title": "从模型工具循环到可恢复的研发任务",
+        "title": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "lead": "模型可以建议先查什么，程序必须判断该建议是否可执行。t-42 的流程不是无限聊天，而是从缺口出发，经过有边界的取证，最后停在可支持的结论或明确阻塞处。",
         "sections": [
           {
@@ -37091,7 +37091,7 @@
             "title": "Go 服务怎么接：先定系统边界，再选语言",
             "paragraphs": [
               "LangChain 的主流文档提供 Python 与 JavaScript/TypeScript 路线。Go 有独立社区项目 LangChainGo，但不能把 Python 的 create_agent、LangGraph 检查点或 Deep Agents 能力直接视为它的同名实现；使用前逐项核对包、版本、接口和测试。框架名字相近不代表能力一一对应。",
-              "一种合理划分是：Go 负责认证、业务API、订单事务和工具网关，Python服务负责LangChain或LangGraph编排。双方传递 run_id、受验证的访问身份、输入版本和带来源的工具结果；流式输出再使用明确的事件协议。编排服务发来的 project_id 只是请求参数，Go业务接口仍要校验当前用户是否有权操作。",
+              "一种合理划分是：Go 负责认证、业务API、业务事务和工具网关，Python服务负责LangChain或LangGraph编排。双方传递 run_id、受验证的访问身份、输入版本和带来源的工具结果；流式输出再使用明确的事件协议。编排服务发来的 project_id 只是请求参数，Go业务接口仍要校验当前用户是否有权操作。",
               "另一种划分是继续用Go实现Agent循环与持久状态，直接接模型API。选型时用同一批排障任务比较成功率、越权、恢复结果、耗时、费用与维护复杂度。仓库现有四个Go项目属于这条自实现路线，本节是框架对照说明，不能据此声称它们已经接入LangChain。"
             ]
           },
@@ -38009,11 +38009,7 @@
         "goal": "根据目标和缺失证据，决定继续查、追问还是停止。",
         "entryId": "chapter-17"
       },
-      "labStage": "development",
-      "businessScenario": {
-        "name": "蜜雪冰城门店",
-        "note": "本例使用蜜雪冰城虚构门店数据，价格与流程仅作示例。"
-      }
+      "labStage": "development"
     },
     {
       "id": "supplement-agent-module-tools",
@@ -65736,7 +65732,7 @@
         "followUp": "哪些共享依赖会让看似独立的子任务重新变成串行？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65746,7 +65742,7 @@
         "followUp": "两个子任务都声称检查了接口，怎样识别责任重叠和遗漏？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65756,7 +65752,7 @@
         "followUp": "子任务拿到引用却没有读取权限时，应该交回什么状态？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65766,7 +65762,7 @@
         "followUp": "多个子任务同时申请最后一份额度时，哪层必须保证条件更新？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65776,7 +65772,7 @@
         "followUp": "接管确认消息丢失时，怎样避免两名执行者同时推进？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65786,7 +65782,7 @@
         "followUp": "三名执行者支持同一结论，但都来自同一失效引用，票数有意义吗？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65796,7 +65792,7 @@
         "followUp": "一个分支失败后，哪些已完成结果仍然可以保留复用？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65806,7 +65802,7 @@
         "followUp": "两个任务必须修改同一文件时，应怎样设置合并责任？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65816,7 +65812,7 @@
         "followUp": "子任务结束后再创建新分支，是否仍计入累计委派预算？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65826,7 +65822,7 @@
         "followUp": "工具仍在运行但没有新进展时，界面怎样区别活跃和停滞？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65836,7 +65832,7 @@
         "followUp": "用户把只读改成允许写入后，原有计划是否自动获得执行许可？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65846,14 +65842,14 @@
         "followUp": "如何把并行缩短的等待与新增交接错误放在同一次评估里？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
         "radarId": "Q213",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-worker-contract",
         "question": "子任务说“完成了”，协调者还要检查什么？",
         "answer": "先检查交付信封的任务归属、范围、输入版本和状态，再验证产物是否存在、证据是否支持结论。缺少上游日志时应交回 incomplete 与缺口，不能靠一段总结进入成功分支。主任务按自己的完成条件收口。",
@@ -65863,7 +65859,7 @@
         "radarId": "Q214",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-batch-evaluation",
         "question": "大量沙箱任务怎样安排进一个夜间窗口？",
         "answer": "把样本变成带快照、预算和截止时间的持久任务，按模型配额与沙箱容量限流领取。先量代表性批次的时延与用量分布，再估算容量；保存每步回执和尝试身份，重启只恢复未完成部分，不能无界并发或把未知结果直接重跑。",
@@ -65873,7 +65869,7 @@
         "radarId": "Q215",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-batch-evaluation",
         "question": "怎样证明多角色应该保留，还是应该合并？",
         "answer": "用同一组冻结任务比较单角色、固定流程和多角色，分别统计质量、安全错误、端到端时间与费用。若错误并未减少、重复检索与交接却增加，应收缩职责或合并；不能仅因设计图更复杂就保留。",
@@ -65883,7 +65879,7 @@
         "radarId": "Q229",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "从模型工具循环到可恢复的研发任务",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-worker-contract",
         "question": "跨团队的 Agent 交接协议怎样避免各改各的？",
         "answer": "固定具名字段、状态含义和 schema_version；发布前用消费者契约测试检验旧版本。接收方拒绝不支持的必填语义，允许兼容规则内的可选字段，交接时始终保存父任务和关联标识。协议版本与业务授权分别校验。",
