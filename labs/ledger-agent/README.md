@@ -1,5 +1,15 @@
 # Ledger Agent Lab
 
+<!-- LAB-ROUTE:START -->
+## 四个项目怎样衔接
+
+| 阶段 | 对应章节 | 项目 | 交付目标与边界 |
+| --- | --- | --- | --- |
+| 第 1 阶段 · 最小闭环 | 第 17 章 | [minimal-agent](../minimal-agent/README.md) | 跑通 Model → Tool → Loop。固定规则模型与标准库工具；不代表真实模型质量。 |
+| 第 2 阶段 · 后端与 Harness 基建 | 第 1–24 章 | [ledger-agent](../ledger-agent/README.md) + [harness-lab](../harness-lab/README.md) | 用蜜雪冰城示例门店订单服务串起并发、事务幂等、权限隔离与可撤销上下文。ledger-agent 使用内存存储；harness-lab 验证固定规则，不能替代生产数据库与完整沙箱。 |
+| 第 3 阶段 · 研发综合应用 | 十二能力模块贯穿项目 | [dev-agent](../dev-agent/README.md) | 读取 PRD、前后端代码与日志，形成可核对的排障结论。本地只读文件与会话快照；真实模型、连接器和生产质量需分别验证。 |
+<!-- LAB-ROUTE:END -->
+
 这是一个只依赖 Go 标准库的可运行实验，展示如何把 AI 决策限制在企业后端可审计、可取消、可恢复的边界内。它不是一个让模型直接写账本的聊天示例。
 
 ## 已实现的工程边界
@@ -46,7 +56,7 @@ curl -sS -X POST http://127.0.0.1:8080/runs/RUN_ID/cancel \
 go run ./cmd/server eval
 ```
 
-## 八个里程碑的独立验收
+## 九个里程碑的独立验收
 
 每个命令只运行当前里程碑的公开行为测试；最后再运行完整 race 门禁。
 
@@ -59,25 +69,26 @@ go test -run '^TestMilestone05' ./... # Worker 取消与 fenced effect
 go test -run '^TestMilestone06' ./... # SSE 重放、心跳与断线
 go test -run '^TestMilestone07' ./... # 版本化 Audit/Eval 与安全阈值
 go test -run '^TestMilestone08' ./... # HTTP worker 并发上限与背压
+go test -run '^TestMilestone09' ./... # 来源依赖撤销与投递前上下文复核
 go test -race ./...
 ```
 
-## 真实学习接口
+## 真实练习接口
 
-八个里程碑都位于真实生产调用链上，不是独立于服务的算法题。默认构建使用
-`seam_01_reference.go` 到 `seam_08_reference.go` 中的参考实现；每个文件都带有
+九个里程碑都位于课程项目的真实调用边界上，不是独立于服务的算法题。默认构建使用
+`seam_01_reference.go` 到 `seam_09_reference.go` 中的参考实现；每个文件都带有
 对应的否定 build tag，例如第一关是 `//go:build !learner01`。
 
-进入某一关时，课程会提供一个带正向 build tag 的学习者文件。例如第一关的
+进入某一关时，课程会提供一个带正向 build tag 的作答文件。例如第一关的
 解答文件使用 `//go:build learner01` 并实现 `invokeProvider`。如果只启用标签却
 没有提供实现，构建必须失败：
 
 ```bash
 go test -tags learner01 -run '^TestMilestone01' ./...
-# 缺少学习者文件时：undefined: invokeProvider
+# 缺少作答文件时：undefined: invokeProvider
 ```
 
-这条失败是有意设计的红灯证据：生产代码已经调用学习接口。提交实现后，同一
+这条失败是有意设计的红灯证据：生产代码已经调用练习接口。提交实现后，同一
 命令必须转绿，并且最后仍要运行 `go test -race ./...`。八关对应关系如下：
 
 | 标签 | 生产调用接口 | 企业约束 |
@@ -90,6 +101,7 @@ go test -tags learner01 -run '^TestMilestone01' ./...
 | `learner06` | `copyEventsAfter` | cursor 过滤并深拷贝事件数据 |
 | `learner07` | `AssessEval` | 普通失败与安全失败独立门禁 |
 | `learner08` | `reserveWorkerSlot` | 非阻塞容量预留与明确背压 |
+| `learner09` | `evaluateContext` | 来源依赖递归撤销；scope/epoch/内容在投递前复核 |
 
 不要把 reference 文件与 learner 文件同时编译；互斥 build tag 保证同一构建中
 每个接口只有一个实现。

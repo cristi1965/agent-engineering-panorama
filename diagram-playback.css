@@ -1,0 +1,29 @@
+/* Playback follows numbered nodes; it is a reading aid, not an execution engine. */
+.diagram-playback { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 24px; border-bottom:1px solid var(--line); color:var(--muted); background:var(--paper); }
+.diagram-playback button { border:1px solid var(--line); color:var(--ink); }
+.diagram-playback button[aria-pressed="true"] { background:var(--teal); color:var(--blue); }
+.diagram-playback button:disabled { opacity:.4; cursor:default; }
+.diagram-playback button:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.diagram-playback output { min-width:3em; font:12px/1.5 system-ui,sans-serif; }
+.diagram-playback small { font-size:11px; }
+.mechanism-diagram[data-view="sequence"] .diagram-playback { display:none; }
+@media(max-width:650px) {
+ .diagram-controls { flex-wrap:wrap; }
+ .mechanism-diagram .diagram-scale-switch,.diagram-direction { display:none; }
+ .diagram-controls:not(:has(.diagram-view-switch)) { display:none; }
+ .diagram-heading { grid-template-columns:auto 1fr; column-gap:8px; row-gap:5px; }
+ .diagram-heading strong { grid-column:1 / -1; grid-row:1; }
+ .diagram-heading .diagram-type,.diagram-heading .diagram-meta { align-self:center; letter-spacing:0; }
+ .diagram-heading .diagram-meta { font-size:10px; }
+ .diagram-reading-note { font-size:10px!important; padding-block:7px; }
+ .diagram-playback { padding:8px 16px; gap:6px; }
+ .diagram-playback small { flex-basis:100%; font-size:10px; }
+ .diagram-playback button { min-height:38px; }
+ .diagram-can-scroll-left .diagram-canvas { box-shadow:inset 12px 0 12px -12px var(--ink); }
+ .diagram-can-scroll-right .diagram-canvas { box-shadow:inset -12px 0 12px -12px var(--ink); }
+ .diagram-can-scroll-left.diagram-can-scroll-right .diagram-canvas { box-shadow:inset 12px 0 12px -12px var(--ink),inset -12px 0 12px -12px var(--ink); }
+ .diagram-can-scroll-right .diagram-reading-note::after { content:' 左右滑动查看全图 ↔'; color:var(--blue); }
+}
+@media(prefers-reduced-motion:reduce) {
+ .mechanism-diagram *, .diagram-dialog * { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}

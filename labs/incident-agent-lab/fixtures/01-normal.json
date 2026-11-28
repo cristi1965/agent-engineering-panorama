@@ -1,0 +1,64 @@
+{
+  "name": "normal",
+  "request": {
+    "user": "dev-1",
+    "project": "publish-console",
+    "env": "prod",
+    "prd": "PRD-7",
+    "requestID": "t-42"
+  },
+  "allowedUsers": [
+    "dev-1"
+  ],
+  "materials": [
+    {
+      "id": "ev-prd",
+      "kind": "prd",
+      "project": "publish-console",
+      "env": "prod",
+      "prd": "PRD-7",
+      "rule": "publish requires state=ready"
+    },
+    {
+      "id": "ev-deployment",
+      "kind": "deployment",
+      "project": "publish-console",
+      "env": "prod",
+      "prd": "PRD-7",
+      "webCommit": "web-a1",
+      "apiCommit": "api-b2"
+    },
+    {
+      "id": "ev-web",
+      "kind": "web",
+      "project": "publish-console",
+      "env": "prod",
+      "prd": "PRD-7",
+      "commit": "web-a1",
+      "field": "display_state",
+      "optimistic": true
+    },
+    {
+      "id": "ev-api",
+      "kind": "api",
+      "project": "publish-console",
+      "env": "prod",
+      "prd": "PRD-7",
+      "commit": "api-b2",
+      "field": "state"
+    },
+    {
+      "id": "ev-log",
+      "kind": "log",
+      "project": "publish-console",
+      "env": "prod",
+      "prd": "PRD-7",
+      "webCommit": "web-a1",
+      "apiCommit": "api-b2",
+      "requestID": "t-42",
+      "status": 400,
+      "code": "FIELD_MISSING"
+    }
+  ],
+  "expected": "confirmed"
+}
