@@ -20537,6 +20537,21 @@
           "label": "问题线索 · 链式 LLM 调用容易，定位偏差很难",
           "url": "https://www.reddit.com/r/LangChain/comments/1rgaj9w/chaining_llm_calls_is_easy_debugging_chained_llm/",
           "use": "已打开正文；个人案例，无独立复现；只用于发现追问，不作为技术效果保证"
+        },
+        {
+          "label": "LangChain：Agent 框架",
+          "url": "https://docs.langchain.com/oss/python/langchain/overview",
+          "use": "核对 create_agent 与模型、工具、中间件的职责"
+        },
+        {
+          "label": "LangGraph：状态与编排",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "use": "核对状态图、持久执行与人工介入"
+        },
+        {
+          "label": "Deep Agents：完整 Harness",
+          "url": "https://docs.langchain.com/oss/python/deepagents/overview",
+          "use": "核对规划、上下文、文件系统和子任务能力"
         }
       ],
       "agentArchitecture": {
@@ -20974,6 +20989,54 @@
                 "caption": "计划有版本；证据推翻路线时重规划，但保留已完成回执。",
                 "source": "sequenceDiagram\n    participant U as 用户\n    participant P as 规划协调器\n    participant E as 执行器\n    participant S as 状态库\n    U->>P: 提供目标、范围和截止时间\n    P->>P: 校验候选计划的范围、依赖和预算\n    P->>S: 保存已核对计划版本 v1\n    S-->>P: 返回步骤与依赖\n    P->>E: 下发当前就绪步骤\n    E-->>S: 写入执行回执\n    S-->>P: 返回证据与偏差\n    alt 目标仍符合计划\n        P->>E: 下发下一项\n        E-->>S: 写入完成回执\n    else 证据推翻原路线\n        P->>S: 保存已完成步骤\n        P->>P: 生成计划版本 v2\n        P->>E: 下发新依赖步骤\n        E-->>S: 写入新回执\n    end\n    P->>S: 检查验收条件\n    S-->>U: 返回已验证结果和未决项"
               }
+            }
+          },
+          {
+            "title": "LangChain、LangGraph、Deep Agents 各负责什么",
+            "paragraphs": [
+              "公司已经有 Go 后端，要做一个能读 PRD、代码和日志的 Agent。第一步不是把框架名字都装进去，而是决定哪些流程需要框架代管。这里有三层不同的问题：怎样连接模型和工具，怎样保存并推进任务，以及怎样管理一个长时间工作的 Agent。",
+              "LangChain 提供模型、工具和 Agent 循环等组合能力。LangGraph 让你明确写出任务状态、处理节点和分支，还提供检查点、中断与恢复机制。Deep Agents 在这些基础上提供更完整的 Harness，包括规划、文件系统上下文和子任务等。它们属于同一套生态，层级不同；LangGraph 也可以独立于 LangChain 使用。",
+              "自己的 Harness 则意味着这些职责由自己的程序实现。少量只读工具、路径简单的任务可以先写清楚循环；当任务要跨请求恢复、暂停审批或走复杂分支时，再比较状态图能省下多少工作。框架能省连接和编排工作，业务权限、证据质量与完成条件仍要自己负责。"
+            ],
+            "table": {
+              "headers": [
+                "选择",
+                "主要负责",
+                "适合起点",
+                "还要自己补"
+              ],
+              "rows": [
+                [
+                  "直接模型 SDK + 自写循环",
+                  "自己安排模型与工具调用",
+                  "少量只读工具、明确停止条件",
+                  "状态、重试、流式事件、权限与评测"
+                ],
+                [
+                  "LangChain",
+                  "组合模型、工具、中间件与Agent循环",
+                  "快速接入模型和工具",
+                  "业务校验、数据范围、验收样本"
+                ],
+                [
+                  "LangGraph",
+                  "状态、节点、分支、检查点和恢复",
+                  "跨步骤、跨请求、有审批的任务",
+                  "持久存储部署、动作幂等、版本兼容"
+                ],
+                [
+                  "Deep Agents",
+                  "规划、上下文、文件系统、子任务等Harness能力",
+                  "长任务与文件工作流",
+                  "实际执行环境、授权策略与质量验证"
+                ],
+                [
+                  "LangSmith",
+                  "追踪、调试和评测等平台能力",
+                  "核对一次运行为什么成功或失败",
+                  "业务评分规则、数据治理与成本约束"
+                ]
+              ]
             }
           },
           {
@@ -36466,8 +36529,8 @@
       "kind": "chapter",
       "number": 24.4,
       "navNumber": "24D",
-      "title": "任务编排：下一步由什么决定",
-      "shortTitle": "任务编排：下一步由什么决定",
+      "title": "LangChain 与 LangGraph：任务编排、状态与恢复",
+      "shortTitle": "LangChain 与 LangGraph：任务编排、状态与恢复",
       "volume": {
         "title": "卷四  智能体工程",
         "description": "从用户入口到资料、决策、工具、模型和交付。"
@@ -36547,6 +36610,21 @@
         "boundary": "任务目标写成核对 PRD-7 r3 与 web-a1、api-b2 对 t-42 的处理，输出证据支持的原因与前端补丁建议。完成条件包含版本已核对、调用已关联、假设有反证检查。用户只要求诊断时，发布成功不属于本轮完成条件。",
         "evidence": "空结果和不完整标志：不确认无故障，输出明确证据缺口。；并行混入错误环境：汇合阻断，不能生成已确认根因。",
         "questions": [
+          {
+            "question": "LangChain、LangGraph、Deep Agents 为什么不是三个同义词？",
+            "answer": "LangChain组合模型、工具和Agent循环；LangGraph显式管理状态与执行路线；Deep Agents提供规划、上下文和子任务等更完整的Harness能力。按任务复杂度与需要控制的层次选，不能靠装包替代业务设计。",
+            "followUp": "如果只有两个只读工具，你会先采用哪层，为什么？"
+          },
+          {
+            "question": "已有LangGraph检查点，还需要业务幂等吗？",
+            "answer": "需要。图状态与外部业务效果不是同一个事务。节点可能重跑，外部动作也可能已成功但回执丢失。副作用必须有稳定业务身份、下游幂等或唯一约束，以及未知结果对账。",
+            "followUp": "暂停审批的节点从头重跑时，哪些代码不能放在interrupt之前？"
+          },
+          {
+            "question": "检查点、长期Store、向量库分别存什么？",
+            "answer": "检查点记录单个thread的任务状态；Store保存应用定义的跨会话资料；向量索引用于检索相似内容。三者都需要归属、版本和权限控制，不能把检索命中等同有权读取。",
+            "followUp": "项目代码更新后，长期记忆中的旧结论怎么失效？"
+          },
           {
             "question": "模型为什么不能直接决定完成？",
             "answer": "完成涉及权限、证据和副作用等硬条件，应由可审计规则核对。",
@@ -36696,9 +36774,34 @@
           "use": "单体与多智能体、顺序和并发等设计边界"
         },
         {
-          "label": "LangGraph：持久状态与检查点",
+          "label": "LangChain：Agent 框架",
+          "url": "https://docs.langchain.com/oss/python/langchain/overview",
+          "use": "核对 create_agent 与模型、工具、中间件的职责"
+        },
+        {
+          "label": "LangGraph：状态与编排",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "use": "核对状态图、持久执行与人工介入"
+        },
+        {
+          "label": "Deep Agents：完整 Harness",
+          "url": "https://docs.langchain.com/oss/python/deepagents/overview",
+          "use": "核对规划、上下文、文件系统和子任务能力"
+        },
+        {
+          "label": "LangGraph：检查点与长期存储",
           "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
-          "use": "核对持久状态、检查点和恢复的职责，不把框架存储等同业务恰好一次"
+          "use": "区分单会话状态与跨会话资料"
+        },
+        {
+          "label": "LangGraph：中断与恢复",
+          "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+          "use": "核对节点重新执行与副作用幂等要求"
+        },
+        {
+          "label": "LangChainGo：Go 社区实现",
+          "url": "https://github.com/tmc/langchaingo",
+          "use": "单独核对Go包接口，不把Python示例视为Go兼容接口"
         },
         {
           "label": "Temporal：工作流执行",
@@ -36807,9 +36910,191 @@
       },
       "mnemonic": "像查账：先认是哪笔，再看凭证；模型叙述不能代替执行回执。",
       "engineeringArticle": {
-        "title": "编排器：让下一步成为可检查的决定",
+        "title": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "lead": "模型可以建议先查什么，程序必须判断该建议是否可执行。t-42 的流程不是无限聊天，而是从缺口出发，经过有边界的取证，最后停在可支持的结论或明确阻塞处。",
         "sections": [
+          {
+            "title": "LangChain、LangGraph、Deep Agents 各负责什么",
+            "paragraphs": [
+              "公司已经有 Go 后端，要做一个能读 PRD、代码和日志的 Agent。第一步不是把框架名字都装进去，而是决定哪些流程需要框架代管。这里有三层不同的问题：怎样连接模型和工具，怎样保存并推进任务，以及怎样管理一个长时间工作的 Agent。",
+              "LangChain 提供模型、工具和 Agent 循环等组合能力。LangGraph 让你明确写出任务状态、处理节点和分支，还提供检查点、中断与恢复机制。Deep Agents 在这些基础上提供更完整的 Harness，包括规划、文件系统上下文和子任务等。它们属于同一套生态，层级不同；LangGraph 也可以独立于 LangChain 使用。",
+              "自己的 Harness 则意味着这些职责由自己的程序实现。少量只读工具、路径简单的任务可以先写清楚循环；当任务要跨请求恢复、暂停审批或走复杂分支时，再比较状态图能省下多少工作。框架能省连接和编排工作，业务权限、证据质量与完成条件仍要自己负责。"
+            ],
+            "table": {
+              "headers": [
+                "选择",
+                "主要负责",
+                "适合起点",
+                "还要自己补"
+              ],
+              "rows": [
+                [
+                  "直接模型 SDK + 自写循环",
+                  "自己安排模型与工具调用",
+                  "少量只读工具、明确停止条件",
+                  "状态、重试、流式事件、权限与评测"
+                ],
+                [
+                  "LangChain",
+                  "组合模型、工具、中间件与Agent循环",
+                  "快速接入模型和工具",
+                  "业务校验、数据范围、验收样本"
+                ],
+                [
+                  "LangGraph",
+                  "状态、节点、分支、检查点和恢复",
+                  "跨步骤、跨请求、有审批的任务",
+                  "持久存储部署、动作幂等、版本兼容"
+                ],
+                [
+                  "Deep Agents",
+                  "规划、上下文、文件系统、子任务等Harness能力",
+                  "长任务与文件工作流",
+                  "实际执行环境、授权策略与质量验证"
+                ],
+                [
+                  "LangSmith",
+                  "追踪、调试和评测等平台能力",
+                  "核对一次运行为什么成功或失败",
+                  "业务评分规则、数据治理与成本约束"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "LangChain 怎样把模型与工具连起来",
+            "paragraphs": [
+              "假设用户问“刚才发布后为什么接口一直报错”。应用先从登录状态取得用户、项目与允许环境，再把问题交给 Agent。模型可能提出 read_prd 或 search_logs；工具执行器先校验参数和当前权限，再查真实资料，把带来源的结果交回。模型根据这个新结果决定继续查、追问，还是给出结论。create_agent 提供这类循环的组装入口，不会替你证明资料正确。",
+              "工具说明要写清输入和输出。例如 search_logs 需要环境、请求编号和时间范围，返回脱敏日志、部署版本、来源位置与是否截断。不要只返回一大段“报错了”。中间件可以在模型或工具调用前后处理上下文、记录用量或转换错误，但工具内部和业务接口仍要重新检查访问权限。",
+              "工具的错误也有不同走法：参数缺字段就追问或修正；没有权限就停止；短暂超时可以有界重试；写操作结果不明先查回执。把所有异常都变成“再问一次模型”，会让循环不停花钱，也可能重复执行动作。"
+            ],
+            "code": {
+              "language": "json",
+              "label": "工具返回契约示意；工具成功与根因确认是两件事",
+              "text": "{\n  \"tool\": \"search_logs\",\n  \"status\": \"ok\",\n  \"scope\": {\n    \"project\": \"demo\",\n    \"environment\": \"test\"\n  },\n  \"deployment_commit\": \"b222222\",\n  \"request_id\": \"r-82\",\n  \"evidence\": [\n    {\n      \"source\": \"api-log\",\n      \"cursor\": \"184-219\",\n      \"summary\": \"请求缺少state字段\"\n    }\n  ],\n  \"truncated\": false,\n  \"next_evidence_needed\": [\n    \"核对前端提交字段及对应PRD版本\"\n  ]\n}"
+            }
+          },
+          {
+            "title": "LangGraph：把研发排障写成有状态的路线",
+            "paragraphs": [
+              "Graph 是一张处理路线图。State 是这次任务共享的记录，Node 是一步处理，Edge 是下一步路线。研发 Agent 的状态至少要记目标、项目环境、代码提交、证据、待补字段、预算和动作回执。节点应返回状态增量；多节点同时追加证据时，要约定合并方式，不能互相覆盖。",
+              "读取入口先检查项目和版本。字段不够走追问；字段齐全才检索 PRD、对应提交的源码与日志。验证节点比较证据是否支持假设，证据不足且还有预算才继续查。只读排障的出口是结论和证据；生成补丁或发布必须是另一条有授权边界的路线。分支由可检查字段决定，不能仅靠模型写一句“我觉得已经查清”。"
+            ],
+            "diagram": {
+              "title": "内部研发Agent：查询、核对与有界继续",
+              "kind": "flow",
+              "direction": "LR",
+              "caption": "这是应用设计示意，LangGraph不会自动生成业务权限规则。",
+              "nodes": [
+                {
+                  "id": "a",
+                  "label": "确认项目与版本",
+                  "detail": "从服务端取得身份和允许范围；缺字段先追问。"
+                },
+                {
+                  "id": "b",
+                  "label": "检索PRD、代码、日志",
+                  "detail": "按部署提交与当前权限检索，保存来源。"
+                },
+                {
+                  "id": "c",
+                  "label": "核对证据",
+                  "detail": "检查假设是否被事实支持，是否还有未解决矛盾。",
+                  "shape": "decision"
+                },
+                {
+                  "id": "d",
+                  "label": "返回结论与缺口",
+                  "detail": "证据足够给出结论；预算不足则明确缺少什么。"
+                },
+                {
+                  "id": "e",
+                  "label": "补查一次",
+                  "detail": "记录剩余预算与新查询，避免重复同一空结果。"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "a",
+                  "to": "b",
+                  "label": "范围齐全"
+                },
+                {
+                  "from": "b",
+                  "to": "c",
+                  "label": "带来源结果"
+                },
+                {
+                  "from": "c",
+                  "to": "d",
+                  "label": "足够或应停止"
+                },
+                {
+                  "from": "c",
+                  "to": "e",
+                  "label": "证据缺失且有预算"
+                },
+                {
+                  "from": "e",
+                  "to": "b",
+                  "label": "新的查询条件"
+                }
+              ]
+            }
+          },
+          {
+            "title": "保存状态，不等于保存了所有记忆",
+            "paragraphs": [
+              "Checkpointer 保存一个 thread 的图状态：这次会话做到哪里、有哪些消息、接下来该执行什么。Store 保存应用定义的跨会话资料，例如经过确认的项目约定。向量索引只解决怎样找相似资料，不能代替任务检查点；检查点也不会自动变成可靠的长期事实库。",
+              "本地演示可以用内存检查点，但进程退出就会丢失。要验证重启恢复，必须选持久后端并实际重启进程。服务端应验证 thread_id 的归属，不允许用户换个编号就读取别人的状态。长期资料还应记录来源、有效版本、项目范围与删除策略；旧结论不能覆盖最新源码事实。",
+              "保存更多消息也不等于更懂当前任务。发送模型前仍要按预算选择材料，压缩旧消息时保留目标、约束、证据位置和未完成项。原始记录与摘要分别存放，摘要失败不覆盖原记录。检查点负责恢复任务，上下文整理负责本轮给模型看什么，两层应分别验证。"
+            ],
+            "table": {
+              "headers": [
+                "记录",
+                "保存内容",
+                "不能据此声称"
+              ],
+              "rows": [
+                [
+                  "检查点",
+                  "单个thread的图状态与进度",
+                  "业务动作只会执行一次"
+                ],
+                [
+                  "长期Store",
+                  "应用定义的跨会话资料",
+                  "每条资料都可信且不过期"
+                ],
+                [
+                  "向量索引",
+                  "资料向量及检索字段",
+                  "命中资料就有权读取"
+                ],
+                [
+                  "本轮上下文",
+                  "筛选后的消息与证据",
+                  "全部历史已经永久保存"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "审批和恢复：最容易踩坑的是节点重跑",
+            "paragraphs": [
+              "LangGraph 的 interrupt 可以暂停流程，等待外部输入后恢复。它不是一张业务授权证书：审批应绑定真实审批人、操作范围、输入摘要、代码版本与有效期。恢复时还要重新核对权限；审批之后用户被撤权，不能因为图已经保存“同意”就继续执行。",
+              "从中断恢复时，包含 interrupt 的节点会从头重新执行，因此中断前的代码可能再跑一遍。不要先创建工单再等待审批，也不要把发送消息藏在会反复执行的准备逻辑中。将准备、审批和副作用分开，并为副作用使用稳定的业务幂等键。若外部动作成功但回执没保存，先查外部结果，再决定重试。",
+              "Checkpoint 提供状态恢复能力，不等于跨数据库与外部API的恰好一次。业务请求是否重复仍取决于下游幂等、唯一约束与回执对账。版本升级也要测试旧状态能否被新代码读取；不能只测试新建任务。"
+            ]
+          },
+          {
+            "title": "Go 服务怎么接：先定系统边界，再选语言",
+            "paragraphs": [
+              "LangChain 的主流文档提供 Python 与 JavaScript/TypeScript 路线。Go 有独立社区项目 LangChainGo，但不能把 Python 的 create_agent、LangGraph 检查点或 Deep Agents 能力直接视为它的同名实现；使用前逐项核对包、版本、接口和测试。框架名字相近不代表能力一一对应。",
+              "一种合理划分是：Go 负责认证、业务API、业务事务和工具网关，Python服务负责LangChain或LangGraph编排。双方传递 run_id、受验证的访问身份、输入版本和带来源的工具结果；流式输出再使用明确的事件协议。编排服务发来的 project_id 只是请求参数，Go业务接口仍要校验当前用户是否有权操作。",
+              "另一种划分是继续用Go实现Agent循环与持久状态，直接接模型API。选型时用同一批排障任务比较成功率、越权、恢复结果、耗时、费用与维护复杂度。仓库现有四个Go项目属于这条自实现路线，本节是框架对照说明，不能据此声称它们已经接入LangChain。"
+            ]
+          },
           {
             "anchor": "harness-worker-contract",
             "title": "子任务交回来的不能只有一句“完成了”",
@@ -37623,6 +37908,18 @@
             "expected": "版本冲突被检测，后写者不能覆盖先写者的证据"
           },
           {
+            "action": "内存检查点演示后重启进程，再换持久后端测试",
+            "expected": "能区分进程内连续调用与实际重启恢复；只对实测后端声称持久"
+          },
+          {
+            "action": "审批暂停后撤销用户权限，再恢复同一thread",
+            "expected": "动作执行前重新鉴权，拒绝已撤权请求"
+          },
+          {
+            "action": "外部创建成功后模拟回执写入失败，再恢复",
+            "expected": "按稳定业务键核对已有动作，不重复创建"
+          },
+          {
             "action": "子任务缺少部署版本但返回 completed",
             "expected": "协调者拒绝用它确认根因，展示缺失字段"
           },
@@ -37632,6 +37929,21 @@
           }
         ],
         "questions": [
+          {
+            "question": "LangChain、LangGraph、Deep Agents 为什么不是三个同义词？",
+            "answer": "LangChain组合模型、工具和Agent循环；LangGraph显式管理状态与执行路线；Deep Agents提供规划、上下文和子任务等更完整的Harness能力。按任务复杂度与需要控制的层次选，不能靠装包替代业务设计。",
+            "followUp": "如果只有两个只读工具，你会先采用哪层，为什么？"
+          },
+          {
+            "question": "已有LangGraph检查点，还需要业务幂等吗？",
+            "answer": "需要。图状态与外部业务效果不是同一个事务。节点可能重跑，外部动作也可能已成功但回执丢失。副作用必须有稳定业务身份、下游幂等或唯一约束，以及未知结果对账。",
+            "followUp": "暂停审批的节点从头重跑时，哪些代码不能放在interrupt之前？"
+          },
+          {
+            "question": "检查点、长期Store、向量库分别存什么？",
+            "answer": "检查点记录单个thread的任务状态；Store保存应用定义的跨会话资料；向量索引用于检索相似内容。三者都需要归属、版本和权限控制，不能把检索命中等同有权读取。",
+            "followUp": "项目代码更新后，长期记忆中的旧结论怎么失效？"
+          },
           {
             "question": "模型为什么不能直接决定完成？",
             "answer": "完成涉及权限、证据和副作用等硬条件，应由可审计规则核对。",
@@ -37658,6 +37970,36 @@
             "label": "PostgreSQL transaction isolation",
             "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
             "use": "核对并发事务边界；本文条件写入是工程设计。"
+          },
+          {
+            "label": "LangChain：Agent 框架",
+            "url": "https://docs.langchain.com/oss/python/langchain/overview",
+            "use": "核对 create_agent 与模型、工具、中间件的职责"
+          },
+          {
+            "label": "LangGraph：状态与编排",
+            "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+            "use": "核对状态图、持久执行与人工介入"
+          },
+          {
+            "label": "Deep Agents：完整 Harness",
+            "url": "https://docs.langchain.com/oss/python/deepagents/overview",
+            "use": "核对规划、上下文、文件系统和子任务能力"
+          },
+          {
+            "label": "LangGraph：检查点与长期存储",
+            "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+            "use": "区分单会话状态与跨会话资料"
+          },
+          {
+            "label": "LangGraph：中断与恢复",
+            "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+            "use": "核对节点重新执行与副作用幂等要求"
+          },
+          {
+            "label": "LangChainGo：Go 社区实现",
+            "url": "https://github.com/tmc/langchaingo",
+            "use": "单独核对Go包接口，不把Python示例视为Go兼容接口"
           }
         ]
       },
@@ -63411,7 +63753,7 @@
   "diagramPresentation": {
     "revision": "19.8",
     "direction": "LR",
-    "graphs": 134,
+    "graphs": 135,
     "sequences": 16
   },
   "harnessIntegration": {
@@ -65390,7 +65732,7 @@
         "followUp": "哪些共享依赖会让看似独立的子任务重新变成串行？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65400,7 +65742,7 @@
         "followUp": "两个子任务都声称检查了接口，怎样识别责任重叠和遗漏？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65410,7 +65752,7 @@
         "followUp": "子任务拿到引用却没有读取权限时，应该交回什么状态？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65420,7 +65762,7 @@
         "followUp": "多个子任务同时申请最后一份额度时，哪层必须保证条件更新？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65430,7 +65772,7 @@
         "followUp": "接管确认消息丢失时，怎样避免两名执行者同时推进？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65440,7 +65782,7 @@
         "followUp": "三名执行者支持同一结论，但都来自同一失效引用，票数有意义吗？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65450,7 +65792,7 @@
         "followUp": "一个分支失败后，哪些已完成结果仍然可以保留复用？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65460,7 +65802,7 @@
         "followUp": "两个任务必须修改同一文件时，应怎样设置合并责任？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65470,7 +65812,7 @@
         "followUp": "子任务结束后再创建新分支，是否仍计入累计委派预算？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65480,7 +65822,7 @@
         "followUp": "工具仍在运行但没有新进展时，界面怎样区别活跃和停滞？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65490,7 +65832,7 @@
         "followUp": "用户把只读改成允许写入后，原有计划是否自动获得执行许可？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
@@ -65500,14 +65842,14 @@
         "followUp": "如何把并行缩短的等待与新增交接错误放在同一次评估里？",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "status": "chapter-answer"
       },
       {
         "radarId": "Q213",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-worker-contract",
         "question": "子任务说“完成了”，协调者还要检查什么？",
         "answer": "先检查交付信封的任务归属、范围、输入版本和状态，再验证产物是否存在、证据是否支持结论。缺少上游日志时应交回 incomplete 与缺口，不能靠一段总结进入成功分支。主任务按自己的完成条件收口。",
@@ -65517,7 +65859,7 @@
         "radarId": "Q214",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-batch-evaluation",
         "question": "大量沙箱任务怎样安排进一个夜间窗口？",
         "answer": "把样本变成带快照、预算和截止时间的持久任务，按模型配额与沙箱容量限流领取。先量代表性批次的时延与用量分布，再估算容量；保存每步回执和尝试身份，重启只恢复未完成部分，不能无界并发或把未知结果直接重跑。",
@@ -65527,7 +65869,7 @@
         "radarId": "Q215",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-batch-evaluation",
         "question": "怎样证明多角色应该保留，还是应该合并？",
         "answer": "用同一组冻结任务比较单角色、固定流程和多角色，分别统计质量、安全错误、端到端时间与费用。若错误并未减少、重复检索与交接却增加，应收缩职责或合并；不能仅因设计图更复杂就保留。",
@@ -65537,7 +65879,7 @@
         "radarId": "Q229",
         "moduleId": "M11",
         "unitId": "supplement-agent-module-orchestration",
-        "unitTitle": "编排器：让下一步成为可检查的决定",
+        "unitTitle": "LangChain 与 LangGraph：从工具循环到可恢复任务",
         "sectionAnchor": "harness-worker-contract",
         "question": "跨团队的 Agent 交接协议怎样避免各改各的？",
         "answer": "固定具名字段、状态含义和 schema_version；发布前用消费者契约测试检验旧版本。接收方拒绝不支持的必填语义，允许兼容规则内的可选字段，交接时始终保存父任务和关联标识。协议版本与业务授权分别校验。",

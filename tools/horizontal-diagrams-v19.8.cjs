@@ -8,7 +8,7 @@ function applyHorizontalDiagrams(book){
   const p=section.anchor?.replace(/^pattern-/,''),sequence=patternSequences[p]||(!section.anchor?chapterSequences[u.id]:null);
   if(sequence){d.sequence={...sequence};sequences++;}
  }
- if(graphs!==134||sequences!==16)throw Error(`diagram coverage ${graphs}/${sequences}`);
+ if(graphs!==135||sequences!==16)throw Error(`diagram coverage ${graphs}/${sequences}`);
  book.diagramPresentation={revision:'19.8',direction:'LR',graphs,sequences};
  const out=path.join(__dirname,'../figures/sequences-v19.8');fs.mkdirSync(out,{recursive:true});
  for(const [id,s] of Object.entries({...patternSequences,...chapterSequences})){

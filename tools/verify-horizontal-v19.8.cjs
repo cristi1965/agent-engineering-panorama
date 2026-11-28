@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('assert').strict,{chromium}=require('playwright');
 const book=JSON.parse(fs.readFileSync('interactive/data/book.json')),units=book.chapters.flatMap(c=>[c,...c.supplements]);
 const sources=require('./sequences-v19.8.cjs');
-assert.equal(book.diagramPresentation.graphs,134);assert.equal(book.diagramPresentation.sequences,16);
+assert.equal(book.diagramPresentation.graphs,135);assert.equal(book.diagramPresentation.sequences,16);
 assert(!units.some(u=>!u.sqlVideoPart&&/这一页要处理什么|这一页的关键/.test(JSON.stringify(u))));
 (async()=>{const b=await chromium.launch();try{
  const p=await b.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -21,7 +21,7 @@ assert(!units.some(u=>!u.sqlVideoPart&&/这一页要处理什么|这一页的关
   assert(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,u.id);
   assert.equal(await p.locator('#chatCard .bubble:visible').count(),u.dialogue.length,u.id);
  }
- assert.equal(graphs,134);assert.equal(sequences,16);
+ assert.equal(graphs,135);assert.equal(sequences,16);
  for(const width of [1440,390,320])for(const dark of [false,true]){
   await p.setViewportSize({width,height:950});if(await p.locator('#themeToggle').getAttribute('aria-pressed')!==String(dark))await p.locator('#themeToggle').click();
   await p.locator('.nav-item[data-unit="supplement-agent-module-orchestration"]').evaluate(e=>e.click());if(await p.locator('#readerExpandAll').getAttribute('aria-pressed')!=='true')await p.locator('#readerExpandAll').click();await p.evaluate(()=>ReaderDiagrams.ready());
@@ -45,5 +45,5 @@ assert(!units.some(u=>!u.sqlVideoPart&&/这一页要处理什么|这一页的关
  await p.locator('.nav-item[data-unit="chapter-34"]').evaluate(e=>e.click());if(await p.locator('#readerExpandAll').getAttribute('aria-pressed')!=='true')await p.locator('#readerExpandAll').click();assert((await p.locator('#chatCard').innerText()).includes('要把没下单的顾客也列出来'));assert((await p.locator('#technicalCard').innerText()).includes('订单 101、102'));
  await p.locator('.nav-item[data-unit="supplement-sql-video-024"]').evaluate(e=>e.click());assert(await p.locator('.sql-fixture-context').isVisible());assert((await p.locator('.sql-fixture-context').innerText()).includes('Cy 没有订单'));
  assert.equal(errors.length,0,errors.join('\n'));
- console.log('PASS v19.8: 134 LR diagrams / 16 Mermaid sequence views syntax + browser rendering; all275routes 390px no overflow or errors; 1440/390/320 x light/dark view switches, actor contrast, node keyboard, fit/native, modal zoom/Escape/focus; generic SQL dialogue stems removed');
+ console.log('PASS v19.8: 135 LR diagrams / 16 Mermaid sequence views syntax + browser rendering; all275routes 390px no overflow or errors; 1440/390/320 x light/dark view switches, actor contrast, node keyboard, fit/native, modal zoom/Escape/focus; generic SQL dialogue stems removed');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

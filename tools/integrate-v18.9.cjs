@@ -87,6 +87,7 @@ applyReader(book);
 applyPiComparison(book);
 applyDiagrams(book);
 applyAgentPatterns(book);
+require('./framework-guide-v19.10.cjs').applyFrameworkGuide(book);
 applyHorizontalDiagrams(book);
 applyNavigation(book);
 applyDialogue(book);

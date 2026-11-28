@@ -1068,7 +1068,7 @@ function renderSearch(query) {
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.10.1', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.10.2', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
   discardStaleEvidence();
