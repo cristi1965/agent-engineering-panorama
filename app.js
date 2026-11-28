@@ -1,3 +1,5 @@
+import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.10.3';
+
 function readStoredJSON(key, fallback, validate) {
   try {
     const value = localStorage.getItem(key);
@@ -193,20 +195,48 @@ function dialogueHtml(data, lines) {
 
 const expandedModules = new Set();
 let navFilterRestore=[];
+let knowledgeSearch, navKnowledgeHits=new Map();
+function highlightedKnowledge(text, query) {
+  const terms=queryTerms(query);
+  if(!terms.length)return esc(text);
+  const pattern=new RegExp('('+terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  return String(text).split(pattern).map((part,index)=>index%2?`<mark>${esc(part)}</mark>`:esc(part)).join('');
+}
+function openKnowledgeHit(hit) {
+  openUnit(hit.unit.id);
+  closeSidebar();
+  const target=hit.target;
+  let node;
+  if(target.type==='section')node=document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')[target.index];
+  else if(target.type==='discussion')node=document.querySelectorAll('#interviewSummary .discussion-question')[target.index];
+  else if(target.type==='card')node=document.getElementById(target.id);
+  else if(target.type==='concept')node=document.querySelector('#reader-panel-read .concept-reference')||$('#technicalCard');
+  else node=$('#unitTitle');
+  if(!node)return;
+  for(let current=node;current&&current!==$('#unitView');current=current.parentElement)if(current.tagName==='DETAILS')current.open=true;
+  revealReaderTarget(node);
+}
 function applyNavFilter() {
   const query=$('#navFilter').value.trim().toLocaleLowerCase();const nav=$('#chapterNav');
   if(query&&!navFilterRestore.length)navFilterRestore=[...nav.querySelectorAll('details')].map(node=>[node,node.open]);
+  navKnowledgeHits=new Map((knowledgeSearch?.search(query)||[]).map(hit=>[hit.unit.id,hit]));
   let matches=0;
   nav.querySelectorAll('.capability-group').forEach(group=>{
     const allMatch=query&&group.querySelector('summary').textContent.toLocaleLowerCase().includes(query);
     const buttons=[...group.querySelectorAll('[data-unit]')];
-    buttons.forEach(button=>{button.hidden=Boolean(query&&!allMatch&&!button.textContent.toLocaleLowerCase().includes(query));if(!button.hidden)matches++;});
+    buttons.forEach(button=>{
+      button.querySelector('.nav-search-context')?.remove();
+      const hit=navKnowledgeHits.get(button.dataset.unit);
+      button.classList.toggle('search-match',Boolean(query&&hit));
+      button.hidden=Boolean(query&&!allMatch&&!hit&&!button.textContent.toLocaleLowerCase().includes(query));
+      if(!button.hidden){matches++;if(query&&hit){const context=document.createElement('span');context.className='nav-search-context';context.innerHTML=`<b>${esc(hit.label)}</b><span>${highlightedKnowledge(hit.snippet,query)}</span>`;button.append(context);}}
+    });
     group.hidden=Boolean(query&&buttons.every(button=>button.hidden));
     if(query){group.querySelectorAll('details').forEach(detail=>{detail.hidden=![...detail.querySelectorAll('[data-unit]')].some(button=>!button.hidden);if(!detail.hidden)detail.open=true;});group.querySelectorAll('.sql-nav-topic').forEach(topic=>topic.hidden=![...topic.querySelectorAll('[data-unit]')].some(button=>!button.hidden));if(!group.hidden)group.open=true;}
     else {group.querySelectorAll('[hidden]').forEach(node=>node.hidden=false);}
   });
   if(!query){navFilterRestore.forEach(([node,open])=>{if(node.isConnected)node.open=open;});navFilterRestore=[];}
-  $('#clearNavFilter').hidden=!query;$('#navFilterStatus').hidden=!query;$('#navFilterStatus').textContent=matches?`找到 ${matches} 篇`:'没有匹配章节，换个关键词试试';
+  $('#clearNavFilter').hidden=!query;$('#navFilterStatus').hidden=!query;$('#navFilterStatus').textContent=matches?`找到 ${matches} 篇 · 已搜索正文、术语与追问`:'没有找到相关知识点，换个关键词试试';
 }
 function renderCapabilityEntrances() {
   if(!state.data)return;
@@ -239,7 +269,7 @@ function renderNav() {
     const sequential=navigationView==='progression'?group.chapterIds.map(id=>{const chapter=byId.get(id);return `${button(chapter)}${chapter.supplements.length?`<details class="chapter-topics" ${chapter.supplements.some(u=>u.id===currentId)?'open':''}><summary>${chapter.sqlLesson?'延伸视频库':'相关专题'} · ${chapter.supplements.length} 篇</summary>${chapter.supplements.map(u=>button(u,true)).join('')}</details>`:''}`;}).join(''):null;
     return `<details class="capability-group" data-module="${esc(group.id)}" ${open ? 'open' : ''}><summary><span class="module-number">${group.id==='project' ? '◎' : String(group.number || index+1).padStart(2,'0')}</span><span class="module-name">${esc(group.title)}</span><small class="module-count" aria-label="${done}/${trackable.length} 已完成">${done}/${trackable.length}</small></summary><p class="module-goal">${esc(group.goal)}</p>${sequential===null?normal.map(u=>button(u,u.kind!=='chapter')).join('')+sqlHtml:sequential}</details>`;
   }).join('');
-  nav.querySelectorAll('[data-unit]').forEach(button => button.addEventListener('click', () => { openUnit(button.dataset.unit); closeSidebar(); }));
+  nav.querySelectorAll('[data-unit]').forEach(button => button.addEventListener('click', () => { const hit=navKnowledgeHits.get(button.dataset.unit);if(hit)openKnowledgeHit(hit);else{openUnit(button.dataset.unit);closeSidebar();} }));
   nav.querySelectorAll('.capability-group').forEach(group => group.addEventListener('toggle', () => { if($('#navFilter').value.trim())return; if(group.open) expandedModules.add(group.dataset.module); else expandedModules.delete(group.dataset.module); }));
   navFilterRestore=[];applyNavFilter();
   nav.querySelector('.active:not([hidden])')?.scrollIntoView({block:'nearest'});
@@ -1026,7 +1056,7 @@ function keepFocusInOpenSidebar(event) {
 
 function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 1800); }
 
-function openSearch() { $('#dialogTitle').textContent = '搜索教材'; $('#searchInput').hidden = false; $('#searchDialog').showModal(); $('#searchInput').focus(); }
+function openSearch() { $('#dialogTitle').textContent = '搜索知识点'; $('#searchInput').hidden = false; renderSearch($('#searchInput').value); $('#searchDialog').showModal(); $('#searchInput').focus(); }
 
 function questionReview(){return readStoredJSON('harness-question-review-v1',{},v=>v&&typeof v==='object'&&!Array.isArray(v));}
 function syncQuestionReview(){const saved=questionReview();document.querySelectorAll('[data-review-actions]').forEach(row=>row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(saved[row.dataset.reviewActions]===b.dataset.questionStatus))));}
@@ -1056,21 +1086,17 @@ function openReview() {
 }
 
 function renderSearch(query) {
-  const value = query.trim().toLowerCase();
-  if (!value) { $('#searchResults').innerHTML = '<p class="muted">输入关键词开始搜索</p>'; return; }
-  const results = [];
-  state.units.forEach((unit) => {
-    const haystack = JSON.stringify(unit).toLowerCase();
-    if (haystack.includes(value)) results.push(unit);
-  });
-  $('#searchResults').innerHTML = results.length ? results.slice(0, 14).map((unit) => `<button class="search-result" data-unit="${unit.id}"><b>${esc(unit.kind === 'chapter' ? `第 ${unit.number} 章 · ${unit.shortTitle}` : `${unit.learning?.required ? '必做练习' : '选看专题'} · ${unit.title}`)}</b><span>${esc((unit.navigationModule?.title ? unit.navigationModule.title + ' · ' : '') + (unit.goal || unit.kicker || unit.analogy))}</span></button>`).join('') : '<p class="muted">暂时没有找到，换个词试试。</p>';
-  $('#searchResults').querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', () => { $('#searchDialog').close(); openUnit(button.dataset.unit); }));
+  if (!query.trim()) { $('#searchResults').innerHTML = '<p class="muted">输入知识点，如 LangChain、上下文压缩、幂等…</p>'; return; }
+  const results = knowledgeSearch.search(query);
+  $('#searchResults').innerHTML = results.length ? `<p class="search-match-count" role="status">找到 ${results.length} 篇 · 按相关性排列</p>`+results.map((hit,index) => `<button type="button" class="search-result" data-unit="${esc(hit.unit.id)}" data-knowledge-result="${index}"><b>${highlightedKnowledge(displayTitle(hit.unit),query)}</b><small>${esc(hit.label)}</small><span>${highlightedKnowledge(hit.snippet,query)}</span></button>`).join('') : '<p class="muted" role="status">没有找到相关知识点，换个关键词试试。</p>';
+  $('#searchResults').querySelectorAll('[data-knowledge-result]').forEach(button=>button.addEventListener('click',()=>{$('#searchDialog').close();openKnowledgeHit(results[Number(button.dataset.knowledgeResult)]);}));
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.10.2', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.10.3', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
+  knowledgeSearch=createKnowledgeSearch(state.data.chapters.flatMap(chapter=>[chapter,...chapter.supplements]));
   discardStaleEvidence();
   const revalidation = revalidateCompletedEvidence();
   $('#statChapters').textContent = state.data.chapters.length;
@@ -1079,6 +1105,7 @@ async function boot() {
   $('#homeLabRoute').innerHTML=labRouteHtml();
   document.querySelectorAll('[data-navigation-view]').forEach(button=>button.addEventListener('click',()=>switchNavigation(button.dataset.navigationView)));
   $('#navFilter').addEventListener('input',applyNavFilter);
+  $('#navFilter').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();[...$('#chapterNav').querySelectorAll('[data-unit]')].find(button=>!button.hidden&&button.getClientRects().length)?.click();}});
   $('#clearNavFilter').addEventListener('click',()=>{$('#navFilter').value='';applyNavFilter();$('#navFilter').focus();});
   $('#statDialogues').textContent = state.data.stats.dialogueTurns;
   renderNav(); saveState();
@@ -1128,6 +1155,7 @@ async function boot() {
   $('#backToTop').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
   $('#continueUnitButton').addEventListener('click', () => openUnit(state.units[state.currentIndex + 1]?.id));
   $('#searchToggle').addEventListener('click', openSearch); $('#searchInput').addEventListener('input', (event) => renderSearch(event.target.value));
+  $('#searchInput').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$('#searchResults [data-knowledge-result]')?.click();}});
   $('#progressButton').addEventListener('click', openReview);
   $('#themeToggle').addEventListener('click', () => { document.body.classList.toggle('dark'); $('#themeToggle').setAttribute('aria-pressed',String(document.body.classList.contains('dark'))); localStorage.setItem('jianjian-theme', document.body.classList.contains('dark') ? 'dark' : 'light'); });
   if (localStorage.getItem('jianjian-theme') === 'dark') document.body.classList.add('dark');

@@ -432,3 +432,13 @@ body.dark .primary-button { background:#5eead4; color:#102a24; border-color:#5ee
  .reading-layout:has(#unitView[data-reader-tab=practice]:not(.reader-all)) #unitView{max-width:none;width:100%}
 }
 .scenario-note{border-left:2px solid var(--blue);padding:10px 14px;background:var(--teal);margin:0 0 24px;font-size:12px;color:var(--muted)}.scenario-note b{color:var(--blue);font-size:12px}.scenario-note p{margin:5px 0;line-height:1.75}.scenario-note details{margin-top:6px}.scenario-note summary{cursor:pointer;font-size:11px}
+
+/* Knowledge search: preserve the directory tree, add the exact matching context. */
+.capability-group .nav-item.search-match { flex-wrap:wrap; row-gap:4px; }
+.nav-search-context { flex:0 0 100%; min-width:0; padding-left:31px; display:grid; gap:3px; font-size:11px; line-height:1.65; overflow-wrap:anywhere; }
+.nav-search-context b { font-weight:500; color:var(--blue); }
+.nav-search-context > span { color:var(--muted); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.nav-search-context mark,.search-result mark { color:var(--ink); background:color-mix(in srgb,var(--blue) 16%,var(--paper-strong)); border-radius:2px; padding:0 1px; }
+.search-result small { display:block; color:var(--blue); margin-block:4px; font-size:12px; line-height:1.6; }
+.search-result b,.search-result span { overflow-wrap:anywhere; }
+.search-match-count { margin:4px 10px 8px; font-size:12px; color:var(--muted); }
