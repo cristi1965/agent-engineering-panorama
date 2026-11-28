@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1440,
+    "columns": [
+      260,
+      740,
+      230
+    ],
+    "visibleReferences": 8,
+    "overflow": 0
+  },
+  {
+    "width": 1280,
+    "columns": [
+      260,
+      702,
+      230
+    ],
+    "visibleReferences": 8,
+    "overflow": 0
+  }
+]

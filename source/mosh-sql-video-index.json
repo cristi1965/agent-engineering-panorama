@@ -1,0 +1,1401 @@
+{
+  "bvid": "BV1UE41147KC",
+  "source": "https://api.bilibili.com/x/web-interface/view?bvid=BV1UE41147KC",
+  "pages": [
+    {
+      "page": 1,
+      "topic": 1,
+      "title": "【第一章】1- 介绍 | Introduction「做好准备」",
+      "durationSeconds": 19,
+      "cid": 159830951,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=1",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 2,
+      "topic": 1,
+      "title": "2- 什么是SQL | What is SQL",
+      "durationSeconds": 205,
+      "cid": 160416687,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=2",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 3,
+      "topic": 1,
+      "title": "3- MySQL Mac系统安装 | Installing MySQL on Mac",
+      "durationSeconds": 299,
+      "cid": 161703775,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=3",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 4,
+      "topic": 1,
+      "title": "4- MySQL Windows系统安装 | Installing MySQL on Windows",
+      "durationSeconds": 321,
+      "cid": 161731965,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=4",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 5,
+      "topic": 1,
+      "title": "5- 创建数据库 | Creating the Databases",
+      "durationSeconds": 513,
+      "cid": 162276819,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=5",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 6,
+      "topic": 1,
+      "title": "6- 你会学到什么 | What You'll learn",
+      "durationSeconds": 152,
+      "cid": 162654431,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=6",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 7,
+      "topic": 2,
+      "title": "【第二章】1- 选择语句 | The SELECT Statement「在单一表格中检索数据」",
+      "durationSeconds": 351,
+      "cid": 163520536,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=7",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 8,
+      "topic": 2,
+      "title": "2- 选择子句 | The SELECT Clause",
+      "durationSeconds": 529,
+      "cid": 165387517,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=8",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 9,
+      "topic": 2,
+      "title": "3- WHERE子句 | The WHERE Clause",
+      "durationSeconds": 318,
+      "cid": 165414499,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=9",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 10,
+      "topic": 2,
+      "title": "4- AND, OR, NOT运算符 | The AND, OR and NOT Operators",
+      "durationSeconds": 413,
+      "cid": 166300552,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=10",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 11,
+      "topic": 2,
+      "title": "5- IN运算符 | The IN Operator",
+      "durationSeconds": 184,
+      "cid": 168611461,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=11",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 12,
+      "topic": 2,
+      "title": "6- BETWEEN运算符 | The BETWEEN Operator",
+      "durationSeconds": 133,
+      "cid": 168625023,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=12",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 13,
+      "topic": 2,
+      "title": "7- LIKE运算符 | The LIKE Operator",
+      "durationSeconds": 338,
+      "cid": 170043812,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=13",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 14,
+      "topic": 2,
+      "title": "8- REGEXP运算符 | The REGEXP Operator",
+      "durationSeconds": 562,
+      "cid": 170085253,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=14",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 15,
+      "topic": 2,
+      "title": "9- IS NULL运算符 | The IS NULL Operator",
+      "durationSeconds": 147,
+      "cid": 175286208,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=15",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 16,
+      "topic": 2,
+      "title": "10- ORDER BY子句 | The ORDER BY Clause",
+      "durationSeconds": 427,
+      "cid": 175306055,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=16",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 17,
+      "topic": 2,
+      "title": "11- LIMIT子句 | The LIMIT Clause",
+      "durationSeconds": 207,
+      "cid": 175314585,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=17",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 18,
+      "topic": 3,
+      "title": "【第三章】1- 内连接 | Inner Joins「在多张表格中检索数据」",
+      "durationSeconds": 508,
+      "cid": 175781740,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=18",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 19,
+      "topic": 3,
+      "title": "2- 跨数据库连接 | Joining Across Databases",
+      "durationSeconds": 168,
+      "cid": 180172811,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=19",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 20,
+      "topic": 3,
+      "title": "3- 自连接 | Self Joins",
+      "durationSeconds": 254,
+      "cid": 180205341,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=20",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 21,
+      "topic": 3,
+      "title": "4- 多表连接 | Joining Multiple Tables",
+      "durationSeconds": 407,
+      "cid": 180234440,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=21",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 22,
+      "topic": 3,
+      "title": "5- 复合连接条件 | Compound Join Conditions",
+      "durationSeconds": 222,
+      "cid": 185733612,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=22",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 23,
+      "topic": 3,
+      "title": "6- 隐式连接语法 | Implicit Join Syntax",
+      "durationSeconds": 141,
+      "cid": 185747977,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=23",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 24,
+      "topic": 3,
+      "title": "7- 外连接 | Outer Joins",
+      "durationSeconds": 388,
+      "cid": 185837932,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=24",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 25,
+      "topic": 3,
+      "title": "8- 多表外连接 | Outer Join Between Multiple Tables",
+      "durationSeconds": 380,
+      "cid": 186606596,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=25",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 26,
+      "topic": 3,
+      "title": "9- 自外连接 | Self Outer Joins",
+      "durationSeconds": 133,
+      "cid": 186645650,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=26",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 27,
+      "topic": 3,
+      "title": "10- USING子句 | The USING Clause",
+      "durationSeconds": 324,
+      "cid": 186659359,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=27",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 28,
+      "topic": 3,
+      "title": "11- 自然连接 | Natural Joins",
+      "durationSeconds": 82,
+      "cid": 186667068,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=28",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 29,
+      "topic": 3,
+      "title": "12- 交叉连接 | Cross Joins",
+      "durationSeconds": 195,
+      "cid": 186678138,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=29",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 30,
+      "topic": 3,
+      "title": "13- 联合 | Unions",
+      "durationSeconds": 510,
+      "cid": 186705464,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=30",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 31,
+      "topic": 4,
+      "title": "【第四章】1- 列属性 | Column Attributes「插入, 更新和删除数据」",
+      "durationSeconds": 206,
+      "cid": 186882027,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=31",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 32,
+      "topic": 4,
+      "title": "2- 插入单行 | Inserting a Row",
+      "durationSeconds": 347,
+      "cid": 186882075,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=32",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 33,
+      "topic": 4,
+      "title": "3- 插入多行 | Inserting Multiple Rows",
+      "durationSeconds": 199,
+      "cid": 187001732,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=33",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 34,
+      "topic": 4,
+      "title": "4- 插入分层行 | Inserting Hierarchical Rows",
+      "durationSeconds": 354,
+      "cid": 187001771,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=34",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 35,
+      "topic": 4,
+      "title": "5- 创建表复制 | Creating a Copy of a Table",
+      "durationSeconds": 528,
+      "cid": 187003011,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=35",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 36,
+      "topic": 4,
+      "title": "6- 更新单行 | Updating a Single Row",
+      "durationSeconds": 236,
+      "cid": 187017738,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=36",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 37,
+      "topic": 4,
+      "title": "7- 更新多行 | Updating Multiple Rows",
+      "durationSeconds": 195,
+      "cid": 187294888,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=37",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 38,
+      "topic": 4,
+      "title": "8- 在Updates中用子查询 | Using Subqueries in Updates",
+      "durationSeconds": 338,
+      "cid": 187294919,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=38",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 39,
+      "topic": 4,
+      "title": "9- 删除行 | Deleting Rows",
+      "durationSeconds": 85,
+      "cid": 187294981,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=39",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 40,
+      "topic": 4,
+      "title": "10- 恢复数据库 | Restoring the Databases",
+      "durationSeconds": 67,
+      "cid": 187294995,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=40",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 41,
+      "topic": 5,
+      "title": "【第五章】1- 聚合函数 | Aggregate Functions「汇总数据」",
+      "durationSeconds": 560,
+      "cid": 159768893,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=41",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 42,
+      "topic": 5,
+      "title": "2- GROUP BY子句 | The GROUP BY Clause",
+      "durationSeconds": 442,
+      "cid": 159769041,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=42",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 43,
+      "topic": 5,
+      "title": "3- HAVING子句 | The HAVING Clause",
+      "durationSeconds": 531,
+      "cid": 159769159,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=43",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 44,
+      "topic": 5,
+      "title": "4- ROLLUP运算符 | The ROLLUP Operator",
+      "durationSeconds": 306,
+      "cid": 159769252,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=44",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 45,
+      "topic": 6,
+      "title": "【第六章】1- 介绍 | Introduction「编写复杂查询」",
+      "durationSeconds": 89,
+      "cid": 159769588,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=45",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 46,
+      "topic": 6,
+      "title": "2- 子查询 | Subqueries",
+      "durationSeconds": 150,
+      "cid": 159769614,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=46",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 47,
+      "topic": 6,
+      "title": "3- IN运算符 | The IN Operator",
+      "durationSeconds": 220,
+      "cid": 159769631,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=47",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 48,
+      "topic": 6,
+      "title": "4- 子查询 vs 连接 | Subqueries vs Joins",
+      "durationSeconds": 308,
+      "cid": 159769673,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=48",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 49,
+      "topic": 6,
+      "title": "5- ALL关键字 | The ALL Keyword",
+      "durationSeconds": 293,
+      "cid": 187313414,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=49",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 50,
+      "topic": 6,
+      "title": "6- ANY关键字 | The ANY Keyword",
+      "durationSeconds": 157,
+      "cid": 187327570,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=50",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 51,
+      "topic": 6,
+      "title": "7- 相关子查询 | Correlated Subqueries",
+      "durationSeconds": 338,
+      "cid": 193665923,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=51",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 52,
+      "topic": 6,
+      "title": "8- EXISTS运算符 | The EXISTS Operator",
+      "durationSeconds": 340,
+      "cid": 195800640,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=52",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 53,
+      "topic": 6,
+      "title": "9- SELECT子句中的子查询 | Subqueries in the SELECT Clause",
+      "durationSeconds": 270,
+      "cid": 195814419,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=53",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 54,
+      "topic": 6,
+      "title": "10- FROM子句中的子查询 | Subqueries in the FROM Clause",
+      "durationSeconds": 179,
+      "cid": 195825806,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=54",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 55,
+      "topic": 7,
+      "title": "【第七章】1- 数值函数 | Numeric Functions「MySQL的基本函数」",
+      "durationSeconds": 175,
+      "cid": 198639868,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=55",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 56,
+      "topic": 7,
+      "title": "2- 字符串函数 | String Functions",
+      "durationSeconds": 348,
+      "cid": 199730370,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=56",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 57,
+      "topic": 7,
+      "title": "3- MySQL中的日期函数 | Date Functions in MySQL",
+      "durationSeconds": 249,
+      "cid": 200404570,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=57",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 58,
+      "topic": 7,
+      "title": "4- 格式化日期和时间 | Formatting Dates and Times",
+      "durationSeconds": 135,
+      "cid": 201484073,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=58",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 59,
+      "topic": 7,
+      "title": "5- 计算日期和时间 | Calculating Dates and Times",
+      "durationSeconds": 189,
+      "cid": 201486366,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=59",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 60,
+      "topic": 7,
+      "title": "6- IFNULL和COALESCE函数 | The IFNULL and COALESCE Functions",
+      "durationSeconds": 210,
+      "cid": 201808383,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=60",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 61,
+      "topic": 7,
+      "title": "7- IF函数 | The IF Function",
+      "durationSeconds": 295,
+      "cid": 201808653,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=61",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 62,
+      "topic": 7,
+      "title": "8- CASE运算符The CASE Operator",
+      "durationSeconds": 324,
+      "cid": 201808737,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=62",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 63,
+      "topic": 8,
+      "title": "【第八章】1- 创建视图 | Creating Views「视图」",
+      "durationSeconds": 337,
+      "cid": 201812232,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=63",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 64,
+      "topic": 8,
+      "title": "2- 更改或删除视图 | Altering or Dropping Views",
+      "durationSeconds": 173,
+      "cid": 201812377,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=64",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 65,
+      "topic": 8,
+      "title": "3- 可更新视图 | Updatable Views",
+      "durationSeconds": 313,
+      "cid": 203818934,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=65",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 66,
+      "topic": 8,
+      "title": "4- WITH OPTION CHECK子句 | THE WITH OPTION CHECK Clause",
+      "durationSeconds": 139,
+      "cid": 203820842,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=66",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 67,
+      "topic": 8,
+      "title": "5- 视图的其他优点 | Other Benefits of Views",
+      "durationSeconds": 158,
+      "cid": 203823232,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=67",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 68,
+      "topic": 9,
+      "title": "【第九章】1- 什么是存储过程 | What are Stored Procedures「存储过程」",
+      "durationSeconds": 139,
+      "cid": 203828572,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=68",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 69,
+      "topic": 9,
+      "title": "2- 创建一个存储过程 | Creating a Stored Procedure",
+      "durationSeconds": 335,
+      "cid": 203828760,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=69",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 70,
+      "topic": 9,
+      "title": "3- 使用MySQL工作台创建存储过程 | Creating Procedures Using MySQLWorkbench",
+      "durationSeconds": 82,
+      "cid": 203829996,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=70",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 71,
+      "topic": 9,
+      "title": "4- 删除存储过程 | Dropping Stored Procedures",
+      "durationSeconds": 130,
+      "cid": 205536595,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=71",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 72,
+      "topic": 9,
+      "title": "5- 参数 | Parameters",
+      "durationSeconds": 327,
+      "cid": 205536937,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=72",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 73,
+      "topic": 9,
+      "title": "6- 带默认值的参数 | Parameters with Default Value",
+      "durationSeconds": 499,
+      "cid": 205817699,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=73",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 74,
+      "topic": 9,
+      "title": "7- 参数验证 | Parameter Validation",
+      "durationSeconds": 401,
+      "cid": 208669977,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=74",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 75,
+      "topic": 9,
+      "title": "8- 输出参数 | Output Parameters",
+      "durationSeconds": 236,
+      "cid": 208670238,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=75",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 76,
+      "topic": 9,
+      "title": "9- 变量 | Variables",
+      "durationSeconds": 275,
+      "cid": 210263774,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=76",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 77,
+      "topic": 9,
+      "title": "10- 函数 | Functions",
+      "durationSeconds": 389,
+      "cid": 210263822,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=77",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 78,
+      "topic": 9,
+      "title": "11- 其他约定 | Other Conventions",
+      "durationSeconds": 113,
+      "cid": 210263866,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=78",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 79,
+      "topic": 10,
+      "title": "【第十章】1- 触发器 | Triggers「触发器和事件」",
+      "durationSeconds": 452,
+      "cid": 212862356,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=79",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 80,
+      "topic": 10,
+      "title": "2- 查看触发器 | Viewing Triggers",
+      "durationSeconds": 81,
+      "cid": 210264533,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=80",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 81,
+      "topic": 10,
+      "title": "3- 删除触发器 | Dropping Triggers",
+      "durationSeconds": 53,
+      "cid": 210264559,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=81",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 82,
+      "topic": 10,
+      "title": "4- 使用触发器进行审计 | sing Triggers for Auditing",
+      "durationSeconds": 293,
+      "cid": 212862418,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=82",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 83,
+      "topic": 10,
+      "title": "5- 事件 | Events",
+      "durationSeconds": 274,
+      "cid": 212862900,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=83",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 84,
+      "topic": 10,
+      "title": "6- 查看, 删除和更改事件 | Viewing, Dropping and Altering Events",
+      "durationSeconds": 125,
+      "cid": 213557701,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=84",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 85,
+      "topic": 11,
+      "title": "【十一章】1- 事务 | Transactions「事务和并发」",
+      "durationSeconds": 165,
+      "cid": 219967839,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=85",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 86,
+      "topic": 11,
+      "title": "2- 创建事务 | Creating Transactions",
+      "durationSeconds": 312,
+      "cid": 224695477,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=86",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 87,
+      "topic": 11,
+      "title": "3- 并发和锁定 | Concurrency and Locking",
+      "durationSeconds": 248,
+      "cid": 225108723,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=87",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 88,
+      "topic": 11,
+      "title": "4- 并发问题 | Concurrency Problems",
+      "durationSeconds": 446,
+      "cid": 231438185,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=88",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 89,
+      "topic": 11,
+      "title": "5- 事务隔离级别 | Transaction Isolation Levels",
+      "durationSeconds": 344,
+      "cid": 231441538,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=89",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 90,
+      "topic": 11,
+      "title": "6- 读未提交隔离级别 | READ UNCOMMITTED Isolation Level",
+      "durationSeconds": 208,
+      "cid": 235333506,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=90",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 91,
+      "topic": 11,
+      "title": "7- 读已提交隔离级别 | READ COMMITTED Isolation Level",
+      "durationSeconds": 182,
+      "cid": 235333533,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=91",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 92,
+      "topic": 11,
+      "title": "8- 可重复读隔离级别 | REPEATABLE READ Isolation Level",
+      "durationSeconds": 211,
+      "cid": 235333555,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=92",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 93,
+      "topic": 11,
+      "title": "9- 序列化隔离级别 | SERIALIZABLE Isolation Level",
+      "durationSeconds": 139,
+      "cid": 235333571,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=93",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 94,
+      "topic": 11,
+      "title": "10- 死锁 | Deadlocks",
+      "durationSeconds": 372,
+      "cid": 235334057,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=94",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 95,
+      "topic": 12,
+      "title": "【十二章】1- 介绍 | Introduction「数据类型」",
+      "durationSeconds": 44,
+      "cid": 244450745,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=95",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 96,
+      "topic": 12,
+      "title": "2- 字符串类型 | String Types",
+      "durationSeconds": 146,
+      "cid": 244450771,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=96",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 97,
+      "topic": 12,
+      "title": "3- 整数类型 | Integer Types",
+      "durationSeconds": 173,
+      "cid": 244459394,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=97",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 98,
+      "topic": 12,
+      "title": "4- 定点数类型和浮点数类型 | Fixed-point and Floating-point Types",
+      "durationSeconds": 103,
+      "cid": 247100110,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=98",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 99,
+      "topic": 12,
+      "title": "5- 布尔类型 | Boolean Types",
+      "durationSeconds": 47,
+      "cid": 247100200,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=99",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 100,
+      "topic": 12,
+      "title": "6- 枚举和集合类型 | Enum and Set Types",
+      "durationSeconds": 217,
+      "cid": 247132799,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=100",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 101,
+      "topic": 12,
+      "title": "7- 日期和时间类型 | Date and Time Types",
+      "durationSeconds": 45,
+      "cid": 247132877,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=101",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 102,
+      "topic": 12,
+      "title": "8- Blob类型 | Blob Types",
+      "durationSeconds": 78,
+      "cid": 247132883,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=102",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 103,
+      "topic": 12,
+      "title": "9- JSON类型 | JSON Type",
+      "durationSeconds": 625,
+      "cid": 247451492,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=103",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 104,
+      "topic": 13,
+      "title": "【十三章】1- 介绍 | Introduction「设计数据库」",
+      "durationSeconds": 86,
+      "cid": 260811609,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=104",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 105,
+      "topic": 13,
+      "title": "2- 数据建模 | Data Modelling",
+      "durationSeconds": 147,
+      "cid": 260811658,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=105",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 106,
+      "topic": 13,
+      "title": "3- 概念模型 | Conceptual Models",
+      "durationSeconds": 275,
+      "cid": 260811712,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=106",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 107,
+      "topic": 13,
+      "title": "4- 逻辑模型 | Logical Models",
+      "durationSeconds": 445,
+      "cid": 260811762,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=107",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 108,
+      "topic": 13,
+      "title": "5- 实体模型 | Physical Models",
+      "durationSeconds": 389,
+      "cid": 260811804,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=108",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 109,
+      "topic": 13,
+      "title": "6- 主键 | Primary Keys",
+      "durationSeconds": 204,
+      "cid": 260811828,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=109",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 110,
+      "topic": 13,
+      "title": "7- 外键 | Foreign Keys",
+      "durationSeconds": 349,
+      "cid": 260811849,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=110",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 111,
+      "topic": 13,
+      "title": "8- 外键约束 | Foreign Key Constraints",
+      "durationSeconds": 323,
+      "cid": 260811875,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=111",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 112,
+      "topic": 13,
+      "title": "9- 标准化 | Normalization",
+      "durationSeconds": 85,
+      "cid": 260811902,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=112",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 113,
+      "topic": 13,
+      "title": "10- 第一范式 | 1NF- First Normal Form",
+      "durationSeconds": 163,
+      "cid": 260811907,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=113",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 114,
+      "topic": 13,
+      "title": "11- 链接表 | Link Tables",
+      "durationSeconds": 242,
+      "cid": 260811921,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=114",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 115,
+      "topic": 13,
+      "title": "12- 第二范式 | 2NF- Second Normal Form",
+      "durationSeconds": 394,
+      "cid": 260811944,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=115",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 116,
+      "topic": 13,
+      "title": "13- 第三范式 | 3NF- Third Normal Form",
+      "durationSeconds": 105,
+      "cid": 260811980,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=116",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 117,
+      "topic": 13,
+      "title": "14- 我的实用建议 | My Pragmatic Advice",
+      "durationSeconds": 176,
+      "cid": 260811991,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=117",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 118,
+      "topic": 13,
+      "title": "15- 不要对什么都建模 | Don't Model the Universe",
+      "durationSeconds": 265,
+      "cid": 260812032,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=118",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 119,
+      "topic": 13,
+      "title": "16- 模型的正向工程 | Forward Engineering a Model",
+      "durationSeconds": 156,
+      "cid": 260812229,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=119",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 120,
+      "topic": 13,
+      "title": "17- 数据库同步模型 | Synchronizing a Model with a Database",
+      "durationSeconds": 290,
+      "cid": 260812242,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=120",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 121,
+      "topic": 13,
+      "title": "18- 模型的逆向工程 | Reverse Engineering a Database",
+      "durationSeconds": 192,
+      "cid": 260812265,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=121",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 122,
+      "topic": 13,
+      "title": "19- 项目：航班订票系统 | Project- Flight Booking System",
+      "durationSeconds": 24,
+      "cid": 260812282,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=122",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 123,
+      "topic": 13,
+      "title": "20- 解答：概念模型 | Solution- Conceptual Model",
+      "durationSeconds": 480,
+      "cid": 322851523,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=123",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 124,
+      "topic": 13,
+      "title": "21- 解答：逻辑模型 | Solution- Logical Model",
+      "durationSeconds": 543,
+      "cid": 323326844,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=124",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 125,
+      "topic": 13,
+      "title": "22- 项目：视频租赁应用 | Project - Video Rental Application",
+      "durationSeconds": 65,
+      "cid": 324150981,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=125",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 126,
+      "topic": 13,
+      "title": "23- 解答：概念模型 | Solution- Conceptual Model",
+      "durationSeconds": 421,
+      "cid": 332110260,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=126",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 127,
+      "topic": 13,
+      "title": "24- 解答：逻辑模型 | Solution- Logical Model",
+      "durationSeconds": 510,
+      "cid": 333226482,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=127",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 128,
+      "topic": 13,
+      "title": "25- 创建和删除数据库 | Creating and Dropping Databases",
+      "durationSeconds": 102,
+      "cid": 333226704,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=128",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 129,
+      "topic": 13,
+      "title": "26- 创建表 | Creating Tables",
+      "durationSeconds": 194,
+      "cid": 333226723,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=129",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 130,
+      "topic": 13,
+      "title": "27- 更改表 | Altering Tables",
+      "durationSeconds": 177,
+      "cid": 333226768,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=130",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 131,
+      "topic": 13,
+      "title": "28- 创建关系 | Creating Relationships",
+      "durationSeconds": 288,
+      "cid": 333226807,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=131",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 132,
+      "topic": 13,
+      "title": "29- 更改主键和外键约束 | Altering Primary and Foreign Key Constraints",
+      "durationSeconds": 132,
+      "cid": 333226867,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=132",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 133,
+      "topic": 13,
+      "title": "30- 字符集和排序规则 | Character Sets and Collations",
+      "durationSeconds": 390,
+      "cid": 333226767,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=133",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 134,
+      "topic": 13,
+      "title": "31- 存储引擎 | Storage Engines",
+      "durationSeconds": 148,
+      "cid": 333226980,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=134",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 135,
+      "topic": 14,
+      "title": "【十四章】1- 介绍 | Introduction「高效的索引」",
+      "durationSeconds": 42,
+      "cid": 333227018,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=135",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 136,
+      "topic": 14,
+      "title": "2- 索引 | Indexes",
+      "durationSeconds": 170,
+      "cid": 333227072,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=136",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 137,
+      "topic": 14,
+      "title": "3- 创建索引 | Creating Indexes",
+      "durationSeconds": 302,
+      "cid": 333227153,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=137",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 138,
+      "topic": 14,
+      "title": "4- 查看索引 | Viewing Indexes",
+      "durationSeconds": 200,
+      "cid": 333227209,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=138",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 139,
+      "topic": 14,
+      "title": "5- 前缀索引 | Prefix Indexes",
+      "durationSeconds": 221,
+      "cid": 333227239,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=139",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 140,
+      "topic": 14,
+      "title": "6- 全文索引 | Full-text Indexes",
+      "durationSeconds": 471,
+      "cid": 333697039,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=140",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 141,
+      "topic": 14,
+      "title": "7- 复合索引 | Composite Indexes",
+      "durationSeconds": 313,
+      "cid": 333697261,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=141",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 142,
+      "topic": 14,
+      "title": "8- 复合索引中的列顺序 | Order of Columns in Composite Indexes",
+      "durationSeconds": 558,
+      "cid": 339003982,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=142",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 143,
+      "topic": 14,
+      "title": "9- 当索引无效时 | When Indexes are Ignored",
+      "durationSeconds": 304,
+      "cid": 339004071,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=143",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 144,
+      "topic": 14,
+      "title": "10- 使用索引排序 | Using Indexes for Sorting",
+      "durationSeconds": 423,
+      "cid": 339004825,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=144",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 145,
+      "topic": 14,
+      "title": "11- 覆盖索引 | Covering Indexes",
+      "durationSeconds": 119,
+      "cid": 339218650,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=145",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 146,
+      "topic": 14,
+      "title": "12- 维护索引 | Index Maintenance",
+      "durationSeconds": 86,
+      "cid": 339218659,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=146",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 147,
+      "topic": 15,
+      "title": "【十五章】1- 介绍 | Introduction「保护数据库」",
+      "durationSeconds": 34,
+      "cid": 253385349,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=147",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 148,
+      "topic": 15,
+      "title": "2- 创建一个用户 | Creating a User",
+      "durationSeconds": 194,
+      "cid": 253385381,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=148",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 149,
+      "topic": 15,
+      "title": "3- 查看用户 | Viewing Users",
+      "durationSeconds": 91,
+      "cid": 253385409,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=149",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 150,
+      "topic": 15,
+      "title": "4- 删除用户 | Dropping Users",
+      "durationSeconds": 49,
+      "cid": 253385430,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=150",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 151,
+      "topic": 15,
+      "title": "5- 修改密码 | Changing Passwords",
+      "durationSeconds": 67,
+      "cid": 253385466,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=151",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 152,
+      "topic": 15,
+      "title": "6- 授予权限 | Granting Privileges",
+      "durationSeconds": 294,
+      "cid": 253385492,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=152",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 153,
+      "topic": 15,
+      "title": "7- 查看权限 | Viewing Privileges",
+      "durationSeconds": 95,
+      "cid": 339220911,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=153",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 154,
+      "topic": 15,
+      "title": "8- 撤销权限 | Revoking Privileges",
+      "durationSeconds": 81,
+      "cid": 253385573,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=154",
+      "contentStatus": "未逐集核对"
+    },
+    {
+      "page": 155,
+      "topic": 15,
+      "title": "9- 总结 | Wrap Up",
+      "durationSeconds": 45,
+      "cid": 247140842,
+      "url": "https://www.bilibili.com/video/BV1UE41147KC/?p=155",
+      "contentStatus": "未逐集核对"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "test": "verify-dialogue-v18.9.cjs",
+    "code": 0,
+    "output": "{\n  \"chapters\": 55,\n  \"supplements\": 220,\n  \"turns\": 586,\n  \"longest\": 60\n}\n"
+  },
+  {
+    "test": "verify-reader-v19.2.cjs",
+    "code": 0,
+    "output": "PASS 12 capability groups + project + independent SQL library; 275 IDs exactly once; 55 article chapters; 12 project task articles\n"
+  },
+  {
+    "test": "verify-reader-v19.3-ui.cjs",
+    "code": 0,
+    "output": "PASS 5 widths x 2 themes: outline, route retention, focus, code clipboard, toast contrast, mobile menu/Escape, no overflow/page errors\n"
+  },
+  {
+    "test": "verify-reader-v19.4-ui.cjs",
+    "code": 0,
+    "output": "PASS v19.4: references deduplicated/visible, redundant flow hidden, quick jumps/hash/focus, foldable questions, filter/SQL branches/275 IDs, 140–440px editors/mirror scroll/drafts, 12 home cards, Go/JSON escaping, 4 widths x 2 themes\n"
+  },
+  {
+    "test": "verify-all-pages-v19.cjs",
+    "code": 0,
+    "output": "PASS 275 routes × 3 true tabs + all-expanded (1100 states), 390px: panel isolation, complete dialogue, reference visibility, restricted wording, no overflow/page errors\n"
+  },
+  {
+    "test": "verify-reader-v19.10-ui.cjs",
+    "code": 0,
+    "output": "PASS 5 widths × 2 themes: true tabs, article paging/continuous mode, outline/deep-link readiness, shared review marks, prediction/self-check sync, draft retention, desktop split editor, diagram stepping/pause, mobile controls; no overflow/page errors. Body/275 IDs/runner hashes unchanged.\n"
+  },
+  {
+    "test": "verify-radar-v19.10.cjs",
+    "code": 1,
+    "output": "PASS 320 light\nPASS 320 dark\nPASS 390 light\nPASS 390 dark\npage.waitForFunction: Timeout 30000ms exceeded.\n    at /Users/jingxin/Documents/Codex/2026-08-04/yan/nemo-skill-library/books/manga-go-learning-v18/tools/verify-radar-v19.10.cjs:2:1630 {\n  log: [],\n  name: 'TimeoutError'\n}\n"
+  }
+]

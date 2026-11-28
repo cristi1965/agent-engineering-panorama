@@ -174,5 +174,215 @@
     [
       "列出 receipt、事件序号和摘要"
     ]
+  ],
+  "supplement-workbench-capability-truth": [
+    [
+      "implemented | Wails 桌面服务进入真实调用路径；消息、技能收藏、笔记和持久化有自动化测试，会话有手工桥接记录 | 项目、会话和技能写入仍缺完整成功路径自动化覆盖，远端模型回复未接入"
+    ],
+    [
+      "adapter-only | 协议适配器覆盖 state、callback 和超时 | 缺真实登录、凭证持久化与隔离授权窗口"
+    ],
+    [
+      "design-only | 文档和界面表达了模型目标 | 缺模型客户端、发现、调用与流式响应证据"
+    ],
+    [
+      "design-only | 高级设计描述 MCP 与工具边界 | 缺传输、发现、网关和真实工具调用代码"
+    ],
+    [
+      "design-only | 文档定义权限、审批与审计目标 | 缺生产副作用执行器和强制审批链路"
+    ]
+  ],
+  "chapter-32": [
+    [
+      "DATABASE"
+    ]
+  ],
+  "supplement-sql-02": [
+    [
+      "state"
+    ],
+    [
+      "DESC"
+    ],
+    [
+      "LIMIT"
+    ]
+  ],
+  "supplement-sql-03": [
+    [
+      "customer_id"
+    ],
+    [
+      "UNION"
+    ]
+  ],
+  "supplement-sql-04": [
+    [
+      "UPDATE"
+    ]
+  ],
+  "supplement-sql-05": [
+    [
+      "customer_id"
+    ],
+    [
+      "HAVING"
+    ]
+  ],
+  "supplement-sql-06": [
+    [
+      "EXISTS"
+    ]
+  ],
+  "supplement-sql-07": [
+    [
+      "COALESCE"
+    ]
+  ],
+  "supplement-sql-08": [
+    [
+      "VIEW"
+    ]
+  ],
+  "supplement-sql-09": [
+    [
+      "PROCEDURE"
+    ]
+  ],
+  "supplement-sql-10": [
+    [
+      "TRIGGER"
+    ]
+  ],
+  "supplement-sql-11": [
+    [
+      "TRANSACTION"
+    ],
+    [
+      "ROLLBACK"
+    ],
+    [
+      "UPDATE"
+    ]
+  ],
+  "supplement-sql-12": [
+    [
+      ">"
+    ]
+  ],
+  "supplement-sql-13": [
+    [
+      "PRIMARY"
+    ]
+  ],
+  "supplement-sql-14": [
+    [
+      "EXPLAIN"
+    ],
+    [
+      "order_id"
+    ]
+  ],
+  "supplement-sql-15": [
+    [
+      "SELECT"
+    ],
+    [
+      "Err"
+    ]
+  ],
+  "chapter-33": [
+    [
+      "state"
+    ],
+    [
+      "DESC"
+    ],
+    [
+      "LIMIT"
+    ]
+  ],
+  "chapter-34": [
+    [
+      "customer_id"
+    ],
+    [
+      "UNION"
+    ]
+  ],
+  "chapter-35": [
+    [
+      "UPDATE"
+    ]
+  ],
+  "chapter-36": [
+    [
+      "customer_id"
+    ],
+    [
+      "HAVING"
+    ]
+  ],
+  "chapter-37": [
+    [
+      "EXISTS"
+    ]
+  ],
+  "chapter-38": [
+    [
+      "COALESCE"
+    ]
+  ],
+  "chapter-39": [
+    [
+      "VIEW"
+    ]
+  ],
+  "chapter-40": [
+    [
+      "PROCEDURE"
+    ]
+  ],
+  "chapter-41": [
+    [
+      "TRIGGER"
+    ]
+  ],
+  "chapter-42": [
+    [
+      "TRANSACTION"
+    ],
+    [
+      "ROLLBACK"
+    ],
+    [
+      "UPDATE"
+    ]
+  ],
+  "chapter-43": [
+    [
+      ">"
+    ]
+  ],
+  "chapter-44": [
+    [
+      "PRIMARY"
+    ]
+  ],
+  "chapter-45": [
+    [
+      "EXPLAIN"
+    ],
+    [
+      "order_id"
+    ]
+  ],
+  "chapter-46": [
+    [
+      "SELECT"
+    ],
+    [
+      "Err"
+    ]
   ]
 }

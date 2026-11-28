@@ -1,0 +1,47 @@
+[
+  {
+    "test": "verify-dialogue-v18.9.cjs",
+    "code": 0,
+    "output": "{\n  \"chapters\": 55,\n  \"supplements\": 220,\n  \"turns\": 586,\n  \"longest\": 60\n}\n"
+  },
+  {
+    "test": "verify-reader-v19.2.cjs",
+    "code": 0,
+    "output": "PASS 12 capability groups + project; 275 IDs exactly once; 55 article chapters; 12 project task articles\n"
+  },
+  {
+    "test": "verify-content-v19.5.cjs",
+    "code": 0,
+    "output": "PASS v19.5: 275 stable IDs; 120 articles (55 main + 65 topics); 155 unchanged SQL pages; 586 preserved dialogue turns; runner contract hashes unchanged; 6 volumes / 12 capabilities + project; 4 mirrored labs / 49 files with one route table\n"
+  },
+  {
+    "test": "verify-all-pages-v19.cjs",
+    "code": 0,
+    "output": "PASS 275 routes at 390px: titles, chat bubbles, overflow, visible wording; 9 engineering chapters: sources and discussions; zero page errors\n"
+  },
+  {
+    "test": "verify-reader-v19.3-ui.cjs",
+    "code": 0,
+    "output": "PASS 5 widths x 2 themes: outline, route retention, focus, code clipboard, toast contrast, mobile menu/Escape, no overflow/page errors\n"
+  },
+  {
+    "test": "verify-reader-v19.4-ui.cjs",
+    "code": 0,
+    "output": "PASS v19.4: references deduplicated/visible, redundant flow hidden, quick jumps/hash/focus, foldable questions, filter/SQL branches/275 IDs, 140–440px editors/mirror scroll/drafts, 12 home cards, Go/JSON escaping, 4 widths x 2 themes\n"
+  },
+  {
+    "test": "verify-reader-ui-v18.9.cjs",
+    "code": 0,
+    "output": "desktop-light: continuous text, summary, question, code colors, answer, draft, overflow\nsmall-light: continuous text, summary, question, code colors, answer, draft, overflow\nmobile-dark: continuous text, summary, question, code colors, answer, draft, overflow\nversion update: old results backed up, old answers invalidated, code draft preserved\n"
+  },
+  {
+    "test": "verify-reader-v19.5-ui.cjs",
+    "code": 0,
+    "output": "PASS v19.5 UI: 120 narrative routes; 6-volume / capability switch, footer order and persistence; nonempty completion/responses preserved; both-view filter; SQL extension label / no stale references; runnable code retained; zero page errors\n"
+  },
+  {
+    "test": "verify-horizontal-v19.8.cjs",
+    "code": 0,
+    "output": "PASS v19.8: 134 LR diagrams / 16 Mermaid sequence views syntax + browser rendering; all275routes 390px no overflow or errors; 1440/390/320 x light/dark view switches, actor contrast, node keyboard, fit/native, modal zoom/Escape/focus; generic SQL dialogue stems removed\n"
+  }
+]

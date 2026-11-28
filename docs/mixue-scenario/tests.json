@@ -1,0 +1,27 @@
+[
+  {
+    "test": "verify-dialogue-v18.9.cjs",
+    "code": 0,
+    "output": "{\n  \"chapters\": 55,\n  \"supplements\": 220,\n  \"turns\": 586,\n  \"longest\": 60\n}\n"
+  },
+  {
+    "test": "verify-reader-v19.2.cjs",
+    "code": 0,
+    "output": "PASS 12 capability groups + project + independent SQL library; 275 IDs exactly once; 55 article chapters; 12 project task articles\n"
+  },
+  {
+    "test": "verify-all-pages-v19.cjs",
+    "code": 0,
+    "output": "PASS 275 routes × 3 true tabs + all-expanded (1100 states), 390px: panel isolation, complete dialogue, reference visibility, restricted wording, no overflow/page errors\n"
+  },
+  {
+    "test": "verify-radar-v19.10.cjs",
+    "code": 0,
+    "output": "PASS 320 light\nPASS 320 dark\nPASS 390 light\nPASS 390 dark\nPASS 1440 light\nPASS 1440 dark\n"
+  },
+  {
+    "test": "verify-horizontal-v19.8.cjs",
+    "code": 0,
+    "output": "PASS v19.8: 134 LR diagrams / 16 Mermaid sequence views syntax + browser rendering; all275routes 390px no overflow or errors; 1440/390/320 x light/dark view switches, actor contrast, node keyboard, fit/native, modal zoom/Escape/focus; generic SQL dialogue stems removed\n"
+  }
+]

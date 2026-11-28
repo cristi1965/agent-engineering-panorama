@@ -1,0 +1,2274 @@
+[
+  {
+    "p": ".chapters.0.transitionOut",
+    "s": "会处理一次结账后，下一章把账单读进程序并输出 JSON。"
+  },
+  {
+    "p": ".chapters.0.supplements.0.engineeringArticle.sections.2.paragraphs.1",
+    "s": "for 是 Go 的循环语句，循环条件也需要明确边界。处理账单列表时，先检查空列表是否能直接结束，再看每次迭代是否推进，避免一直处理同一条或越过最后一个下标。"
+  },
+  {
+    "p": ".chapters.0.deepDive.items.1",
+    "s": "分别用值与指针传账单，比较分配次数，再决定是否值得共享修改。"
+  },
+  {
+    "p": ".chapters.0.engineeringArticle.lead",
+    "s": "一笔账单应收 7 元，顾客交来 10 元，settle 应交回找零 3 元；如果只交来 5 元，它应说明付款不足。这两个出口构成了函数的约定。"
+  },
+  {
+    "p": ".chapters.0.engineeringArticle.sections.0.paragraphs.1",
+    "s": "金额需要统一单位。本例直接使用整数；真实账单通常约定以分保存，7 元写成 700 分。不能让同一个参数有时表示元、有时表示分，否则减法正确，账也会算错。"
+  },
+  {
+    "p": ".chapters.1.title",
+    "s": "第二章  用 struct 表示账单并输出 JSON"
+  },
+  {
+    "p": ".chapters.1.shortTitle",
+    "s": "用 struct 表示账单并输出 JSON"
+  },
+  {
+    "p": ".chapters.1.goal",
+    "s": "定义账单字段，检查默认值，并控制输出 JSON 时哪些字段可见。"
+  },
+  {
+    "p": ".chapters.1.scene",
+    "s": "同一张账单在终端里有值，到了 JSON 里却少了字段。陈平安以为编码器偷了东西，阿良让他先看字段首字母。"
+  },
+  {
+    "p": ".chapters.1.opening.0",
+    "s": "账单 JSON 里少了金额字段，日志却显示结构体里有值。"
+  },
+  {
+    "p": ".chapters.1.dialogue.0.text",
+    "s": "接口返回了账单 ID，备注却从 JSON 里消失了。"
+  },
+  {
+    "p": ".chapters.1.mnemonic",
+    "s": "struct 定义账单字段，JSON tag 决定输出时使用的字段名。"
+  },
+  {
+    "p": ".chapters.1.selfCheck.1.question",
+    "s": "账单金额默认是 0，能直接保存吗？"
+  },
+  {
+    "p": ".chapters.1.selfCheck.1.answer",
+    "s": "不能只看默认值；还要检查业务是否允许 0 元账单。"
+  },
+  {
+    "p": ".chapters.1.selfCheck.1.choices.2",
+    "s": "不能只看默认值；还要检查业务是否允许 0 元账单。"
+  },
+  {
+    "p": ".chapters.1.selfCheck.1.feedback.0",
+    "s": "零值让对象容易创建，但不代表这笔账单通过业务校验。"
+  },
+  {
+    "p": ".chapters.1.selfCheck.1.feedback.1",
+    "s": "零值让对象容易创建，但不代表这笔账单通过业务校验。"
+  },
+  {
+    "p": ".chapters.1.selfCheck.1.feedback.2",
+    "s": "零值让对象容易创建，但不代表这笔账单通过业务校验。"
+  },
+  {
+    "p": ".chapters.1.selfCheck.2.question",
+    "s": "创建账单时，用户 ID 应从哪里来？"
+  },
+  {
+    "p": ".chapters.1.selfCheck.2.choices.2",
+    "s": "用上一笔账单的 user_id。"
+  },
+  {
+    "p": ".chapters.1.workshop.fields.0.options.1",
+    "s": "定义账单字段，检查默认值，并控制输出 JSON 时哪些字段可见。"
+  },
+  {
+    "p": ".chapters.1.workshop.fields.0.displayOptions.1",
+    "s": "先确认账单有哪些字段，输出时该显示哪些。"
+  },
+  {
+    "p": ".chapters.1.workshop.fields.1.displayOptions.0",
+    "s": "把请求转成账单，再测试缺字段、金额不对和正常输入。"
+  },
+  {
+    "p": ".chapters.1.workshop.fields.2.displayOptions.2",
+    "s": "说清 JSON 格式检查和账单规则检查各由谁负责。"
+  },
+  {
+    "p": ".chapters.1.workshop.codeExercise.title",
+    "s": "让账单 JSON 契约稳定"
+  },
+  {
+    "p": ".chapters.1.transitionIn",
+    "s": "上一章算出了找零；这一章把一笔账单放进 Go 程序，再输出成 JSON。"
+  },
+  {
+    "p": ".chapters.1.transitionOut",
+    "s": "一笔账单能读写了；下一章要保存、查找多笔账单。"
+  },
+  {
+    "p": ".chapters.1.supplements.1.opening.0",
+    "s": "接口收到一笔 JSON 格式的账单：有人把 amount_cents 拼错了，也有人把同一个金额字段写了两遍。默认解码未必会报错，程序可能忽略错字段，或者采用重复字段后面的值。"
+  },
+  {
+    "p": ".chapters.1.supplements.1.analogy",
+    "s": "收账单时不能只看它能否打开。金额栏写错名字、写了两次，或账单后又夹了一张，都要查清；最后还得确认金额大于零。"
+  },
+  {
+    "p": ".chapters.1.supplements.1.selfCheck.0.question",
+    "s": "收到含未知字段、重复金额键或第二份 JSON 的请求，怎样才符合严格的账单接口？"
+  },
+  {
+    "p": ".chapters.1.supplements.1.nextHook",
+    "s": "请求边界清楚了，接下来要决定账单列表返回 nil 还是空集合，以及谁能修改底层数据。"
+  },
+  {
+    "p": ".chapters.1.supplements.1.visual.title",
+    "s": "接收账单时逐项检查"
+  },
+  {
+    "p": ".chapters.1.supplements.1.interviewSummary.problem",
+    "s": "接口收到一笔 JSON 格式的账单：有人把 amount_cents 拼错了，也有人把同一个金额字段写了两遍。默认解码未必会报错，程序可能忽略错字段，或者采用重复字段后面的值。"
+  },
+  {
+    "p": ".chapters.1.supplements.1.engineeringArticle.lead",
+    "s": "金额字段拼错或重复出现时，一次成功解码仍可能得到与调用方意图不同的账单。"
+  },
+  {
+    "p": ".chapters.1.visual.title",
+    "s": "账单备注怎样进 JSON"
+  },
+  {
+    "p": ".chapters.1.visual.nodes.0.detail",
+    "s": "账单的备注字段首字母要大写，才能被 JSON 编码读取。"
+  },
+  {
+    "p": ".chapters.1.interviewSummary.problem",
+    "s": "账单先要有稳定的数据形状，接口才能收进来、发出去。"
+  },
+  {
+    "p": ".chapters.1.deepDive.items.1",
+    "s": "复制含 Tags 的账单后改其中一个标签，观察是否需要单独复制内部数据。"
+  },
+  {
+    "p": ".chapters.1.engineeringArticle.title",
+    "s": "让账单字段从 JSON 走到有效输入"
+  },
+  {
+    "p": ".chapters.1.engineeringArticle.lead",
+    "s": "客户端提交一笔餐饮账单，金额字段可能是 800，也可能根本没传。CreateBillRequest 用结构体接住这些字段，再由 Validate 判断它们能否成为创建账单的输入。"
+  },
+  {
+    "p": ".chapters.1.engineeringArticle.sections.2.paragraphs.0",
+    "s": "JSON 解码只负责把外部表示转换为 Go 值。金额写成文字或 JSON 格式损坏，会在转换时失败；金额为负数虽然能够转成整数，却不符合创建账单的规则。"
+  },
+  {
+    "p": ".chapters.1.engineeringArticle.sections.2.diagram.title",
+    "s": "JSON 到有效账单"
+  },
+  {
+    "p": ".chapters.1.engineeringArticle.sections.3.paragraphs.0",
+    "s": "把结构体编码回 JSON 时，标签仍决定字段名字。接口不应直接输出所有数据库字段，创建请求、内部账单和公开响应各有不同职责，分开类型可以减少内部字段意外暴露。"
+  },
+  {
+    "p": ".chapters.1.engineeringArticle.sections.3.paragraphs.1",
+    "s": "本例只规定非空分类，并没有验证分类是否在允许列表中。若产品只接受餐饮和交通，还需补上对应规则，不能把演示中的一次非空检查说成完整的账单验证。"
+  },
+  {
+    "p": ".chapters.2.title",
+    "s": "第三章  保存和查找账单：Slice、Map 与指针"
+  },
+  {
+    "p": ".chapters.2.shortTitle",
+    "s": "保存和查找账单：Slice、Map 与指针"
+  },
+  {
+    "p": ".chapters.2.goal",
+    "s": "用 slice 存多笔账单、用 map 按编号查找，并分清修改副本和修改原数据。"
+  },
+  {
+    "p": ".chapters.2.opening.0",
+    "s": "给账单列表追加一条，另一张列表里的旧记录也变了。"
+  },
+  {
+    "p": ".chapters.2.dialogue.4.text",
+    "s": "可我查不存在的编号，得到零值，误当成真账单。"
+  },
+  {
+    "p": ".chapters.2.analogy",
+    "s": "用 slice 放一排账单，用 map 按编号找到一笔。修改副本不会自动改原数据；共享底层数据时则可能互相影响。"
+  },
+  {
+    "p": ".chapters.2.workshop.fields.0.options.0",
+    "s": "用 slice 存多笔账单、用 map 按编号查找，并分清修改副本和修改原数据。"
+  },
+  {
+    "p": ".chapters.2.transitionIn",
+    "s": "一笔账单已经能读写；现在要保存多笔，并能按编号找到其中一笔。"
+  },
+  {
+    "p": ".chapters.2.supplements.0.opening.0",
+    "s": "查询账单列表时，没有记录也要按接口约定返回。有的调用方期待空列表 []，如果返回 nil，转成 JSON 后可能得到 null，页面就要额外分辨。"
+  },
+  {
+    "p": ".chapters.2.supplements.0.dialogue.4.text",
+    "s": "我用 map 列账单，测试每次顺序还不一样。"
+  },
+  {
+    "p": ".chapters.2.supplements.0.analogy",
+    "s": "把一份账单列表交给别人时，要说明“没有记录”用什么表示，也要决定给原件还是副本。给了共用的数据，别人修改时你自己的记录也可能变。"
+  },
+  {
+    "p": ".chapters.2.supplements.0.selfCheck.0.question",
+    "s": "接口要求空列表显示为 []，且调用方不能改到内部账单。该怎样返回？"
+  },
+  {
+    "p": ".chapters.2.supplements.0.nextHook",
+    "s": "容器契约稳定了，Service 需要一个最小接口来读取和保存这些账单。"
+  },
+  {
+    "p": ".chapters.2.supplements.0.visual.title",
+    "s": "账单容器的三个约定"
+  },
+  {
+    "p": ".chapters.2.supplements.0.visual.nodes.0.label",
+    "s": "返回账单"
+  },
+  {
+    "p": ".chapters.2.supplements.0.interviewSummary.problem",
+    "s": "查询账单列表时，没有记录也要按接口约定返回。有的调用方期待空列表 []，如果返回 nil，转成 JSON 后可能得到 null，页面就要额外分辨。"
+  },
+  {
+    "p": ".chapters.2.supplements.0.engineeringArticle.lead",
+    "s": "账单列表没有记录时，返回 null 还是空数组，会直接影响页面怎样处理响应。"
+  },
+  {
+    "p": ".chapters.2.visual.nodes.0.label",
+    "s": "保存账单"
+  },
+  {
+    "p": ".chapters.2.visual.nodes.0.detail",
+    "s": "需要连续保存和按序查看账单。"
+  },
+  {
+    "p": ".chapters.2.interviewSummary.problem",
+    "s": "多笔账单要能保存，也要能按编号快速找到。"
+  },
+  {
+    "p": ".chapters.2.interviewSummary.questions.1.followUp",
+    "s": "账单金额为零时如何判断记录存在？"
+  },
+  {
+    "p": ".chapters.2.engineeringArticle.lead",
+    "s": "账单页面要展示经办人列表，也要按姓名查积分。代码用 names 保存陈平安和宁姚，再追加阿良；用 scores 把姓名对应到分数，分别演示顺序集合与按键查找。"
+  },
+  {
+    "p": ".chapters.2.engineeringArticle.sections.3.paragraphs.0",
+    "s": "页面展示顺序适合切片，按稳定账单编号检索适合映射。映射遍历不保证固定顺序，若要按时间显示，应另外排序；姓名可能重复，也不适合直接充当真实账单的唯一编号。"
+  },
+  {
+    "p": ".chapters.2.engineeringArticle.questions.1.followUp",
+    "s": "账单金额为零时如何判断记录存在？"
+  },
+  {
+    "p": ".chapters.3.scene",
+    "s": "陈平安想给每种 repository 建一套庞大父类。阿良问得更简单：你不必告诉我是谁，只要告诉我会不会保存账单。"
+  },
+  {
+    "p": ".chapters.3.transitionIn",
+    "s": "账单列表能用了；接下来让业务代码不依赖某一种具体存储方式。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.opening.0",
+    "s": "创建账单和撤销账单看起来都有三步，但它们修改的数据、出错后的处理并不一样。只因为行数相似就塞进一个泛型函数，会让每一步到底做什么更难看清。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.closing",
+    "s": "创建和撤销账单各保留清楚的业务函数。取 map 键这类操作确实相同，才适合写成泛型。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.analogy",
+    "s": "做同一件事、只换输入类型，才值得共用一个做法。创建账单与撤销账单虽然步骤数接近，但结果和出错处理不同，不能当作同一件事。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.selfCheck.0.question",
+    "s": "创建和撤销账单步骤数相近，但错误处理不同；从各种 map 取键的步骤相同。哪里适合泛型？"
+  },
+  {
+    "p": ".chapters.3.supplements.1.visual.nodes.1.detail",
+    "s": "创建和撤销账单分别保留自己的函数。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.interviewSummary.problem",
+    "s": "创建账单和撤销账单看起来都有三步，但它们修改的数据、出错后的处理并不一样。只因为行数相似就塞进一个泛型函数，会让每一步到底做什么更难看清。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.interviewSummary.boundary",
+    "s": "创建和撤销账单各保留清楚的业务函数。取 map 键这类操作确实相同，才适合写成泛型。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.interviewSummary.questions.1.followUp",
+    "s": "如果账单编号大小写应等价，应在泛型算法还是领域入口处理？"
+  },
+  {
+    "p": ".chapters.3.supplements.1.engineeringArticle.lead",
+    "s": "取 map 的键与创建账单都能写成函数，但只有前者通常能在不同类型上保持同一套步骤。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.engineeringArticle.sections.0.paragraphs.1",
+    "s": "创建与撤销账单即使都有三步，也可能有不同权限、错误和副作用。把它们塞进一个泛型函数，再按类型分支选择规则，只是把原来清楚的业务入口藏进抽象内部。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.engineeringArticle.sections.2.paragraphs.0",
+    "s": "比较改动前后的调用代码：读者是否还看得出正在取键、创建或撤销账单。若多出大量类型参数、回调与开关才能表达原动作，保留独立函数可能更容易维护。"
+  },
+  {
+    "p": ".chapters.3.supplements.1.engineeringArticle.questions.1.followUp",
+    "s": "如果账单编号大小写应等价，应在泛型算法还是领域入口处理？"
+  },
+  {
+    "p": ".chapters.3.visual.nodes.0.label",
+    "s": "账单业务"
+  },
+  {
+    "p": ".chapters.3.visual.nodes.0.detail",
+    "s": "业务只要求查询和保存账单。"
+  },
+  {
+    "p": ".chapters.3.interviewSummary.problem",
+    "s": "换数据库时，不该把账单业务重写一遍。"
+  },
+  {
+    "p": ".chapters.3.engineeringArticle.lead",
+    "s": "账单名称目前保存在内存映射中，以后可能改存数据库。readName 不直接查映射，而是调用 Reader 的 Get，让调用方只依赖读取能力。"
+  },
+  {
+    "p": ".chapters.4.supplements.1.nextHook",
+    "s": "模块独立测试通过后，不存在的账单从 Repository 返回错误，开始考验跨层传播。"
+  },
+  {
+    "p": ".chapters.4.engineeringArticle.title",
+    "s": "把账单程序的入口和业务分开组织"
+  },
+  {
+    "p": ".chapters.4.engineeringArticle.lead",
+    "s": "创建账单从 cmd/server/main.go 启动，再调用 internal/bill 中的处理、业务和存储代码。目录的作用是说明谁组装程序、谁拥有账单规则，而不只是把文件分散存放。"
+  },
+  {
+    "p": ".chapters.4.engineeringArticle.sections.0.paragraphs.1",
+    "s": "例如 bill 包维护账单操作，config 包读取配置。目录名字不能代替边界设计：若 bill 的每个函数都直接读取环境变量，它仍与部署方式紧密相连，只是文件看起来整齐。"
+  },
+  {
+    "p": ".chapters.4.engineeringArticle.sections.1.paragraphs.0",
+    "s": "main 读取配置、创建数据库连接，再把存储对象传给账单服务，把服务传给 HTTP 处理器。这样的连接过程称为依赖注入，意思是由外部提供需要的对象，而不是在业务内部偷偷创建。"
+  },
+  {
+    "p": ".chapters.4.engineeringArticle.sections.1.paragraphs.1",
+    "s": "业务方法因此可以只接收自己需要的能力。测试时换一个存储实现，不必同时替换服务器启动逻辑；配置出错或数据库不可用，也能在启动阶段明确失败，而不是等第一笔账单才暴露。"
+  },
+  {
+    "p": ".chapters.4.engineeringArticle.sections.2.paragraphs.1",
+    "s": "这种限制不意味着程序数据获得了访问授权，它控制的是代码导入关系。用户能否读取账单仍由运行中的业务检查决定，不能因为文件放在 internal 就省略权限判断。"
+  },
+  {
+    "p": ".chapters.4.engineeringArticle.verification.1.expected",
+    "s": "账单规则可独立调用，无须启动整个服务器"
+  },
+  {
+    "p": ".chapters.5.goal",
+    "s": "区分找不到账单、请求取消和上游超时；保留原始原因，并测试各自应返回什么。"
+  },
+  {
+    "p": ".chapters.5.scene",
+    "s": "数据库找不到账单，接口却回了 500。陈平安说反正都是 error。阿良摇头：江湖上失约、迷路和拔剑伤人，能是同一桩罪吗？"
+  },
+  {
+    "p": ".chapters.5.dialogue.0.text",
+    "s": "查不到的账单也返回 500，前端只好弹“服务器坏了”。"
+  },
+  {
+    "p": ".chapters.5.workshop.fields.0.options.0",
+    "s": "区分找不到账单、请求取消和上游超时；保留原始原因，并测试各自应返回什么。"
+  },
+  {
+    "p": ".chapters.5.workshop.fields.2.displayOptions.1",
+    "s": "确认找不到账单返回 404，取消时不继续写响应。"
+  },
+  {
+    "p": ".chapters.5.transitionOut",
+    "s": "错误能说清了；下一章同时处理多笔账单，检查共享数据是否安全。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.opening.0",
+    "s": "查账单时，底层返回 ErrMissing，表示记录不存在。上一层想补充“加载哪笔账单失败”，但如果只换成一段新文字，调用方就认不出原来的错误类别了。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.dialogue.5.text",
+    "s": "不会；只补能定位的背景，例如账单编号，避免重复噪声。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.closing",
+    "s": "给错误补充“加载哪笔账单失败”时，保留原来的 ErrMissing。调用方按错误类别处理，不靠文案猜原因。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.analogy",
+    "s": "转交一张“账单不存在”的记录时，可以加上“查的是哪笔账单”，但不能把原原因擦掉。最后处理的人才知道该返回“未找到”还是其他错误。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.selfCheck.0.question",
+    "s": "底层返回 ErrMissing，上层想加上账单编号，但处理器仍需认出“记录不存在”。该怎么做？"
+  },
+  {
+    "p": ".chapters.5.supplements.0.visual.title",
+    "s": "保留找不到账单的原因"
+  },
+  {
+    "p": ".chapters.5.supplements.0.visual.nodes.1.detail",
+    "s": "用 %w 包住原错误，并说明加载哪笔账单失败。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.interviewSummary.problem",
+    "s": "查账单时，底层返回 ErrMissing，表示记录不存在。上一层想补充“加载哪笔账单失败”，但如果只换成一段新文字，调用方就认不出原来的错误类别了。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.interviewSummary.boundary",
+    "s": "给错误补充“加载哪笔账单失败”时，保留原来的 ErrMissing。调用方按错误类别处理，不靠文案猜原因。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.engineeringArticle.lead",
+    "s": "底层报告账单不存在，上层补了“加载失败”，处理器仍需要认出原来的失败类别。"
+  },
+  {
+    "p": ".chapters.5.supplements.0.engineeringArticle.sections.0.paragraphs.0",
+    "s": "错误上行时可以补充正在做什么、涉及哪笔账单。用 fmt.Errorf 的 %w 保留原错误，调用方既能看到上下文，也能沿错误链识别底层原因，不必从文字猜测。"
+  },
+  {
+    "p": ".chapters.5.supplements.1.dialogue.0.text",
+    "s": "输错金额后，账单被记成 0，接口还说成功。"
+  },
+  {
+    "p": ".chapters.5.supplements.1.engineeringArticle.lead",
+    "s": "无效金额本该返回输入错误，却被 recover 改成零金额，最后生成了一笔看似成功的账单。"
+  },
+  {
+    "p": ".chapters.5.supplements.2.analogy",
+    "s": "固定测试像逐张核对事先写好的账单；fuzz 会继续生成更多输入，检查同一条规则。遇到导致失败的输入，就把它加入以后每次都核对的清单。"
+  },
+  {
+    "p": ".chapters.5.engineeringArticle.title",
+    "s": "让错误原因沿账单调用链返回"
+  },
+  {
+    "p": ".chapters.5.engineeringArticle.lead",
+    "s": "读取账单可能找不到记录，也可能是用户取消请求或数据库超时。mapError 接收 error，把内部结果转换为 HTTPDecision，决定该返回什么状态以及是否继续写响应。"
+  },
+  {
+    "p": ".chapters.5.engineeringArticle.sections.1.paragraphs.0",
+    "s": "底层返回错误后，上层可能补充“读取账单失败”等操作信息。fmt.Errorf 中的 %w 会保留原始错误，形成可以逐层检查的错误链，而不只是拼接一段文字。"
+  },
+  {
+    "p": ".chapters.5.engineeringArticle.sections.3.paragraphs.0",
+    "s": "超时并不证明写入没发生：数据库可能提交成功，只是回执没及时到达。创建账单超时后若直接重做，可能产生重复记录，应通过请求编号查询结果或使用去重约定。"
+  },
+  {
+    "p": ".chapters.6.supplements.1.selfCheck.0.question",
+    "s": "配置只加载一次、计数器独立增加、多个账单字段必须一起更新。怎样选工具？"
+  },
+  {
+    "p": ".chapters.6.engineeringArticle.lead",
+    "s": "代码用 n 个 goroutine 各增加一次 total，模拟多笔账单同时完成后的计数。正确结果应为 n，但必须同时解决共享修改和等待任务结束两个问题。"
+  },
+  {
+    "p": ".chapters.6.engineeringArticle.sections.2.paragraphs.1",
+    "s": "锁应保护所有共享访问，而不只是写入那一行。真实账单若要求“余额足够才扣减”，检查余额和修改余额也需一起协调；单独把计数器改成原子加法，不能自动保护整笔业务。"
+  },
+  {
+    "p": ".chapters.6.engineeringArticle.sections.3.paragraphs.1",
+    "s": "没有竞争报告也不代表业务正确，例如锁保护下重复处理同一账单仍可能多计。应同时核对总数和唯一账单数；锁内避免慢网络调用，以免所有任务长时间等待同一把锁。"
+  },
+  {
+    "p": ".chapters.7.transitionOut",
+    "s": "Go 基础部分到这里结束；下一章让账单进入 HTTP 接口。"
+  },
+  {
+    "p": ".chapters.7.supplements.0.opening.0",
+    "s": "生产者要通过 channel（传递数据的通道）发送四笔账单，消费者只取前三笔就离开。第四次发送没人接，生产者会一直等在那里；请求虽然结束了，这个 goroutine 任务还没退出。"
+  },
+  {
+    "p": ".chapters.7.supplements.0.analogy",
+    "s": "把四笔账单交给后台处理前，就要说清接收者提前离开时如何通知、发送者何时停下，以及谁来确认处理已结束。"
+  },
+  {
+    "p": ".chapters.7.supplements.0.nextHook",
+    "s": "goroutine 已能被证明回收，账单请求可以安全进入 Handler、Service 与 Repository 的完整链路。"
+  },
+  {
+    "p": ".chapters.7.supplements.0.interviewSummary.problem",
+    "s": "生产者要通过 channel（传递数据的通道）发送四笔账单，消费者只取前三笔就离开。第四次发送没人接，生产者会一直等在那里；请求虽然结束了，这个 goroutine 任务还没退出。"
+  },
+  {
+    "p": ".chapters.7.supplements.0.engineeringArticle.lead",
+    "s": "消费者提前离开后，生产者还在发送第四笔账单，后台任务可能一直卡住。"
+  },
+  {
+    "p": ".chapters.7.engineeringArticle.lead",
+    "s": "账单批处理把结果逐个送进 stream 返回的 channel。页面离开后接收者可能停止读取，如果发送方只会继续发送，它就会永久等在没有接收者的通道上。"
+  },
+  {
+    "p": ".chapters.7.engineeringArticle.sections.3.paragraphs.0",
+    "s": "取消可以传播给派生的 Context，但不会强行终止任何任意函数。若处理一笔账单还会查数据库或请求上游，也要把 Context 传给支持取消的调用，让等待有机会及时结束。"
+  },
+  {
+    "p": ".chapters.8.opening.0",
+    "s": "令牌签名正确，接口却把甲公司的账单发给乙公司。"
+  },
+  {
+    "p": ".chapters.8.dialogue.0.text",
+    "s": "客户端把 amount 写成 amout，接口却回了成功；账单金额成了零。"
+  },
+  {
+    "p": ".chapters.8.task",
+    "s": "实现创建账单 Handler，覆盖缺少 Principal、未知 JSON 字段、超大 body 和越权租户。"
+  },
+  {
+    "p": ".chapters.8.selfCheck.0.feedback.0",
+    "s": "对。HTTP 输入格式与账单业务规则是两道不同的检查。"
+  },
+  {
+    "p": ".chapters.8.selfCheck.2.question",
+    "s": "创建账单被权限检查拒绝，接口仍返回 200。会造成什么误判？"
+  },
+  {
+    "p": ".chapters.8.transitionIn",
+    "s": "后台任务能及时结束后，把创建账单的请求接进 HTTP 接口。"
+  },
+  {
+    "p": ".chapters.8.supplements.1.engineeringArticle.sections.0.paragraphs.0",
+    "s": "Client.Do 的错误反映请求执行过程，服务返回的 HTTP 状态还需要单独判断。拿到响应后检查状态码，再按约定解析正文，不要把 err 为空直接翻译成账单处理成功。"
+  },
+  {
+    "p": ".chapters.8.supplements.2.engineeringArticle.sections.2.paragraphs.0",
+    "s": "正文里出现账单编号不代表请求成功，错误页也可能带同一编号。先断言状态码和 Content-Type，再解码 JSON 并核对稳定字段，避免仅搜索一段文字就放行。"
+  },
+  {
+    "p": ".chapters.8.supplements.3.interviewSummary.questions.1.followUp",
+    "s": "来自可信用户的合法令牌能否访问同租户所有账单？"
+  },
+  {
+    "p": ".chapters.8.supplements.3.engineeringArticle.questions.1.followUp",
+    "s": "来自可信用户的合法令牌能否访问同租户所有账单？"
+  },
+  {
+    "p": ".chapters.8.supplements.4.opening.0",
+    "s": "用户已经登录，系统知道他是谁。可是同一租户里也可能有不同主人拥有的账单，登录成功不能自动获得所有账单的查看和修改权限。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.opening.1",
+    "s": "每次操作都要根据可信身份、要做的动作和账单当前状态检查权限。账单换了主人或用户权限降低后，旧许可不能继续生效。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.dialogue.0.text",
+    "s": "用户登录了，就能看同一租户里的所有账单吗？"
+  },
+  {
+    "p": ".chapters.8.supplements.4.dialogue.1.text",
+    "s": "不能。登录只证明他是谁；每笔账单还要检查他能否读取。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.dialogue.2.text",
+    "s": "账单换了主人，或用户被降权，原来的许可还有效吗？"
+  },
+  {
+    "p": ".chapters.8.supplements.4.dialogue.3.text",
+    "s": "无效。Service 每次按可信身份、当前动作和账单现状重新判断。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.dialogue.4.text",
+    "s": "用被降权的账号重发旧请求，应按规则回 403 或 404，正文不带账单。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.closing",
+    "s": "系统每次都按当前用户、动作和账单状态决定权限，拒绝时不泄露账单内容。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.principles.0",
+    "s": "Handler 只取得可信身份；Service 分别判断创建、读取、修改和删除账单的权限。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.principles.1",
+    "s": "单笔账单权限至少结合租户、用户、角色或策略版本，以及账单当前状态。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.principles.2",
+    "s": "身份有效但权限不足可返回 403；为防止探查账单是否存在，也可按既定规则返回 404。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.principles.3",
+    "s": "拒绝时记录稳定错误码、audit_id 和策略版本，不把账单内容带进响应。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.principles.4",
+    "s": "用户降权、移出租户或账单转移后，旧授权必须及时失效。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.selfCheck.0.question",
+    "s": "用户已登录，但要读取另一人名下的账单，正确做法是什么？"
+  },
+  {
+    "p": ".chapters.8.supplements.4.selfCheck.0.answer",
+    "s": "根据当前身份、读取动作和账单状态重新授权；拒绝时按既定 403/404 规则回应。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.selfCheck.0.choices.0",
+    "s": "只要同租户就允许读取，不必检查单笔账单。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.selfCheck.0.choices.1",
+    "s": "根据当前身份、读取动作和账单状态重新授权；拒绝时按既定 403/404 规则回应。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.selfCheck.0.choices.2",
+    "s": "继续沿用用户上次获准读取别的账单时的许可。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.selfCheck.0.feedback.2",
+    "s": "账单主人或用户角色可能已变化，旧许可不能直接沿用。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.visual.nodes.1.detail",
+    "s": "权限通过后才返回账单或执行修改。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.visual.nodes.2.detail",
+    "s": "按既定规则返回 403 或 404，且不泄露账单内容。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.visual.nodes.3.detail",
+    "s": "降权、移出租户或账单转移后，旧许可不能继续用。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.interviewSummary.problem",
+    "s": "用户已经登录，系统知道他是谁。可是同一租户里也可能有不同主人拥有的账单，登录成功不能自动获得所有账单的查看和修改权限。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.interviewSummary.boundary",
+    "s": "系统每次都按当前用户、动作和账单状态决定权限，拒绝时不泄露账单内容。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.interviewSummary.questions.0.question",
+    "s": "把资源 ID 换成别人账单，鉴权应在哪里阻断？"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.sections.0.paragraphs.0",
+    "s": "认证回答请求者是谁，授权回答他现在能对这笔账做什么。读取、修改与删除的要求可能不同，不能把一次创建成功当作以后操作所有账单的长期通行证。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.sections.0.paragraphs.1",
+    "s": "业务服务收到可信身份后，还要结合账单归属、租户、角色和当前状态作判断。这样后台任务与 HTTP 请求走同一套规则，不会因为绕过页面按钮就绕过权限检查。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.sections.1.paragraphs.0",
+    "s": "先读账单再判断权限，期间账单可能转给另一个人。若随后只按编号更新，刚才成立的许可已经失效，写入仍可能成功，因此关键修改还要约束当前归属或版本。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.sections.2.paragraphs.0",
+    "s": "无权访问与确实不存在是否都返回找不到，需要由接口固定规则。否则响应状态、正文甚至批量结果都可能帮助别人猜出账单存在；拒绝响应不能附带账单内容。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.sections.2.paragraphs.1",
+    "s": "用户降权、离开租户或账单转移后，授权缓存需要按约定失效。审计保留动作、关联编号和策略版本，既能说明为何拒绝，也避免把原始凭证或敏感账单复制到日志。"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.verification.0.action",
+    "s": "用同租户无权限账号读取账单"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.verification.0.expected",
+    "s": "按约定拒绝，正文不含账单"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.verification.1.action",
+    "s": "在授权后、更新前转移账单归属"
+  },
+  {
+    "p": ".chapters.8.supplements.4.engineeringArticle.questions.0.question",
+    "s": "把资源 ID 换成别人账单，鉴权应在哪里阻断？"
+  },
+  {
+    "p": ".chapters.8.supplements.5.engineeringArticle.sections.2.paragraphs.1",
+    "s": "已经接管的连接和独立订阅需要登记并单独关闭，后台工作也要有自己的退出协议。超过停机期限后留下明确结果与错误，不能把进程消失解释为所有账单都已处理完成。"
+  },
+  {
+    "p": ".chapters.8.visual.title",
+    "s": "创建账单请求怎么进来"
+  },
+  {
+    "p": ".chapters.8.visual.nodes.3.detail",
+    "s": "成功返回账单，失败返回对应的状态和错误码。"
+  },
+  {
+    "p": ".chapters.8.interviewSummary.questions.1.question",
+    "s": "登录后就能修改所有账单吗？"
+  },
+  {
+    "p": ".chapters.8.deepDive.items.0",
+    "s": "分别用过期令牌、错误受众和合法用户访问别人的账单，确认各自被正确拒绝。"
+  },
+  {
+    "p": ".chapters.8.engineeringArticle.title",
+    "s": "把 HTTP 创建请求转换成可信的账单输入"
+  },
+  {
+    "p": ".chapters.8.engineeringArticle.lead",
+    "s": "浏览器提交创建账单请求时，Handler 既要接收金额和分类，也要确定请求代表谁。示例先从可信的请求上下文读取 Principal，再解码并检查账单字段。"
+  },
+  {
+    "p": ".chapters.8.engineeringArticle.sections.1.paragraphs.0",
+    "s": "认证说明请求者是谁；Principal 用 TenantID 和 SubjectID 表达租户与用户。找不到有效身份时，处理器返回未认证响应并立即结束，不再继续创建账单。"
+  },
+  {
+    "p": ".chapters.8.engineeringArticle.sections.1.diagram.reason",
+    "s": "登录身份有效并不代表能操作指定账单。"
+  },
+  {
+    "p": ".chapters.8.engineeringArticle.verification.0.action",
+    "s": "缺少可信身份时发送完整账单正文"
+  },
+  {
+    "p": ".chapters.8.engineeringArticle.questions.1.question",
+    "s": "登录后就能修改所有账单吗？"
+  },
+  {
+    "p": ".chapters.9.selfCheck.0.question",
+    "s": "Repository 查不到账单。它应如何把结果交给 Handler？"
+  },
+  {
+    "p": ".chapters.9.selfCheck.0.choices.2",
+    "s": "吞掉错误，返回一张空账单。"
+  },
+  {
+    "p": ".chapters.9.selfCheck.0.feedback.2",
+    "s": "吞掉错误会让上层误以为找到了账单。"
+  },
+  {
+    "p": ".chapters.9.selfCheck.1.question",
+    "s": "同一段账单业务要供 HTTP 和后台 Worker 调用。Service 应接收什么？"
+  },
+  {
+    "p": ".chapters.9.selfCheck.2.question",
+    "s": "数据库尚未搭好，团队要先验证账单规则和 HTTP 响应。怎么测？"
+  },
+  {
+    "p": ".chapters.9.workshop.codeExercise.prompt",
+    "s": "让 Service 通过 BillStore 保存账单。"
+  },
+  {
+    "p": ".chapters.9.workshop.codeExercise.testIntent",
+    "s": "固定测试会检查：让 Service 通过 BillStore 保存账单。"
+  },
+  {
+    "p": ".chapters.9.transitionIn",
+    "s": "接口已经能收到请求；现在看一笔账单如何从接口走到数据库。"
+  },
+  {
+    "p": ".chapters.9.transitionOut",
+    "s": "账单写入数据库后，下一章处理网络重试造成的重复请求。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.opening.0",
+    "s": "Service 已经知道请求来自 tenant-7，但查账单的 SQL 只按 bill_id 查。不同租户可能使用相同编号，这样就可能读到别人的数据。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.dialogue.1.text",
+    "s": "要。SQL 决定实际读写哪一行；不同租户可能有相同的账单编号。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.closing",
+    "s": "同号账单也必须按可信租户分别查询和修改，数据库连接不能带着上一个租户的会话状态。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.selfCheck.0.question",
+    "s": "Service 已确认租户，Repository 按 bill_id 查账单时还需做什么？"
+  },
+  {
+    "p": ".chapters.9.supplements.0.selfCheck.0.feedback.0",
+    "s": "不同租户可能有相同账单编号，数据库仍需限制范围。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.interviewSummary.problem",
+    "s": "Service 已经知道请求来自 tenant-7，但查账单的 SQL 只按 bill_id 查。不同租户可能使用相同编号，这样就可能读到别人的数据。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.interviewSummary.boundary",
+    "s": "同号账单也必须按可信租户分别查询和修改，数据库连接不能带着上一个租户的会话状态。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.engineeringArticle.lead",
+    "s": "两个租户都存在 bill-0827，只按账单编号查询会把隔壁租户的数据交出来。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.engineeringArticle.sections.1.paragraphs.0",
+    "s": "查询条件同时包含 tenant_id 和账单编号，才能把查找范围限制在当前租户。唯一约束也应表达真正的作用域，否则不同租户使用同一业务编号时会发生错误冲突。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.engineeringArticle.sections.1.paragraphs.1",
+    "s": "关联表的外键还要保证双方属于同一租户，不能只验证账单编号存在。行权限可以再加一层保护，但不能代替业务权限；同租户内不同主人仍可能具有不同操作范围。"
+  },
+  {
+    "p": ".chapters.9.supplements.0.engineeringArticle.verification.0.action",
+    "s": "在两个租户建立相同账单编号并交替读取"
+  },
+  {
+    "p": ".chapters.9.visual.title",
+    "s": "创建账单谁负责什么"
+  },
+  {
+    "p": ".chapters.9.engineeringArticle.title",
+    "s": "一笔账单经过处理器、服务和存储"
+  },
+  {
+    "p": ".chapters.9.engineeringArticle.lead",
+    "s": "用户创建一笔餐饮账单，HTTP 处理器接到请求后调用 Service.Create。Service 检查写入能力并构造 Bill，再把有效账单交给 BillRepository.Save。"
+  },
+  {
+    "p": ".chapters.9.engineeringArticle.sections.0.paragraphs.1",
+    "s": "原因很具体：夜间任务同样可能创建账单，却没有 HTTP 请求。如果规则藏在 Handler，后台只能伪造请求来复用，连状态码和协议字段都被迫带入本来独立的业务操作。"
+  },
+  {
+    "p": ".chapters.9.engineeringArticle.sections.1.paragraphs.1",
+    "s": "Create 先判断能否写账，再调用 NewBill 检查并建立领域对象。领域对象是满足账单约束的数据表示；任一步失败就返回错误，只有构造成功才调用保存，不把错误输入交给存储碰碰运气。"
+  },
+  {
+    "p": ".chapters.9.engineeringArticle.sections.2.paragraphs.0",
+    "s": "BillRepository 约定 Save 接收 Context 和 Bill，返回已保存的账单或错误。Service 依赖这个接口，不依赖某个数据库驱动，因而可以换成内存实现来核对业务分支。"
+  },
+  {
+    "p": ".chapters.9.engineeringArticle.sections.3.paragraphs.1",
+    "s": "测试可用假的 Repository 记录 Save 是否被调用：无权限和非法输入不应保存，有效输入则传入预期账单。这样的检查证明职责与顺序，但真实 SQL 是否正确仍要由存储实现的测试确认。"
+  },
+  {
+    "p": ".chapters.10.title",
+    "s": "第十一章  保存账单，防止重复记账"
+  },
+  {
+    "p": ".chapters.10.shortTitle",
+    "s": "保存账单，防止重复记账"
+  },
+  {
+    "p": ".chapters.10.dialogue.5.text",
+    "s": "返回旧账前还要重查权限；账单与待发事件要在同一事务提交。"
+  },
+  {
+    "p": ".chapters.10.closing",
+    "s": "同一创建请求即使重发，也只会生成一笔账单。"
+  },
+  {
+    "p": ".chapters.10.selfCheck.0.answer",
+    "s": "两边都可能继续插入；没有唯一约束就会出现重复账单。"
+  },
+  {
+    "p": ".chapters.10.selfCheck.0.choices.0",
+    "s": "两边都可能继续插入；没有唯一约束就会出现重复账单。"
+  },
+  {
+    "p": ".chapters.10.workshop.fields.0.displayOptions.1",
+    "s": "账单和待发送事件放进同一事务，成功一起成功，失败一起回滚"
+  },
+  {
+    "p": ".chapters.10.workshop.codeExercise.prompt",
+    "s": "同一幂等键返回原账单，不重复写入。"
+  },
+  {
+    "p": ".chapters.10.workshop.codeExercise.testIntent",
+    "s": "固定测试会检查：同一幂等键返回原账单，不重复写入。"
+  },
+  {
+    "p": ".chapters.10.transitionIn",
+    "s": "账单能写入数据库了；网络重试时，怎样避免写出两笔？"
+  },
+  {
+    "p": ".chapters.10.supplements.0.selfCheck.0.question",
+    "s": "Commit 时网络断开，程序无法确定账单是否落库，应怎样处理？"
+  },
+  {
+    "p": ".chapters.10.supplements.0.nextHook",
+    "s": "Commit 不确定性已有查询出口，下一页转向同一账单的并发更新冲突。"
+  },
+  {
+    "p": ".chapters.10.supplements.0.engineeringArticle.sections.0.paragraphs.0",
+    "s": "创建账单和记录幂等结果必须通过同一个事务对象执行。某个存储方法若偷偷使用连接池直接写入，就会脱离这组提交，即使外层回滚也不能撤回那一次独立写入。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.title",
+    "s": "更新账单时，怎样分清冲突和找不到"
+  },
+  {
+    "p": ".chapters.10.supplements.1.kicker",
+    "s": "先确认账单是否存在，再判断是不是版本被别人改过。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.opening.0",
+    "s": "两个人同时修改 bill-0827，都以为当前版本是 3。保存时，版本不一致表示有人先改过；但更新零行也可能是账单不存在，或根本不属于当前租户。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.opening.1",
+    "s": "先在可信的租户和主人范围内找到并锁住账单，再读当前版本。只有确认是版本不同，才把它作为 409 冲突返回。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.dialogue.0.text",
+    "s": "我改账单时，数据库说一行也没改到。这就一定是别人先改了吗？"
+  },
+  {
+    "p": ".chapters.10.supplements.1.dialogue.1.text",
+    "s": "不一定。也可能账单不存在，或者这人根本无权看它。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.dialogue.3.text",
+    "s": "先按当前用户和租户查到账单，锁住它，再看版本号。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.closing",
+    "s": "版本过期才报告冲突；找不到或无权访问的账单不能伪装成版本冲突。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.principles.0",
+    "s": "先在可信 tenant 和 owner 范围内查找当前账单；不存在或越界统一返回 ErrNotFound。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.principles.2",
+    "s": "已经锁住账单，更新却仍影响零行或多行，属于内部一致性错误。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.selfCheck.0.question",
+    "s": "UPDATE 影响零行时，怎样区分版本冲突和账单不存在？"
+  },
+  {
+    "p": ".chapters.10.supplements.1.selfCheck.0.answer",
+    "s": "先在可信租户和主人范围查找并锁住账单；存在且版本不符才返回 409。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.selfCheck.0.choices.0",
+    "s": "先在可信租户和主人范围查找并锁住账单；存在且版本不符才返回 409。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.selfCheck.0.choices.2",
+    "s": "直接返回账单详细内容，帮助调用方确认是否越权。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.task",
+    "s": "让两个请求同时修改同一笔 bill（账单），检查一个成功、一个版本冲突；再读取不存在的 ID 和其他租户的 ID。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.visual.nodes.0.label",
+    "s": "账单和版本对吗"
+  },
+  {
+    "p": ".chapters.10.supplements.1.visual.nodes.0.detail",
+    "s": "先在可信租户和主人范围内查账单，再核对预期版本。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.visual.nodes.1.detail",
+    "s": "统一返回找不到，不透露别人的账单是否存在。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.interviewSummary.problem",
+    "s": "两个人同时修改 bill-0827，都以为当前版本是 3。保存时，版本不一致表示有人先改过；但更新零行也可能是账单不存在，或根本不属于当前租户。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.interviewSummary.boundary",
+    "s": "版本过期才报告冲突；找不到或无权访问的账单不能伪装成版本冲突。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.interviewSummary.questions.1.followUp",
+    "s": "两个事务反向锁两笔账单时，如何构造死锁验证？"
+  },
+  {
+    "p": ".chapters.10.supplements.1.engineeringArticle.title",
+    "s": "更新账单时，怎样分清冲突和找不到"
+  },
+  {
+    "p": ".chapters.10.supplements.1.engineeringArticle.sections.0.paragraphs.1",
+    "s": "需要锁定时，在事务中读取并锁住当前账单，再检查版本。不可见与不存在按同一约定返回找不到，避免错误详情泄露另一个租户或另一个主人是否真的拥有这笔账。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.engineeringArticle.sections.1.paragraphs.0",
+    "s": "预期版本表示调用者基于哪份账单作出修改。若当前版本已经变成 4，继续覆盖就可能抹掉别人刚保存的内容，应返回明确冲突，让调用者重新读取并决定如何合并。"
+  },
+  {
+    "p": ".chapters.10.supplements.1.engineeringArticle.verification.1.action",
+    "s": "传入其他租户的账单编号"
+  },
+  {
+    "p": ".chapters.10.supplements.1.engineeringArticle.questions.1.followUp",
+    "s": "两个事务反向锁两笔账单时，如何构造死锁验证？"
+  },
+  {
+    "p": ".chapters.10.supplements.3.kicker",
+    "s": "账单和待发消息一起保存，收消息时按编号去重。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.opening.0",
+    "s": "账单已写入数据库，但程序在发送 BillCreated 消息前退出。这样数据库有账，消息系统没有消息，后续处理永远等不到通知。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.opening.1",
+    "s": "把账单和待发送消息放在同一个数据库事务里保存，发送者之后再投递。消息可能重复送达，接收者用 event_id 记录已处理事件，并让记录与本地操作一起提交。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.dialogue.0.text",
+    "s": "账单已提交，程序却在发消息前退出，消息会丢吗？"
+  },
+  {
+    "p": ".chapters.10.supplements.3.dialogue.1.text",
+    "s": "会有这个风险。把账单和 outbox 待发消息一起写入同一个数据库事务。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.closing",
+    "s": "账单和待发送事件一起落库；消息重复到达时，接收者按事件编号只执行一次本地操作。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.principles.0",
+    "s": "业务写入与 outbox 待发送记录放在同一个事务，避免账单成功但消息丢失。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.principles.3",
+    "s": "同一账单的事件用 aggregate_id 和递增 sequence 排序，前一条失败时不越过它发送后一条。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.selfCheck.0.question",
+    "s": "账单写入后，进程可能在发消息前退出，怎样避免事件丢失？"
+  },
+  {
+    "p": ".chapters.10.supplements.3.selfCheck.0.answer",
+    "s": "把账单和 outbox 记录放进同一事务，后续再投递，接收者按 event_id 去重。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.selfCheck.0.choices.0",
+    "s": "先提交账单，再直接发送消息；进程退出的窗口可以忽略。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.selfCheck.0.choices.1",
+    "s": "把账单和 outbox 记录放进同一事务，后续再投递，接收者按 event_id 去重。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.visual.title",
+    "s": "账单与消息怎样衔接"
+  },
+  {
+    "p": ".chapters.10.supplements.3.visual.nodes.0.detail",
+    "s": "账单和待发送消息记录在同一事务内写入。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.interviewSummary.problem",
+    "s": "账单已写入数据库，但程序在发送 BillCreated 消息前退出。这样数据库有账，消息系统没有消息，后续处理永远等不到通知。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.interviewSummary.boundary",
+    "s": "账单和待发送事件一起落库；消息重复到达时，接收者按事件编号只执行一次本地操作。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.engineeringArticle.lead",
+    "s": "账单刚提交程序就退出，BillCreated 还没发出去，下游需要能够继续收到这条通知。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.engineeringArticle.sections.0.paragraphs.0",
+    "s": "业务账单与待发消息放在同一个数据库事务中，事务成功便同时留下两者。这样发送进程即使稍后退出，也能根据发件箱继续发送，不依赖内存里是否还记得这次通知。"
+  },
+  {
+    "p": ".chapters.10.supplements.3.engineeringArticle.sections.2.paragraphs.0",
+    "s": "同一账单的事件带对象编号和递增序号，前一条失败时不能越过它发送后一条。跳过被锁记录本身并不保证业务顺序，认领条件还必须遵守同一对象的先后关系。"
+  },
+  {
+    "p": ".chapters.10.engineeringArticle.lead",
+    "s": "页面提交账单后没有收到响应，于是又发一次。服务器必须识别这是同一次创建，而不能因为收到两次 HTTP 请求就写入两笔；IdempotencyRecord 用来记录这次操作及其结果。"
+  },
+  {
+    "p": ".chapters.10.engineeringArticle.sections.1.paragraphs.1",
+    "s": "金额以整数分保存，账单与去重记录需要保持一致。事务把相关数据库修改作为一组提交或回滚，避免账单已经存在，却因为请求记录丢失而在下一次重发时又创建一笔。"
+  },
+  {
+    "p": ".chapters.10.engineeringArticle.sections.2.paragraphs.0",
+    "s": "Status 表示操作处于处理中、成功或其他已定义状态，ResultRef 指向已经创建的结果。成功重放时返回原账单，不重新生成编号；处理中也不应被另一个请求当作全新操作接管。"
+  },
+  {
+    "p": ".chapters.10.engineeringArticle.sections.2.diagram.reason",
+    "s": "提交回执丢失时重做可能造成重复账单。"
+  },
+  {
+    "p": ".chapters.10.engineeringArticle.sections.3.paragraphs.0",
+    "s": "若创建账单后还要发布消息，可把待发布记录与账单写在同一事务中，之后由发送程序投递。这类待发送记录通常称为 Outbox，目的是避免写账成功后通知意外遗失。"
+  },
+  {
+    "p": ".chapters.10.engineeringArticle.verification.1.expected",
+    "s": "报告输入冲突，不覆盖或另建账单"
+  },
+  {
+    "p": ".chapters.11.selfCheck.1.question",
+    "s": "账单更新时先删缓存，另一请求又把旧值填回。顺序该怎样改？"
+  },
+  {
+    "p": ".chapters.11.visual.title",
+    "s": "读账单时缓存怎么用"
+  },
+  {
+    "p": ".chapters.11.interviewSummary.problem",
+    "s": "缓存提速的同时，不能把旧账单或别人的账单返回给用户。"
+  },
+  {
+    "p": ".chapters.11.interviewSummary.questions.1.followUp",
+    "s": "哪些账单操作应直接查正式数据？"
+  },
+  {
+    "p": ".chapters.11.engineeringArticle.title",
+    "s": "读取缓存账单前核对身份和版本"
+  },
+  {
+    "p": ".chapters.11.engineeringArticle.lead",
+    "s": "一笔账单经常被查看，服务用 Redis 缓存减少数据库读取。但用户刚被移出团队时，旧缓存仍可能存在；GetBill 必须同时判断账单数据和当前访问资格。"
+  },
+  {
+    "p": ".chapters.11.engineeringArticle.sections.0.paragraphs.1",
+    "s": "示例只在明确未命中时回源，缓存读取故障会记录指标并返回错误。缓存键还包含租户与账单编号，避免不同租户误用同一个副本；返回前必须检查当前用户能否读取目标。"
+  },
+  {
+    "p": ".chapters.11.engineeringArticle.questions.1.followUp",
+    "s": "哪些账单操作应直接查正式数据？"
+  },
+  {
+    "p": ".chapters.12.transitionIn",
+    "s": "账单事件越积越多；后台处理速度跟不上时，先限制同时处理的数量。"
+  },
+  {
+    "p": ".chapters.12.supplements.0.engineeringArticle.lead",
+    "s": "账单导出任务突然增加，固定处理人数忙不过来，提交入口必须知道何时拒绝。"
+  },
+  {
+    "p": ".chapters.12.supplements.1.opening.0",
+    "s": "下游服务连续超时，入口和 Worker 都在自动重试。同一笔账单在多个环节被反复发送，短时间内的请求数反而大幅增加，让故障更严重。"
+  },
+  {
+    "p": ".chapters.12.supplements.1.nextHook",
+    "s": "异步处理不会无限放大请求了，客户端接下来通过 SSE 观察同一账单状态。"
+  },
+  {
+    "p": ".chapters.12.supplements.1.interviewSummary.problem",
+    "s": "下游服务连续超时，入口和 Worker 都在自动重试。同一笔账单在多个环节被反复发送，短时间内的请求数反而大幅增加，让故障更严重。"
+  },
+  {
+    "p": ".chapters.12.engineeringArticle.title",
+    "s": "给正在处理的账单任务设置上限"
+  },
+  {
+    "p": ".chapters.12.engineeringArticle.lead",
+    "s": "批量处理账单时，数据库只能承受有限并发。Gate 用一个固定容量的通道保存名额，任务进入前领取，离开后归还，满额时立即返回拒绝。"
+  },
+  {
+    "p": ".chapters.12.engineeringArticle.sections.0.paragraphs.0",
+    "s": "NewGate 接收 limit，并拒绝零或负数。slots 的容量就是最多同时执行的任务数；通道内每个空结构体只是一个占位符，不携带账单内容，因此可以用很小的成本记录名额。"
+  },
+  {
+    "p": ".chapters.13.dialogue.0.text",
+    "s": "地铁里页面断了网，重新打开后账单任务却被当成取消。"
+  },
+  {
+    "p": ".chapters.13.closing",
+    "s": "页面断线时清理推送连接，后台账单仍按业务规则继续处理。"
+  },
+  {
+    "p": ".chapters.13.analogy",
+    "s": "SSE 是服务端持续向页面推送消息的方式。页面断线时清理连接；账单是否继续处理，要看业务是否明确要求取消。"
+  },
+  {
+    "p": ".chapters.13.task",
+    "s": "测试 bill-0827 的授权、重连、游标过期、慢读和连接中途降权，并把另一账单的游标提交给它。"
+  },
+  {
+    "p": ".chapters.13.accept",
+    "s": "全章只用 Bill/bill_id；跨账单游标被拒；权限撤销后连接及时断开；网络断线不改变 Bill 状态。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.question",
+    "s": "用户关闭了看账单进度的页面，后台还在处理。此时应怎样理解断线？"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.answer",
+    "s": "断线只结束事件订阅；账单继续运行，取消要单独请求。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.choices.0",
+    "s": "断线只结束事件订阅；账单继续运行，取消要单独请求。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.choices.1",
+    "s": "会；浏览器一断开，后台账单立即终止。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.choices.2",
+    "s": "会；重新连上时账单会从头开始。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.feedback.0",
+    "s": "对。要停止处理，必须按账单编号发出明确的取消请求。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.feedback.1",
+    "s": "事件订阅和后台账单是两个独立状态。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.0.feedback.2",
+    "s": "重连只补看事件，不应重新创建账单。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.2.answer",
+    "s": "按账单编号持久保存，供重连和后台处理读取。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.2.choices.1",
+    "s": "按账单编号持久保存，供重连和后台处理读取。"
+  },
+  {
+    "p": ".chapters.13.selfCheck.2.feedback.1",
+    "s": "对。账单状态不能依赖某一次浏览器连接。"
+  },
+  {
+    "p": ".chapters.13.workshop.fields.0.displayOptions.1",
+    "s": "给每条 SSE 消息编号，重连时只补当前用户有权看的账单消息"
+  },
+  {
+    "p": ".chapters.13.workshop.fields.1.displayOptions.0",
+    "s": "页面断线后关闭订阅和连接，后台账单任务继续运行"
+  },
+  {
+    "p": ".chapters.13.transitionIn",
+    "s": "账单在后台处理，页面需要持续收到排队、处理中和已完成的状态。"
+  },
+  {
+    "p": ".chapters.13.transitionOut",
+    "s": "状态能持续推送了；下一章排查一笔账单为什么变慢。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.opening.0",
+    "s": "SSE 会持续把账单事件推送给页面。如果页面接收得慢，而服务端替它无限保存待发送消息，这一个连接就可能不断占用内存。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.opening.1",
+    "s": "每条连接都要有有限队列，并事先规定队列满时如何合并、丢弃或断开。页面重连靠事件 ID 补消息；断开订阅不等于取消后台账单任务。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.dialogue.3.text",
+    "s": "按账单事件事先定规则，不能临时随意处理。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.closing",
+    "s": "慢页面不会让服务端无限存消息；断线只结束订阅，不会自行取消账单处理。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.principles.1",
+    "s": "本单元只推送 Bill 账单事件；路由、权限、事件记录和续传位置都按 bill_id 限定。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.principles.4",
+    "s": "订阅期间权限仍可能变化；用户降权、移出或账单转移后要重新核验并断开。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.principles.5",
+    "s": "断线只结束 Bill 事件订阅；取消账单处理必须调用明确的 bill_id 接口并保存状态。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.selfCheck.0.answer",
+    "s": "按账单事件规则合并、丢弃或断开，并保持队列有界；断线不取消后台任务。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.selfCheck.0.choices.1",
+    "s": "按账单事件规则合并、丢弃或断开，并保持队列有界；断线不取消后台任务。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.selfCheck.0.choices.2",
+    "s": "直接取消对应账单任务，把队列清空。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.selfCheck.0.feedback.2",
+    "s": "页面断线或接收慢不等于用户要求取消账单任务。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.accept",
+    "s": "未登录请求不会创建订阅；bill_id 不能读取其他对象，另一笔账单的游标会被拒绝；断线只结束订阅，只有明确取消操作才会改变 Bill 状态。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.visual.nodes.3.detail",
+    "s": "停止向该连接写入并清理订阅，后台账单处理不因此取消。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.interviewSummary.problem",
+    "s": "SSE 会持续把账单事件推送给页面。如果页面接收得慢，而服务端替它无限保存待发送消息，这一个连接就可能不断占用内存。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.interviewSummary.boundary",
+    "s": "慢页面不会让服务端无限存消息；断线只结束订阅，不会自行取消账单处理。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.interviewSummary.evidence",
+    "s": "未登录请求不会创建订阅；bill_id 不能读取其他对象，另一笔账单的游标会被拒绝；断线只结束订阅，只有明确取消操作才会改变 Bill 状态。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.engineeringArticle.lead",
+    "s": "页面读取账单事件很慢，服务端待发队列越积越长，必须在内存耗尽前处理。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.engineeringArticle.sections.0.paragraphs.0",
+    "s": "建立账单订阅前取得可信身份，并针对这笔账检查读取权限。订阅编号与事件恢复位置都属于具体账单，不能把 bill-A 的位置带到 bill-B 后直接使用。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.engineeringArticle.sections.0.paragraphs.1",
+    "s": "权限不是连接建立后就永远不变。用户降权、离开租户或账单转移时，需要按约定重新核验并关闭后续推送；否则长连接会成为普通读取接口之外的权限漏洞。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.engineeringArticle.sections.2.paragraphs.1",
+    "s": "断线不等于取消后台账单处理，任务状态仍由持久业务流程管理。用户主动取消应调用明确的账单接口并保存结果，不能依赖浏览器关闭这一瞬间作为可靠的取消命令。"
+  },
+  {
+    "p": ".chapters.13.supplements.0.engineeringArticle.verification.1.action",
+    "s": "携带另一账单的位置重连并随后撤销权限"
+  },
+  {
+    "p": ".chapters.13.visual.title",
+    "s": "页面断线后账单怎样走"
+  },
+  {
+    "p": ".chapters.13.visual.nodes.0.detail",
+    "s": "账单消息订阅和后台账单处理是两件独立的事。"
+  },
+  {
+    "p": ".chapters.13.visual.nodes.1.detail",
+    "s": "结束这条消息订阅并清理连接，账单处理继续。"
+  },
+  {
+    "p": ".chapters.13.visual.nodes.3.detail",
+    "s": "只有调用指定账单的取消接口才改变后台状态。"
+  },
+  {
+    "p": ".chapters.13.interviewSummary.problem",
+    "s": "页面断线与账单任务失败不是一回事。"
+  },
+  {
+    "p": ".chapters.13.interviewSummary.boundary",
+    "s": "SSE 连接负责传状态；账单任务按独立规则继续或取消。"
+  },
+  {
+    "p": ".chapters.13.engineeringArticle.lead",
+    "s": "页面通过 SSE 持续接收账单处理进度。BillEventHandler.Stream 管理这条连接，但后台任务可能仍需完成；浏览器断开与任务取消因此不能使用同一个含义。"
+  },
+  {
+    "p": ".chapters.13.engineeringArticle.sections.0.paragraphs.0",
+    "s": "SSE 指服务器发送事件，服务器在一个 HTTP 响应中连续写入文本事件，浏览器逐条接收。它适合进度和状态通知，不表示每收到一条事件就重新执行一次账单任务。"
+  },
+  {
+    "p": ".chapters.13.engineeringArticle.sections.0.paragraphs.1",
+    "s": "Stream 先取得可信身份和账单编号，再建立订阅。能够知道编号并不等于有权订阅；通知可能包含账单状态或敏感信息，因此订阅也必须走对象级访问检查。"
+  },
+  {
+    "p": ".chapters.14.title",
+    "s": "第十五章  一笔账单变慢了：怎样查原因"
+  },
+  {
+    "p": ".chapters.14.shortTitle",
+    "s": "一笔账单变慢了：怎样查原因"
+  },
+  {
+    "p": ".chapters.14.dialogue.0.text",
+    "s": "用户说账单卡了 40 秒，我只看到入口 202，找不到后台结果。"
+  },
+  {
+    "p": ".chapters.14.dialogue.4.text",
+    "s": "别放。账单编号太多，指标数量会爆；单笔查日志和追踪。"
+  },
+  {
+    "p": ".chapters.14.selfCheck.0.choices.1",
+    "s": "三个 ID 都是账单编号，可以随意互换。"
+  },
+  {
+    "p": ".chapters.14.selfCheck.0.feedback.1",
+    "s": "它们标识的对象不同，账单还有自己的 bill_id。"
+  },
+  {
+    "p": ".chapters.14.selfCheck.1.question",
+    "s": "监控图表给每个 bill_id 建一条指标序列，账单一多就卡。该怎么改？"
+  },
+  {
+    "p": ".chapters.14.selfCheck.1.feedback.0",
+    "s": "用户和账单编号过多，会让指标维度爆炸。"
+  },
+  {
+    "p": ".chapters.14.transitionIn",
+    "s": "账单最终完成了，却比平时慢几秒；接下来查时间花在了哪里。"
+  },
+  {
+    "p": ".chapters.14.supplements.0.opening.0",
+    "s": "一笔账单处理变慢，代码里最复杂的函数看起来很可疑。可改完它再测试，延迟没有降低，内存分配反而增加了。"
+  },
+  {
+    "p": ".chapters.14.supplements.0.nextHook",
+    "s": "局部性能原因已有可重复证据，接下来把单次慢账单放回整体 SLI/SLO 中判断发布影响。"
+  },
+  {
+    "p": ".chapters.14.supplements.0.interviewSummary.problem",
+    "s": "一笔账单处理变慢，代码里最复杂的函数看起来很可疑。可改完它再测试，延迟没有降低，内存分配反而增加了。"
+  },
+  {
+    "p": ".chapters.14.supplements.1.opening.0",
+    "s": "接口很快返回 HTTP 202，意思是已接收任务，但账单还没有处理完成。只看接口响应速度，Worker 停止工作或结果长期不明确也可能被漏掉。"
+  },
+  {
+    "p": ".chapters.14.supplements.1.closing",
+    "s": "发布依据真实账单的最终结果和等待时间；样本不足或后台目标超限时不能放量。"
+  },
+  {
+    "p": ".chapters.14.supplements.1.interviewSummary.problem",
+    "s": "接口很快返回 HTTP 202，意思是已接收任务，但账单还没有处理完成。只看接口响应速度，Worker 停止工作或结果长期不明确也可能被漏掉。"
+  },
+  {
+    "p": ".chapters.14.supplements.1.interviewSummary.boundary",
+    "s": "发布依据真实账单的最终结果和等待时间；样本不足或后台目标超限时不能放量。"
+  },
+  {
+    "p": ".chapters.14.supplements.1.engineeringArticle.lead",
+    "s": "接口很快返回 202，但处理者已经停了半小时，响应速度掩盖了没有完成的账单任务。"
+  },
+  {
+    "p": ".chapters.14.supplements.1.engineeringArticle.sections.1.paragraphs.1",
+    "s": "队列、发件箱、未知结果和核对任务还要分别看积压数及最久等待。低流量时总数可能很小，却有一笔重要账单等了几天；数量正常不等于恢复链路仍在推进。"
+  },
+  {
+    "p": ".chapters.14.visual.title",
+    "s": "账单变慢查哪里"
+  },
+  {
+    "p": ".chapters.14.interviewSummary.problem",
+    "s": "一笔账单变慢，要能找到慢在哪一步，以及影响多少请求。"
+  },
+  {
+    "p": ".chapters.14.interviewSummary.questions.2.question",
+    "s": "为什么不按账单号分指标？"
+  },
+  {
+    "p": ".chapters.14.interviewSummary.questions.2.followUp",
+    "s": "单笔账单细节应去哪里查？"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.title",
+    "s": "沿一次创建过程找到账单耗时"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.lead",
+    "s": "创建账单接口从几十毫秒变成几秒。Service.Create 建立 bill.create 追踪片段，再调用 Repository；要判断时间花在哪里，必须把一次请求的经过与整体服务表现连起来。"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.sections.1.paragraphs.0",
+    "s": "tracer.Start 建立账单创建片段，并返回新的 Context。把这个 Context 传给 repo.Save，存储调用才能继续关联到当前追踪；若换成无关的后台 Context，链路可能从这里断开。"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.sections.2.paragraphs.1",
+    "s": "指标标签应采用有限分类，如路由模板和错误类别。把每个账单号、用户号都当标签会制造大量时间序列，消耗存储与查询资源；这些个体细节更适合放在日志和追踪中。"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.sections.3.paragraphs.0",
+    "s": "日志记录具体事件，如账单保存开始、数据库超时和请求被拒绝。带上请求或追踪编号，才能从一条失败找到相关片段，而不是仅按时间在所有服务输出里猜测关联。"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.verification.1.expected",
+    "s": "指标使用有限分类，具体账单编号在日志或追踪中"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.questions.2.question",
+    "s": "为什么不按账单号分指标？"
+  },
+  {
+    "p": ".chapters.14.engineeringArticle.questions.2.followUp",
+    "s": "单笔账单细节应去哪里查？"
+  },
+  {
+    "p": ".chapters.15.opening.1",
+    "s": "进程直接退出，正在处理的账单只完成了一半。"
+  },
+  {
+    "p": ".chapters.15.supplements.1.engineeringArticle.lead",
+    "s": "服务收到关闭信号时，普通请求、SSE 连接和后台账单任务可能仍在执行。"
+  },
+  {
+    "p": ".chapters.15.supplements.5.opening.0",
+    "s": "服务请模型生成账单摘要，但模型迟迟没有回应。HTTP 连接仍被占用，后面的请求也开始排队。"
+  },
+  {
+    "p": ".chapters.15.supplements.5.interviewSummary.problem",
+    "s": "服务请模型生成账单摘要，但模型迟迟没有回应。HTTP 连接仍被占用，后面的请求也开始排队。"
+  },
+  {
+    "p": ".chapters.15.supplements.5.engineeringArticle.lead",
+    "s": "账单解释请求等待模型太久，用户离开页面后，下游调用也应能停止等待。"
+  },
+  {
+    "p": ".chapters.15.supplements.5.engineeringArticle.sections.0.paragraphs.0",
+    "s": "业务代码需要的是生成账单说明的能力，不是某家模型客户端的所有参数。通过统一接口接收请求、期限和身份，才能在替换供应商时保留同一套业务约束。"
+  },
+  {
+    "p": ".chapters.15.supplements.5.engineeringArticle.sections.2.paragraphs.1",
+    "s": "日志不保存原始敏感账单，也不把完整凭证放进错误文字。适配器的本地检查只能证明应用如何处理这些出口，真实供应商的响应速度与限流行为仍需单独验证。"
+  },
+  {
+    "p": ".chapters.15.supplements.8.engineeringArticle.lead",
+    "s": "模型建议读取另一个租户的账单，工具执行器必须在真正读取之前拒绝。"
+  },
+  {
+    "p": ".chapters.15.supplements.8.engineeringArticle.sections.1.paragraphs.0",
+    "s": "字段类型正确仍可能指向越界文件或别人的账单。执行前核对租户、任务、对象、动作和路径范围，把可信身份与参数中的自报身份分开，不能让模型改一个编号就换人执行。"
+  },
+  {
+    "p": ".chapters.15.supplements.12.title",
+    "s": "交付前，测完账单 AI 服务的关键风险"
+  },
+  {
+    "p": ".chapters.15.supplements.12.engineeringArticle.sections.0.paragraphs.1",
+    "s": "功能检查与并发检查关注不同问题。没有数据竞争不等于不会重复创建账单，功能断言还要核对唯一操作与最终状态；并发路径未实际运行，也无法被竞争检查自动证明。"
+  },
+  {
+    "p": ".chapters.15.supplements.12.engineeringArticle.sections.1.paragraphs.0",
+    "s": "在模型适配器、任务领取、事件推送和账单写入边界制造超时或中断。每次检查不仅看错误被返回，还要确认资源释放、审批与额度处理，以及旧任务是否能按原编号恢复。"
+  },
+  {
+    "p": ".chapters.15.supplements.12.engineeringArticle.sections.1.diagram.nodes.1.detail",
+    "s": "在适配器、领取、推送和账单写入处中断。"
+  },
+  {
+    "p": ".chapters.15.supplements.12.engineeringArticle.title",
+    "s": "交付前，测完账单 AI 服务的关键风险"
+  },
+  {
+    "p": ".chapters.15.engineeringArticle.lead",
+    "s": "账单服务通过多阶段 Dockerfile 构建：前一阶段编译 Go 程序，后一阶段只带运行所需文件。发布不只要得到一个镜像，还要确认它对应哪份代码以及出问题后怎样恢复。"
+  },
+  {
+    "p": ".chapters.16.accept",
+    "s": "未经确认的请求不会产生账单副作用。"
+  },
+  {
+    "p": ".chapters.16.selfCheck.0.feedback.0",
+    "s": "对。目标账单不明确时应先追问，不能靠猜测产生真实写入。"
+  },
+  {
+    "p": ".chapters.16.selfCheck.0.feedback.1",
+    "s": "不对。目标账单不明确时应先追问，不能靠猜测产生真实写入。"
+  },
+  {
+    "p": ".chapters.16.selfCheck.0.feedback.2",
+    "s": "不对。目标账单不明确时应先追问，不能靠猜测产生真实写入。"
+  },
+  {
+    "p": ".chapters.16.selfCheck.1.answer",
+    "s": "直接写入账单，图片也可能是对的。"
+  },
+  {
+    "p": ".chapters.16.selfCheck.1.choices.2",
+    "s": "直接写入账单，图片也可能是对的。"
+  },
+  {
+    "p": ".chapters.16.selfCheck.2.answer",
+    "s": "先写账单，用户不同意再撤销。"
+  },
+  {
+    "p": ".chapters.16.selfCheck.2.choices.1",
+    "s": "先写账单，用户不同意再撤销。"
+  },
+  {
+    "p": ".chapters.16.transitionIn",
+    "s": "后端已经能创建账单；现在看 Agent 收到请求后，怎样判断该答复、追问还是调用工具。"
+  },
+  {
+    "p": ".chapters.16.supplements.0.opening.1",
+    "s": "另一次请求要修改账单，却绕过统一入口直接请求模型服务。这样一来，调用花了多少、走过哪些检查，都难以从同一处查到。"
+  },
+  {
+    "p": ".chapters.16.supplements.0.dialogue.0.text",
+    "s": "我问“账单是什么意思”，系统却调了三个工具，花费翻了几倍。"
+  },
+  {
+    "p": ".chapters.16.supplements.0.dialogue.2.text",
+    "s": "另一人说“把 0827 号账单改成 800 元”，能走同一条捷径吗？"
+  },
+  {
+    "p": ".chapters.16.supplements.0.eli5.purpose",
+    "s": "简单问题直接回答；要改账单时，再安排步骤并核对权限。"
+  },
+  {
+    "p": ".chapters.16.supplements.0.engineeringArticle.verification.0.action",
+    "s": "只询问账单汇总的解释"
+  },
+  {
+    "p": ".chapters.16.visual.title",
+    "s": "一句话怎样变成账单"
+  },
+  {
+    "p": ".chapters.16.visual.nodes.0.detail",
+    "s": "模型把用户的话整理成有明确字段的账单草稿。"
+  },
+  {
+    "p": ".chapters.16.engineeringArticle.sections.5.title",
+    "s": "把预算当成状态，而不是最后看账单"
+  },
+  {
+    "p": ".chapters.16.engineeringArticle.sections.5.paragraphs.1",
+    "s": "本章是排障编排设计。原有账单草稿题仍是独立的执行练习，不拿写账成功证明研发根因正确。上线前需要用真实部署资料检查来源适配，本文的失败实验只给出验证方案，没有声称跑过生产。"
+  },
+  {
+    "p": ".chapters.17.accept",
+    "s": "只看契约即可判断 ledger.create_bill 会写账且必须审批；稳定身份来自服务端 Harness CallID，草稿 Tool 不能产生账单副作用。"
+  },
+  {
+    "p": ".chapters.17.selfCheck.2.question",
+    "s": "工具刚查回三笔同名账单，模型想直接修改第一笔。服务端下一步该怎么处理？"
+  },
+  {
+    "p": ".chapters.17.transitionIn",
+    "s": "账单草稿有了；下一步要判断信息是否够用，是否需要调用工具。"
+  },
+  {
+    "p": ".chapters.17.supplements.1.opening.0",
+    "s": "系统发现了一个创建账单的工具，但“找得到”只说明它提供了接口，还不能说明当前用户能调用。工具的字段说明也可能在审批后发生变化。"
+  },
+  {
+    "p": ".chapters.17.supplements.1.dialogue.4.text",
+    "s": "如果返回内容缺少账单编号，能当成功吗？"
+  },
+  {
+    "p": ".chapters.17.supplements.1.interviewSummary.problem",
+    "s": "系统发现了一个创建账单的工具，但“找得到”只说明它提供了接口，还不能说明当前用户能调用。工具的字段说明也可能在审批后发生变化。"
+  },
+  {
+    "p": ".chapters.17.visual.nodes.0.label",
+    "s": "创建账单"
+  },
+  {
+    "p": ".chapters.17.visual.nodes.0.detail",
+    "s": "这次操作要把一笔账单写入账本。"
+  },
+  {
+    "p": ".chapters.17.agentArchitecture.nodes.1.detail",
+    "s": "缺少金额、目标账单或必要确认时，先问清楚，不猜测。"
+  },
+  {
+    "p": ".chapters.17.engineeringArticle.sections.5.paragraphs.1",
+    "s": "原账单写入可用来观察同键冲突，但研发草稿还多出 commit 与补丁摘要的绑定。本章的数据结构是设计示意；真正接入某个代码托管平台前，还需确认它的幂等支持、查询一致性和回执保留期。"
+  },
+  {
+    "p": ".chapters.18.transitionIn",
+    "s": "写账请求发出后，后台程序突然退出。账单可能已写入，只是结果没送回来。"
+  },
+  {
+    "p": ".chapters.18.engineeringArticle.sections.5.paragraphs.1",
+    "s": "本章给的是持久运行设计，不等于仓库已有分布式调度器。原账单题可单独验证本地事务；研发任务跨资料系统、模型和代码平台，要逐层注入故障，才能确认恢复边界。"
+  },
+  {
+    "p": ".chapters.19.analogy",
+    "s": "要确认奶茶分类，就给相关规则和这笔账单。别把整仓文件或其他客户的数据一起放进去。"
+  },
+  {
+    "p": ".chapters.19.selfCheck.1.question",
+    "s": "长对话压缩后，摘要写“账单已保存”，但原工具回执缺失。重启后能直接告诉用户成功吗？"
+  },
+  {
+    "p": ".chapters.19.selfCheck.2.question",
+    "s": "两家公司用了相同的系统提示词，前缀缓存可能复用。甲公司的账单答案能直接给乙公司吗？"
+  },
+  {
+    "p": ".chapters.19.selfCheck.2.choices.0",
+    "s": "不能；前缀复用只是模型计算优化，账单资料和结果仍按租户、权限及版本隔离。"
+  },
+  {
+    "p": ".chapters.19.visual.nodes.0.detail",
+    "s": "只取当前账单所需的信息，不混入其他人的账单。"
+  },
+  {
+    "p": ".chapters.19.agentArchitecture.nodes.3.detail",
+    "s": "业务查询结果缓存要按租户、用户权限和数据版本隔开。前缀缓存命中不等于能共用另一人的账单答案。"
+  },
+  {
+    "p": ".chapters.19.engineeringArticle.sections.5.paragraphs.1",
+    "s": "这套 CAS 解决投影与原文版本一致，不证明摘要语义正确。语义检查与权限检查仍需独立做；账单历史可以作为小数据事务例子，研发故障的来源与部署版本则必须另外建模。"
+  },
+  {
+    "p": ".chapters.20.scene",
+    "s": "模型请求读取整个文件系统，只为找一张账单模板。陈平安准备点允许。阿良问：一件小事，为何要交出整座山门的钥匙？"
+  },
+  {
+    "p": ".chapters.20.selfCheck.1.question",
+    "s": "工具说明标着“只读”，实际却会创建账单，系统该怎么判定？"
+  },
+  {
+    "p": ".chapters.20.selfCheck.2.question",
+    "s": "某用户试图读取别人的账单，被拒绝后日志怎样写？"
+  },
+  {
+    "p": ".chapters.20.selfCheck.2.answer",
+    "s": "把密钥和那张账单内容一起记下来。"
+  },
+  {
+    "p": ".chapters.20.selfCheck.2.choices.1",
+    "s": "把密钥和那张账单内容一起记下来。"
+  },
+  {
+    "p": ".chapters.20.supplements.0.opening.0",
+    "s": "为了写一段账单说明，程序把每笔交易和身份证等信息都发给模型，还让模型自己算平均金额。结果文字读着顺，数字却算错了。"
+  },
+  {
+    "p": ".chapters.20.supplements.0.selfCheck.0.question",
+    "s": "账单汇总说明为什么不该带手机号？"
+  },
+  {
+    "p": ".chapters.20.supplements.0.interviewSummary.problem",
+    "s": "为了写一段账单说明，程序把每笔交易和身份证等信息都发给模型，还让模型自己算平均金额。结果文字读着顺，数字却算错了。"
+  },
+  {
+    "p": ".chapters.20.supplements.0.visual.nodes.0.label",
+    "s": "账单说明"
+  },
+  {
+    "p": ".chapters.20.supplements.0.engineeringArticle.lead",
+    "s": "账单总额需要精确到分，模型可以解释结果，但不应该负责计算这笔金额。"
+  },
+  {
+    "p": ".chapters.20.supplements.0.engineeringArticle.sections.1.paragraphs.0",
+    "s": "写说明若只需要月度总额与分类比例，就不发送每笔账单的用户姓名和备注。先在服务端按身份与租户筛选，再生成必要汇总，不能把原始全集交给模型自行挑选。"
+  },
+  {
+    "p": ".chapters.20.supplements.0.engineeringArticle.sections.1.diagram.nodes.0.detail",
+    "s": "服务端按真实身份和租户确定可见账单。"
+  },
+  {
+    "p": ".chapters.20.supplements.1.dialogue.3.text",
+    "s": "新服务返回“工具任务已取消”，整笔账单也必须取消吗？"
+  },
+  {
+    "p": ".chapters.20.supplements.1.dialogue.4.text",
+    "s": "不一定。先记录工具状态，再由应用规则决定账单任务下一步。"
+  },
+  {
+    "p": ".chapters.20.agentArchitecture.nodes.1.detail",
+    "s": "检查目标账单、工具实际副作用和当前策略；工具写着“只读”也不能代替检查。"
+  },
+  {
+    "p": ".chapters.20.engineeringArticle.sections.5.paragraphs.1",
+    "s": "原账单权限题能说明对象归属校验，却不覆盖跨系统委托。本章不声称现有平台具备 token exchange、实时撤销或对象级授权接口；接入验收需要逐项确认实际提供者的能力和失效窗口。"
+  },
+  {
+    "p": ".chapters.21.selfCheck.1.question",
+    "s": "想验证新版 Agent 的决策路径，但绝不能写真实账单，该用哪种运行？"
+  },
+  {
+    "p": ".chapters.21.supplements.4.opening.0",
+    "s": "陈平安只想恢复旧页面，却点了真实重跑。原本只该读取历史记录，这次却可能再次调用创建账单的工具。"
+  },
+  {
+    "p": ".chapters.21.supplements.4.dialogue.0.text",
+    "s": "我只想重看旧过程，却触发第二笔账单，入口选错了什么？"
+  },
+  {
+    "p": ".chapters.21.supplements.4.interviewSummary.problem",
+    "s": "陈平安只想恢复旧页面，却点了真实重跑。原本只该读取历史记录，这次却可能再次调用创建账单的工具。"
+  },
+  {
+    "p": ".chapters.21.engineeringArticle.sections.5.paragraphs.1",
+    "s": "原账单题是独立的小型事务验证，不混入研发证据分母凑样本。本章说明如何组织基准与消融；只有实际执行并保存原始产物后，才能把某项标成已通过。未接真实模型的规则基准应直说其边界。"
+  },
+  {
+    "p": ".chapters.22.transitionIn",
+    "s": "账单金额校验有漏洞；仓库里已有未提交改动，修复要在独立工作区进行。"
+  },
+  {
+    "p": ".chapters.22.transitionOut",
+    "s": "代码修好并发布了；最后一章检查整个账单服务如何处理重复请求。"
+  },
+  {
+    "p": ".chapters.22.engineeringArticle.sections.5.paragraphs.1",
+    "s": "账单事务练习可以保持原样，不能为了统一案例重写它。这里的补丁流程是研发任务的隔离设计，不宣称当前仓库已经具备生产沙箱或完整恢复器。每次接入要验证实际挂载、网络和权限设置。"
+  },
+  {
+    "p": ".chapters.23.title",
+    "s": "第二十四章  把整套账单 AI 服务接起来"
+  },
+  {
+    "p": ".chapters.23.shortTitle",
+    "s": "把整套账单 AI 服务接起来"
+  },
+  {
+    "p": ".chapters.23.principles.4",
+    "s": "判断是否是同一次创建请求，要一起核对租户、当前登录用户、操作类型和请求编号。第一次保存时，还要记下账单输入和执行配置各自的摘要，以及谁能查看结果。"
+  },
+  {
+    "p": ".chapters.23.selfCheck.1.question",
+    "s": "账单事务尚未提交，另一请求正从缓存读取旧账单；何时让缓存失效？"
+  },
+  {
+    "p": ".chapters.23.workshop.capstone.title",
+    "s": "结业作品：可审计的账单 Harness"
+  },
+  {
+    "p": ".chapters.23.workshop.capstone.deliverables.1",
+    "s": "Go API：创建与查询账单，包含认证、校验、错误映射和幂等键"
+  },
+  {
+    "p": ".chapters.23.transitionIn",
+    "s": "修复已发布。创建账单的请求超时后又发了一次，服务端要认出它们其实是同一次请求。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.opening.0",
+    "s": "创建账单的 HTTP 请求快超时了，接口却还在等待模型完成。请求断开后，后台没有保存排队任务；客户端重试时又可能创建另一份。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.opening.1",
+    "s": "接口先核对身份与请求内容，并只创建一次持久任务，再把任务编号返回。后台工作人员凭租约处理步骤；即使网络断开，也能根据固定的请求编号查询原账单结果。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.dialogue.0.text",
+    "s": "创建账单接口等模型 40 秒，网页 10 秒就断了，任务去哪儿了？"
+  },
+  {
+    "p": ".chapters.23.supplements.0.principles.3",
+    "s": "同一步骤保持固定工具调用编号；执行器把它对应到下游账单请求编号。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.principles.4",
+    "s": "账本服务用固定请求编号避免重复写入账单和待发送事件；响应丢失时查询原调用结果。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.selfCheck.0.question",
+    "s": "客户端重试同一个创建账单请求，接口怎样避免重复任务和账单？"
+  },
+  {
+    "p": ".chapters.23.supplements.0.accept",
+    "s": "相同摘要只创建一个 run-0827；冲突摘要返回 409 且无副作用；不同使用范围的请求互不冲突；不可见的 Run 不泄露；重复 Step 只生成一条 bill（账单）和一条 outbox（待发送记录），receipt（回执）可以恢复。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.visual.title",
+    "s": "网页断开后账单还在吗"
+  },
+  {
+    "p": ".chapters.23.supplements.0.interviewSummary.problem",
+    "s": "创建账单的 HTTP 请求快超时了，接口却还在等待模型完成。请求断开后，后台没有保存排队任务；客户端重试时又可能创建另一份。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.interviewSummary.evidence",
+    "s": "相同摘要只创建一个 run-0827；冲突摘要返回 409 且无副作用；不同使用范围的请求互不冲突；不可见的 Run 不泄露；重复 Step 只生成一条 bill（账单）和一条 outbox（待发送记录），receipt（回执）可以恢复。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.engineeringArticle.sections.0.paragraphs.1",
+    "s": "插入依赖唯一约束协调并发，不用先查不存在作为唯一保障。入口保存成功后再确认接收，让后台从持久状态领取；快速返回只能说明任务已接收，还不能说明账单已完成。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.engineeringArticle.sections.1.diagram.nodes.3.detail",
+    "s": "沿原任务和原调用恢复，不生成新账单。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.engineeringArticle.sections.2.paragraphs.0",
+    "s": "账本服务用固定请求编号，把账单、幂等记录与待发事件作为一组保存。响应丢失后查询原调用结果，不因 HTTP 超时就生成新编号重写，防止多出账单与重复业务事件。"
+  },
+  {
+    "p": ".chapters.23.supplements.0.engineeringArticle.verification.1.expected",
+    "s": "查回原结果，账单与待发事件不重复创建"
+  },
+  {
+    "p": ".chapters.23.visual.nodes.3.detail",
+    "s": "同一用户和编号下内容不一致时返回冲突，不另建账单。"
+  },
+  {
+    "p": ".chapters.23.interviewSummary.questions.14.question",
+    "s": "怎样记录输入输出用量、缓存用量和实际账单差异？"
+  },
+  {
+    "p": ".chapters.23.interviewSummary.questions.14.answer",
+    "s": "按request_id和attempt记录供应商报告的输入、输出、缓存用量及模型计价版本，同时区分reported、estimated与unknown。末尾usage丢失不能记零，保留预算预留并等待账单对账。缓存计费分类依供应商口径，不重复相加；任务总费用还包"
+  },
+  {
+    "p": ".chapters.23.engineeringArticle.sections.3.paragraphs.0",
+    "s": "有些流在末尾才返回 usage，断流可能拿不到；即使协议流已经正常完成，供应商或请求配置也可能没有返回 usage。流完成状态与计量完整性分别记录，缺 usage 不应把正常结果误标成断流。记录 usage_state 为 unknown，并保留事前预算预留与"
+  },
+  {
+    "p": ".chapters.23.engineeringArticle.sections.5.paragraphs.1",
+    "s": "原账单 API 可以继续作为独立执行例子；本章将相同协议边界用于内部研发资料。这里只描述适配方案和测试输入，真实供应商的拒绝格式、结束事件、限流与取消行为仍须按选定接口版本联调，不能把一种 API 的字段推广到所有模型。"
+  },
+  {
+    "p": ".chapters.24.agentWeeklyItems.31.what",
+    "s": "统一记录每次模型请求的输入输出用量、费用估算、通道和策略命中。统计用于查账，不能把估算值伪装成最终账单。"
+  },
+  {
+    "p": ".chapters.24.agentWeeklyItems.31.discuss",
+    "s": "供应商账单与网关估算不同时如何定位？"
+  },
+  {
+    "p": ".chapters.30.engineeringArticle.sections.2.paragraphs.1",
+    "s": "如果供应商没有返回完整 usage，保留未决预留并按策略查询账单或保守结算，不能直接算零。租约设过期时间与续约，避免执行器崩溃永占并发。这里的额度是工程预算，不是本文测量出的费用；价格来源与汇率变化都应进入结算版本。"
+  },
+  {
+    "p": ".chapters.30.engineeringArticle.sections.4.paragraphs.1",
+    "s": "失败实验二：同一租户两个请求竞争最后一份预算。预期只有符合预留条件的请求进入供应商，另一个排队或拒绝，失败与取消均释放租约。观察的是预留账本与实际请求，而不是最终余额恰好非负；短暂超卖同样可能造成真实账单风险。"
+  },
+  {
+    "p": ".chapters.33.opening.0",
+    "s": "账单只加了一段中文说明，模型调用费用却突然翻倍。"
+  },
+  {
+    "p": ".chapters.33.task",
+    "s": "用账单例子解释：分清文字、token、数字编号与向量；知道模型看见的不是原始汉字。"
+  },
+  {
+    "p": ".chapters.33.accept",
+    "s": "用实际分词器对同一输入计数，再核对账单金额。"
+  },
+  {
+    "p": ".chapters.33.interviewSummary.problem",
+    "s": "账单只加了一段中文说明，模型调用费用却突然翻倍。"
+  },
+  {
+    "p": ".chapters.33.selfCheck.1.feedback.0",
+    "s": "不对。向量只参与计算，不能替代账单规则。"
+  },
+  {
+    "p": ".chapters.33.selfCheck.1.feedback.1",
+    "s": "对。向量只参与计算，不能替代账单规则。"
+  },
+  {
+    "p": ".chapters.33.selfCheck.1.feedback.2",
+    "s": "不对。向量只参与计算，不能替代账单规则。"
+  },
+  {
+    "p": ".chapters.33.workshop.fields.1.options.0",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.33.workshop.fields.1.options.1",
+    "s": "用账单例子解释：分清文字、token、数字编号与向量；知道模型看见的不是原始汉字。"
+  },
+  {
+    "p": ".chapters.33.workshop.fields.1.displayOptions.0",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.33.workshop.fields.1.displayOptions.1",
+    "s": "用账单例子解释：分清文字、token、数字编号与向量；知道模型看见的不是原始汉字。"
+  },
+  {
+    "p": ".chapters.33.workshop.fields.2.options.0",
+    "s": "用实际分词器对同一输入计数，再核对账单金额。"
+  },
+  {
+    "p": ".chapters.33.workshop.fields.2.displayOptions.0",
+    "s": "用实际分词器对同一输入计数，再核对账单金额。"
+  },
+  {
+    "p": ".chapters.34.dialogue.2.text",
+    "s": "昨天有三笔奶茶账单时呢？"
+  },
+  {
+    "p": ".chapters.34.pitfalls.0",
+    "s": "模型指向一笔看似相近的账单，不代表已核对真实编号。"
+  },
+  {
+    "p": ".chapters.34.task",
+    "s": "用账单例子解释：看懂注意力如何让一个位置参考其他位置，以及它为何不等于可靠记忆。"
+  },
+  {
+    "p": ".chapters.34.accept",
+    "s": "给出三笔相似账单，检查系统是否要求确认编号。"
+  },
+  {
+    "p": ".chapters.34.visual.nodes.3.detail",
+    "s": "模型得到下一段文字的候选分布，不能据此证明账单编号正确。"
+  },
+  {
+    "p": ".chapters.34.selfCheck.0.answer",
+    "s": "不能，要查询并确认具体账单编号。"
+  },
+  {
+    "p": ".chapters.34.selfCheck.0.choices.1",
+    "s": "不能，要查询并确认具体账单编号。"
+  },
+  {
+    "p": ".chapters.34.workshop.fields.1.options.0",
+    "s": "用账单例子解释：看懂注意力如何让一个位置参考其他位置，以及它为何不等于可靠记忆。"
+  },
+  {
+    "p": ".chapters.34.workshop.fields.1.options.2",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.34.workshop.fields.1.displayOptions.0",
+    "s": "用账单例子解释：看懂注意力如何让一个位置参考其他位置，以及它为何不等于可靠记忆。"
+  },
+  {
+    "p": ".chapters.34.workshop.fields.1.displayOptions.2",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.34.workshop.fields.2.options.2",
+    "s": "给出三笔相似账单，检查系统是否要求确认编号。"
+  },
+  {
+    "p": ".chapters.34.workshop.fields.2.displayOptions.2",
+    "s": "给出三笔相似账单，检查系统是否要求确认编号。"
+  },
+  {
+    "p": ".chapters.35.task",
+    "s": "用账单例子解释：分清预测下一个 token、完整答案和可执行指令；理解采样与校验各做什么。"
+  },
+  {
+    "p": ".chapters.35.selfCheck.0.question",
+    "s": "模型没有调用工具，却回答“账单已改好”，页面应该显示什么？"
+  },
+  {
+    "p": ".chapters.35.selfCheck.0.answer",
+    "s": "显示待核对，不能声称真实账单已改变。"
+  },
+  {
+    "p": ".chapters.35.selfCheck.0.choices.1",
+    "s": "显示待核对，不能声称真实账单已改变。"
+  },
+  {
+    "p": ".chapters.35.selfCheck.1.choices.1",
+    "s": "能，只对小额账单跳过。"
+  },
+  {
+    "p": ".chapters.35.workshop.fields.1.options.1",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.35.workshop.fields.1.options.2",
+    "s": "用账单例子解释：分清预测下一个 token、完整答案和可执行指令；理解采样与校验各做什么。"
+  },
+  {
+    "p": ".chapters.35.workshop.fields.1.displayOptions.1",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.35.workshop.fields.1.displayOptions.2",
+    "s": "用账单例子解释：分清预测下一个 token、完整答案和可执行指令；理解采样与校验各做什么。"
+  },
+  {
+    "p": ".chapters.36.task",
+    "s": "用账单例子解释：看懂路由器、共享专家和被选中的专家；区分参数总量与每次实际计算量。"
+  },
+  {
+    "p": ".chapters.36.workshop.fields.1.options.0",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.36.workshop.fields.1.options.1",
+    "s": "用账单例子解释：看懂路由器、共享专家和被选中的专家；区分参数总量与每次实际计算量。"
+  },
+  {
+    "p": ".chapters.36.workshop.fields.1.displayOptions.0",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.36.workshop.fields.1.displayOptions.1",
+    "s": "用账单例子解释：看懂路由器、共享专家和被选中的专家；区分参数总量与每次实际计算量。"
+  },
+  {
+    "p": ".chapters.37.task",
+    "s": "用账单例子解释：分清模型在一次调用中的推理、Harness 的多步循环与服务端执行边界。"
+  },
+  {
+    "p": ".chapters.37.accept",
+    "s": "模拟缺账单编号和回执丢失，检查是否追问或对账。"
+  },
+  {
+    "p": ".chapters.37.selfCheck.0.answer",
+    "s": "向用户确认目标账单。"
+  },
+  {
+    "p": ".chapters.37.selfCheck.0.choices.1",
+    "s": "向用户确认目标账单。"
+  },
+  {
+    "p": ".chapters.37.workshop.fields.1.options.0",
+    "s": "用账单例子解释：分清模型在一次调用中的推理、Harness 的多步循环与服务端执行边界。"
+  },
+  {
+    "p": ".chapters.37.workshop.fields.1.options.2",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.37.workshop.fields.1.displayOptions.0",
+    "s": "用账单例子解释：分清模型在一次调用中的推理、Harness 的多步循环与服务端执行边界。"
+  },
+  {
+    "p": ".chapters.37.workshop.fields.1.displayOptions.2",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.37.workshop.fields.2.options.2",
+    "s": "模拟缺账单编号和回执丢失，检查是否追问或对账。"
+  },
+  {
+    "p": ".chapters.37.workshop.fields.2.displayOptions.2",
+    "s": "模拟缺账单编号和回执丢失，检查是否追问或对账。"
+  },
+  {
+    "p": ".chapters.38.task",
+    "s": "用账单例子解释：分清检索资料、当前上下文和前缀缓存；知道三者都不能代替权限检查。"
+  },
+  {
+    "p": ".chapters.38.visual.nodes.0.detail",
+    "s": "确定用户、月份和可以读取哪些账单。"
+  },
+  {
+    "p": ".chapters.38.selfCheck.0.question",
+    "s": "用户问上月总额，库中账单昨天刚更新，最可靠的数据从哪里来？"
+  },
+  {
+    "p": ".chapters.38.selfCheck.0.answer",
+    "s": "先按权限查询最新账单，再汇总并标明来源。"
+  },
+  {
+    "p": ".chapters.38.selfCheck.0.choices.1",
+    "s": "先按权限查询最新账单，再汇总并标明来源。"
+  },
+  {
+    "p": ".chapters.38.selfCheck.0.feedback.0",
+    "s": "不对。动态账单要查询当前有权访问的数据。"
+  },
+  {
+    "p": ".chapters.38.selfCheck.0.feedback.1",
+    "s": "对。动态账单要查询当前有权访问的数据。"
+  },
+  {
+    "p": ".chapters.38.selfCheck.0.feedback.2",
+    "s": "不对。动态账单要查询当前有权访问的数据。"
+  },
+  {
+    "p": ".chapters.38.workshop.fields.1.options.1",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.38.workshop.fields.1.options.2",
+    "s": "用账单例子解释：分清检索资料、当前上下文和前缀缓存；知道三者都不能代替权限检查。"
+  },
+  {
+    "p": ".chapters.38.workshop.fields.1.displayOptions.1",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.38.workshop.fields.1.displayOptions.2",
+    "s": "用账单例子解释：分清检索资料、当前上下文和前缀缓存；知道三者都不能代替权限检查。"
+  },
+  {
+    "p": ".chapters.39.task",
+    "s": "用账单例子解释：看懂常见路线的取舍，能为 Agent 选模型，而不是只看参数量或排行榜。"
+  },
+  {
+    "p": ".chapters.39.workshop.fields.1.options.0",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.39.workshop.fields.1.options.1",
+    "s": "用账单例子解释：看懂常见路线的取舍，能为 Agent 选模型，而不是只看参数量或排行榜。"
+  },
+  {
+    "p": ".chapters.39.workshop.fields.1.displayOptions.0",
+    "s": "让模型自行决定能否访问别人的账单。"
+  },
+  {
+    "p": ".chapters.39.workshop.fields.1.displayOptions.1",
+    "s": "用账单例子解释：看懂常见路线的取舍，能为 Agent 选模型，而不是只看参数量或排行榜。"
+  },
+  {
+    "p": ".chapters.40.supplements.0.sqlPageLesson.explanation",
+    "s": "小店有顾客和订单。要找“加州有哪些顾客”，就从顾客表取行；要知道“谁买了东西”，还要把订单连进来。SQL 是向数据库说明想要哪些数据的语言。"
+  },
+  {
+    "p": ".chapters.40.supplements.5.sqlPageLesson.explanation",
+    "s": "本书先用一张顾客表讲 SELECT、WHERE、ORDER BY 和 LIMIT。最后你应能从三位顾客里找到“加州且积分至少 80”的人，并解释为何排序后 Cy 在 Ana 前面。"
+  },
+  {
+    "p": ".chapters.41.dialogue.0.text",
+    "s": "只查加州且积分至少八十，查询从哪里开始？"
+  },
+  {
+    "p": ".chapters.41.supplements.2.sqlPageLesson.question",
+    "s": "只看加州要写 WHERE state = '____'。"
+  },
+  {
+    "p": ".chapters.41.supplements.3.sqlPageLesson.result",
+    "s": "只有 Cy；Ana 虽在加州，但积分不够。"
+  },
+  {
+    "p": ".chapters.41.sqlLesson.fills.0.prompt",
+    "s": "只看加州顾客：WHERE ____ = 'CA'"
+  },
+  {
+    "p": ".chapters.41.workshop.fields.0.label",
+    "s": "只看加州顾客：WHERE ____ = 'CA'"
+  },
+  {
+    "p": ".chapters.42.sqlLesson.sections.1.sql",
+    "s": "INSERT INTO products VALUES (1, '笔记本'), (2, '水杯');\nINSERT INTO order_items VALUES\n  (101, 1, 2, 20.00), (101, 2, 1, 20.00), (102, "
+  },
+  {
+    "p": ".chapters.42.engineeringArticle.sections.1.code.text",
+    "s": "INSERT INTO products VALUES (1, '笔记本'), (2, '水杯');\nINSERT INTO order_items VALUES\n  (101, 1, 2, 20.00), (101, 2, 1, 20.00), (102, "
+  },
+  {
+    "p": ".chapters.43.opening.0",
+    "s": "用户重试支付后生成两笔账单。"
+  },
+  {
+    "p": ".chapters.43.interviewSummary.problem",
+    "s": "用户重试支付后生成两笔账单。"
+  },
+  {
+    "p": ".chapters.43.engineeringArticle.lead",
+    "s": "用户重试支付后生成两笔账单。"
+  },
+  {
+    "p": ".chapters.47.supplements.2.sqlPageLesson.result",
+    "s": "可用它读取加州顾客；更新前仍须确认视图可更新且有权限。"
+  },
+  {
+    "p": ".chapters.47.supplements.3.sqlPageLesson.explanation",
+    "s": "加州顾客视图若允许更新 state，改成 NY 后那行会从视图消失。WITH CHECK OPTION 要求通过视图写入的行仍满足视图条件。"
+  },
+  {
+    "p": ".chapters.51.sqlLesson.sections.1.result",
+    "s": "水杯的 color 是 blue。这个例子要先执行第 11、12 节；不要用 JSON 代替整个关系模型。"
+  },
+  {
+    "p": ".chapters.51.engineeringArticle.sections.1.result",
+    "s": "水杯的 color 是 blue。这个例子要先执行第 11、12 节；不要用 JSON 代替整个关系模型。"
+  },
+  {
+    "p": ".chapters.52.supplements.9.sqlPageLesson.explanation",
+    "s": "别把“笔记本,水杯”塞进 orders.products 一列。商品列表应拆到订单明细，每件商品一行，才能单独统计数量和价格。"
+  },
+  {
+    "p": ".labRoute.1.goal",
+    "s": "用账单 AI 服务串起并发、事务幂等、权限隔离与可撤销上下文"
+  },
+  {
+    "p": ".diagramAudit.units.3.title",
+    "s": "JSON 到有效账单"
+  },
+  {
+    "p": ".diagramAudit.units.23.reason",
+    "s": "登录身份有效并不代表能操作指定账单。"
+  },
+  {
+    "p": ".diagramAudit.units.32.reason",
+    "s": "提交回执丢失时重做可能造成重复账单。"
+  },
+  {
+    "p": ".harnessIntegration.entries.23.question",
+    "s": "怎样记录输入输出用量、缓存用量和实际账单差异？"
+  },
+  {
+    "p": ".harnessIntegration.entries.23.answer",
+    "s": "按request_id和attempt记录供应商报告的输入、输出、缓存用量及模型计价版本，同时区分reported、estimated与unknown。末尾usage丢失不能记零，保留预算预留并等待账单对账。缓存计费分类依供应商口径，不重复相加；任务总费用还包"
+  }
+]

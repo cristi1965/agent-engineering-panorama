@@ -1,424 +1,262 @@
-import { enhanceTerms } from './term-help.js';
-import { mountCodeEditor } from './vendor/editor.js?v=learning-flow-v21';
-import { mountStarter } from './starter.js';
-import { lessonBriefs } from './lesson-briefs.js';
-import { courseDiagrams } from './diagram-definitions.js';
-import { renderMermaid } from './vendor/diagram-renderer.js';
-import { decorateDatabaseNav, hideDatabaseCourse, initDatabaseCourse, isDatabaseUnit, openDatabaseUnit, searchDatabaseUnits, startDatabaseTrack } from './database-course.js';
-const staticHosted = location.hostname.endsWith('github.io') || new URLSearchParams(location.search).get('static') === '1';
+function readStoredJSON(key, fallback, validate) {
+  try {
+    const value = localStorage.getItem(key);
+    const parsed = value === null ? fallback : JSON.parse(value);
+    if (validate && !validate(parsed)) throw new TypeError('unexpected stored value');
+    return parsed;
+  } catch (_error) {
+    localStorage.removeItem(key);
+    return fallback;
+  }
+}
+
 const state = {
   data: null,
   units: [],
   currentIndex: 0,
   stage: 'understand',
-  readSupplements: new Set(JSON.parse(localStorage.getItem('manga-go-read-supplements') || '[]')),
-  completed: new Set(JSON.parse(localStorage.getItem('jianjian-completed') || '[]')),
-  wrong: JSON.parse(localStorage.getItem('jianjian-wrong') || '[]'),
-  answered: new Set(JSON.parse(localStorage.getItem('jianjian-answered') || '[]')),
-  responses: JSON.parse(localStorage.getItem('jianjian-responses') || '{}'),
-  practices: JSON.parse(localStorage.getItem('manga-go-practices') || '{}'),
-  reviewHistory: JSON.parse(localStorage.getItem('manga-go-review-history') || '[]'),
-  supplementOrigin: JSON.parse(sessionStorage.getItem('manga-go-supplement-origin') || 'null'),
-  routeMode: localStorage.getItem('manga-go-route-mode') || sessionStorage.getItem('manga-go-route-mode') || 'main',
-  databaseCompleted: 0,
-  databaseTotal: 0,
+  completed: new Set(readStoredJSON('jianjian-completed', [], Array.isArray)),
+  wrong: readStoredJSON('jianjian-wrong', [], Array.isArray),
+  answered: new Set(readStoredJSON('jianjian-answered', [], Array.isArray)),
+  responses: readStoredJSON('jianjian-responses', {}, (value) => value && typeof value === 'object' && !Array.isArray(value)),
+  practices: readStoredJSON('manga-go-practices', {}, (value) => value && typeof value === 'object' && !Array.isArray(value)),
+  reviewHistory: readStoredJSON('manga-go-review-history', [], Array.isArray),
 };
 
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const richText = (value) => esc(value).replace(/`([^`\n]+)`/g, '<code>$1</code>');
-const firstSentence = (value, fallback = '') => String(value || fallback).split(/[。！？]/)[0].trim();
-const readableVolumeTitle = (title) => title === '第一部分：学会写 Go' ? '第一部分：先把 Go 写起来' : title;
-const AI_ROUTE_IDS = [
-  'chapter-17', 'supplement-go-ai-01', 'supplement-go-ai-02',
-  'chapter-18', 'supplement-go-ai-03', 'supplement-go-ai-04',
-  'chapter-19', 'supplement-go-ai-05', 'supplement-go-ai-06',
-  'chapter-20', 'chapter-21', 'chapter-22', 'supplement-go-ai-07',
-  'chapter-23', 'supplement-go-ai-08', 'chapter-24',
-];
-const WAILS_ROUTE_IDS = ['chapter-2', 'chapter-4', 'chapter-5', 'chapter-6', 'chapter-7', 'chapter-8'];
-const MILESTONE_LABELS = new Map([
-  ['supplement-go-ai-01', 'M1'], ['supplement-go-ai-02', 'M2'],
-  ['supplement-go-ai-04', 'M4'], ['supplement-go-ai-03', 'M3'],
-  ['supplement-go-ai-05', 'M5'], ['supplement-go-ai-06', 'M6'],
-  ['supplement-go-ai-07', 'M7'], ['supplement-go-ai-08', 'M8'],
-]);
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const lessonPaneMedia = window.matchMedia('(max-width: 900px)');
-let revealObserver = null;
-let draftSaveTimer = null;
-let mobileLessonPane = 'explain';
-let currentLessonTask = 'observe';
-const lessonPaneOffsets = new Map();
-const LESSON_TASKS = new Set(['observe', 'understand', 'practice']);
-
-function lessonPaneKey(pane) {
-  return `${state.units[state.currentIndex]?.id || 'none'}:${pane}`;
+function highlightSql(code) {
+  const keywords = /^(?:SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|CROSS|ON|USING|AS|AND|OR|NOT|IN|BETWEEN|LIKE|REGEXP|IS|NULL|ORDER|BY|GROUP|HAVING|LIMIT|OFFSET|UNION|ALL|DISTINCT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|DATABASE|VIEW|PROCEDURE|FUNCTION|TRIGGER|EVENT|INDEX|ALTER|DROP|SHOW|EXPLAIN|START|TRANSACTION|COMMIT|ROLLBACK|PRIMARY|FOREIGN|KEY|REFERENCES|CHECK|DEFAULT|UNIQUE|WITH|ROLLUP|CASE|WHEN|THEN|ELSE|END|IF|EXISTS|OUT|DECLARE|SIGNAL|GRANT|REVOKE|TO|FOR|CURRENT_USER|COUNT|SUM|AVG|MIN|MAX|COALESCE|IFNULL|ROUND|CONCAT|YEAR|MONTH|DATE_ADD|DATE_FORMAT|JSON_EXTRACT|CAST|DECIMAL|BIGINT|INT|VARCHAR|CHAR|TEXT|BLOB|TIMESTAMP|DATETIME|BOOLEAN|ENUM|FULLTEXT|ENGINE|STATUS|READ|COMMITTED|UNCOMMITTED|REPEATABLE|SERIALIZABLE)$/i;
+  return String(code).split(/(--[^\n]*|'(?:''|[^'])*'|\b[A-Za-z_]+\b|\b\d+(?:\.\d+)?\b)/g).map((token) => {
+    if (/^--/.test(token)) return `<span class="sql-comment">${esc(token)}</span>`;
+    if (/^'/.test(token)) return `<span class="sql-string">${esc(token)}</span>`;
+    if (keywords.test(token)) return `<span class="sql-keyword">${esc(token)}</span>`;
+    if (/^\d+(?:\.\d+)?$/.test(token)) return `<span class="sql-number">${esc(token)}</span>`;
+    return esc(token);
+  }).join('');
 }
+let navigationView=localStorage.getItem('manga-go-navigation-view')==='capability'?'capability':'progression';
+const mobileSidebarQuery = window.matchMedia('(max-width: 900px)');
+let desktopSidebarCollapsed = localStorage.getItem('manga-go-sidebar-collapsed') === 'true';
 
-function prepareLessonPanesForRender() {
-  ['lessonExplainPane', 'lessonPracticePane'].forEach((id) => {
-    const pane = document.getElementById(id);
-    if (!pane) return;
-    pane.hidden = false;
-    pane.inert = false;
-  });
+function displayTitle(unit) {
+  return unit.engineeringArticle?.title || (unit.sqlVideoPart || unit.agentWeeklyItems || unit.agentModule ? unit.title : (unit.kind === 'chapter' ? unit.shortTitle : `${unit.learning?.required ? '必做练习' : '选看专题'} · ${unit.title}`));
 }
-
-function setLessonPane(paneName, {restore = false, focusTab = false} = {}) {
-  const nextPane = paneName === 'practice' ? 'practice' : 'explain';
-  const workspace = $('#lessonWorkspace');
-  if (!workspace) return;
-  if (lessonPaneMedia.matches && mobileLessonPane !== nextPane && !$('#unitView').classList.contains('hidden')) {
-    lessonPaneOffsets.set(lessonPaneKey(mobileLessonPane), window.scrollY);
+let outlineObserver;
+let syncArticleOutline=()=>{};
+window.matchMedia('(min-width: 1201px)').addEventListener('change',event=>{const disclosure=$('#outlineDisclosure');if(disclosure)disclosure.open=event.matches;});
+function renderOutline() {
+  outlineObserver?.disconnect();
+  const aside=$('#articleOutline');
+  const targets=[];
+  const add=(node,label,sub=false)=>{if(!node || node.classList.contains('hidden'))return;node.id=node.id||`reader-section-${targets.length}`;targets.push({node,label,sub});};
+  add($('#incidentCard'),'场景');add($('#chatCard'),'人物对话');
+  if(!$('#technicalCard > .engineering-article'))add($('#technicalCard'),'正文');
+  document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section').forEach(node=>add(node,node.querySelector('h4')?.textContent.replace(/^\d+\s*/,'').trim()||'正文小节',true));
+  add($('#technicalCard > .dev-agent-guide'),'配套项目',true);
+  add($('#labRouteCard'),'配套项目');add($('#architectureMap'),'系统结构');
+  add($('#codeCard'),'交互代码与实验');add($('#interviewSummary'),'高频追问');add($('#exerciseCard'),'动手验收');add($('#referenceCard'),'参考资料');
+  aside.classList.remove('hidden');
+  $('#outlineCount').textContent=`${targets.length} 项`;
+  $('#outlineDisclosure').open=window.innerWidth>1200;
+  $('#outlineLinks').innerHTML=targets.map(({node,label,sub},i)=>`<a href="#${esc(state.units[state.currentIndex].id)}" data-outline="${i}" class="${sub?'outline-sub':''}">${esc(label)}</a>`).join('');
+  const activate=index=>{const node=targets[index]?.node;if(node){const sections=[...document.querySelectorAll('[data-reading-section]')];const current=sections.filter(a=>{const target=$('#'+a.dataset.readingSection);return target===node||Boolean(target.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING);}).pop();sections.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}aside.querySelectorAll('[data-outline]').forEach(a=>{const on=Number(a.dataset.outline)===index;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});};
+  syncArticleOutline=()=>{if(readerTab!=='read'||readerAll||articleContinuous)return false;const node=document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')[articleIndex];const index=targets.findIndex(t=>t.node===node);if(index<0)return false;activate(index);return true;};
+  const jump=index=>{const node=targets[index].node;revealReaderTarget(node);activate(index);if(window.innerWidth<=1200)$('#outlineDisclosure').open=false;};
+  aside.querySelectorAll('[data-outline]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jump(Number(a.dataset.outline));}));
+  outlineObserver=new IntersectionObserver(entries=>{if(syncArticleOutline())return;const entering=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(entering.length)activate(targets.findIndex(t=>t.node===entering[0].target));},{rootMargin:'-80px 0px -60% 0px'});
+  targets.forEach(t=>outlineObserver.observe(t.node));activate(0);syncArticleOutline();
+}
+function labRouteHtml(current) {
+  return `<h2>四个项目，一条进阶路线</h2><div class="lab-route-table" role="region" aria-label="三阶段项目路线" tabindex="0"><table><thead><tr><th>阶段 / 对应章节</th><th>项目</th><th>目标与边界</th></tr></thead><tbody>${state.data.labRoute.map(stage=>`<tr ${stage.id===current?'class="current-lab-stage"':''}><td><b>${esc(stage.stage)}</b><small>${esc(stage.chapters)}</small></td><td>${stage.labs.map(lab=>`<a href="labs/${esc(lab)}/README.md" target="_blank" rel="noopener">${esc(lab)}</a>`).join('<br>')}</td><td>${esc(stage.goal)}<small>${esc(stage.boundary)}</small></td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderLabRoute(unit) {
+ const card=$('#labRouteCard');card.classList.toggle('hidden',!unit.labStage||unit.sqlVideoPart);
+ card.innerHTML=unit.labStage?labRouteHtml(unit.labStage):'';
+}
+function switchNavigation(view) {
+ if(!['capability','progression'].includes(view)||view===navigationView)return;
+ const currentId=state.units[state.currentIndex]?.id;navigationView=view;
+ localStorage.setItem('manga-go-navigation-view',view);state.units=flattenUnits(state.data);state.currentIndex=Math.max(0,state.units.findIndex(unit=>unit.id===currentId));
+ if($('#unitView').classList.contains('hidden'))renderNav();else openUnit(currentId,state.stage);
+}
+let readerTab='read', readerAll=false, articleIndex=0, articleContinuous=false;
+const focusPanels={read:['incidentCard','predictionCard','technicalCard','architectureMap','chatCard'],practice:['labRouteCard','codeCard','exerciseCard','supplementList'],reference:['interviewSummary','referenceCard']};
+function arrangeReader(){
+ const view=$('#unitView');
+ if(!$('#reader-panel-read')){
+  const prediction=document.createElement('section');prediction.id='predictionCard';prediction.className='prediction-card';view.append(prediction);
+  for(const [name,ids] of Object.entries(focusPanels)){
+   const panel=document.createElement('div');panel.id='reader-panel-'+name;panel.className='reader-panel';panel.dataset.readerPanel=name;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','reader-tab-'+name);
+   for(const id of ids)panel.append($('#'+id));
+   if(name==='read'){panel.append($('.concept-reference'));const next=document.createElement('button');next.className='primary-button practice-bridge';next.textContent='进入动手验收 →';next.onclick=()=>setReaderTab('practice',true);panel.append(next);}
+   view.insertBefore(panel,$('.unit-footer'));
   }
-  mobileLessonPane = nextPane;
-  document.querySelectorAll('[data-lesson-pane]').forEach((tab) => {
-    const selected = tab.dataset.lessonPane === nextPane;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    tab.classList.toggle('active', selected);
-  });
-  const explain = $('#lessonExplainPane');
-  const practice = $('#lessonPracticePane');
-  if (lessonPaneMedia.matches) {
-    explain.hidden = nextPane !== 'explain';
-    explain.inert = nextPane !== 'explain';
-    practice.hidden = nextPane !== 'practice';
-    practice.inert = nextPane !== 'practice';
-    if (restore) requestAnimationFrame(() => {
-      const scrollTop = lessonPaneOffsets.get(lessonPaneKey(nextPane)) ?? workspace.offsetTop;
-      window.scrollTo({top: scrollTop, behavior: 'auto'});
-      revealOnce(nextPane === 'explain' ? explain : practice);
-    });
-  } else {
-    explain.hidden = false;
-    explain.inert = false;
-    practice.hidden = false;
-    practice.inert = false;
-  }
-  if (focusTab) document.querySelector(`[data-lesson-pane="${nextPane}"]`)?.focus({preventScroll: true});
-  const unitID = state.units[state.currentIndex]?.id;
-  if (unitID && !$('#unitView')?.classList.contains('hidden')) recordLastLocation({kind: 'go', id: unitID, routeMode: state.routeMode, task: currentLessonTask, pane: nextPane});
+ }
 }
-
-function setLessonTask(taskName, {focusTab = false, syncPane = true, preserveViewport = true} = {}) {
-  const nextTask = LESSON_TASKS.has(taskName) ? taskName : 'observe';
-  const workspace = $('#lessonWorkspace');
-  const scrollTop = window.scrollY;
-  const viewportGuardHeight = workspace ? Math.max(0, scrollTop + window.innerHeight - workspace.offsetTop + 24) : 0;
-  if (workspace) workspace.style.minHeight = preserveViewport ? `${viewportGuardHeight}px` : '';
-  currentLessonTask = nextTask;
-  document.querySelectorAll('[data-lesson-task]').forEach((tab) => {
-    const selected = tab.dataset.lessonTask === nextTask;
-    tab.classList.toggle('active', selected);
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-  });
-  const visible = (selector, show) => {
-    const element = $(selector);
-    if (element) element.hidden = !show;
-  };
-  visible('#comicOpening', nextTask === 'observe');
-  visible('#mechanismSection', nextTask !== 'observe');
-  visible('#supplementList', nextTask === 'practice');
-  visible('#transitionOut', nextTask === 'practice');
-  visible('#codeCard', nextTask !== 'practice');
-  visible('#exerciseCard', nextTask === 'practice');
-  visible('#completionChecklist', nextTask === 'practice');
-  const unitID = state.units[state.currentIndex]?.id;
-  if (unitID) localStorage.setItem(`manga-go-task:${unitID}`, nextTask);
-  localStorage.setItem('manga-go-last-task', nextTask);
-  if (unitID && !$('#unitView')?.classList.contains('hidden')) recordLastLocation({kind: 'go', id: unitID, routeMode: state.routeMode, task: nextTask, pane: mobileLessonPane});
-  if (lessonPaneMedia.matches && syncPane) setLessonPane(nextTask === 'practice' ? 'practice' : 'explain');
-  if (focusTab) document.querySelector(`[data-lesson-task="${nextTask}"]`)?.focus({preventScroll: true});
-  requestAnimationFrame(() => {
-    if (preserveViewport) window.scrollTo({top: scrollTop, behavior: 'auto'});
-    revealOnce(lessonPaneMedia.matches
-      ? (nextTask === 'practice' ? $('#lessonPracticePane') : $('#lessonExplainPane'))
-      : workspace);
-  });
+function updateArticlePage(){
+ const sections=[...document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')];
+ sections.forEach((node,i)=>node.hidden=!readerAll&&!articleContinuous&&i!==articleIndex);
+ const verification=$('#technicalCard .engineering-verification');if(verification)verification.hidden=!readerAll&&!articleContinuous&&articleIndex!==sections.length-1;
+ const select=$('#articlePageSelect');if(select)select.value=String(articleIndex);
+ const back=$('[data-article-prev]'),next=$('[data-article-next]');if(back)back.disabled=articleIndex===0;if(next)next.disabled=articleIndex>=sections.length-1;
+ $('#articlePager')?.classList.toggle('hidden',readerAll);
+ const toggle=$('[data-article-continuous]');if(toggle){toggle.setAttribute('aria-pressed',String(articleContinuous));toggle.textContent=articleContinuous?'恢复分节阅读':'连续阅读本章';}
+ updateChapterProgress();
+ syncArticleOutline();
 }
-
-function scheduleSaveState() {
-  window.clearTimeout(draftSaveTimer);
-  draftSaveTimer = window.setTimeout(() => {
-    draftSaveTimer = null;
-    saveState();
-  }, 300);
+function setupArticlePager(){
+ articleIndex=0;articleContinuous=false;
+ const sections=[...document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')];if(sections.length<2)return;
+ const pager=document.createElement('nav');pager.id='articlePager';pager.className='article-pager';pager.setAttribute('aria-label','正文分节');
+ pager.innerHTML=`<div><span class="pager-label">本次读一节</span><select id="articlePageSelect" aria-label="选择正文小节">${sections.map((node,i)=>`<option value="${i}">${i+1} / ${sections.length} · ${esc(node.querySelector('h4').textContent.replace(/^\d+\s*/,''))}</option>`).join('')}</select></div><div class="pager-actions"><button data-article-prev aria-label="上一小节">←</button><button data-article-next aria-label="下一小节">→</button><button data-article-continuous aria-pressed="false">连续阅读本章</button></div>`;
+ $('#technicalCard').prepend(pager);
+ const change=i=>{articleIndex=Math.max(0,Math.min(sections.length-1,i));updateArticlePage();revealReaderTarget(sections[articleIndex]);};
+ $('#articlePageSelect').onchange=e=>change(Number(e.target.value));$('[data-article-prev]').onclick=()=>change(articleIndex-1);$('[data-article-next]').onclick=()=>change(articleIndex+1);$('[data-article-continuous]').onclick=()=>{articleContinuous=!articleContinuous;updateArticlePage();};
 }
-
-function revealOnce(root = document) {
-  const targets = [...root.querySelectorAll([
-    '.unit-header', '.lesson-contract', '.lesson-taskbar', '.incident-card', '.comic-opening',
-    '.overview-diagram', '.memory-card', '.glossary-card', '.flow-card',
-    '.technical-card', '.code-card', '.exercise-card', '.supplement-list',
-  ].join(','))].filter((node) => node.offsetParent !== null);
-  revealObserver?.disconnect();
-  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
-    targets.forEach((node) => node.classList.add('is-visible'));
-    return;
-  }
-  document.documentElement.classList.add('motion-ready');
-  targets.forEach((node, index) => {
-    node.classList.remove('is-visible');
-    node.classList.add('motion-reveal');
-    node.style.setProperty('--motion-order', String(index % 3));
+function renderPrediction(unit){
+ const card=$('#predictionCard');card.replaceChildren();const quiz=unit.selfCheck?.[0];card.hidden=!quiz||unit.sqlVideoPart||Number.isInteger(state.responses[unit.id+':0']);if(card.hidden)return;
+ card.innerHTML='<p class="card-kicker">30 秒先猜一猜</p>'+quizHtml({...unit,selfCheck:[quiz]}).replaceAll('name="'+unit.id+':0"','name="prediction-'+unit.id+'"');
+ card.querySelector('[data-submit-answer]').textContent='看看判断对不对';bindQuiz(card,unit);
+}
+function setReaderTab(tab,focus=false){
+ if(!focusPanels[tab])return;readerTab=tab;
+ for(const panel of document.querySelectorAll('[data-reader-panel]'))panel.hidden=!readerAll&&panel.dataset.readerPanel!==tab;
+ document.querySelectorAll('[data-reader-tab]').forEach(button=>{const active=button.dataset.readerTab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;});
+ $('#unitView').dataset.readerTab=tab;$('#unitView').classList.toggle('reader-all',readerAll);updateArticlePage();
+ if(focus){const panel=$('#reader-panel-'+tab);panel.tabIndex=-1;panel.focus({preventScroll:true});$('#readingSections').scrollIntoView({block:'start',behavior:'auto'});}
+ updateChapterProgress();
+ syncArticleOutline();
+}
+function revealReaderTarget(node){
+ const panel=node.closest('[data-reader-panel]');if(panel&&!readerAll)setReaderTab(panel.dataset.readerPanel);
+ const section=node.closest('.engineering-section');if(section){const sections=[...document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')];const i=sections.indexOf(section);if(i>=0){articleIndex=i;updateArticlePage();}}
+ node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'start',behavior:'auto'});
+}
+function updateChapterProgress(){
+ const view=$('#unitView'),bar=$('#chapterProgress');if(!bar||view.classList.contains('hidden')){if(bar)bar.style.width='0%';return;}
+ const rect=view.getBoundingClientRect(),travel=Math.max(1,rect.height-innerHeight+80);bar.style.width=Math.max(0,Math.min(100,(-rect.top+80)/travel*100))+'%';
+}
+window.addEventListener('scroll',()=>requestAnimationFrame(updateChapterProgress),{passive:true});
+let printSnapshot;
+window.addEventListener('beforeprint',()=>{printSnapshot={all:readerAll,details:[...document.querySelectorAll('#unitView details')].map(node=>[node,node.open])};readerAll=true;setReaderTab(readerTab);printSnapshot.details.forEach(([node])=>node.open=true);});
+window.addEventListener('afterprint',()=>{if(!printSnapshot)return;readerAll=printSnapshot.all;printSnapshot.details.forEach(([node,open])=>node.open=open);setReaderTab(readerTab);printSnapshot=null;});
+function renderReadingSections(){
+ arrangeReader();const unit=state.units[state.currentIndex];readerAll=false;
+ document.querySelectorAll('[data-reader-extra]').forEach(node=>node.remove());
+ $('#technicalCard').querySelectorAll(':scope > .module-practice,:scope > .dev-agent-guide').forEach(node=>{node.dataset.readerExtra='';$('#reader-panel-practice').prepend(node);});
+ $('#readingSections').innerHTML=`<div role="tablist" aria-label="章节内容"><button role="tab" id="reader-tab-read" aria-controls="reader-panel-read" data-reader-tab="read">原理与图解</button><button role="tab" id="reader-tab-practice" aria-controls="reader-panel-practice" data-reader-tab="practice">动手与验收</button><button role="tab" id="reader-tab-reference" aria-controls="reader-panel-reference" data-reader-tab="reference" data-reading-section="interviewSummary">追问与速查</button></div><button id="readerExpandAll" aria-pressed="false">全部展开</button>`;
+ $('#readingSections').querySelectorAll('[data-reader-tab]').forEach(button=>{button.onclick=()=>setReaderTab(button.dataset.readerTab,true);button.onkeydown=e=>{const tabs=[...$('#readingSections').querySelectorAll('[role=tab]')],i=tabs.indexOf(button);if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const index=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;setReaderTab(tabs[index].dataset.readerTab);tabs[index].focus();}};});
+ $('#readerExpandAll').onclick=e=>{readerAll=!readerAll;e.currentTarget.setAttribute('aria-pressed',String(readerAll));e.currentTarget.textContent=readerAll?'恢复聚焦':'全部展开';setReaderTab(readerTab);};
+ setupArticlePager();renderPrediction(unit);setReaderTab(state.stage==='practice'?'practice':'read');
+}
+function collectReferences() {
+  const card=$('#referenceCard');card.replaceChildren();
+  if(state.units[state.currentIndex]?.sqlVideoPart){card.classList.add('hidden');return;}
+  const shelves=[...$('#unitView').querySelectorAll('.source-shelf')];
+  const seen=new Set(),links=[];
+  shelves.forEach(shelf=>{shelf.querySelectorAll('a').forEach(link=>{if(!seen.has(link.href)){seen.add(link.href);links.push(link.cloneNode(true));}});if(shelf.closest('#memoryCard'))shelf.hidden=true;else shelf.remove();});
+  card.classList.toggle('hidden',!links.length);
+  if(!links.length)return;
+  const shelf=document.createElement('div');shelf.className='source-shelf';
+  const title=document.createElement('h2');title.textContent='参考资料';
+  const count=document.createElement('p');count.className='reference-intro';count.textContent=`${links.length} 项来源 · 原文与本章对应说明`;
+  shelf.append(...links);card.append(title,count,shelf);
+}
+function enhanceArticleCode() {
+  document.querySelectorAll('.engineering-code').forEach(figure=>{
+    if(figure.querySelector('[data-copy-snippet]'))return;
+    const button=document.createElement('button');button.className='snippet-copy';button.dataset.copySnippet='';button.textContent='复制';button.setAttribute('aria-label','复制这段代码');
+    const caption=figure.querySelector('figcaption');
+    if(!caption)return;
+    caption.append(button);
+    button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(figure.querySelector('code').textContent);button.textContent='已复制';showToast('代码已复制');setTimeout(()=>button.textContent='复制',1500);}catch(_){showToast('复制未成功，可选中代码手动复制');}});
   });
-  revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    });
-  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
-  targets.forEach((node) => revealObserver.observe(node));
-}
-
-function replayFeedback(node, className = 'motion-feedback') {
-  if (!node || reducedMotion.matches) return;
-  node.classList.remove(className);
-  void node.offsetWidth;
-  node.classList.add(className);
 }
 
 function flattenUnits(data) {
-  const units = [];
-  data.chapters.forEach((chapter) => {
-    units.push(chapter);
-    chapter.supplements.forEach((supplement) => units.push(supplement));
-  });
-  return units;
-}
-
-function isReadingSupplement(unit) {
-  return unit && unit.kind !== 'chapter' && !unit.projectLab;
-}
-
-function hasRunnableSupplementExercise(unit) {
-  return unit?.id === 'supplement-go-real-test-file';
-}
-
-function parentChapter(unit) {
-  return state.data.chapters.find((chapter) => chapter.supplements.some((item) => item.id === unit.id));
-}
-
-function learningRoute() {
-  const unitsByID = new Map(state.units.map((unit) => [unit.id, unit]));
-  if (state.routeMode === 'wails') return WAILS_ROUTE_IDS.map((id) => unitsByID.get(id)).filter(Boolean);
-  return [
-    ...state.data.chapters.filter((chapter) => chapter.number <= 16),
-    ...AI_ROUTE_IDS.map((id) => unitsByID.get(id)).filter(Boolean),
-  ];
-}
-
-function adjacentUnit(direction) {
-  const unit = state.units[state.currentIndex];
-  if (isReadingSupplement(unit)) return parentChapter(unit);
-  const route = learningRoute();
-  const index = route.findIndex((item) => item.id === unit.id);
-  return route[index + direction];
-}
-
-function routeLabel(unit) {
-  if (!unit) return '';
-  if (unit.kind === 'chapter') return `第 ${unit.number} 章：${unit.shortTitle || unit.title}`;
-  return `${unit.projectLab ? '里程碑' : '补充'}：${unit.title}`;
-}
-
-function storyArc(unit) {
-  const number = Number(unit.chapter || unit.number || 1);
-  if (number <= 8) return '奶茶小店结账器';
-  if (number <= 16) return '奶茶小店订单服务';
-  return '奶茶小店订单 Agent';
-}
-
-function renderCompletionControls() {
-  const unit = state.units[state.currentIndex];
-  const reading = isReadingSupplement(unit);
-  const done = reading ? state.readSupplements.has(unit.id) : state.completed.has(unit.id);
-  $('#completeButton').innerHTML = hasRunnableSupplementExercise(unit)
-    ? (done ? '练习已完成（点击取消） <span>✓</span>' : '检查练习是否完成 <span>✓</span>')
-    : reading
-    ? (done ? '已阅读（点击取消） <span>✓</span>' : '标记已阅读 <span>✓</span>')
-    : (done ? '本节已完成 <span>✓</span>' : '检查本节是否过关 <span>✓</span>');
-  $('#continueUnitButton').classList.toggle('hidden', !done || !adjacentUnit(1));
-  const previous = adjacentUnit(-1);
-  const next = adjacentUnit(1);
-  $('#continueUnitButton').textContent = reading ? `返回：${routeLabel(next)} →` : `下一单元：${routeLabel(next)} →`;
-  $('#prevButton').classList.toggle('hidden', reading);
-  $('#nextButton').classList.toggle('hidden', reading);
-  $('#prevButton').disabled = !previous;
-  $('#nextButton').disabled = !next;
-  $('#prevButton').textContent = '←';
-  $('#nextButton').textContent = reading ? '返回所属章' : '→';
-  $('#prevButton').title = previous ? `上一单元：${routeLabel(previous)}` : '没有上一单元';
-  $('#nextButton').title = next ? `下一单元：${routeLabel(next)}` : '已经到达最终总装';
-  $('#prevButton').setAttribute('aria-label', $('#prevButton').title);
-  $('#nextButton').setAttribute('aria-label', $('#nextButton').title);
-  renderCompletionChecklist(unit);
-}
-
-function completionRequirements(unit) {
-  if (!unit) return [];
-  if (hasRunnableSupplementExercise(unit)) {
-    const quizKeys = (unit.selfCheck || []).map((_, index) => `${unit.id}:${index}`);
-    const practice = state.practices[unit.id] || {};
-    return [
-      {id: 'failure', label: '故意改错一次，确认测试能失败', done: Boolean(practice.codeFailureSeen), target: '[data-code-exercise]'},
-      {id: 'exercise', label: '新增边界用例并让 go test 通过', done: Boolean(practice.codeOk && practice.codeChanged), target: '[data-code-exercise]'},
-      {id: 'quiz', label: '迁移题答对', done: quizKeys.every((key) => state.answered.has(key) && !state.wrong.includes(key)), target: '.quiz-list'},
-    ];
-  }
-  if (isReadingSupplement(unit)) return [{id: 'read', label: '这是按需补充，不阻塞主线', done: true, target: '#transitionIn'}];
-  const practice = state.practices[unit.id] || {};
-  const quizKeys = (unit.selfCheck || []).map((_, index) => `${unit.id}:${index}`);
-  const quizzesDone = quizKeys.length === 0 || quizKeys.every((key) => state.answered.has(key) && !state.wrong.includes(key));
-  if (unit.foundationLesson) return [
-    {id: 'prediction', label: '预测一次并检查', done: Boolean(practice.foundationPredictionChecked && practice.foundationPredictionCorrect), target: '.foundation-prediction'},
-    {id: 'baseline', label: '原样运行一次', done: Boolean(practice.foundationBaselineRan), target: '.foundation-code-shell'},
-    {id: 'change', label: '只改一处再运行', done: Boolean(practice.foundationChangedRan && practice.foundationBaselineDigest !== practice.foundationChangedDigest), target: '.foundation-change'},
-    {id: 'exercise', label: '独立代码通过固定测试', done: Boolean(practice.codeOk), target: '[data-code-exercise]'},
-    {id: 'quiz', label: '迁移题答对', done: quizzesDone, target: '.quiz-list'},
-  ];
-  const requirements = [];
-  if (unit.quickstartLab) requirements.push({id: 'quickstart', label: '运行最小 Agent，看见四阶段状态', done: Boolean(practice.quickstartOk), target: '.agent-quickstart'});
-  if (unit.projectExercise || unit.workshop?.codeExercise) requirements.push({id: 'exercise', label: '当前代码通过固定测试', done: Boolean(practice.codeOk), target: '[data-code-exercise]'});
-  if (unit.projectLab && unit.kind === 'chapter') requirements.push({id: 'project', label: '完整实验通过', done: Boolean(practice.labOk), target: '[data-project-lab]'});
-  if (unit.id === 'chapter-24') {
-    const milestones = AI_ROUTE_IDS.filter((id) => id.startsWith('supplement-go-ai-'));
-    requirements.unshift({
-      id: 'milestones',
-      label: 'M1-M8 必修里程碑全部完成',
-      done: milestones.every((id) => state.completed.has(id)),
-      target: '#chapterNav',
-    });
-  }
-  if (unit.kind === 'chapter' && unit.workshop && !unit.foundationLesson && unit.id !== 'chapter-24') requirements.push({id: 'workshop', label: '三项引导练习通过', done: Boolean(practice.workshopOk), target: '[data-workshop]'});
-  if (quizKeys.length) requirements.push({id: 'quiz', label: '检查题全部答对', done: quizzesDone, target: '.quiz-list'});
-  return requirements;
-}
-
-function renderCompletionChecklist(unit = state.units[state.currentIndex]) {
-  const root = $('#completionChecklist');
-  if (!root || !unit) return;
-  const requirements = completionRequirements(unit);
-  const done = requirements.filter((item) => item.done).length;
-  const next = requirements.find((item) => !item.done);
-  root.innerHTML = `<header><div><h2>过关状态</h2><small>${next ? `下一项：${esc(next.label)}` : '本节证据已齐全'}</small></div><span>${done} / ${requirements.length} 已完成</span></header><div class="completion-items" role="list">${requirements.map((item) => `<div class="completion-item ${item.done ? 'done' : ''}" role="listitem" aria-label="${item.done ? '已完成' : '待完成'}：${esc(item.label)}">${esc(item.label)}</div>`).join('')}</div>`;
+  const units = data.chapters.flatMap(chapter => [chapter, ...chapter.supplements]);
+  const navigation=navigationView==='progression'?data.progressionNavigation:data.navigation;
+  if (!navigation) return units;
+  const byId = new Map(units.map(unit => [unit.id, unit]));
+  return navigation.groups.flatMap(group => group.unitIds.map(id => byId.get(id)));
 }
 
 function avatar(data, speaker) {
   const path = data.avatars[speaker];
-  return path ? `<img class="avatar" src="${encodeURI(path)}?v=original-avatars" alt="${esc(speaker)}头像">` : `<span class="avatar" aria-hidden="true"></span>`;
+  return path ? `<img class="avatar" src="${encodeURI(path)}" alt="${esc(speaker)}头像">` : `<span class="avatar" aria-hidden="true"></span>`;
 }
 
 function dialogueHtml(data, lines) {
-  return `<div class="chat-list">${lines.map(({speaker, text}) => {
-    const learner = speaker === '陈平安';
-    return `<div class="chat-row ${learner ? 'learner' : ''}" data-speaker="${esc(speaker)}"><div class="chat-person">${avatar(data, speaker)}<span class="speaker">${esc(speaker)}</span></div><div class="bubble">${richText(text)}</div></div>`;
-  }).join('')}</div>`;
+  return `<div class="chat-list">${lines.map(({speaker, text}) => `<div class="chat-row ${speaker === '陈平安' ? 'learner' : ''}" data-speaker="${esc(speaker)}"><div class="chat-person">${avatar(data, speaker)}<span class="speaker">${esc(speaker)}</span></div><div class="bubble">${esc(text)}</div></div>`).join('')}</div>`;
 }
 
-function comicOpeningHtml(data, lines, scene) {
-  return `<div class="comic-heading"><div><span>场景对话</span><h2>${richText(scene || '先看一个具体场景')}</h2></div><small>像看消息一样读完</small></div><div class="wechat-conversation">${lines.map(({speaker, text}, index) => {
-    const outgoing = index % 2 === 1;
-    return `<div class="wechat-message ${outgoing ? 'outgoing' : 'incoming'}" data-speaker="${esc(speaker)}"><div class="wechat-avatar">${avatar(data, speaker)}</div><div class="wechat-body"><b>${esc(speaker)}</b><blockquote>${richText(text)}</blockquote></div></div>`;
-  }).join('')}</div>`;
+const expandedModules = new Set();
+let navFilterRestore=[];
+function applyNavFilter() {
+  const query=$('#navFilter').value.trim().toLocaleLowerCase();const nav=$('#chapterNav');
+  if(query&&!navFilterRestore.length)navFilterRestore=[...nav.querySelectorAll('details')].map(node=>[node,node.open]);
+  let matches=0;
+  nav.querySelectorAll('.capability-group').forEach(group=>{
+    const allMatch=query&&group.querySelector('summary').textContent.toLocaleLowerCase().includes(query);
+    const buttons=[...group.querySelectorAll('[data-unit]')];
+    buttons.forEach(button=>{button.hidden=Boolean(query&&!allMatch&&!button.textContent.toLocaleLowerCase().includes(query));if(!button.hidden)matches++;});
+    group.hidden=Boolean(query&&buttons.every(button=>button.hidden));
+    if(query){group.querySelectorAll('details').forEach(detail=>{detail.hidden=![...detail.querySelectorAll('[data-unit]')].some(button=>!button.hidden);if(!detail.hidden)detail.open=true;});group.querySelectorAll('.sql-nav-topic').forEach(topic=>topic.hidden=![...topic.querySelectorAll('[data-unit]')].some(button=>!button.hidden));if(!group.hidden)group.open=true;}
+    else {group.querySelectorAll('[hidden]').forEach(node=>node.hidden=false);}
+  });
+  if(!query){navFilterRestore.forEach(([node,open])=>{if(node.isConnected)node.open=open;});navFilterRestore=[];}
+  $('#clearNavFilter').hidden=!query;$('#navFilterStatus').hidden=!query;$('#navFilterStatus').textContent=matches?`找到 ${matches} 篇`:'没有匹配章节，换个关键词试试';
 }
-
+function renderCapabilityEntrances() {
+  if(!state.data)return;
+  const byId=new Map(state.units.map(unit=>[unit.id,unit]));
+  $('#capabilityEntrances').innerHTML=state.data.navigation.groups.filter(g=>g.id!=='project'&&g.id!=='sql-library').map((group,i)=>{
+    const ids=group.unitIds.filter(id=>!byId.get(id).sqlVideoPart),done=ids.filter(id=>state.completed.has(id)).length;
+    const percentage=Math.round(done/ids.length*100)||0;
+    return `<button data-start-unit="${esc(group.entryId)}"><span class="capability-card-top"><span class="capability-number">${String(i+1).padStart(2,'0')}</span><span>${ids.length} 篇${group.unitIds.length>ids.length?` · ${group.unitIds.length-ids.length} 视频`:""} <span aria-hidden="true">↗</span></span></span><b>${esc(group.title)}</b><span class="capability-description">${esc(group.goal)}</span><span class="capability-card-foot"><span>${done}/${ids.length} 已完成</span><span>${percentage}%</span></span><span class="capability-progress" aria-hidden="true"><i style="width:${percentage}%"></i></span></button>`;
+  }).join('');
+}
 function renderNav() {
   const nav = $('#chapterNav');
-  let html = '<div class="volume-label">Go 起步 · 必修</div><button type="button" class="nav-item starter-nav-entry" data-open-starter><span class="nav-num">00</span><span>6 步建立语法地图</span></button>';
-  const currentUnit = $('#unitView')?.classList.contains('hidden') ? null : state.units[state.currentIndex];
-  const renderChapter = (chapter) => {
-    const current = currentUnit?.id === chapter.id;
-    let block = `<button type="button" class="nav-item ${current ? 'active' : ''}" aria-current="${current ? 'page' : 'false'}" data-unit="${chapter.id}"><span class="nav-num">${String(chapter.number).padStart(2, '0')}</span><span>${esc(chapter.shortTitle)}</span>${state.completed.has(chapter.id) ? '<span aria-label="已完成">·</span>' : ''}</button>`;
-    if (current || chapter.supplements.some((item) => !item.projectLab && currentUnit?.id === item.id)) chapter.supplements.filter((item) => !item.projectLab).forEach((supplement) => {
-      const subCurrent = currentUnit?.id === supplement.id;
-      block += `<button type="button" class="nav-item sub ${subCurrent ? 'active' : ''}" aria-current="${subCurrent ? 'page' : 'false'}" data-unit="${supplement.id}"><span class="nav-num">↳</span><span>${esc(supplement.title)}</span>${state.readSupplements.has(supplement.id) ? '<span aria-label="已阅读">·</span>' : ''}</button>`;
-    });
-    return block;
-  };
-  const mobileNav = window.matchMedia('(max-width: 720px)').matches;
-  const chapterGroups = [];
-  state.data.chapters.filter((chapter) => chapter.number <= 16).forEach((chapter) => {
-    const title = readableVolumeTitle(chapter.volume.title);
-    const previous = chapterGroups[chapterGroups.length - 1];
-    if (!previous || previous.title !== title) chapterGroups.push({title, chapters: []});
-    chapterGroups[chapterGroups.length - 1].chapters.push(chapter);
-  });
-  chapterGroups.forEach((group) => {
-    const current = group.chapters.some((chapter) => chapter.id === currentUnit?.id || chapter.supplements.some((item) => item.id === currentUnit?.id));
-    html += `<details class="nav-volume" ${!mobileNav || current ? 'open' : ''}><summary>${esc(group.title)}</summary>${group.chapters.map(renderChapter).join('')}</details>`;
-  });
-  const aiUnits = learningRoute().filter((unit) => unit.projectLab || unit.number > 16);
-  const aiCurrent = aiUnits.some((unit) => unit.id === currentUnit?.id);
-  html += `<details class="nav-volume" ${!mobileNav || aiCurrent ? 'open' : ''}><summary>AI Agent 教程 · 从最小闭环开始</summary>`;
-  aiUnits.forEach((unit) => {
-    if (unit.kind === 'chapter') { html += renderChapter(unit); return; }
-    const current = currentUnit?.id === unit.id;
-    html += `<button type="button" class="nav-item ${current ? 'active' : ''}" aria-current="${current ? 'page' : 'false'}" data-unit="${unit.id}"><span class="nav-num">${MILESTONE_LABELS.get(unit.id) || 'M'}</span><span>${esc(unit.title)}</span>${state.completed.has(unit.id) ? '<span aria-label="已完成">·</span>' : ''}</button>`;
-  });
-  html += '</details>';
-  nav.innerHTML = html;
-  decorateDatabaseNav(nav);
-  nav.querySelector('[data-open-starter]')?.addEventListener('click', () => {
-    showWelcome();
-    closeSidebar();
-    requestAnimationFrame(() => document.getElementById('starterPanel')?.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth'}));
-  });
-  nav.querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', () => { setRouteMode('main'); openUnit(button.dataset.unit); closeSidebar(); }));
-  nav.querySelector('.active')?.scrollIntoView({block: 'nearest'});
+  const currentId = state.units[state.currentIndex]?.id;
+  const byId = new Map(state.units.map(unit => [unit.id, unit]));
+  const button = (unit, sub = false) => `<button class="nav-item ${sub ? 'sub' : ''} ${currentId === unit.id ? 'active' : ''}" data-unit="${esc(unit.id)}" ${currentId === unit.id ? 'aria-current="page"' : ''}><span class="nav-num">${esc(unit.sqlVideoPart ? unit.sqlVideoPart.page : (unit.kind==='chapter' ? String(unit.number||'').padStart(2,'0') : '↳'))}</span><span>${esc(unit.engineeringArticle?.title || unit.shortTitle || unit.title)}</span>${state.completed.has(unit.id) ? '<span class="nav-done" aria-label="已完成">✓</span>' : ''}</button>`;
+  const groups=navigationView==='progression'?state.data.progressionNavigation.groups:state.data.navigation.groups;
+  $('#navCaption').textContent=navigationView==='progression'?'进阶目录':'能力目录';
+  document.querySelectorAll('[data-navigation-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.navigationView===navigationView)));
+  nav.innerHTML = groups.map((group, index) => {
+    const active = group.unitIds.includes(currentId);
+    const open = active || expandedModules.has(group.id);
+    const trackable = group.unitIds.filter(id => !byId.get(id).sqlVideoPart);
+    const done = trackable.filter(id => state.completed.has(id)).length;
+    const items = group.unitIds.map(id => byId.get(id));
+    const sql = items.filter(u => u.sqlTopicNumber && !u.sqlVideoPart);
+    const sqlIds = new Set(sql.flatMap(u => [u.id,...u.supplements.map(v=>v.id)]));
+    const normal = items.filter(u => !sqlIds.has(u.id));
+    const sqlActive = sqlIds.has(currentId);
+    const sqlHtml = sql.length ? `<details class="sql-nav-collection" ${sqlActive ? 'open' : ''}><summary>延伸视频库 · MySQL / 155 页</summary>${sql.map(topic => `<div class="sql-nav-topic">${button(topic)}<details class="sql-nav-group" ${topic.supplements.some(u=>u.id===currentId) ? 'open' : ''}><summary>${esc(topic.shortTitle)} · ${topic.supplements.length} 页</summary>${topic.supplements.map(u=>button(u,true)).join('')}</details></div>`).join('')}</details>` : '';
+    const sequential=navigationView==='progression'?group.chapterIds.map(id=>{const chapter=byId.get(id);return `${button(chapter)}${chapter.supplements.length?`<details class="chapter-topics" ${chapter.supplements.some(u=>u.id===currentId)?'open':''}><summary>${chapter.sqlLesson?'延伸视频库':'相关专题'} · ${chapter.supplements.length} 篇</summary>${chapter.supplements.map(u=>button(u,true)).join('')}</details>`:''}`;}).join(''):null;
+    return `<details class="capability-group" data-module="${esc(group.id)}" ${open ? 'open' : ''}><summary><span class="module-number">${group.id==='project' ? '◎' : String(group.number || index+1).padStart(2,'0')}</span><span class="module-name">${esc(group.title)}</span><small class="module-count" aria-label="${done}/${trackable.length} 已完成">${done}/${trackable.length}</small></summary><p class="module-goal">${esc(group.goal)}</p>${sequential===null?normal.map(u=>button(u,u.kind!=='chapter')).join('')+sqlHtml:sequential}</details>`;
+  }).join('');
+  nav.querySelectorAll('[data-unit]').forEach(button => button.addEventListener('click', () => { openUnit(button.dataset.unit); closeSidebar(); }));
+  nav.querySelectorAll('.capability-group').forEach(group => group.addEventListener('toggle', () => { if($('#navFilter').value.trim())return; if(group.open) expandedModules.add(group.dataset.module); else expandedModules.delete(group.dataset.module); }));
+  navFilterRestore=[];applyNavFilter();
+  nav.querySelector('.active:not([hidden])')?.scrollIntoView({block:'nearest'});
 }
 
 function progress() {
   const count = state.data.chapters.filter((chapter) => state.completed.has(chapter.id)).length;
   const projects = state.units.filter((unit) => unit.projectLab);
   const projectDone = projects.filter((unit) => state.completed.has(unit.id)).length;
-  const completedTotal = count + projectDone + state.databaseCompleted;
-  const learningTotal = state.data.chapters.length + projects.length + state.databaseTotal;
-  const value = Math.round((completedTotal / Math.max(1, learningTotal)) * 100) || 0;
+  const value = Math.round(((count + projectDone) / (state.data.chapters.length + projects.length)) * 100) || 0;
   $('#progressLabel').textContent = `${value}%`;
-  $('#progressButton').setAttribute('aria-label', `总进度 ${value}%，Go 主线 ${count}/${state.data.chapters.length}，AI 项目 ${projectDone}/${projects.length}，数据库 ${state.databaseCompleted}/${state.databaseTotal}，待复习 ${state.wrong.length} 题`);
+  $('#progressButton').setAttribute('aria-label', `总进度 ${value}%，主线 ${count}/${state.data.chapters.length}，项目 ${projectDone}/${projects.length}，待复习 ${state.wrong.length+Object.values(questionReview()).filter(v=>v==='review').length} 题`);
   $('.progress-ring').style.setProperty('--progress', `${value}%`);
-
-  const midDone = [1,2,3,4,5,6,7,8].filter((num) => state.completed.has(`chapter-${num}`)).length;
-  const natDone = (count - midDone) + projectDone;
-  const totalTarget = 24 + projects.length; // 32
-  const currentTotal = count + projectDone;
-  const fill = $('#holidayProgressFill');
-  if (fill) fill.style.width = `${Math.min(100, Math.round((currentTotal / totalTarget) * 100))}%`;
-  const targetText = $('#holidayTargetText');
-  if (targetText) targetText.textContent = `${currentTotal}/${totalTarget} 里程碑已完成 (${Math.round((currentTotal / totalTarget) * 100)}%)`;
-  const midElem = $('#stepMidAutumn');
-  if (midElem) {
-    midElem.className = `holiday-step ${midDone === 8 ? 'done' : 'active'}`;
-    const desc = $('#midAutumnStatus');
-    if (desc) desc.textContent = midDone === 8 ? '✓ 已全部通关 (8/8 章)' : `正在冲刺：已完成 ${midDone}/8 章`;
-  }
-  const natElem = $('#stepNational');
-  if (natElem) {
-    natElem.className = `holiday-step ${natDone === 24 ? 'done' : (midDone === 8 ? 'active' : '')}`;
-    const desc = $('#nationalStatus');
-    if (desc) desc.textContent = natDone === 24 ? '✓ 已全链路通关 (24/24 关卡)' : (midDone === 8 ? `正在攻坚：已完成 ${natDone}/24 关卡` : `等待中秋阶段通关后开启 · 已完成 ${natDone}/24 关卡`);
-  }
-  // Today's recommendation
-  const todayElem = $('#todayRecommend');
-  if (todayElem && state.data) {
-    const target = learningRoute().find((unit) => !state.completed.has(unit.id));
-    if (!target) {
-      todayElem.innerHTML = '<span class="today-rec-done">🎉 全链路通关！</span>';
-    } else {
-      const label = target.kind === 'chapter' ? `第 ${target.number} 章 · ${esc(target.shortTitle)}` : `里程碑 · ${esc(target.title)}`;
-      todayElem.innerHTML = `<span class="today-rec-label">今日建议：</span><button class="today-rec-link" data-today-unit="${target.id}">${label} →</button>`;
-      todayElem.querySelector('[data-today-unit]')?.addEventListener('click', () => openUnit(target.id));
-    }
-  }
+  renderCapabilityEntrances();
 }
 
 function saveState() {
-  localStorage.setItem('manga-go-read-supplements', JSON.stringify([...state.readSupplements]));
   localStorage.setItem('jianjian-completed', JSON.stringify([...state.completed]));
   localStorage.setItem('jianjian-wrong', JSON.stringify(state.wrong));
   localStorage.setItem('jianjian-answered', JSON.stringify([...state.answered]));
@@ -433,42 +271,143 @@ function saveState() {
   progress();
 }
 
-window.addEventListener('pagehide', () => {
-  if (!draftSaveTimer || !state.data) return;
-  window.clearTimeout(draftSaveTimer);
-  draftSaveTimer = null;
-  saveState();
-});
+function visualMarkup(unit) {
+  const visual = unit.visual;
+  if (!visual) return '';
+  const payment = visual.type === 'payment';
+  const inputs = payment ? `<div class="visual-payment-inputs"><label>价格 <input data-price type="number" min="1" max="999" value="7" inputmode="numeric"> 文</label><label>付款 <input data-paid type="number" min="0" max="999" value="10" inputmode="numeric"> 文</label></div>` : '';
+  const nodes = visual.nodes.map((node, index) => `<button type="button" class="visual-node" data-visual-node="${index}" aria-pressed="false"><span class="visual-node-number">${index === 0 && visual.type !== 'sequence' ? '?' : String(index + (visual.type === 'sequence')).padStart(2, '0')}</span><strong>${esc(node.label)}</strong></button>`).join('');
+  const columns = ['branch', 'roles', 'payment'].includes(visual.type) ? visual.nodes.length - 1 : visual.nodes.length;
+  return `<div class="visual-map visual-${visual.type}" data-visual-map data-visual-unit="${esc(unit.id)}"><div class="visual-head"><span class="card-kicker">流程与关系</span><h2>${esc(visual.title)}</h2></div>${inputs}<div class="visual-nodes" style="--visual-columns:${columns}" role="group" aria-label="${esc(visual.title)}">${nodes}</div><p class="visual-detail" data-visual-detail aria-live="polite"></p></div>`;
+}
+
+function incidentMarkup(unit) {
+  const paragraphs = (unit.opening || [unit.goal || unit.kicker]).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('');
+  if (!unit.visual) return `<div class="card-kicker">问题背景</div>${paragraphs}`;
+  return `${visualMarkup(unit)}${unit.agentModule ? '' : `<div class="incident-copy">${paragraphs}</div>`}`;
+}
+
+function bindVisuals(container) {
+  container.querySelectorAll('[data-visual-map]').forEach((map) => {
+    const buttons = [...map.querySelectorAll('[data-visual-node]')];
+    const detail = map.querySelector('[data-visual-detail]');
+    const visual = state.units.find((unit) => unit.id === map.dataset.visualUnit)?.visual;
+    if (!visual) return;
+    const select = (index, message = visual.nodes[index].detail) => {
+      buttons.forEach((button, position) => {
+        button.classList.toggle('active', position === index);
+        button.setAttribute('aria-pressed', String(position === index));
+      });
+      detail.textContent = message;
+    };
+    const price = map.querySelector('[data-price]');
+    const paid = map.querySelector('[data-paid]');
+    if (price && paid) {
+      const update = () => {
+        const cost = Number(price.value);
+        const given = Number(paid.value);
+        if (!Number.isInteger(cost) || cost < 1 || cost > 999 || !Number.isInteger(given) || given < 0 || given > 999 || price.value === '' || paid.value === '') {
+          buttons.forEach((button) => { button.classList.remove('active'); button.setAttribute('aria-pressed', 'false'); });
+          detail.textContent = '请输入有效金额：价格 1–999 文，付款 0–999 文。';
+          return;
+        }
+        const difference = given - cost;
+        const index = difference < 0 ? 1 : difference === 0 ? 2 : 3;
+        select(index, `${visual.nodes[index].detail} ${difference < 0 ? `还差 ${-difference} 文。` : `找零 ${difference} 文。`}`);
+      };
+      [price, paid].forEach((input) => input.addEventListener('input', update));
+      buttons.forEach((button, index) => button.addEventListener('click', () => {
+        if (index === 0) { select(0, `付款额 ${paid.value || 0} 文减去价格 ${price.value || 0} 文。`); return; }
+        const cost = Number(price.value) >= 1 && Number(price.value) <= 999 ? Number(price.value) : 7;
+        price.value = String(cost);
+        paid.value = String(index === 1 ? cost - 1 : index === 2 ? cost : Math.min(cost + 3, 999));
+        update();
+      }));
+      update();
+    } else {
+      buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+      select(0);
+    }
+  });
+}
 
 function renderIncident(unit) {
-  const brief = lessonBriefs[unit.id];
-  $('#incidentCard').innerHTML = brief
-    ? `<div class="card-kicker">这节解决一个问题</div><h2>${richText(brief.task)}</h2><p>${richText(brief.why)}</p><div class="lesson-mechanism"><b>先把机制讲清楚</b><p>${richText(brief.mechanism)}</p></div><details class="lesson-recall"><summary>学完后，用自己的话回答</summary><p>${richText(brief.check)}</p></details>`
-    : `<div class="card-kicker">本节任务</div><h2>${richText(unit.projectExercise?.title || unit.title)}</h2><p>${richText(unit.task || unit.goal || unit.kicker)}</p><div class="lesson-mechanism"><b>完成后应看到</b><p>${richText(unit.accept)}</p></div>`;
+  if(unit.engineeringArticle){$('#incidentCard').className='incident-card stage-understand article-scene';$('#incidentCard').innerHTML=`<p class="card-kicker">场景</p><p>${esc(unit.engineeringArticle.lead)}</p>`;return;}
+  const card = $('#incidentCard');
+  card.classList.toggle('visual-incident', Boolean(unit.visual));
+  card.innerHTML = incidentMarkup(unit);
+  bindVisuals(card);
+}
+
+function renderArchitecture(unit) {
+  const card = $('#architectureMap');
+  const map = unit.agentArchitecture;
+  card.classList.toggle('hidden', !map);
+  if (!map) { card.innerHTML = ''; return; }
+  card.innerHTML = `<h2>${esc(map.title)}</h2><div class="architecture-steps" role="group" aria-label="${esc(map.title)}">${map.nodes.map((node, index) => `<button type="button" class="architecture-step ${index === 0 ? 'active' : ''}" data-architecture-step="${index}" aria-pressed="${index === 0}"><span>${String(index + 1).padStart(2, '0')}</span><b>${esc(node.label)}</b></button>`).join('')}</div><div class="architecture-detail" aria-live="polite"><p id="architectureDetail">${esc(map.nodes[0].detail)}</p><button type="button" id="architectureJump" ${map.nodes[0].target && map.nodes[0].target !== unit.id ? '' : 'hidden'}>查看对应章节 →</button></div>`;
+  const detail = card.querySelector('#architectureDetail');
+  const jump = card.querySelector('#architectureJump');
+  let active = 0;
+  card.querySelectorAll('[data-architecture-step]').forEach((button, index) => button.addEventListener('click', () => {
+    active = index;
+    card.querySelectorAll('[data-architecture-step]').forEach((item, position) => { item.classList.toggle('active', position === index); item.setAttribute('aria-pressed', String(position === index)); });
+    detail.textContent = map.nodes[index].detail;
+    jump.hidden = !map.nodes[index].target || map.nodes[index].target === unit.id;
+  }));
+  jump.addEventListener('click', () => {
+    if (state.units.some((item) => item.id === map.nodes[active].target)) openUnit(map.nodes[active].target, 'understand');
+  });
 }
 
 function renderChat(unit) {
   const dialogue = unit.dialogue || [];
-  const opening = dialogue.slice(0, 2);
-  const rest = dialogue.slice(2);
-  $('#comicOpening').innerHTML = comicOpeningHtml(state.data, opening, unit.opening?.[0]);
-  $('#chatCard').innerHTML = `<h2 class="sr-only">继续问答</h2><div class="chat-title"><h3>继续问答</h3><span>${rest.length} 句</span></div>${dialogueHtml(state.data, rest)}<div class="chat-close"><b>回顾一下</b><span>${richText(unit.closing || unit.accept)}</span></div>`;
+  $('#chatCard').classList.toggle('hidden', dialogue.length === 0);
+  if (!dialogue.length) { $('#chatCard').innerHTML = ''; return; }
+  $('#chatCard').innerHTML = `<h2 class="sr-only">本章内容</h2><div class="chat-title"><h3>人物对话</h3><span>${dialogue.length} 句</span></div>${dialogueHtml(state.data, dialogue)}<div class="chat-close"><b>这节的结论</b><span>${esc(unit.closing || unit.accept)}</span></div>`;
+}
+
+function interviewSummaryHtml(unit) {
+  const summary = unit.interviewSummary;
+  if (!summary) return '';
+  return `<h2>论道</h2><p><a href="references/agent-question-radar.html">按分类聚合查看问题与答案 ↗</a></p><dl><div><dt>解决什么</dt><dd>${esc(summary.problem)}</dd></div><div><dt>边界在哪</dt><dd>${esc(summary.boundary)}</dd></div><div><dt>怎么证明</dt><dd>${esc(summary.evidence)}</dd></div></dl>${(summary.questions || []).map((item,index) => `<details class="discussion-question" ${item.radarId ? `data-radar-id="${esc(item.radarId)}"` : ''}><summary><span class="discussion-number">${String(index+1).padStart(2,'0')}</span><span>${esc(item.question)}</span></summary>${item.radarId?`<div class="question-review-actions" data-review-actions="${esc(item.radarId)}"><button data-question-status="mastered">已掌握</button><button data-question-status="review">标为待复习</button></div>`:''}<p>${esc(item.answer)}</p><p class="discussion-followup"><b>继续追问：</b>${esc(item.followUp)}</p></details>`).join('')}`;
+}
+
+function renderInterviewSummary(unit) {
+  $('#interviewSummary').classList.toggle('hidden', !unit.interviewSummary);
+  $('#interviewSummary').innerHTML = interviewSummaryHtml(unit);
 }
 
 function renderMemory(unit) {
-  $('#memoryCard').innerHTML = `<h3>小白先懂</h3><p class="memory-quote">“${richText(unit.mnemonic || unit.kicker)}”</p><p class="memory-analogy">${richText(unit.analogy || unit.goal)}</p>`;
-  const glossary = unit.glossary?.length ? unit.glossary : [{term: '本节先不加黑话', meaning: '沿着事故和代码往下走。'}];
-  $('#glossaryCard').innerHTML = `<h3>术语速查</h3><p class="term-note">带虚线的术语可悬停看中文，点击查看详细说明。</p><ul class="glossary-list">${glossary.map(({term, meaning}) => `<li><b>${esc(term)}</b><span>${richText(meaning)}</span></li>`).join('')}</ul>`;
+  $('#memoryCard').classList.toggle('hidden', Boolean(unit.agentModule));
+  $('#glossaryCard').classList.toggle('hidden', !unit.glossary?.length);
+  const eli5 = unit.eli5;
+  const eli5Steps = eli5 ? [
+    ['用途', eli5.purpose],
+    ['直观解释', eli5.analogy],
+    ['工作机制', eli5.mechanism],
+    ['适用场景', eli5.whenItMatters],
+  ] : [];
+  const eli5Html = eli5Steps.length ? `<div class="eli5-steps">${eli5Steps.map(([label, text]) => `<div><b>${esc(label)}</b><span>${esc(text)}</span></div>`).join('')}</div>` : `<p class="memory-quote">“${esc(unit.mnemonic || unit.kicker)}”</p><p class="memory-analogy">${esc(unit.analogy || unit.goal)}</p>`;
+  $('#memoryCard').innerHTML = `<h3>概念说明</h3>${eli5Html}${sourceRefsHtml(unit)}`;
+  const glossary = unit.glossary?.length ? unit.glossary : [{term: '本节没有新术语', meaning: '接着看问题和代码。'}];
+  $('#glossaryCard').innerHTML = `<h3>术语说明</h3><ul class="glossary-list">${glossary.map(({term, meaning}) => `<li><b>${esc(term)}</b><span>${esc(meaning)}</span></li>`).join('')}</ul>`;
+}
+
+function sourceRefsHtml(unit) {
+  const refs = unit.sourceRefs || [];
+  if (!refs.length) return '';
+  return `<div class="source-shelf"><h4>资料来源</h4>${refs.map((ref) => `<a href="${esc(ref.url)}" target="_blank" rel="noreferrer"><b>${esc(ref.label)}</b><span>${esc(ref.use || '查看官方来源')}</span></a>`).join('')}</div>`;
 }
 
 function renderFlow(unit) {
+  $('#flowCard').classList.add('hidden');
   const nodes = [
-    ['发生了什么', unit.opening?.[0] || unit.goal || unit.kicker],
-    ['哪条规则最重要', unit.principles[0] || unit.kicker],
-    ['代码怎么做', unit.codeGuides?.[0] || (unit.code ? '先找输入、条件判断和返回结果' : '先记状态，再保存可查的结果')],
-    ['怎么确认做对', unit.accept],
+    ['问题', unit.opening?.[0] || unit.goal || unit.kicker],
+    ['规则', unit.principles[0] || unit.kicker],
+    ['怎么做', unit.code ? '看输入、处理过程和结果' : '看处理过程和检查结果'],
+    ['检查结果', unit.accept],
   ];
-  $('#flowCard').innerHTML = `<div class="section-heading"><h3>本章细节路线</h3><small>点击节点看解释</small></div><div class="flow-map">${nodes.map(([title, detail], index) => `<button class="flow-node ${index === 0 ? 'active' : ''}" data-flow="${index}"><b>${esc(title)}</b><span>${esc(detail).slice(0, 32)}${detail.length > 32 ? '…' : ''}</span></button>${index < nodes.length - 1 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : ''}`).join('')}</div><div class="flow-detail" id="flowDetail">${esc(nodes[0][1])}</div>`;
+  $('#flowCard').innerHTML = `<div class="section-heading"><h3>这节要做哪几步</h3><small>处理顺序</small></div><div class="flow-map">${nodes.map(([title, detail], index) => `<button class="flow-node ${index === 0 ? 'active' : ''}" data-flow="${index}"><b>${esc(title)}</b><span>${esc(detail).slice(0, 32)}${detail.length > 32 ? '…' : ''}</span></button>${index < nodes.length - 1 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : ''}`).join('')}</div><div class="flow-detail" id="flowDetail">${esc(nodes[0][1])}</div>`;
   $('#flowCard').querySelectorAll('[data-flow]').forEach((item, index) => item.setAttribute('aria-pressed', String(index === 0)));
   const detail = $('#flowDetail');
   $('#flowCard').querySelectorAll('[data-flow]').forEach((button) => button.addEventListener('click', () => {
@@ -476,96 +415,27 @@ function renderFlow(unit) {
     button.classList.add('active');
     $('#flowCard').querySelectorAll('[data-flow]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
     detail.textContent = nodes[Number(button.dataset.flow)][1];
-    replayFeedback(detail);
   }));
 }
 
-function renderOverviewDiagram(unit) {
-  const number = unit.number || unit.chapter || 1;
-  const volume = number <= 8 ? 'go' : number <= 16 ? 'backend' : 'ai';
-  const diagram = courseDiagrams[volume];
-  $('#overviewDiagram').innerHTML = `<div class="diagram-heading"><div><span>全局图</span><h2>${diagram.title}</h2><p>${diagram.caption}</p></div><small>当前在第 ${number} 章</small></div><div class="mermaid-host" role="img" aria-label="${diagram.title}" tabindex="0"><span>正在绘制图示…</span></div>`;
-  $('#overviewDiagram').classList.remove('hidden');
-  const host = $('#overviewDiagram .mermaid-host');
-  renderMermaid(host, diagram.source).then(() => {
-    replayFeedback(host, 'diagram-ready');
-  }).catch(() => {
-    $('#overviewDiagram .mermaid-host').innerHTML = '<p class="diagram-error">图示暂时无法显示，请刷新页面。</p>';
-  });
-}
-
-function highlightLine(line, kind = 'go') {
-  if (!line) return '';
-  if (kind === 'json') {
-    const jsonRegex = /("(?:\\.|[^"\\])*"(?=\s*:))|("(?:\\.|[^"\\])*")|(\b(?:true|false|null)\b)|(\b-?\d+(?:\.\d+)?(?:e[+-]?\d+)?\b)/g;
-    let last = 0, out = '', m;
-    while ((m = jsonRegex.exec(line)) !== null) {
-      if (m.index > last) out += esc(line.slice(last, m.index));
-      const [, key, str, bool, num] = m;
-      if (key) out += `<span class="type">${esc(key)}</span>`;
-      else if (str) out += `<span class="str">${esc(str)}</span>`;
-      else if (bool) out += `<span class="const">${esc(bool)}</span>`;
-      else if (num) out += `<span class="num">${esc(num)}</span>`;
-      last = jsonRegex.lastIndex;
-    }
-    if (last < line.length) out += esc(line.slice(last));
-    return out;
-  }
-  if (kind === 'dockerfile') {
-    const dfRegex = /(#[^\n]*)|(\b(?:FROM|RUN|CMD|LABEL|EXPOSE|ENV|ADD|COPY|ENTRYPOINT|VOLUME|USER|WORKDIR|ARG)\b)|("(?:\\.|[^"\\])*")/gi;
-    let last = 0, out = '', m;
-    while ((m = dfRegex.exec(line)) !== null) {
-      if (m.index > last) out += esc(line.slice(last, m.index));
-      const [, cmt, kw, str] = m;
-      if (cmt) out += `<span class="comment">${esc(cmt)}</span>`;
-      else if (kw) out += `<span class="kw">${esc(kw)}</span>`;
-      else if (str) out += `<span class="str">${esc(str)}</span>`;
-      last = dfRegex.lastIndex;
-    }
-    if (last < line.length) out += esc(line.slice(last));
-    return out;
-  }
-  // Default: Go
-  const goRegex = /(\/\/[^\n]*)|("(?:\\.|[^"\\])*"|`[^`]*`)|(\b[a-z_][a-z0-9_]*(?=\.[A-Z]))|(\b(?:package|import|func|return|if|else|for|range|switch|case|default|type|struct|interface|var|const|go|select|defer|map|chan|continue|break|goto|fallthrough)\b)|(\b(?:string|int|int8|int16|int32|int64|uint|uint8|uint16|uint32|uint64|uintptr|float32|float64|complex64|complex128|bool|byte|rune|error|any|Context|Time|Duration|Reader|Writer|Header|Request|Response|Handler|WaitGroup|Mutex|RWMutex)\b)|(\b(?:true|false|nil|iota)\b)|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b|0x[0-9a-fA-F]+\b)|(\b[A-Za-z_]\w*(?=\s*\())|(:=|\+\+|--|<=|>=|==|!=|&&|\|\||<-)/g;
-  let last = 0, out = '', m;
-  while ((m = goRegex.exec(line)) !== null) {
-    if (m.index > last) out += esc(line.slice(last, m.index));
-    const [, cmt, str, pkg, kw, type, constant, num, fn, op] = m;
-    if (cmt) out += `<span class="comment">${esc(cmt)}</span>`;
-    else if (str) out += `<span class="str">${esc(str)}</span>`;
-    else if (pkg) out += `<span class="pkg">${esc(pkg)}</span>`;
-    else if (kw) out += `<span class="kw">${esc(kw)}</span>`;
-    else if (type) out += `<span class="type">${esc(type)}</span>`;
-    else if (constant) out += `<span class="const">${esc(constant)}</span>`;
-    else if (num) out += `<span class="num">${esc(num)}</span>`;
-    else if (fn) out += `<span class="fn">${esc(fn)}</span>`;
-    else if (op) out += `<span class="op">${esc(op)}</span>`;
-    last = goRegex.lastIndex;
-  }
-  if (last < line.length) out += esc(line.slice(last));
-  return out;
-}
-
 function highlightGo(line) {
-  return highlightLine(line, 'go');
+  return String(line).split(/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|`[^`]*`|\b[A-Za-z_]\w*\b|\b\d+(?:\.\d+)?\b)/g).map(token=>{
+    if(token.startsWith('//'))return `<span class="comment">${esc(token)}</span>`;
+    if(/^['"`]/.test(token))return `<span class="str">${esc(token)}</span>`;
+    if(/^(package|import|func|return|if|else|for|range|switch|case|default|type|struct|interface|var|const|go|select|defer|break|continue|map|chan)$/.test(token))return `<span class="kw">${esc(token)}</span>`;
+    if(/^(string|int|int64|uint64|float64|bool|error|Context|Time)$/.test(token))return `<span class="type">${esc(token)}</span>`;
+    if(/^\d/.test(token))return `<span class="sql-number">${esc(token)}</span>`;
+    return esc(token);
+  }).join('');
 }
-
-function gutterLinesHtml(code) {
-  const lineCount = (code || '').split('\n').length;
-  let html = '';
-  for (let i = 1; i <= lineCount; i++) {
-    html += `<span class="gutter-num" data-code-line="${i}">${String(i).padStart(2, '0')}</span>`;
-  }
-  return html;
+function highlightJson(code) {
+  return String(code).split(/("(?:\\.|[^"\\])*"\s*(?=:)|"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b|-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)/g).map(token=>{
+    if(/^"/.test(token))return `<span class="str">${esc(token)}</span>`;
+    if(/^(true|false|null)$/.test(token))return `<span class="kw">${token}</span>`;
+    if(/^-?\d/.test(token))return `<span class="sql-number">${esc(token)}</span>`;
+    return esc(token);
+  }).join('');
 }
-
-function editorBackdropHtml(code, kind = 'go') {
-  return (code || '').split('\n').map((line, index) =>
-    `<span class="code-line" data-code-line="${index + 1}">${highlightLine(line, kind) || ' '}</span>`
-  ).join('');
-}
-
-function bindEditorSync(editor) { mountCodeEditor(editor); }
 
 function codeLessonFor(unit) {
   if (unit.beginnerCode) return unit.beginnerCode;
@@ -582,8 +452,8 @@ function codeLessonFor(unit) {
   };
   return {
     summary: subject
-      ? `从 ${subject} 开始读：先看传进来的数据，再看条件判断，最后看返回的结果。下面按这个顺序解释。`
-      : '先看这段代码接收什么数据，再看它怎样处理，最后看它返回什么。下面分步解释。',
+      ? `先看 ${subject} 收到什么、在哪些情况下提前返回、最后返回什么。`
+      : `先看输入是什么、代码怎样处理、最后得到什么。${unit.kicker || unit.mnemonic || unit.goal || ''}`,
     steps: guides.map((guide, index) => ({
       label: labelFor(guide, index),
       explanation: guide,
@@ -593,54 +463,50 @@ function codeLessonFor(unit) {
   };
 }
 
-function codeLinesHtml(code, kind = 'go') {
-  return (code || '').split('\n').map((line, index) => `<span class="code-line" data-code-line="${index + 1}"><span class="line-number">${String(index + 1).padStart(2, '0')}</span>${highlightLine(line, kind)}</span>`).join('');
+function codeLinesHtml(code, language = 'go') {
+  return code.split('\n').map((line, index) => `<span class="code-line" data-code-line="${index + 1}"><span class="line-number">${String(index + 1).padStart(2, '0')}</span>${language === 'sql' ? highlightSql(line) : highlightGo(line)}</span>`).join('');
 }
 
-function foundationLessonHtml(unit) {
-  const lesson = unit.foundationLesson;
-  const saved = state.practices[unit.id] || {};
-  const code = saved.foundationCode || lesson.code;
-  const prediction = lesson.prediction;
-  const choices = prediction.choices.map((choice, index) => `<label><input type="radio" name="foundation-prediction-${esc(unit.id)}" value="${index}" ${saved.foundationPrediction === index ? 'checked' : ''}><span>${esc(choice)}</span></label>`).join('');
-  const terms = lesson.concepts.map((concept) => `<span>${esc(concept)}</span>`).join('');
-  return `<div class="foundation-workbench" data-foundation-workbench>
-    <header class="foundation-heading"><div><p class="code-first-label">先运行，再讲原理</p><h2>${esc(lesson.title)}</h2><p>${esc(lesson.purpose)}</p></div><div class="foundation-concepts" aria-label="本节只记三个概念">${terms}</div><button class="run-code foundation-quick-run" data-run-foundation data-run-label="先运行看看">先运行看看</button></header>
-    <section class="foundation-prediction"><p><b>先猜一下：</b>${esc(prediction.question)}</p><div class="prediction-options">${choices}</div><button class="text-button" data-check-prediction>检查预测</button><span class="prediction-feedback" aria-live="polite"></span></section>
-    <div class="foundation-code-shell code-shell"><div class="code-toolbar"><span>完整程序，可以直接修改</span><div class="code-actions"><button class="run-code" data-run-foundation data-run-label="运行这段代码">运行这段代码</button><button class="text-button" data-reset-foundation>恢复原始代码</button></div></div><textarea class="code-editor foundation-editor" aria-label="${esc(lesson.title)}完整 Go 程序" spellcheck="false" wrap="off">${esc(code)}</textarea><div class="run-result hidden" aria-live="polite" tabindex="-1"><div><b>运行结果</b><span></span></div><p class="failure-guide"></p><details class="raw-run-details"><summary>查看程序输出或原始日志</summary><pre></pre></details></div></div>
-    <section class="foundation-change"><div><b>接着只改一处</b><p>${richText(lesson.changePrompt)}</p></div><div><b>改前应看到</b><pre>${esc(lesson.expectedOutput)}</pre><b>改后应看到</b><pre>${esc(lesson.changedOutput)}</pre></div></section>
-    <details class="foundation-explanation" ${saved.foundationRan ? 'open' : ''}><summary>为什么会这样？</summary><p>${richText(lesson.explanation)}</p><p class="enterprise-bridge"><b>以后在企业项目里：</b>${richText(lesson.enterpriseBridge)}</p></details>
-  </div>`;
-}
-
-function diagnoseGoFailure(output) {
-  const text = String(output || '');
-  let type = '测试未通过';
-  let current = '程序或固定测试已在第一个失败点停下。';
-  let expected = '代码能编译，并满足页面上的输出或测试契约。';
-  let next = '只看原始日志的第一条失败信息，修一处后重新运行。';
-  if (/syntax error|expected .*found|unexpected/.test(text)) { type = '语法错误'; current = '编译器无法读懂某一行的结构。'; expected = '括号、逗号和关键字构成完整语句。'; next = '打开原始日志，只修第一个带行号的错误。'; }
-  else if (/undefined:/.test(text)) { type = '名字未定义'; current = '代码使用了当前作用域中找不到的名字。'; expected = '名字已声明且拼写与使用处一致。'; next = '复制第一条 undefined 后的名字，回到定义处逐字对照。'; }
-  else if (/assignment mismatch|too many values|not enough values/.test(text)) { type = '返回值数量不一致'; current = '左边接收的变量数和函数返回值数不同。'; expected = '接收数量与函数签名一致。'; next = '只对照报错函数的签名和赋值左侧。'; }
-  else if (/cannot use|mismatched types/.test(text)) { type = '类型不匹配'; current = '参数或赋值两边的类型不同。'; expected = '传入值的类型满足函数或变量声明。'; next = '只修第一条 cannot use 指向的赋值或参数。'; }
-  else if (/deadlock/.test(text)) { type = '并发死锁'; current = '所有 goroutine 都在等待，没有人能继续。'; expected = 'channel 发送与接收成对，取消后发送方能退出。'; next = '先检查第一个 channel 是否同时有发送方和接收方。'; }
-  else if (/--- FAIL:|\bFAIL\b|got .*want|want .*got/.test(text)) { type = '边界条件测试失败'; current = '代码已经能编译，但某组输入的实际结果与固定测试不同。'; expected = '正常、空值、错误和边界输入都返回测试中的 want 值。'; next = '打开原始日志，找第一个 got/want，只修它对应的分支。'; }
-  return `错误类型：${type}。 当前行为：${current} 期望行为：${expected} 下一步只改：${next}`;
+function enhanceCodeEditors(container) {
+  container.querySelectorAll('textarea.code-editor:not([data-highlighted])').forEach((editor) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'highlight-editor';
+    const mirror = document.createElement('pre');
+    mirror.className = 'highlight-mirror';
+    mirror.setAttribute('aria-hidden', 'true');
+    editor.before(wrapper);
+    wrapper.append(mirror, editor);
+    editor.dataset.highlighted = 'true';
+    editor.wrap='off';
+    const sync = () => {
+      const style=getComputedStyle(editor);
+      const height=Math.max(140,Math.min(440,editor.value.split('\n').length*parseFloat(style.lineHeight)+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+2));
+      editor.style.height=`${height}px`;
+      mirror.innerHTML = editor.value.split('\n').map(highlightGo).join('\n') + '\n';
+      mirror.scrollTop = editor.scrollTop;
+      mirror.scrollLeft = editor.scrollLeft;
+    };
+    editor.addEventListener('input', sync);
+    editor.addEventListener('scroll', sync);
+    sync();
+  });
 }
 
 function codeLessonHtml(unit) {
   const lesson = codeLessonFor(unit);
   const steps = lesson.steps || [];
   const cases = lesson.cases?.length ? `<div class="case-table" role="table" aria-label="测试场景"><div class="case-row case-head" role="row"><b role="columnheader">场景</b><b role="columnheader">给什么</b><b role="columnheader">应该得到什么</b></div>${lesson.cases.map((item) => `<div class="case-row" role="row"><strong role="cell">${esc(item.name)}</strong><span role="cell">${esc(item.given)}</span><span role="cell">${esc(item.expect)}</span></div>`).join('')}</div>` : '';
-  const terms = lesson.terms?.length ? `<div class="code-terms"><h3>五个符号，先认脸就够了</h3>${lesson.terms.map((item) => `<div><code>${esc(item.code)}</code><span>${esc(item.meaning)}</span></div>`).join('')}</div>` : '';
+  const terms = lesson.terms?.length ? `<div class="code-terms"><h4>代码里的符号是什么意思</h4>${lesson.terms.map((item) => `<div><code>${esc(item.code)}</code><span>${esc(item.meaning)}</span></div>`).join('')}</div>` : '';
   const stepButtons = steps.length ? `<div class="code-steps" aria-label="代码阅读步骤">${steps.map((step, index) => `<button class="code-step ${index === 0 ? 'active' : ''}" data-code-step="${index}" aria-pressed="${index === 0}"><span>${index + 1}</span>${esc(step.label)}</button>`).join('')}</div><div class="step-explanation" aria-live="polite">${esc(steps[0].explanation)}</div>` : '';
-  const labels = {go: 'Go 核心代码', json: 'JSON 契约', dockerfile: 'Dockerfile', tree: '目录结构', concept: '概念页'};
+  const labels = {sql: 'SQL 事务示意', go: 'Go 核心代码', json: 'JSON 契约', dockerfile: 'Dockerfile', tree: '目录结构', concept: '概念页'};
   const runnable = Boolean(unit.runnable && unit.verified);
-  const codeLabel = runnable ? `运行已验证 · ${labels[unit.codeKind] || '可运行示例'}` : `${unit.syntaxVerified ? '语法已校验 · ' : ''}${labels[unit.codeKind] || '代码片段'}`;
+  const codeLabel = runnable ? `原始示例已验证 · ${labels[unit.codeKind] || '可运行示例'}` : `${unit.syntaxVerified ? '语法已校验 · ' : ''}${labels[unit.codeKind] || '核心代码片段'}`;
   const codeHint = runnable ? `${unit.verificationCommand} 已通过` : (unit.codeKind === 'go' ? '省略 package、import 与上一章已有类型' : '这是配置或结构示例，不按 Go 编译');
   const runButton = runnable ? `<button class="run-code" data-run-unit="${esc(unit.id)}">编译运行</button>` : '';
-  const codeView = `<pre class="code-block">${codeLinesHtml(unit.code, unit.codeKind || 'go')}</pre>`;
-  return `<div class="code-teacher" data-code-lesson><p class="code-first-label">这段代码做什么</p><h2>${esc(lesson.summary)}</h2>${cases}${stepButtons}${terms}</div><details class="full-code"><summary><span>${codeLabel}</span><small>${codeHint}</small></summary><div class="code-shell"><div class="code-toolbar"><span>${runnable ? '完整示例；修改代码请进入独立练习' : '当前步骤会在代码中标亮'}</span><div class="code-actions">${runButton}<button class="copy-code">复制代码</button></div></div><div class="code-wrap" tabindex="0" aria-label="完整示例代码">${codeView}</div><div class="run-result hidden" aria-live="polite"><div><b>运行结果</b><span></span></div><pre></pre></div></div></details>`;
+  const codeView = runnable
+    ? `<textarea class="code-editor" aria-label="Go 代码编辑器" spellcheck="false" wrap="off">${esc(unit.code)}</textarea>`
+    : `<pre class="code-block">${codeLinesHtml(unit.code, unit.codeKind)}</pre>`;
+  return `<div class="code-teacher" data-code-lesson><p class="code-first-label">这段代码做什么</p><h3>${esc(lesson.summary)}</h3>${cases}${stepButtons}${terms}</div><details class="full-code"><summary><span>${codeLabel}</span><small>${codeHint}</small></summary><div class="code-shell"><div class="code-toolbar"><span>${runnable ? '可修改代码；刷新页面恢复初始内容' : '当前步骤会在代码中标亮'}</span><div class="code-actions">${runButton}<button class="copy-code">复制代码</button></div></div><div class="code-wrap">${codeView}</div><div class="run-result hidden" aria-live="polite"><div><b>运行结果</b><span></span></div><pre></pre></div></div></details>`;
 }
 
 async function runCode(button, container, unitID) {
@@ -648,19 +514,11 @@ async function runCode(button, container, unitID) {
   const result = scope.querySelector('.run-result');
   const output = result.querySelector('pre');
   const meta = result.querySelector('span');
-  const guide = result.querySelector('.failure-guide');
   result.classList.remove('hidden', 'success', 'failure');
   button.disabled = true;
   button.textContent = '运行中…';
   output.textContent = '正在启动隔离的临时工作目录…';
   meta.textContent = '';
-  const startedAt = Date.now();
-  const progressTimer = setInterval(() => {
-    const seconds = Math.max(1, Math.floor((Date.now() - startedAt) / 1000));
-    output.textContent = seconds < 4
-      ? `正在启动隔离的临时工作目录… ${seconds}s`
-      : `仍在编译真实 Go 测试… ${seconds}s（首次运行通常需要 5-12 秒）`;
-  }, 1000);
   try {
     const response = await fetch('/api/run', {
       method: 'POST',
@@ -671,62 +529,13 @@ async function runCode(button, container, unitID) {
     result.classList.add(payload.ok ? 'success' : 'failure');
     output.textContent = payload.output || (payload.ok ? '运行成功（程序没有输出）' : '运行失败');
     meta.textContent = `${payload.command || 'Go'} · ${payload.durationMs ?? 0}ms`;
-    if (guide) guide.textContent = payload.ok
-      ? (button.dataset.successGuide || '运行成功。对照输出确认输入、状态变化和最终结果。')
-      : diagnoseGoFailure(payload.output);
-    return payload;
   } catch (_error) {
     result.classList.add('failure');
-    if (guide) guide.textContent = '本地运行服务没有响应。';
     output.textContent = '运行服务未启动。请使用项目里的 run-preview.sh 启动预览。';
-    return null;
   } finally {
-    clearInterval(progressTimer);
     button.disabled = false;
-    button.textContent = button.dataset.runLabel || (unitID === 'harness-lab' ? '运行实验' : '编译运行');
+    button.textContent = unitID === 'harness-lab' ? '运行实验' : '编译运行';
   }
-}
-
-function bindFoundationLesson(container, unit) {
-  const lesson = unit.foundationLesson;
-  const editor = container.querySelector('.foundation-editor');
-  if (editor) bindEditorSync(editor, 'go');
-  container.querySelector('[data-check-prediction]')?.addEventListener('click', () => {
-    const selected = container.querySelector('input[name^="foundation-prediction-"]:checked');
-    const feedback = container.querySelector('.prediction-feedback');
-    if (!selected) { feedback.textContent = '先选一个答案。'; return; }
-    const answer = Number(selected.value);
-    const correct = answer === lesson.prediction.correctIndex;
-    feedback.textContent = correct ? '预测正确。现在运行代码验证。' : lesson.prediction.wrongFeedback;
-    feedback.className = `prediction-feedback ${correct ? 'success' : 'failure'}`;
-    state.practices[unit.id] = {...state.practices[unit.id], foundationPrediction: answer, foundationPredictionChecked: true, foundationPredictionCorrect: correct};
-    saveState();
-    renderCompletionChecklist(unit);
-  });
-  editor?.addEventListener('input', () => {
-    state.practices[unit.id] = {...state.practices[unit.id], foundationCode: editor.value, completionDigest: ''};
-    scheduleSaveState();
-  });
-  container.querySelector('[data-reset-foundation]')?.addEventListener('click', () => {
-    editor.value = lesson.code;
-    editor.dispatchEvent(new Event('input'));
-    container.querySelector('.run-result').className = 'run-result hidden';
-  });
-  container.querySelectorAll('[data-run-foundation]').forEach((button) => button.addEventListener('click', async (event) => {
-    const submittedCode = editor.value;
-    const payload = await runCode(event.currentTarget, container, unit.id);
-    const result = container.querySelector('.foundation-code-shell .run-result');
-    result.querySelector('.raw-run-details').open = Boolean(payload?.ok);
-    if (!payload?.ok) return;
-    const baseline = submittedCode.trim() === lesson.code.trim();
-    const evidence = baseline
-      ? {foundationBaselineRan: true, foundationBaselineDigest: payload.artifactDigest, foundationBaselineRunProof: payload.runProof}
-      : {foundationChangedRan: true, foundationChangedCode: submittedCode, foundationChangedDigest: payload.artifactDigest, foundationChangedRunProof: payload.runProof};
-    state.practices[unit.id] = {...state.practices[unit.id], ...evidence, foundationCode: submittedCode, foundationRan: true};
-    saveState();
-    renderCompletionChecklist(unit);
-    container.querySelector('.foundation-explanation').open = true;
-  }));
 }
 
 function bindCodeLesson(container, unit) {
@@ -752,67 +561,64 @@ function bindCodeLesson(container, unit) {
     await navigator.clipboard.writeText(container.querySelector('.code-editor')?.value || unit.code);
     showToast('代码已复制');
   });
-  container.querySelectorAll('[data-agent-prediction]').forEach((choice) => choice.addEventListener('change', () => {
-    state.practices[unit.id] = {...state.practices[unit.id], agentPrediction: choice.value};
-    container.querySelector('[data-run-unit]').disabled = false;
-    saveState();
-  }));
-  container.querySelectorAll('[data-run-unit]').forEach((button) => button.addEventListener('click', async () => {
+  container.querySelectorAll('[data-run-unit]').forEach((button) => button.addEventListener('click', () => {
     const details = button.closest('.full-code');
     if (details) details.open = true;
-    const payload = await runCode(button, container, button.dataset.runUnit);
-    if (payload?.ok && unit.quickstartLab) {
-      const prediction = state.practices[unit.id]?.agentPrediction;
-      state.practices[unit.id] = {...state.practices[unit.id], quickstartOk: true};
-      saveState();
-      container.querySelector('.agent-state-track')?.classList.add('verified');
-      container.querySelectorAll('.agent-state-track li').forEach((item) => item.classList.add('done'));
-      renderCompletionChecklist(unit);
-      const guide = button.closest('.lab-callout')?.querySelector('.failure-guide');
-      if (guide) guide.textContent = `${prediction === '0' ? '你预测对了：' : '实际答案是 0：'}模型只生成并校验草稿，确认前订单列表不会新增记录。`;
-    }
+    runCode(button, container, button.dataset.runUnit);
   }));
-  const editor = container.querySelector('.code-editor');
-  if (editor) bindEditorSync(editor, unit.codeKind || 'go');
   container.querySelector('[data-code-step]')?.click();
   const initialDetails = container.querySelector('.full-code');
-  if (initialDetails) initialDetails.open = true;
+  if (initialDetails) initialDetails.open = false;
 }
 
 function renderCode(unit) {
   const card = $('#codeCard');
-  if (!unit.code) {
-    card.classList.remove('hidden');
-    card.innerHTML = `<div class="verification-workbench"><p class="code-first-label">本课不写新代码</p><h2>用命令和验收结果确认</h2><p>${richText(unit.task || unit.goal || '按页面中的检查步骤完成验证。')}</p><div><b>完成时应该看到</b><p>${richText(unit.accept || '检查命令通过，且结果符合当前边界。')}</p></div>${unit.verificationCommand ? `<pre><code>${esc(unit.verificationCommand)}</code></pre>` : ''}</div>`;
-    return;
-  }
+  if (!unit.code) { card.classList.add('hidden'); card.innerHTML = ''; return; }
   card.classList.remove('hidden');
-  if (unit.foundationLesson) {
-    card.innerHTML = foundationLessonHtml(unit);
-    bindFoundationLesson(card, unit);
-    return;
-  }
-  const quickstartPrediction = state.practices[unit.id]?.agentPrediction;
-  const quickstartDone = Boolean(state.practices[unit.id]?.quickstartOk);
-  const quickstartTrace = `<ol class="agent-state-track ${quickstartDone ? 'verified' : ''}" aria-label="Agent 状态轨迹"><li class="${quickstartDone ? 'done' : ''}"><span>1</span><b>收到输入</b><small>奶茶 12 元</small></li><li class="${quickstartDone ? 'done' : ''}"><span>2</span><b>生成草稿</b><small>还未保存</small></li><li class="${quickstartDone ? 'done' : ''}"><span>3</span><b>Go 校验</b><small>检查金额与字段</small></li><li class="${quickstartDone ? 'done' : ''}"><span>4</span><b>等待确认</b><small>订单数仍为 0</small></li></ol>`;
-  const quickstart = unit.quickstartLab ? `<div class="lab-callout agent-quickstart stage-understand"><div><b>${esc(unit.quickstartLab.title)}</b><span>${esc(unit.quickstartLab.description)}</span></div><fieldset class="agent-prediction"><legend>先猜：模型生成草稿后，订单列表新增了几条？</legend><label><input type="radio" name="agent-prediction" data-agent-prediction value="0" ${quickstartPrediction === '0' ? 'checked' : ''}>0 条</label><label><input type="radio" name="agent-prediction" data-agent-prediction value="1" ${quickstartPrediction === '1' ? 'checked' : ''}>1 条</label><label><input type="radio" name="agent-prediction" data-agent-prediction value="unknown" ${quickstartPrediction === 'unknown' ? 'checked' : ''}>还不能确定</label></fieldset>${quickstartTrace}<div><button class="run-code lab-run" data-run-unit="${esc(unit.quickstartLab.id)}" data-run-label="${esc(unit.quickstartLab.buttonLabel)}" data-success-guide="${esc(unit.quickstartLab.successGuide || '')}" ${quickstartPrediction ? '' : 'disabled'}>${esc(unit.quickstartLab.buttonLabel)}</button><a href="${esc(unit.quickstartLab.path)}" target="_blank">查看完整项目</a></div><div class="run-result ${quickstartDone ? 'success' : 'hidden'}" aria-live="polite"><div><b>最小闭环证据</b><span></span></div><p class="failure-guide">${quickstartDone ? '四个状态已验证：确认前订单列表仍为 0。' : ''}</p><details class="raw-run-details" open><summary>查看测试输出</summary><pre>${quickstartDone ? '上次运行已通过；可再次运行刷新证据。' : ''}</pre></details></div></div>` : '';
-  const lab = unit.kind === 'chapter' && unit.number >= 19 ? `<div class="lab-callout"><div><b>第 19–24 章共用的基础实验</b><span>只验证审批、绑定、Unknown 对账、重复调用和回执摘要；不代表本章全部架构已实现。</span></div><div><button class="run-code lab-run" data-run-unit="harness-lab">运行实验</button><a href="labs/harness-lab/harness_test.go" target="_blank">查看测试代码</a></div><div class="run-result hidden" aria-live="polite"><div><b>运行结果</b><span></span></div><pre></pre></div></div>` : '';
-  card.innerHTML = quickstart ? `${quickstart}<div class="quickstart-code-detail stage-read">${codeLessonHtml(unit)}</div>${lab}` : codeLessonHtml(unit) + lab;
+  const lab = unit.kind === 'chapter' && unit.number >= 19 && unit.number <= 24 ? `<div class="lab-callout"><div><b>第 19–24 章共用的基础实验</b><span>只验证审批、绑定、Unknown 对账、重复调用和回执摘要；不代表本章全部架构已实现。</span></div><div><button class="run-code lab-run" data-run-unit="harness-lab">运行实验</button><a href="labs/harness-lab/harness_test.go" target="_blank">查看测试代码</a></div><div class="run-result hidden" aria-live="polite"><div><b>运行结果</b><span></span></div><pre></pre></div></div>` : '';
+  card.innerHTML = codeLessonHtml(unit) + lab;
+  if(unit.engineeringArticle){card.querySelector('[data-code-lesson]')?.remove();if(!(unit.runnable&&unit.verified))card.querySelector('.full-code')?.remove();if(!card.children.length){card.classList.add('hidden');return;}}
   bindCodeLesson(card, unit);
+  if(unit.engineeringArticle&&unit.runnable&&unit.verified)card.querySelector('.full-code').open=true;
+  enhanceCodeEditors(card);
 }
 
-function configureUnitStages(unit) {
-  const foundation = Boolean(unit.foundationLesson);
-  const quickstart = Boolean(unit.quickstartLab);
-  $('#unitView').classList.toggle('foundation-mode', foundation);
-  const codeCard = $('#codeCard');
-  codeCard.classList.toggle('quickstart-mode', quickstart);
+function sqlFixtureContext(lesson) {
+  if(!lesson||!/Ana|Bo|Cy|customers|orders/.test(lesson.sql+' '+lesson.result))return '';
+  const products=/order_items|products/.test(lesson.sql);
+  return `<aside class="sql-fixture-context"><p><b>例子从哪里来</b>这里使用蜜雪冰城虚构门店的会员与团购订单，价格不是单杯标价。沿用<a href="#chapter-32">建表与样本数据</a>：Ana 有订单 101、102，Bo 有订单 103，Cy 没有订单。${/points|积分|平均/.test(lesson.sql+lesson.result)?'初始积分分别是 80、20、120。':''}</p>${products?'<p>本查询还需要商品和订单明细。先运行<a href="#chapter-44">表关系设计</a>中的建表与插入语句：订单 101 有柠檬水、奶茶两条明细，102 有奶茶一条明细。</p>':''}<details><summary>展开核对样本</summary><table><thead><tr><th>顾客</th><th>编号</th><th>初始积分</th><th>订单</th></tr></thead><tbody><tr><td>Ana</td><td>1</td><td>80</td><td>101、102</td></tr><tr><td>Bo</td><td>2</td><td>20</td><td>103</td></tr><tr><td>Cy</td><td>3</td><td>120</td><td>无</td></tr></tbody></table><p>如果执行过前面的修改语句，当前数据可能不同。先核对表中记录，再比较这里的初始样本结果。</p></details></aside>`;
+}
+
+function engineeringArticleHtml(article, primary=false) {
+  if (!article) return '';
+  const codeHtml = (code) => {
+    const lines = code.text.split('\n').map(line => code.language === 'sql' ? highlightSql(line) : code.language === 'go' ? highlightGo(line) : code.language === 'json' ? highlightJson(line) : esc(line)).join('\n');
+    return `<figure class="engineering-code"><figcaption>${esc(code.label || '机制示意，需结合本节契约实现')} <span class="code-language">${esc(code.language || 'text')}</span></figcaption><pre tabindex="0" aria-label="${esc(code.label || '代码示意')}"><code>${lines}</code></pre></figure>`;
+  };
+  return `<article class="engineering-article">${primary?'':`<header><h3>${esc(article.title)}</h3><p class="article-lead">${esc(article.lead)}</p></header>`}${article.sections.map((section, index) => `<section class="engineering-section"${section.anchor?` id="${esc(section.anchor)}"`:""}><h4><span>${String(index + 1).padStart(2, '0')}</span>${esc(section.title)}</h4>${section.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}${section.flow ? `<ol class="engineering-flow" aria-label="${esc(section.title)}流程">${section.flow.map(node => `<li><strong>${esc(node.label)}</strong><span>${esc(node.detail)}</span></li>`).join('')}</ol>` : ''}${section.diagram ? ReaderDiagrams.render(section.diagram) : ''}${section.patternIndex ? `<nav class="pattern-index" aria-label="Agent 设计模式索引">${section.patternIndex.map((p,i)=>`<a href="#${esc(p.unit)}" data-pattern-unit="${esc(p.unit)}" data-pattern-id="${esc(p.id)}"><span>${String(i+1).padStart(2,'0')}</span>${esc(p.title)}</a>`).join('')}</nav>` : ''}${section.table ? `<div class="engineering-table" tabindex="0" role="region" aria-label="${esc(section.title)}对照表"><table><thead><tr>${section.table.headers.map(text => `<th scope="col">${esc(text)}</th>`).join('')}</tr></thead><tbody>${section.table.rows.map(row => `<tr>${row.map(text => `<td>${esc(text)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${section.code ? codeHtml(section.code) : ''}${section.result ? `<p class="sql-result"><b>查询结果：</b>${esc(section.result)}</p>` : ''}</section>`).join('')}${article.verification.length ? `<section class="engineering-verification"><h4>验证这些行为</h4><ol>${article.verification.map(item => `<li><p>${esc(item.action)}</p><p class="expected-result"><b>应该看到：</b>${esc(item.expected)}</p></li>`).join('')}</ol></section>` : ''}</article>`;
 }
 
 function renderTechnical(unit) {
+  ReaderDiagrams.reset();
   const principles = unit.principles || [];
   const pitfalls = unit.pitfalls || [];
-  $('#technicalCard').innerHTML = `<div class="section-heading"><h3>要理解的规则</h3><small>结合下一步示例逐条确认</small></div><ul class="bullet-list">${principles.map((item) => `<li>${richText(item)}</li>`).join('')}</ul><details><summary>常见错误</summary>${pitfalls.length ? `<ul class="bullet-list">${pitfalls.map((item) => `<li>${richText(item)}</li>`).join('')}</ul>` : '<p class="muted">本补页不另起炉灶，先把上一个边界钉牢。</p>'}</details>`;
+  const frontier = unit.frontierNote ? `<div class="frontier-note"><h4>${esc(unit.frontierNote.title)}</h4><ul>${unit.frontierNote.points.map((point) => `<li>${esc(point)}</li>`).join('')}</ul></div>` : '';
+  const plugin = unit.pluginNote ? `<div class="frontier-note"><h4>${esc(unit.pluginNote.title)}</h4><ul>${unit.pluginNote.points.map((point) => `<li>${esc(point)}</li>`).join('')}</ul></div>` : '';
+  const deepDive = unit.deepDive ? `<details class="deep-dive" open><summary>${esc(unit.deepDive.title)}</summary><ol class="bullet-list">${unit.deepDive.items.map((item) => `<li>${esc(item)}</li>`).join('')}</ol></details>` : '';
+  const platformVisual = unit.platformVisual ? `<div class="frontier-note"><h4>${esc(unit.platformVisual.title)}</h4><ol class="bullet-list">${unit.platformVisual.nodes.map((node) => `<li><strong>${esc(node.label)}</strong>：${esc(node.detail)}</li>`).join('')}</ol></div>` : '';
+  const sqlLesson = unit.sqlLesson ? `<div class="sql-lesson">${unit.sqlLesson.sections.map((section) => `<section class="sql-step"><h4>${esc(section.title)}</h4><p>${esc(section.why)}</p><pre><code>${highlightSql(section.sql)}</code></pre><p class="sql-result"><b>运行后：</b>${esc(section.result)}</p></section>`).join('')}</div>` : '';
+  const sqlVideos = unit.sqlVideoParts ? `<details class="sql-videos"><summary>逐页内容：${unit.sqlVideoParts.length} 页</summary><p>每页有原创解释、SQL 和填空，并附对应原视频。文字按 MySQL 官方文档编写，尚未逐句核对原视频。</p><ol>${unit.sqlVideoParts.map((part) => `<li><a href="#supplement-sql-video-${String(part.page).padStart(3, '0')}">P${part.page} · ${esc(part.title)}</a><small>${esc(part.contentStatus)}</small></li>`).join('')}</ol></details>` : '';
+  const agentCase = unit.agentCase ? `<section class="agent-case"><h4>${esc(unit.agentCase.title)}</h4><p class="muted">依据：${esc(unit.agentCase.evidence)}</p><ol>${unit.agentCase.points.map((point) => `<li>${esc(point)}</li>`).join('')}</ol><p><b>${esc(unit.agentCase.discussion)}</b></p></section>` : '';
+  const weekly = unit.agentProjectStages ? `<section class="agent-weekly"><h3>一次生产故障怎样走完整条链</h3>${unit.agentProjectStages.map((stage) => `<article class="agent-weekly-item"><h4>${esc(stage.title)}</h4><p><b>眼前的事：</b>${esc(stage.scene)}</p><p><b>具体怎么做：</b>${esc(stage.build)}</p><p><b>举个例子：</b>${esc(stage.example)}</p><p class="agent-weekly-question"><b>怎么验：</b>${esc(stage.check)}</p><small>这里用到：${esc(stage.topics)}</small></article>`).join('')}</section>` : '';
+  const module = unit.agentModule ? `<section class="agent-module-detail"><h3>把这一块做出来</h3><p><b>需要什么：</b>${esc(unit.agentModule.input)}</p><ol>${unit.agentModule.steps.map((step) => `<li>${esc(step)}</li>`).join('')}</ol><h4>数据存在哪里</h4><p>${esc(unit.agentModule.record)}</p><h4>带入一次研发排障</h4><p>${esc(unit.agentModule.example)}</p><h4>出错时怎么办</h4><p>${esc(unit.agentModule.failure)}</p><h4>怎么检查</h4><p>${esc(unit.agentModule.verify)}</p></section>` : '';
+  if (unit.engineeringArticle) {
+    const practice = unit.modulePractice ? `<details class="module-practice"><summary>项目任务：${esc(unit.modulePractice.article.title)}</summary>${engineeringArticleHtml(unit.modulePractice.article)}</details>` : '';
+    const project = unit.devAgent ? `<section class="dev-agent-guide"><h3>${esc(unit.devAgent.title)}</h3>${unit.devAgent.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}<pre><code>cd labs/dev-agent\ngo test ./...\ngo run . demo</code></pre><p><a href="labs/dev-agent/README.md" target="_blank">运行说明与真实 API 配置</a> · <a href="labs/dev-agent/agent.go" target="_blank">Agent 循环源码</a> · <a href="labs/dev-agent/agent_test.go" target="_blank">恢复与故障测试</a></p></section>` : '';
+    $('#technicalCard').innerHTML = `${engineeringArticleHtml(unit.engineeringArticle,true)}${project}${practice}${plugin}${sourceRefsHtml(unit)}`;
+    return;
+  }
+  if (unit.agentModule) { $('#technicalCard').innerHTML = `${module}${deepDive}${sourceRefsHtml(unit)}`; return; }
+  $('#technicalCard').innerHTML = `<div class="article-paragraphs">${principles.map(item=>`<p>${esc(item)}</p>`).join('')}</div>${platformVisual}${deepDive}${agentCase}${weekly}${module}${sqlLesson}${sqlVideos}${frontier}${plugin}<details><summary>常见错误</summary>${pitfalls.length ? `<ul class="bullet-list">${pitfalls.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : '<p class="muted">这节先接着处理上一个问题。</p>'}</details>`;
 }
 
 function quizHtml(unit) {
@@ -821,10 +627,10 @@ function quizHtml(unit) {
     const response = state.responses[key];
     const hasResponse = Number.isInteger(response);
     const correct = hasResponse && response === quiz.correctIndex;
-    const choices = quiz.choices.map((choice, choiceIndex) => `<label><input type="radio" name="${esc(key)}" value="${choiceIndex}" ${response === choiceIndex ? 'checked' : ''}><span>${richText(quiz.choiceLabels?.[choiceIndex] || choice)}</span></label>`).join('');
+    const choices = quiz.choices.map((choice, choiceIndex) => `<label><input type="radio" name="${esc(key)}" value="${choiceIndex}" ${response === choiceIndex ? 'checked' : ''}><span>${esc(choice)}</span></label>`).join('');
     const reason = quiz.feedback?.[response] || '';
-    const feedback = hasResponse ? `<b>${correct ? '答对了' : '还差一步'}</b>${!correct && reason ? `<p>${richText(reason)}</p>` : ''}<p>${richText(quiz.answer)}</p>` : '';
-    return `<fieldset class="quiz-item ${state.wrong.includes(key) ? 'review' : ''} ${hasResponse ? 'open' : ''}" data-quiz="${index}" data-key="${key}" tabindex="-1"><legend class="quiz-question">${index + 1}. ${richText(quiz.question)}</legend><div class="quiz-choices">${choices}</div><button class="answer-button" data-submit-answer>${hasResponse ? '重新提交' : '提交答案'}</button><div class="answer" aria-live="polite">${feedback}</div></fieldset>`;
+    const feedback = hasResponse ? `<b>${correct ? '答对了' : '还差一步'}</b>${!correct && reason ? `<p>${esc(reason)}</p>` : ''}<p>${esc(quiz.answer)}</p>` : '';
+    return `<fieldset class="quiz-item ${state.wrong.includes(key) ? 'review' : ''} ${hasResponse ? 'open' : ''}" data-quiz="${index}" data-key="${key}" tabindex="-1"><legend class="quiz-question">${index + 1}. ${esc(quiz.question)}</legend><div class="quiz-choices">${choices}</div><button class="answer-button" data-submit-answer>${hasResponse ? '重新提交' : '提交答案'}</button><div class="answer" aria-live="polite">${feedback}</div></fieldset>`;
   }).join('');
 }
 
@@ -847,76 +653,29 @@ function bindQuiz(container, unit) {
     item.classList.toggle('review', !correct);
     item.classList.add('open');
     const reason = quiz.feedback?.[Number(selected.value)] || '';
-    item.querySelector('.answer').innerHTML = `<b>${correct ? '答对了' : '还差一步'}</b>${!correct && reason ? `<p>${richText(reason)}</p>` : ''}<p>${richText(quiz.answer)}</p>`;
+    item.querySelector('.answer').innerHTML = `<b>${correct ? '答对了' : '还差一步'}</b>${!correct && reason ? `<p>${esc(reason)}</p>` : ''}<p>${esc(quiz.answer)}</p>`;
+    document.querySelectorAll('.quiz-item').forEach(other=>{if(other===item||other.dataset.key!==key)return;other.querySelectorAll('input').forEach(input=>input.checked=input.value===selected.value);other.classList.toggle('review',!correct);other.classList.add('open');other.querySelector('.answer').innerHTML=item.querySelector('.answer').innerHTML;other.querySelector('[data-submit-answer]').textContent='重新提交';});
+    if(item.closest('#predictionCard')){item.querySelector('.answer').insertAdjacentHTML('beforeend','<p>带着这个问题看下文，再核对原因。</p>');}
     saveState(); renderNav();
-    renderCompletionChecklist(unit);
-    showToast(correct ? '答对了，结果已保存' : '已加入复习，看看解析再试一次');
+    showToast(correct ? '答对了，进度已保存' : '答错了，看看解析再试一次');
   }));
 }
 
 function renderExercise(unit) {
   const saved = state.practices[unit.id];
-  const supplementExercise = hasRunnableSupplementExercise(unit) ? {
-    title: '让四种结账测试真正跑起来',
-    prompt: '先运行原测试，再改动一个期望值观察失败；恢复后补一条边界用例，让整组测试重新通过。',
-    testIntent: unit.accept,
-    code: unit.code,
-    hints: ['先直接运行，确认四个 t.Run 场景都能执行。', '把 change 场景的 wantChange 暂时改错，观察失败用例名，再恢复。'],
-    failureHint: '先看失败的子测试名称，再对照输入、期望找零和错误类型。',
-    runnerUnitId: unit.id,
-  } : null;
-  const exercise = unit.projectExercise || unit.workshop?.codeExercise || supplementExercise;
+  const exercise = unit.projectExercise || unit.workshop?.codeExercise;
   const resultId = `run-result-${unit.id}`;
-  const hintHtml = exercise?.hints?.length ? `<div class="exercise-hints"><p>卡住时只展开一条，回到代码再试。</p>${exercise.hints.map((hint, i) => `<details><summary>提示 ${i + 1}</summary><p>${richText(hint)}</p></details>`).join('')}</div>` : '';
-  const m1Bridge = unit.id === 'supplement-go-ai-01' ? `<div class="concept-bridge"><b>从第 17 章到 Provider，只多三步</b><ol><li>父 context 表示“这次请求还要不要继续”。</li><li><code>context.WithTimeout</code> 给它加一个最晚结束时间。</li><li>把新 ctx 传给 Provider，返回后再检查是否已过期。</li></ol><p>本题只改这两处：派生带超时的 ctx，并把它传给 <code>Provider.Decide</code>。</p></div>` : '';
-  const codeExercise = exercise ? `<div class="code-exercise" data-code-exercise>${m1Bridge}<div><h3>${esc(exercise.title)}</h3><p>${richText(exercise.prompt)}</p><p class="test-intent"><b>固定测试会检查什么：</b>${richText(exercise.testIntent || '')}</p></div><textarea class="code-editor" aria-label="${esc(exercise.title)}代码编辑器" aria-describedby="${resultId}" spellcheck="false" wrap="off">${esc(saved?.code || exercise.code)}</textarea>${hintHtml}<div class="code-actions"><button class="run-code" data-run-exercise>运行固定测试</button><button class="text-button" data-reset-exercise>恢复初始代码</button></div><div id="${resultId}" class="run-result ${saved?.codeOk ? 'success' : 'hidden'}" aria-live="polite" tabindex="-1"><div><b>测试结果</b><span>${saved?.codeOk ? esc(saved.codeDigest) : ''}</span></div><p class="failure-guide"></p><details class="raw-run-details" ${saved?.codeOk ? 'open' : ''}><summary>查看测试输出或原始日志</summary><pre>${saved?.codeOk ? '这份代码已通过测试；修改后需要重新运行。' : ''}</pre></details></div></div>` : '';
-  const resumePitch = `这个示例项目用 Go 接收请求、调用模型、检查模型返回的数据，再决定是否执行工具。
-练习包括：拒绝不合法的输入、处理重复请求、限制同时运行的任务，以及保留能用于排查问题的记录。
-介绍自己的实现时，应写清实际完成了哪些功能、运行了哪些测试。没有测过的性能或可靠性不要当成结果。`;
-  const capstone = unit.workshop?.capstone ? `<section class="capstone-brief"><p class="code-first-label">完整项目练习</p><h3>${esc(unit.workshop.capstone.title)}</h3><p class="capstone-desc">${richText(unit.workshop.capstone.brief)}</p><div class="capstone-actions"><a href="${esc(unit.workshop.capstone.downloadUrl || 'downloads/ledger-agent-starter.zip')}" download class="capstone-download-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>下载完整工程 Starter (${esc(unit.workshop.capstone.downloadName || 'ledger-agent-starter.zip')})</a><span class="capstone-tag">Go 1.24+ · 纯标准库 · 独立微服务</span></div><details class="capstone-extension"><summary>结业扩展：架构、交付清单与复盘</summary><div class="capstone-arch"><h4>系统架构与全链路装配</h4><ul>${(unit.workshop.capstone.architecture || []).map((item) => `<li>${richText(item)}</li>`).join('')}</ul></div><div class="capstone-checklist"><h4>交付与验收清单</h4><ol>${unit.workshop.capstone.deliverables.map((item) => `<li>${richText(item)}</li>`).join('')}</ol></div><div class="capstone-resume-body"><pre class="capstone-resume-text">${esc(resumePitch)}</pre><button class="copy-resume-btn" type="button">复制技术架构要点</button></div></details></section>` : '';
-  const fieldsHtml = unit.workshop ? `<div class="workshop-fields">${unit.workshop.fields.map((field, index) => `<label><b>${index + 1}. ${esc(field.label)}</b>${field.kind === 'text' ? `<textarea data-workshop-field="${index}" rows="3" placeholder="${esc(field.placeholder)}">${esc(saved?.answers?.[index] || '')}</textarea>` : `<select data-workshop-field="${index}"><option value="">请选择</option>${field.options.map((option, optionIndex) => `<option value="${esc(option)}" ${saved?.answers?.[index] === option ? 'selected' : ''}>${esc(field.optionLabels?.[optionIndex] || option)}</option>`).join('')}</select>`}</label>`).join('')}</div><button class="answer-button" data-submit-workshop>检查我的选择</button><div class="workshop-result ${saved?.workshopOk ? 'success' : ''}" aria-live="polite">${saved?.workshopOk ? `<b>已通过</b><span>${esc(saved.workshopDigest)}</span>` : ''}</div>` : '';
-  const guidedPractice = unit.id === 'chapter-24' ? `<details class="capstone-extension guided-review"><summary>选做复盘：审批、缓存与上线证据</summary>${fieldsHtml}</details>` : fieldsHtml;
-  const labOutcome = {
-    'supplement-go-ai-02': ['多余 JSON 字段', '拒绝解析，不执行工具'],
-    'supplement-go-ai-04': ['越出指定根目录', '阻断路径，不读取文件'],
-    'supplement-go-ai-08': ['容量已满时的第二请求', '立即返回 429，不隐藏排队'],
-  }[unit.id];
-  const outcomePanel = labOutcome ? `<div class="milestone-outcome ${saved?.codeOk ? 'verified' : ''}"><span>${saved?.codeOk ? '已验证' : '运行后验证'}</span><b>${esc(labOutcome[0])}</b><strong>${esc(labOutcome[1])}</strong></div>` : '';
-  const capstonePath = unit.id === 'chapter-24' ? `<ol class="capstone-path ${saved?.labOk ? 'verified' : ''}" aria-label="订单 Agent 总装轨迹"><li>输入</li><li>草稿</li><li>确认</li><li>订单</li><li>回执</li></ol><p class="capstone-receipt">${saved?.labOk ? '回执已生成：同一订单只保存一次，摘要可重新计算。' : '通过最终测试后，这里会显示完整回执。'}</p>` : '';
-  const projectLab = unit.projectLab ? (unit.kind === 'chapter'
-    ? `<div class="project-lab" data-project-lab><div><p class="code-first-label">在完整项目中试一试</p><h3>${esc(unit.projectLab.title)}</h3><p>把你写的函数放进示例项目，再运行本节对应的测试。</p></div>${capstonePath}<div class="project-lab-actions"><button class="run-code" data-run-project="${esc(unit.projectLab.id)}">运行项目测试</button><a href="${esc(unit.projectLab.path)}" target="_blank">查看项目源码</a></div><div class="run-result ${saved?.labOk ? 'success' : 'hidden'}" aria-live="polite" tabindex="-1"><div><b>项目测试</b><span>${saved?.labOk ? esc(saved.labDigest) : ''}</span></div><p class="failure-guide">${saved?.labOk ? '已通过完整链路测试。' : ''}</p><details class="raw-run-details" ${saved?.labOk ? 'open' : ''}><summary>查看项目测试输出</summary><pre>${saved?.labOk ? '测试通过，结果已保存。' : ''}</pre></details></div></div>`
-    : `<div class="project-lab milestone-proof"><div><p class="code-first-label">一次运行，两层证据</p><h3>${esc(unit.projectLab.title)}</h3><p>上方“运行固定测试”会同时运行当前函数契约和真实项目里程碑，不需要再等第二次。</p></div>${outcomePanel}<div class="project-lab-actions"><a href="${esc(unit.projectLab.path)}" target="_blank">查看项目源码</a></div></div>`)
-    : '';
-  const workshop = unit.workshop ? (unit.foundationLesson
-    ? `<div class="workshop foundation-independent-practice"><div><h3>${esc(unit.workshop.title)}</h3><p>${richText(unit.workshop.prompt)}</p></div>${codeExercise}</div>`
-    : `<div class="workshop" data-workshop><div><h3>${esc(unit.workshop.title)}</h3><p>${richText(unit.workshop.prompt)}</p></div>${capstone}${codeExercise}${guidedPractice}</div>`)
-    : '';
-  const projectExercise = unit.projectExercise || supplementExercise ? codeExercise : '';
-  const wailsPractice = unit.wailsPractice ? `<section class="wails-go-practice" data-wails-go-practice>
-    <header><div><p class="code-first-label">选做 · Wails + React 语法迁移 · ${esc(unit.wailsPractice.step)}</p><h3>${esc(unit.wailsPractice.title)}</h3><p>本节过关不要求再跑一次；想看桌面界面如何调用同一个 Go 方法时再做。</p></div><span class="wails-go-badge">主学 Go</span></header>
-    <div class="wails-layer-grid"><div><b>Go 要掌握</b><p>${esc(unit.wailsPractice.goFocus)}</p></div><div><b>Wails 只连接</b><p>${esc(unit.wailsPractice.wailsRole)}</p></div><div><b>React 只展示</b><p>${esc(unit.wailsPractice.reactRole)}</p></div></div>
-    <div class="wails-observe"><b>这次看什么</b><p>${esc(unit.wailsPractice.observe)}</p></div>
-    <div class="wails-go-actions"><button class="run-code" data-run-wails="${esc(unit.wailsPractice.id)}" data-run-label="运行本节 Go 测试">运行本节 Go 测试</button><a href="${esc(unit.wailsPractice.reactExample)}" target="_blank">查看 React 调用</a><a href="${esc(unit.wailsPractice.path)}WAILS_REACT.md" target="_blank">查看桌面连接</a></div>
-    <div class="run-result hidden" aria-live="polite" tabindex="-1"><div><b>Go 语法测试</b><span></span></div><p class="failure-guide"></p><details class="raw-run-details" open><summary>查看 go test 输出</summary><pre></pre></details></div>
-  </section>` : '';
-  $('#exerciseCard').innerHTML = `<div class="section-heading"><h2>${hasRunnableSupplementExercise(unit) ? '自己写测试' : isReadingSupplement(unit) ? '阅读回顾' : '自己试一试'}</h2><small>${hasRunnableSupplementExercise(unit) ? '真实 go test 结果与答题记录分别保存' : isReadingSupplement(unit) ? '回顾不计入工程掌握进度' : '运行结果与答题记录分别保存'}</small></div><div class="pitfall-grid"><div class="pitfall-panel"><h3>跟着做</h3><p>${richText(lessonBriefs[unit.id]?.task || unit.task)}</p></div><div class="task-panel"><h3>怎样检查自己做对了</h3><p>${richText(unit.accept)}</p></div></div>${projectExercise}${projectLab}${workshop}${wailsPractice}<div class="quiz-list">${quizHtml(unit)}</div>`;
+  const hintHtml = exercise?.hints?.length ? `<details class="exercise-hints"><summary>卡住了？按顺序看提示</summary><ol>${exercise.hints.map((hint) => `<li>${esc(hint)}</li>`).join('')}</ol></details>` : '';
+  const answerHtml = exercise?.referenceCode ? `<details class="reference-answer"><summary>查看答案</summary><pre class="code-block">${codeLinesHtml(exercise.referenceCode)}</pre></details>` : '';
+  const codeExercise = exercise ? `<div class="code-exercise" data-code-exercise><div><h3>${esc(exercise.title)}</h3><p>${esc(exercise.prompt)}</p><p class="test-intent"><b>测试会检查：</b>${esc(exercise.testIntent || '')}</p></div><textarea class="code-editor" aria-label="${esc(exercise.title)}代码编辑器" aria-describedby="${resultId}" spellcheck="false" wrap="off">${esc(saved?.code || exercise.code)}</textarea>${hintHtml}${answerHtml}<div class="code-actions"><button class="run-code" data-run-exercise>运行测试</button><button class="text-button" data-reset-exercise>恢复初始代码</button></div><div id="${resultId}" class="run-result ${saved?.codeOk ? 'success' : 'hidden'}" aria-live="polite" tabindex="-1"><div><b>测试结果</b><span>${saved?.codeOk ? esc(saved.codeDigest) : ''}</span></div><p class="failure-guide"></p><pre>${saved?.codeOk ? 'PASS（本次代码已通过测试）' : ''}</pre></div></div>` : '';
+  const capstone = unit.workshop?.capstone ? `<details class="capstone-brief"><summary>项目背景与交付清单</summary><p class="code-first-label">作品集任务</p><h3>${esc(unit.workshop.capstone.title)}</h3><p>${esc(unit.workshop.capstone.brief)}</p><ol>${unit.workshop.capstone.deliverables.map((item) => `<li>${esc(item)}</li>`).join('')}</ol></details>` : '';
+  const projectLab = unit.projectLab ? `<div class="project-lab" data-project-lab><div><p class="code-first-label">继续完善同一个项目</p><h3>${esc(unit.projectLab.title)}</h3><p>把这节写的代码放进 Ledger Agent，运行指定测试，确认功能正确。测试通过后，这节才算完成。</p></div><div class="project-lab-actions"><button class="run-code" data-run-project="${esc(unit.projectLab.id)}">运行项目测试</button><a href="${esc(unit.projectLab.path)}" target="_blank">查看项目源码</a></div><div class="run-result ${saved?.labOk ? 'success' : 'hidden'}" aria-live="polite" tabindex="-1"><div><b>项目测试</b><span>${saved?.labOk ? esc(saved.labDigest) : ''}</span></div><pre>${saved?.labOk ? 'PASS（已保存本版本的项目验收）' : ''}</pre></div></div>` : '';
+  const sqlAnswers = unit.sqlLesson ? `<details class="sql-answers"><summary>查看填空答案</summary><ol>${unit.sqlLesson.fills.map((fill) => `<li><code>${esc(fill.answer)}</code></li>`).join('')}</ol></details>` : '';
+  const workshop = unit.workshop ? `<div class="workshop" data-workshop><div><h3>${esc(unit.workshop.title)}</h3><p>${esc(unit.workshop.prompt)}</p></div>${capstone}${codeExercise}<div class="workshop-fields">${unit.workshop.fields.map((field, index) => `<label><b>${index + 1}. ${esc(field.label)}</b>${field.kind === 'text' ? `<textarea data-workshop-field="${index}" rows="2" placeholder="${esc(field.placeholder)}">${esc(saved?.answers?.[index] || '')}</textarea>` : `<select data-workshop-field="${index}"><option value="">请选择</option>${field.options.map((option, optionIndex) => `<option value="${esc(option)}" ${saved?.answers?.[index] === option ? 'selected' : ''}>${esc(field.displayOptions?.[optionIndex] || option)}</option>`).join('')}</select>`}</label>`).join('')}</div>${sqlAnswers}<button class="answer-button" data-submit-workshop>提交练习</button><div class="workshop-result ${saved?.workshopOk ? 'success' : ''}" aria-live="polite">${saved?.workshopOk ? `<b>已通过</b><span>${esc(saved.workshopDigest)}</span>` : ''}</div></div>` : '';
+  const projectExercise = unit.projectExercise ? codeExercise : '';
+  $('#exerciseCard').innerHTML = `<div class="section-heading"><h2>动手检查</h2><small>完成练习并检查结果</small></div><div class="pitfall-grid"><div class="pitfall-panel"><h3>动手做</h3><p>${esc(unit.task)}</p></div><div class="task-panel"><h3>完成要求</h3><p>${esc(unit.accept)}</p></div></div>${projectExercise}${projectLab}${workshop}<div class="quiz-list">${quizHtml(unit)}</div>`;
+  enhanceCodeEditors($('#exerciseCard'));
   bindQuiz($('#exerciseCard'), unit);
-  $('#exerciseCard').querySelector('[data-run-wails]')?.addEventListener('click', (event) => {
-    runCode(event.currentTarget, event.currentTarget.closest('[data-wails-go-practice]'), event.currentTarget.dataset.runWails).then((payload) => {
-      if (!payload?.ok) return;
-      state.practices[unit.id] = {...state.practices[unit.id], wailsOk: true};
-      saveState();
-      renderCompletionChecklist(unit);
-    });
-  });
-  $('#exerciseCard').querySelector('.copy-resume-btn')?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(resumePitch);
-      showToast('项目技术亮点已复制到剪贴板');
-    } catch (_e) {
-      showToast('复制失败，请手动选择复制');
-    }
-  });
   const workshopRoot = $('#exerciseCard').querySelector('[data-workshop]');
   workshopRoot?.querySelectorAll('[data-workshop-field]').forEach((field) => field.addEventListener(field.tagName === 'SELECT' ? 'change' : 'input', () => {
     state.practices[unit.id] = {...state.practices[unit.id], workshopOk: false, answers: []};
@@ -928,7 +687,7 @@ function renderExercise(unit) {
   workshopRoot?.querySelector('[data-submit-workshop]')?.addEventListener('click', async (event) => {
     const submitButton = event.currentTarget;
     const answers = [...workshopRoot.querySelectorAll('[data-workshop-field]')].map((field) => field.value);
-    if (answers.some((answer) => !answer)) { showToast('三步都要选择'); return; }
+    if (answers.some((answer) => !answer)) { showToast('所有项都要选择'); return; }
     const mutableFields = [...workshopRoot.querySelectorAll('[data-workshop-field]')];
     mutableFields.forEach((field) => { field.disabled = true; });
     submitButton.disabled = true;
@@ -939,10 +698,10 @@ function renderExercise(unit) {
       const unchanged = mutableFields.every((field, index) => field.value === answers[index]);
       if (!unchanged) throw new Error('stale workshop response');
       result.className = `workshop-result ${payload.ok ? 'success' : 'failure'}`;
-      result.innerHTML = `<b>${payload.ok ? '已通过' : '还没过关'}</b><span>${esc(payload.message)}</span>`;
+      result.innerHTML = `<b>${payload.ok ? '已通过' : '还需修改'}</b><span>${esc(payload.message)}</span>`;
       if (payload.ok) state.practices[unit.id] = {...state.practices[unit.id], workshopOk: true, answers, workshopDigest: payload.artifactDigest, workshopVerifierVersion: payload.verifierVersion};
       else { state.practices[unit.id] = {...state.practices[unit.id], workshopOk: false, answers: []}; state.completed.delete(unit.id); }
-      saveState(); renderNav(); renderCompletionChecklist(unit);
+      saveState(); renderNav();
     } catch (error) {
       result.className = 'workshop-result failure';
       result.innerHTML = error.message === 'stale workshop response' ? '<b>内容已改变</b><span>旧验收结果已丢弃，请重新提交。</span>' : '<b>验收器未启动</b><span>请使用 run-preview.sh 打开教材。</span>';
@@ -950,12 +709,11 @@ function renderExercise(unit) {
   });
   const codeRoot = $('#exerciseCard').querySelector('[data-code-exercise]');
   const editor = codeRoot?.querySelector('.code-editor');
-  if (editor) bindEditorSync(editor, 'go');
   editor?.addEventListener('input', () => {
-    state.practices[unit.id] = {...state.practices[unit.id], code: editor.value, codeOk: false, codeDigest: '', runProof: '', completionDigest: ''};
+    state.practices[unit.id] = {...state.practices[unit.id], code: editor.value, codeOk: false, codeDigest: '', runProof: '', completionDigest: '', completionProof: ''};
     state.completed.delete(unit.id);
-    scheduleSaveState();
-    renderCompletionChecklist(unit);
+    // Persist the draft synchronously so a reload immediately after typing cannot lose work.
+    saveState(); renderNav();
   });
   codeRoot?.querySelector('[data-reset-exercise]')?.addEventListener('click', () => {
     editor.value = exercise.code;
@@ -967,41 +725,19 @@ function renderExercise(unit) {
     const submittedCode = editor.value;
     button.disabled = true; editor.disabled = true; button.textContent = '测试中…';
     result.className = 'run-result'; result.querySelector('pre').textContent = '正在编译并运行固定测试…';
-    const startedAt = Date.now();
-    const progressTimer = setInterval(() => {
-      const seconds = Math.max(1, Math.floor((Date.now() - startedAt) / 1000));
-      result.querySelector('pre').textContent = seconds < 4
-        ? `正在编译并运行固定测试… ${seconds}s`
-        : `仍在运行真实 Go 测试… ${seconds}s（Agent 首次运行通常需要 8-15 秒）`;
-    }, 1000);
     try {
-      const response = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:exercise.runnerUnitId || `exercise-${unit.id}`,code:submittedCode})});
+      const response = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:`exercise-${unit.id}`,code:submittedCode})});
       const payload = await response.json();
       if (editor.value !== submittedCode) throw new Error('stale code response');
       result.classList.add(payload.ok ? 'success' : 'failure');
-      result.querySelector('.failure-guide').textContent = payload.ok ? '通过：这份代码已经过本章固定测试。' : `${diagnoseGoFailure(payload.output)} ${exercise.failureHint}`;
-      result.querySelector('.raw-run-details').open = Boolean(payload.ok);
+      result.querySelector('.failure-guide').textContent = payload.ok ? '通过：这份代码已经过本章固定测试。' : exercise.failureHint;
       result.querySelector('pre').textContent = payload.output || (payload.ok ? 'PASS' : '测试失败');
       result.querySelector('span').textContent = `${payload.command || 'go test'} · ${payload.durationMs ?? 0}ms`;
-      state.practices[unit.id] = {
-        ...state.practices[unit.id],
-        codeOk: payload.ok,
-        codeChanged: submittedCode.trim() !== exercise.code.trim(),
-        codeFailureSeen: Boolean(state.practices[unit.id]?.codeFailureSeen || !payload.ok),
-        code: submittedCode,
-        codeDigest: payload.artifactDigest,
-        runProof: payload.runProof,
-        codeVerifierVersion: payload.verifierVersion,
-      };
+      state.practices[unit.id] = {...state.practices[unit.id], codeOk: payload.ok, code: submittedCode, codeDigest: payload.artifactDigest, runProof: payload.runProof, codeVerifierVersion: payload.verifierVersion};
       if (!payload.ok) state.completed.delete(unit.id);
-      if (payload.ok) {
-        const outcome = $('#exerciseCard').querySelector('.milestone-outcome');
-        outcome?.classList.add('verified');
-        if (outcome?.querySelector('span')) outcome.querySelector('span').textContent = '已验证';
-      }
-      saveState(); renderNav(); renderCompletionChecklist(unit);
-    } catch (error) { result.classList.add('failure'); result.querySelector('.failure-guide').textContent = '先确认预览服务已启动，再重新运行。'; result.querySelector('pre').textContent = error.message === 'stale code response' ? '代码已改变，旧测试结果已丢弃。' : '运行服务未启动，请使用 run-preview.sh。'; }
-    finally { clearInterval(progressTimer); button.disabled = false; editor.disabled = false; button.textContent = '运行固定测试'; }
+      saveState(); renderNav(); result.focus();
+    } catch (error) { result.classList.add('failure'); result.querySelector('.failure-guide').textContent = '先确认预览服务已启动，再重新运行。'; result.querySelector('pre').textContent = error.message === 'stale code response' ? '代码已改变，旧测试结果已丢弃。' : '运行服务未启动，请使用 run-preview.sh。'; result.focus(); }
+    finally { button.disabled = false; editor.disabled = false; button.textContent = '运行测试'; }
   });
   const projectRoot = $('#exerciseCard').querySelector('[data-project-lab]');
   projectRoot?.querySelector('[data-run-project]')?.addEventListener('click', async (event) => {
@@ -1015,23 +751,9 @@ function renderExercise(unit) {
       result.classList.add(payload.ok ? 'success' : 'failure');
       result.querySelector('span').textContent = `${payload.command || 'go test'} · ${payload.durationMs ?? 0}ms`;
       result.querySelector('pre').textContent = payload.output || (payload.ok ? 'PASS' : '测试失败');
-      const failureGuide = result.querySelector('.failure-guide');
-      if (failureGuide) failureGuide.textContent = payload.ok
-        ? '通过：这份代码已经过完整项目测试。'
-        : (unit.id === 'chapter-24'
-          ? `先完成上方 StartOrResume 的 TODO，再运行总装。${diagnoseGoFailure(payload.output)}`
-          : `${diagnoseGoFailure(payload.output)} 先修复当前里程碑的 TODO，再重试完整实验。`);
       state.practices[unit.id] = {...state.practices[unit.id], labOk: payload.ok, labDigest: payload.artifactDigest, labRunProof: payload.runProof, labVerifierVersion: payload.verifierVersion};
       if (!payload.ok) { state.completed.delete(unit.id); if (!state.reviewHistory.includes(`${unit.id}:lab`)) state.reviewHistory.push(`${unit.id}:lab`); }
-      if (payload.ok) {
-        projectRoot.querySelector('.milestone-outcome')?.classList.add('verified');
-        const outcomeLabel = projectRoot.querySelector('.milestone-outcome span');
-        if (outcomeLabel) outcomeLabel.textContent = '已验证';
-        projectRoot.querySelector('.capstone-path')?.classList.add('verified');
-        const receipt = projectRoot.querySelector('.capstone-receipt');
-        if (receipt) receipt.textContent = '回执已生成：同一订单只保存一次，摘要可重新计算。';
-      }
-      saveState(); renderNav(); renderCompletionChecklist(unit);
+      saveState(); renderNav(); result.focus();
     } catch (_error) {
       result.classList.add('failure'); result.querySelector('pre').textContent = '实验服务不可用，请从项目根目录运行 run-preview.sh。';
     } finally { button.disabled = false; button.textContent = '运行项目测试'; }
@@ -1039,18 +761,24 @@ function renderExercise(unit) {
 }
 
 function discardStaleEvidence() {
-  if (localStorage.getItem('manga-go-version') === state.data.version) return;
-  state.completed.clear(); state.answered.clear(); state.wrong = []; state.responses = {}; state.practices = {};
+  const previousVersion = localStorage.getItem('manga-go-version');
+  if (previousVersion === state.data.version) return;
+  if (previousVersion && !localStorage.getItem(`manga-go-backup-${previousVersion}`)) {
+    localStorage.setItem(`manga-go-backup-${previousVersion}`, JSON.stringify({
+      completed: [...state.completed], answered: [...state.answered], wrong: state.wrong,
+      responses: state.responses, practices: state.practices, reviewHistory: state.reviewHistory,
+    }));
+  }
+  state.completed.clear(); state.answered.clear(); state.wrong = []; state.responses = {}; state.reviewHistory = [];
+  state.practices = Object.fromEntries(Object.entries(state.practices).filter(([, practice]) => typeof practice?.code === 'string').map(([id, practice]) => [id, {code: practice.code}]));
 }
 
 async function revalidateCompletedEvidence() {
-  // Revalidate prerequisites first regardless of localStorage insertion order.
-  const candidates = [...state.completed].sort((left, right) => Number(left === 'chapter-24') - Number(right === 'chapter-24'));
+  const candidates = [...state.completed];
   for (const id of candidates) {
     const unit = state.units.find((item) => item.id === id);
     const proof = state.practices[id];
     if (!unit) { state.completed.delete(id); continue; }
-    if (isReadingSupplement(unit)) { state.readSupplements.add(id); state.completed.delete(id); continue; }
     const quizKeys = (unit.selfCheck || []).map((quiz, index) => ({key: `${id}:${index}`, quiz}));
     const quizAnswers = quizKeys.map(({key}) => state.responses[key]);
     const quizzesValid = quizKeys.length > 0 && quizKeys.every(({quiz}, index) => quizAnswers[index] === quiz.correctIndex);
@@ -1058,74 +786,49 @@ async function revalidateCompletedEvidence() {
     if (unit.kind !== 'chapter') {
       if (unit.projectLab) {
         if (!proof?.codeOk || proof.codeVerifierVersion !== state.data.version || !proof.code) { state.completed.delete(id); continue; }
+        if (!proof.labOk || proof.labVerifierVersion !== state.data.version) { state.completed.delete(id); continue; }
         try {
           const codeResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:`exercise-${id}`,code:proof.code})});
           const codeChecked = await codeResponse.json();
           if (!codeResponse.ok || !codeChecked.ok || !codeChecked.artifactDigest || !codeChecked.runProof) throw new Error('challenge revalidation failed');
+          const labResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:unit.projectLab.id,code:proof.code})});
+          const labChecked = await labResponse.json();
+          if (!labResponse.ok || !labChecked.ok || !labChecked.artifactDigest || !labChecked.runProof) throw new Error('project lab revalidation failed');
           const freshEvidence = {
             codeDigest: codeChecked.artifactDigest,
             runProof: codeChecked.runProof,
             codeVerifierVersion: codeChecked.verifierVersion,
+            labDigest: labChecked.artifactDigest,
+            labRunProof: labChecked.runProof,
+            labVerifierVersion: labChecked.verifierVersion,
           };
-          const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:id,quizAnswers,challengeDigest:freshEvidence.codeDigest,challengeRunProof:freshEvidence.runProof})});
+          const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:id,quizAnswers,codeDigest:freshEvidence.labDigest,runProof:freshEvidence.labRunProof,challengeDigest:freshEvidence.codeDigest,challengeRunProof:freshEvidence.runProof})});
           const checked = await response.json();
           if (!response.ok || !checked.ok || !checked.completionDigest) throw new Error('completion revalidation failed');
           Object.assign(proof, freshEvidence, {completionDigest: checked.completionDigest});
         } catch (_error) { state.completed.delete(id); continue; }
+      } else {
+        if (!proof?.completionDigest || !proof.completionProof || !proof.completionArtifactDigest || proof.completionVerifierVersion !== state.data.version) { state.completed.delete(id); continue; }
+        if (unit.workshop && (!proof.workshopOk || proof.workshopVerifierVersion !== state.data.version || !proof.workshopDigest || !proof.answers)) { state.completed.delete(id); continue; }
+        try {
+          let challengeDigest = '';
+          let challengeRunProof = '';
+          if (unit.projectExercise) {
+            if (!proof.codeOk || proof.codeVerifierVersion !== state.data.version || !proof.code) throw new Error('missing saved code');
+            const codeResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:`exercise-${id}`,code:proof.code})});
+            const codeChecked = await codeResponse.json();
+            if (!codeResponse.ok || !codeChecked.ok || !codeChecked.artifactDigest || !codeChecked.runProof) throw new Error('challenge revalidation failed');
+            challengeDigest = codeChecked.artifactDigest;
+            challengeRunProof = codeChecked.runProof;
+            Object.assign(proof, {codeDigest:challengeDigest, runProof:challengeRunProof, codeVerifierVersion:codeChecked.verifierVersion});
+          }
+          const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:id,answers:proof.answers || [],quizAnswers,codeDigest:unit.workshop ? proof.workshopDigest : '',challengeDigest,challengeRunProof,completionProof:proof.completionProof})});
+          const checked = await response.json();
+          if (!response.ok || !checked.ok || checked.artifactDigest !== proof.completionArtifactDigest || checked.completionDigest !== proof.completionDigest || checked.completionProof !== proof.completionProof || checked.verifierVersion !== state.data.version) throw new Error('supplement revalidation failed');
+        } catch (_error) { state.completed.delete(id); continue; }
       }
       quizKeys.forEach(({key}) => state.answered.add(key));
       state.completed.add(id);
-      continue;
-    }
-    if (unit.foundationLesson) {
-      if (!proof?.foundationBaselineRan || !proof.foundationChangedRan || !proof.foundationChangedCode || !proof.codeOk || proof.codeVerifierVersion !== state.data.version || !proof.code) { state.completed.delete(id); continue; }
-      try {
-        const baselineResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:id,code:unit.foundationLesson.code})});
-        const baseline = await baselineResponse.json();
-        const changedResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:id,code:proof.foundationChangedCode})});
-        const changed = await changedResponse.json();
-        const codeResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:`exercise-${id}`,code:proof.code})});
-        const codeChecked = await codeResponse.json();
-        if (!baseline.ok || !changed.ok || !codeChecked.ok || baseline.artifactDigest === changed.artifactDigest) throw new Error('foundation evidence invalid');
-        const freshEvidence = {
-          foundationBaselineDigest: baseline.artifactDigest, foundationBaselineRunProof: baseline.runProof,
-          foundationChangedDigest: changed.artifactDigest, foundationChangedRunProof: changed.runProof,
-          codeDigest: codeChecked.artifactDigest, runProof: codeChecked.runProof,
-        };
-        const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:id,quizAnswers,foundationPrediction:proof.foundationPrediction,...freshEvidence})});
-        const checked = await response.json();
-        if (!response.ok || !checked.ok || !checked.completionDigest) throw new Error('foundation completion invalid');
-        Object.assign(proof, freshEvidence, {completionDigest: checked.completionDigest});
-        quizKeys.forEach(({key}) => state.answered.add(key));
-        state.completed.add(id);
-      } catch (_error) { state.completed.delete(id); }
-      continue;
-    }
-    if (unit.id === 'chapter-24') {
-      const milestones = AI_ROUTE_IDS.filter((item) => item.startsWith('supplement-go-ai-'));
-      if (!milestones.every((item) => state.completed.has(item))) { state.completed.delete(id); continue; }
-      if (!proof?.codeOk || !proof.code || proof.codeVerifierVersion !== state.data.version || !proof.labOk || proof.labVerifierVersion !== state.data.version) { state.completed.delete(id); continue; }
-      try {
-        const challengeResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:'exercise-chapter-24',code:proof.code})});
-        const challenge = await challengeResponse.json();
-        const labResponse = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:'ledger-agent-lab/capstone',code:proof.code})});
-        const lab = await labResponse.json();
-        if (!challengeResponse.ok || !challenge.ok || !challenge.artifactDigest || !challenge.runProof || !labResponse.ok || !lab.ok || !lab.artifactDigest || !lab.runProof) throw new Error('capstone evidence invalid');
-        const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-          unitId:id, quizAnswers,
-          challengeDigest:challenge.artifactDigest, challengeRunProof:challenge.runProof,
-          codeDigest:lab.artifactDigest, runProof:lab.runProof,
-        })});
-        const checked = await response.json();
-        if (!response.ok || !checked.ok || !checked.completionDigest) throw new Error('capstone completion invalid');
-        Object.assign(proof, {
-          codeDigest:challenge.artifactDigest, runProof:challenge.runProof, codeVerifierVersion:challenge.verifierVersion,
-          labDigest:lab.artifactDigest, labRunProof:lab.runProof, labVerifierVersion:lab.verifierVersion,
-          completionDigest:checked.completionDigest,
-        });
-        quizKeys.forEach(({key}) => state.answered.add(key));
-        state.completed.add(id);
-      } catch (_error) { state.completed.delete(id); }
       continue;
     }
     if (!proof?.workshopOk || proof.workshopVerifierVersion !== state.data.version || !proof.completionDigest) { state.completed.delete(id); continue; }
@@ -1144,188 +847,212 @@ async function revalidateCompletedEvidence() {
       state.completed.add(id);
     } catch (_error) { state.completed.delete(id); }
   }
-  saveState();
-  renderNav();
-  if (!$('#unitView').classList.contains('hidden')) renderCompletionControls();
-}
-
-function supplementHtml(supplement) {
-  const chat = dialogueHtml(state.data, supplement.dialogue);
-  const glossary = supplement.glossary.length ? `<ul class="glossary-list">${supplement.glossary.slice(0, 5).map(({term, meaning}) => `<li><b>${esc(term)}</b><span>${richText(meaning)}</span></li>`).join('')}</ul>` : '<p class="muted">这一节先不加新词，重点看它如何收住上一处事故。</p>';
-  const code = supplement.code ? `<section class="code-card supplement-code">${codeLessonHtml(supplement)}</section>` : '';
-  return `<details class="supplement-card" id="${esc(supplement.id)}"><summary>选修补页 · ${esc(supplement.title)} <span>＋</span></summary><div class="supplement-inner"><div class="incident-card"><div class="card-kicker">${richText(supplement.kicker)}</div>${supplement.opening.map((p) => `<p>${richText(p)}</p>`).join('')}</div><div class="chat-card">${chat}<div class="chat-close"><b>回顾一下</b><span>${richText(supplement.closing)}</span></div></div><div class="memory-card"><h3>像什么</h3><p class="memory-analogy">${richText(supplement.analogy)}</p></div><div class="glossary-card"><h3>黑话翻译</h3>${glossary}</div>${code}<div class="pitfall-grid"><div class="pitfall-panel"><h3>动手</h3><p>${richText(supplement.task)}</p></div><div class="task-panel"><h3>过关</h3><p>${richText(supplement.accept)}</p></div></div><div class="quiz-list supplement-quiz">${quizHtml(supplement)}</div></div></details>`;
 }
 
 function renderSupplements(unit) {
-  const supplements = unit.kind === 'chapter' ? unit.supplements.filter((item) => !item.projectLab) : [];
-  $('#supplementList').innerHTML = supplements.length ? `<h3>按需查阅 · 本章补页</h3><p>补页不影响主线进度，阅读后可以返回本章。</p>${supplements.map((item) => `<button class="nav-item" data-supplement="${esc(item.id)}">${esc(item.title)}${state.readSupplements.has(item.id) ? ' · 已阅读' : ''} →</button>`).join('')}` : '';
-  $('#supplementList').querySelectorAll('[data-supplement]').forEach((button) => button.addEventListener('click', () => {
-    state.supplementOrigin = {
-      unitId: unit.id,
-      scrollY: window.scrollY,
-      anchor: 'supplementList',
-      anchorTop: document.getElementById('supplementList')?.getBoundingClientRect().top ?? 0,
-      task: currentLessonTask,
-      pane: mobileLessonPane,
-    };
-    sessionStorage.setItem('manga-go-supplement-origin', JSON.stringify(state.supplementOrigin));
-    openUnit(button.dataset.supplement, null, {preserveSupplementOrigin: true});
-  }));
+  const supplements=unit.kind==='chapter'&&!unit.sqlTopicNumber?unit.supplements:[];
+  $('#supplementList').innerHTML=supplements.length?`<h3>相关专题</h3><ul class="related-topic-links">${supplements.map(topic=>`<li><a href="#${esc(topic.id)}" data-related-unit="${esc(topic.id)}"><span>${esc(topic.title)}</span><span aria-hidden="true">→</span></a></li>`).join('')}</ul>`:'';
+  $('#supplementList').querySelectorAll('[data-related-unit]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openUnit(link.dataset.relatedUnit);}));
 }
 
-function returnFromSupplement(unit = state.units[state.currentIndex]) {
-  const parent = parentChapter(unit);
-  if (!parent) return false;
-  const origin = state.supplementOrigin?.unitId === parent.id ? state.supplementOrigin : null;
-  state.supplementOrigin = null;
-  sessionStorage.removeItem('manga-go-supplement-origin');
-  openUnit(origin?.unitId || parent.id, origin?.task || 'practice', {restoreY: origin?.scrollY ?? null, restorePosition: origin});
-  if (origin?.pane && lessonPaneMedia.matches) setLessonPane(origin.pane);
-  return true;
-}
-
-function openUnit(id, requestedTask = null, options = {}) {
-  const {historyMode = 'push', restoreY = null, restorePosition = null, preserveScroll = false, preserveSupplementOrigin = false} = options;
+function openUnit(id, stage = 'understand') {
   const index = state.units.findIndex((unit) => unit.id === id);
   if (index < 0) return;
-  if (state.routeMode === 'wails' && !WAILS_ROUTE_IDS.includes(id)) setRouteMode('main');
-  const previousID = state.units[state.currentIndex]?.id;
   state.currentIndex = index;
   const unit = state.units[index];
-  const workspace = $('#lessonWorkspace');
-  if (previousID !== unit.id && workspace) workspace.style.minHeight = '';
-  const practiceTaskLabel = document.querySelector('[data-lesson-task="practice"]');
-  if (practiceTaskLabel) {
-    practiceTaskLabel.querySelector('b').textContent = isReadingSupplement(unit) && !hasRunnableSupplementExercise(unit) ? '回顾确认' : '动手过关';
-    practiceTaskLabel.querySelector('small').textContent = isReadingSupplement(unit) && !hasRunnableSupplementExercise(unit) ? '要点回顾 + 自测' : '独立任务 + 固定测试';
-  }
-  if (!preserveSupplementOrigin && isReadingSupplement(unit)) {
-    state.supplementOrigin = null;
-    sessionStorage.removeItem('manga-go-supplement-origin');
-  }
-  if (previousID !== unit.id) mobileLessonPane = 'explain';
-  hideDatabaseCourse();
-  $('#unitView').dataset.ready = 'false';
-  $('#unitView').dataset.unitId = unit.id;
-  prepareLessonPanesForRender();
-  configureUnitStages(unit);
+  if (unit.agentModule && stage === 'understand') stage = 'read';
+
+
   $('#welcome').classList.add('hidden');
   $('#unitView').classList.remove('hidden');
-  $('#unitVolume').textContent = state.routeMode === 'wails' && WAILS_ROUTE_IDS.includes(unit.id)
-    ? 'Wails + React 路线 · 主学 Go'
-    : readableVolumeTitle(unit.volume?.title || 'Go 后端与 Harness AI');
-  $('#unitTitle').textContent = unit.kind === 'chapter' ? unit.shortTitle : `${unit.projectLab ? '项目里程碑' : '参考补页'} · ${unit.title}`;
-  $('#unitGoal').innerHTML = unit.kind === 'chapter' ? `<b>目标：</b>${richText(unit.goal)}` : richText(unit.kicker);
+  $('#unitView').classList.toggle('sql-video-page', Boolean(unit.sqlVideoPart));
+  $('#unitView').classList.toggle('agent-module-page', Boolean(unit.agentModule));
+  $('#unitView').classList.toggle('dev-agent-overview', Boolean(unit.devAgent));
+  const progressionGroup=state.data.progressionNavigation?.groups.find(g=>g.unitIds.includes(unit.id));
+  $('#unitVolume').textContent = (unit.sqlVideoPart?'延伸视频库 · ':'')+(navigationView==='progression'?progressionGroup?.title:unit.navigationModule?.title)||unit.volume?.title||'Go 后端与 Agent 工程';
+  $('#unitTitle').textContent = displayTitle(unit);
+  $('#unitGoal').textContent = unit.kind === 'chapter' ? unit.goal : unit.kicker;
   const learning = unit.learning || {level: 3, label: '进阶', required: unit.kind === 'chapter', estimatedMinutes: 20, prerequisite: ''};
   const timeLabel = learning.readingMinutes ? `阅读 ${learning.readingMinutes} 分钟 · 动手 ${learning.practiceMinutes} 分钟` : `约 ${learning.estimatedMinutes} 分钟`;
-  $('#unitMeta').innerHTML = `<span>难度 ${'●'.repeat(learning.level)}${'○'.repeat(5 - learning.level)} · ${esc(learning.label)}</span><span>${unit.projectLab ? 'AI 项目' : learning.required ? '主线' : '选修参考'} · ${timeLabel}</span>`;
-  const focus = unit.foundationLesson?.concepts?.join(' · ') || firstSentence(unit.goal, unit.title);
-  const outcome = firstSentence(unit.accept, unit.task);
-  $('#lessonContract').innerHTML = `<div><span>正在搭建 · ${esc(storyArc(unit))}</span><b>${esc(firstSentence(learning.prerequisite, '只需要上一单元的运行经验'))}</b></div><div class="current"><span>今天只学</span><b>${esc(focus)}</b></div><div><span>过关后能做</span><b>${esc(outcome)}</b></div>`;
-  $('#transitionIn').innerHTML = unit.transitionIn ? `<span class="transition-tag">这次遇到的问题</span><span>${richText(unit.transitionIn)}</span>` : '';
-  const parent = isReadingSupplement(unit) ? parentChapter(unit) : null;
-  if (parent) {
-    $('#transitionIn').innerHTML = `<button class="nav-item" data-return-chapter="${parent.id}">← 返回第 ${parent.number} 章 · ${esc(parent.shortTitle)}</button>`;
-    $('#transitionIn [data-return-chapter]').addEventListener('click', () => returnFromSupplement(unit));
+  $('#unitMeta').innerHTML = `<span>${esc(timeLabel)}</span>${learning.prerequisite ? `<span>${esc(learning.prerequisite)}</span>` : ''}`;
+  $('#agentModuleNav').classList.add('hidden');
+  $('#agentModuleNav').innerHTML = '';
+  $('#lkj').textContent = unit.transitionIn || '';
+  $('#transitionOut').textContent = '';
+  const nextArticle=state.units[index+1];
+  $('#readingNext').textContent=nextArticle ? `下一篇：${displayTitle(nextArticle)}` : '已到目录末尾';
+  $('#readingNext').disabled=!nextArticle;
+  $('#referenceCard').replaceChildren();$('#referenceCard').classList.add('hidden');
+  if (unit.sqlVideoPart) {
+    const part = unit.sqlVideoPart;
+    const lesson = unit.sqlPageLesson;
+    const lessonHtml = lesson ? `<section class="sql-page-lesson"><h3>${esc(lesson.heading)}</h3>${sqlFixtureContext(lesson)}<p>${esc(lesson.explanation)}</p><pre><code>${highlightSql(lesson.sql)}</code></pre><p><b>运行后会看到：</b>${esc(lesson.result)}</p><details><summary>你来填空：${esc(lesson.question)}</summary><p>答案：<code>${esc(lesson.answer)}</code></p></details><p class="muted">${esc(lesson.status)} · <a href="${esc(lesson.source)}" target="_blank" rel="noopener noreferrer">MySQL 官方说明</a></p></section>` : '<p class="muted">这一集的文字讲解仍在编写；先看所属主题页的例子。本页不会计入已完成内容。</p>';
+    $('#technicalCard').innerHTML = `${lessonHtml}<details class="sql-video-reference"><summary>查看对应视频</summary><div class="sql-video-player"><iframe src="https://player.bilibili.com/player.html?bvid=BV1UE41147KC&page=${part.page}&high_quality=1" title="${esc(unit.title)}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe></div></details><p><a href="${esc(part.url)}" target="_blank" rel="noopener noreferrer">在 B 站打开 P${part.page}</a> · <a href="#${esc(unit.sqlTopicID)}">返回所属主题</a></p>`;
+    renderNav();
+  } else {
+    renderIncident(unit); renderArchitecture(unit); renderChat(unit); renderMemory(unit); renderInterviewSummary(unit); renderFlow(unit); renderTechnical(unit); renderCode(unit); renderExercise(unit); renderSupplements(unit); renderNav();
   }
-  const nextInRoute = adjacentUnit(1);
-  const hook = unit.transitionOut || unit.nextHook || '';
-  $('#transitionOut').innerHTML = nextInRoute
-    ? `<span class="transition-tag">接下来</span><span>${hook ? `${richText(hook)}<br>` : ''}<b>下一单元：${esc(routeLabel(nextInRoute))}</b></span>`
-    : '<span class="transition-tag">路线终点</span><span><b>最终总装完成后，没有新的必修单元。</b></span>';
-  renderIncident(unit); renderChat(unit); renderOverviewDiagram(unit); renderMemory(unit); renderFlow(unit); renderTechnical(unit); renderCode(unit); renderExercise(unit); renderSupplements(unit); renderNav();
-  enhanceTerms(document.getElementById('unitView'), unit);
-  const lessonTask = LESSON_TASKS.has(requestedTask)
-    ? requestedTask
-    : requestedTask === 'practice'
-      ? 'practice'
-      : localStorage.getItem(`manga-go-task:${unit.id}`) || 'observe';
-  setStage(lessonTask, false, null, true, false);
-  setLessonPane(mobileLessonPane);
-  requestAnimationFrame(() => revealOnce(document.getElementById('unitView')));
-  renderCompletionControls();
+  setStage(unit.sqlVideoPart ? 'read' : stage, false);
+  renderLabRoute(unit);collectReferences();renderReadingSections();renderOutline();syncQuestionReview();
+  if(unit.businessScenario){const note=document.createElement('aside');note.className='scenario-note';note.innerHTML=`<b>${esc(unit.businessScenario.name)}</b><p>${esc(unit.businessScenario.note)}${esc(unit.businessScenario.detail||'')}</p><details><summary>示例字段说明</summary><p>${esc(state.data.businessScenario.codeCompatibility)}</p></details>`;note.dataset.readerExtra='';$('#reader-panel-read').prepend(note);}enhanceArticleCode();ReaderDiagrams.bind($('#technicalCard'));
+  $('#completeButton').innerHTML = state.completed.has(unit.id) ? '本节已完成 <span>✓</span>' : '标记本节完成 <span>✓</span>';
+  $('#continueUnitButton').classList.toggle('hidden', !state.completed.has(unit.id) || index === state.units.length - 1);
+  $('#prevButton').disabled = index === 0; $('#nextButton').disabled = index === state.units.length - 1;
+  $('#prevButton').title=state.units[index-1] ? `上一篇：${displayTitle(state.units[index-1])}` : '没有上一篇';
+  $('#nextButton').title=nextArticle ? `下一篇：${displayTitle(nextArticle)}` : '没有下一篇';
   localStorage.setItem('manga-go-last-unit', unit.id);
-  localStorage.setItem('manga-go-last-stage', lessonTask);
-  recordLastLocation({kind: 'go', id: unit.id, routeMode: state.routeMode, task: lessonTask, pane: mobileLessonPane});
-  $('#continueButton').hidden = false;
-  if (historyMode === 'replace') history.replaceState({unitId: unit.id}, '', `#${unit.id}`);
-  else if (historyMode === 'push' && location.hash !== `#${unit.id}`) history.pushState({unitId: unit.id}, '', `#${unit.id}`);
-  if (restorePosition?.anchor && Number.isFinite(restorePosition.anchorTop)) {
-    const restoreAnchor = () => {
-      const anchor = document.getElementById(restorePosition.anchor);
-      if (anchor) window.scrollBy({top: anchor.getBoundingClientRect().top - restorePosition.anchorTop, behavior: 'auto'});
-      else if (Number.isFinite(restoreY)) window.scrollTo({top: restoreY, behavior: 'auto'});
-    };
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      restoreAnchor();
-      window.setTimeout(restoreAnchor, 80);
-    }));
-  }
-  else if (Number.isFinite(restoreY)) requestAnimationFrame(() => window.scrollTo({top: restoreY, behavior: 'auto'}));
-  else if (!preserveScroll && previousID !== unit.id) window.scrollTo({top: 0, behavior: 'auto'});
+  localStorage.setItem('manga-go-last-stage', stage);
+  history.replaceState(null, '', `#${unit.id}`);
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   $('#unitTitle').tabIndex = -1;
-  requestAnimationFrame(() => requestAnimationFrame(() => { $('#unitView').dataset.ready = 'true'; }));
+  $('#unitTitle').focus({preventScroll: true});
 }
 
-function setStage(stage, moveFocus = true, requestedTarget = null, syncPane = true, preserveViewport = true) {
-  const targetTask = requestedTarget === 'exerciseCard' || requestedTarget === 'completionChecklist' || stage === 'practice'
-    ? 'practice'
-    : requestedTarget === 'mechanismSection' || stage === 'read'
-      ? 'understand'
-      : LESSON_TASKS.has(stage) ? stage : 'observe';
-  state.stage = targetTask;
-  setLessonTask(targetTask, {focusTab: moveFocus, syncPane, preserveViewport});
-  localStorage.setItem('manga-go-last-stage', targetTask);
-}
-
-function continueFromCurrent(direction) {
-  const unit = state.units[state.currentIndex];
-  if (direction > 0 && isReadingSupplement(unit) && returnFromSupplement(unit)) return;
-  const target = adjacentUnit(direction);
-  if (!target) return;
-  let reminder = '';
-  if (direction > 0 && !isReadingSupplement(unit) && !state.completed.has(unit.id)) {
-    const missing = completionRequirements(unit).find((item) => !item.done);
-    if (missing) reminder = `已打开下一课；本课还可回来完成：${missing.label}`;
+function setStage(stage, moveFocus = true) {
+  state.stage = stage;
+  if($('#reader-panel-read'))setReaderTab(stage==='practice'?'practice':'read');
+  $('#unitView').dataset.stage = stage;
+  document.querySelectorAll('button[data-stage]').forEach((button) => { const active = button.dataset.stage === stage; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+  const index = ['understand', 'read', 'practice'].indexOf(stage);
+  $('#stageButton').classList.add('hidden');
+  $('#completeButton').classList.toggle('hidden', Boolean(state.units[state.currentIndex]?.sqlVideoPart));
+  if (index < 2) $('#stageButton').innerHTML = `查看${index === 0 ? '正文' : '代码与问题'} <span>→</span>`;
+  localStorage.setItem('manga-go-last-stage', stage);
+  if (moveFocus) {
+    const target = $(`.stage-${stage}:not(.hidden)`);
+    if (target) {
+      target.tabIndex = -1;
+      target.scrollIntoView({block: 'start', behavior: 'smooth'});
+      target.focus({preventScroll: true});
+    }
   }
-  openUnit(target.id);
-  if (reminder) showToast(reminder);
 }
 
 function showWelcome() {
+  outlineObserver?.disconnect();
+  $('#articleOutline').classList.add('hidden');
   $('#unitView').classList.add('hidden');
-  hideDatabaseCourse();
   $('#welcome').classList.remove('hidden');
-  history.replaceState({welcome: true}, '', '#top');
-  window.scrollTo({top: 0, behavior: 'auto'});
+  history.replaceState(null, '', '#top');
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  $('#startButton').focus({preventScroll: true});
 }
 
-function closeSidebar({restoreFocus = false} = {}) { const sidebar = $('.sidebar'); sidebar.classList.remove('open'); if (window.innerWidth <= 900) { sidebar.inert = true; sidebar.setAttribute('aria-hidden', 'true'); } $('#sidebarOverlay').classList.remove('open'); $('#menuToggle').setAttribute('aria-expanded', 'false'); if (restoreFocus) $('#menuToggle').focus(); }
-function toggleSidebar() { const sidebar = $('.sidebar'); const open = sidebar.classList.toggle('open'); sidebar.inert = !open; sidebar.setAttribute('aria-hidden', String(!open)); $('#sidebarOverlay').classList.toggle('open', open); $('#menuToggle').setAttribute('aria-expanded', String(open)); if (open) (sidebar.querySelector('.nav-item.active') || sidebar.querySelector('.nav-item'))?.focus(); }
+function updateMenuButton(open) {
+  const button = $('#menuToggle');
+  const label = open ? '关闭目录' : '打开目录';
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', label);
+  button.title = label;
+}
+
+function applyDesktopSidebarState() {
+  const sidebar = $('#chapterSidebar');
+  const shell = $('.app-shell');
+  sidebar.classList.toggle('collapsed', desktopSidebarCollapsed);
+  shell.classList.toggle('sidebar-collapsed', desktopSidebarCollapsed);
+  $('#sidebarCollapse').setAttribute('aria-expanded', String(!desktopSidebarCollapsed));
+  $('#sidebarCollapse').setAttribute('aria-label', desktopSidebarCollapsed ? '展开目录' : '收起目录');
+  $('#sidebarCollapse').title = desktopSidebarCollapsed ? '展开目录' : '收起目录';
+  $('#sidebarCollapse').textContent = desktopSidebarCollapsed ? '›' : '‹';
+}
+
+function applyMobileSidebarControl() {
+  const button = $('#sidebarCollapse');
+  button.setAttribute('aria-expanded', 'true');
+  button.setAttribute('aria-label', '关闭目录');
+  button.title = '关闭目录';
+  button.textContent = '×';
+}
+
+function closeSidebar({restoreFocus = false} = {}) {
+  const sidebar = $('#chapterSidebar');
+  sidebar.classList.remove('open');
+  $('#sidebarOverlay').classList.remove('open');
+  document.body.classList.remove('nav-open');
+  updateMenuButton(false);
+  if (mobileSidebarQuery.matches) {
+    sidebar.classList.remove('collapsed');
+    $('.app-shell').classList.remove('sidebar-collapsed');
+    sidebar.inert = true;
+    sidebar.setAttribute('aria-hidden', 'true');
+    applyMobileSidebarControl();
+    if (restoreFocus) $('#menuToggle').focus();
+    return;
+  }
+  sidebar.inert = false;
+  sidebar.removeAttribute('aria-hidden');
+  applyDesktopSidebarState();
+}
+
+function toggleSidebar() {
+  if (!mobileSidebarQuery.matches) return;
+  const sidebar = $('#chapterSidebar');
+  const open = sidebar.classList.toggle('open');
+  sidebar.inert = !open;
+  sidebar.setAttribute('aria-hidden', String(!open));
+  $('#sidebarOverlay').classList.toggle('open', open);
+  document.body.classList.toggle('nav-open', open);
+  updateMenuButton(open);
+  if (open) (sidebar.querySelector('.nav-item.active') || sidebar.querySelector('.nav-item'))?.focus();
+}
+
+function toggleDesktopSidebar() {
+  if (mobileSidebarQuery.matches) return;
+  desktopSidebarCollapsed = !desktopSidebarCollapsed;
+  localStorage.setItem('manga-go-sidebar-collapsed', String(desktopSidebarCollapsed));
+  applyDesktopSidebarState();
+}
+
+function activateSidebarControl() {
+  if (mobileSidebarQuery.matches) closeSidebar({restoreFocus: true});
+  else toggleDesktopSidebar();
+}
+
+function syncSidebarMode() {
+  closeSidebar();
+}
+
+function keepFocusInOpenSidebar(event) {
+  const sidebar = $('#chapterSidebar');
+  if (event.key !== 'Tab' || !mobileSidebarQuery.matches || !sidebar.classList.contains('open')) return;
+  const focusable = [...sidebar.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), summary')].filter((item) => item.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
 
 function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 1800); }
 
-function openSearch() { $('#dialogTitle').textContent = '搜索课程'; $('#searchLine').hidden = false; $('#searchInput').value = ''; renderSearch(''); $('#searchDialog').showModal(); $('#searchInput').focus(); }
+function openSearch() { $('#dialogTitle').textContent = '搜索教材'; $('#searchInput').hidden = false; $('#searchDialog').showModal(); $('#searchInput').focus(); }
 
+function questionReview(){return readStoredJSON('harness-question-review-v1',{},v=>v&&typeof v==='object'&&!Array.isArray(v));}
+function syncQuestionReview(){const saved=questionReview();document.querySelectorAll('[data-review-actions]').forEach(row=>row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(saved[row.dataset.reviewActions]===b.dataset.questionStatus))));}
+window.addEventListener('storage',e=>{if(e.key==='harness-question-review-v1'){syncQuestionReview();progress();if($('#searchDialog').open&&$('#dialogTitle').textContent.startsWith('复习记录'))openReview();}});
+document.addEventListener('click',e=>{const button=e.target.closest('[data-question-status]');if(!button)return;const id=button.closest('[data-review-actions]').dataset.reviewActions;const saved=questionReview();saved[id]=button.dataset.questionStatus;try{localStorage.setItem('harness-question-review-v1',JSON.stringify(saved));}catch{showToast('记录未能保存，请检查本机存储');return;}syncQuestionReview();progress();showToast(saved[id]==='review'?'已加入待复习':'已标记掌握');});
 function openReview() {
   const reviewKeys = [...new Set([...state.reviewHistory, ...state.wrong])];
   $('#dialogTitle').textContent = `复习记录 ${reviewKeys.length} 项`;
+  $('#searchDialog').showModal();
   $('#searchInput').value = '';
-  $('#searchLine').hidden = true;
+  $('#searchInput').hidden = true;
   const items = reviewKeys.map((key) => {
     if (key.endsWith(':lab')) {
       const id = key.slice(0, -4); const unit = state.units.find((candidate) => candidate.id === id);
-      return unit ? `<button class="search-result" data-unit="${id}" data-review-key="${esc(key)}"><b>${esc(unit.title)}</b><span>上次项目测试没有通过。打开后查看报错，再修改代码重试。</span></button>` : '';
+      return unit ? `<button class="search-result" data-unit="${id}" data-review-key="${esc(key)}"><b>${esc(unit.title)}</b><span>企业实验曾失败，需要重新运行并解释失败边界</span></button>` : '';
     }
     const [id, rawIndex] = key.split(':');
     const unit = state.units.find((candidate) => candidate.id === id);
     const quiz = unit?.selfCheck?.[Number(rawIndex)];
-    return unit && quiz ? `<button class="search-result" data-unit="${id}" data-review-key="${esc(key)}"><b>${esc(unit.shortTitle || unit.title)}</b><span>${state.wrong.includes(key) ? '待纠正 · ' : '已纠正 · '}${esc(quiz.question)}</span></button>` : '';
+    return unit && quiz ? `<button class="search-result" data-unit="${id}" data-review-key="${esc(key)}"><b>${esc(unit.engineeringArticle?.title || unit.shortTitle || unit.title)}</b><span>${state.wrong.includes(key) ? '待纠正 · ' : '已纠正 · '}${esc(quiz.question)}</span></button>` : '';
   }).join('');
-  $('#searchResults').innerHTML = items || '<p class="muted">还没有需要复习的题。答错的题和没通过的项目测试会记录在这里，方便你回来重做。</p>';
+  const marked=state.data.harnessIntegration.entries.filter(e=>questionReview()[e.radarId]==='review').map(e=>`<button class="search-result" data-review-question="${e.radarId}"><b>${esc(e.radarId+' · '+e.question)}</b><span>待复习 · ${esc(e.unitTitle)}</span></button>`).join('');
+  $('#searchResults').innerHTML = (marked+items) || '<p class="muted">暂时没有待复习题。标记的问题和答错的题会出现在这里。</p>';
+  $('#dialogTitle').textContent=`复习记录 ${$('#searchResults').querySelectorAll('.search-result').length} 项`;
+  $('#searchResults').querySelectorAll('[data-review-question]').forEach(button=>button.onclick=()=>{const entry=state.data.harnessIntegration.entries.find(e=>e.radarId===button.dataset.reviewQuestion);$('#searchDialog').close();openUnit(entry.unitId);const question=document.querySelector(`[data-radar-id="${entry.radarId}"]`);question.open=true;revealReaderTarget(question);});
   $('#searchResults').querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', () => { const key = button.dataset.reviewKey; $('#searchDialog').close(); openUnit(button.dataset.unit, 'practice'); requestAnimationFrame(() => { const target = key.endsWith(':lab') ? document.querySelector('[data-project-lab]') : document.querySelector(`[data-key="${CSS.escape(key)}"]`); if (target) { target.tabIndex = -1; target.scrollIntoView({block: 'center'}); target.focus(); } }); }));
-  $('#searchDialog').showModal();
-  $('#dialogTitle').focus({preventScroll: true});
 }
 
 function renderSearch(query) {
@@ -1336,211 +1063,56 @@ function renderSearch(query) {
     const haystack = JSON.stringify(unit).toLowerCase();
     if (haystack.includes(value)) results.push(unit);
   });
-  const databaseResults = searchDatabaseUnits(value);
-  const goHTML = results.slice(0, 10).map((unit) => `<button class="search-result" data-unit="${unit.id}"><b>${esc(unit.kind === 'chapter' ? `第 ${unit.number} 章 · ${unit.shortTitle}` : `${unit.projectLab ? '项目里程碑' : '参考补页'} · ${unit.title}`)}</b><span>${esc(unit.goal || unit.kicker || unit.analogy)}</span></button>`).join('');
-  const databaseHTML = databaseResults.slice(0, 6).map((unit) => `<button class="search-result" data-database-result="${esc(unit.id)}"><b>${esc(unit.trackTitle)} · ${esc(unit.title)}</b><span>${esc(unit.goal)}</span></button>`).join('');
-  $('#searchResults').innerHTML = goHTML || databaseHTML ? `${goHTML}${databaseHTML}` : '<p class="muted">暂时没有找到，换个词试试。</p>';
-  $('#searchResults').querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', () => { $('#searchDialog').close(); setRouteMode('main'); openUnit(button.dataset.unit); }));
-  $('#searchResults').querySelectorAll('[data-database-result]').forEach((button) => button.addEventListener('click', () => { $('#searchDialog').close(); openDatabaseUnit(button.dataset.databaseResult); }));
-}
-
-function starterComplete() {
-  try {
-    const starter = JSON.parse(localStorage.getItem('starter-v1') || '{}');
-    return Array.isArray(starter.ranSteps) && starter.ranSteps.length === 6 && starter.ranSteps.every(Boolean);
-  } catch (_error) {
-    return false;
-  }
-}
-
-function setRouteMode(mode) {
-  state.routeMode = mode === 'wails' ? 'wails' : 'main';
-  sessionStorage.setItem('manga-go-route-mode', state.routeMode);
-  localStorage.setItem('manga-go-route-mode', state.routeMode);
-}
-
-function recordLastLocation(location) {
-  localStorage.setItem('manga-go-last-location', JSON.stringify(location));
-  const continueButton = $('#continueButton');
-  if (continueButton) continueButton.hidden = false;
-}
-
-function lastLocation() {
-  try { return JSON.parse(localStorage.getItem('manga-go-last-location') || 'null'); }
-  catch (_error) { return null; }
-}
-
-function openStarter() {
-  showWelcome();
-  requestAnimationFrame(() => $('#starterPanel')?.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth'}));
-}
-
-function openLearningRoute(targetChapter) {
-  setRouteMode('main');
-  const prerequisites = state.data.chapters.filter((chapter) => chapter.number < targetChapter);
-  const firstMissing = prerequisites.find((chapter) => !state.completed.has(chapter.id));
-  openUnit(`chapter-${targetChapter}`);
-  if (!starterComplete() || firstMissing) showToast(`已直接打开第 ${targetChapter} 章；看不懂时再回看 ${firstMissing ? routeLabel(firstMissing) : 'Go 起步 6 步'}`);
-}
-
-function openWailsRoute() {
-  setRouteMode('wails');
-  const target = WAILS_ROUTE_IDS.find((id) => !state.practices[id]?.wailsOk) || WAILS_ROUTE_IDS[0];
-  openUnit(target);
-  showToast(state.completed.has('chapter-1') ? 'Wails + React 路线已开启：主学 Go，界面只负责调用与展示' : '已直接打开 Wails 路线；函数和 error 不熟时可回看第 1 章');
+  $('#searchResults').innerHTML = results.length ? results.slice(0, 14).map((unit) => `<button class="search-result" data-unit="${unit.id}"><b>${esc(unit.kind === 'chapter' ? `第 ${unit.number} 章 · ${unit.shortTitle}` : `${unit.learning?.required ? '必做练习' : '选看专题'} · ${unit.title}`)}</b><span>${esc((unit.navigationModule?.title ? unit.navigationModule.title + ' · ' : '') + (unit.goal || unit.kicker || unit.analogy))}</span></button>`).join('') : '<p class="muted">暂时没有找到，换个词试试。</p>';
+  $('#searchResults').querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', () => { $('#searchDialog').close(); openUnit(button.dataset.unit); }));
 }
 
 async function boot() {
-  if (staticHosted) {
-    document.body.classList.add('static-hosted');
-    $('#hostingNotice').hidden = false;
-    document.addEventListener('click', (event) => {
-      const control = event.target.closest('.run-code,[data-submit-workshop],[data-run-exercise],[data-run-project]');
-      if (!control) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      showToast('在线版不执行服务器代码；请在本地完整版运行测试');
-    }, true);
-  }
-  const response = await fetch('data/book.json?v=19.0.0', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.10.1', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
-  const databaseProgress = await initDatabaseCourse({
-    staticHosted,
-    showToast,
-    closeSidebar,
-    renderNav,
-    openGoUnit: (id) => { setRouteMode('main'); openUnit(id); },
-    recordLastLocation,
-  });
-  state.databaseCompleted = databaseProgress.completed;
-  state.databaseTotal = databaseProgress.units;
-  window.addEventListener('database-progress', (event) => {
-    state.databaseCompleted = event.detail.completed;
-    state.databaseTotal = event.detail.total;
-    progress();
-  });
-  mountStarter(document.getElementById('starterMount'));
   discardStaleEvidence();
   const revalidation = revalidateCompletedEvidence();
   $('#statChapters').textContent = state.data.chapters.length;
   $('#statSupplements').textContent = state.units.length - state.data.chapters.length;
+  renderCapabilityEntrances();
+  $('#homeLabRoute').innerHTML=labRouteHtml();
+  document.querySelectorAll('[data-navigation-view]').forEach(button=>button.addEventListener('click',()=>switchNavigation(button.dataset.navigationView)));
+  $('#navFilter').addEventListener('input',applyNavFilter);
+  $('#clearNavFilter').addEventListener('click',()=>{$('#navFilter').value='';applyNavFilter();$('#navFilter').focus();});
   $('#statDialogues').textContent = state.data.stats.dialogueTurns;
   renderNav(); saveState();
-  const hasHistory = Boolean(lastLocation() || localStorage.getItem('manga-go-last-unit')) || state.completed.size > 0;
-  $('#continueButton').hidden = !hasHistory;
-  $('#startButton').textContent = starterComplete() ? '进入第 1 章 →' : '开始 6 步 Go 起步 →';
-  $('#startButton').addEventListener('click', () => { setRouteMode('main'); starterComplete() ? openUnit('chapter-1') : openStarter(); });
-  document.querySelectorAll('[data-start-chapter]').forEach((button) => button.addEventListener('click', () => openLearningRoute(Number(button.dataset.startChapter))));
-  document.querySelector('[data-start-wails]')?.addEventListener('click', openWailsRoute);
-  document.querySelectorAll('[data-start-database]').forEach((button) => button.addEventListener('click', () => startDatabaseTrack(button.dataset.startDatabase)));
-  document.querySelectorAll('[data-start-unit]').forEach((button) => button.addEventListener('click', () => openUnit(button.dataset.startUnit)));
-  $('#continueButton').addEventListener('click', () => {
-    const saved = lastLocation();
-    if (saved?.kind === 'database' && isDatabaseUnit(saved.id)) { openDatabaseUnit(saved.id); return; }
-    if (saved?.routeMode) setRouteMode(saved.routeMode);
-    openUnit(saved?.id || localStorage.getItem('manga-go-last-unit') || learningRoute().find((unit) => !state.completed.has(unit.id))?.id || state.data.chapters[0].id, saved?.task || localStorage.getItem('manga-go-last-stage') || 'observe');
-    if (saved?.pane && lessonPaneMedia.matches) setLessonPane(saved.pane);
-  });
-  window.addEventListener('starter-progress', (event) => {
-    $('#startButton').textContent = event.detail.complete ? '进入第 1 章 →' : '继续 6 步 Go 起步 →';
-  });
-  $('#prevButton').addEventListener('click', () => continueFromCurrent(-1));
-  $('#nextButton').addEventListener('click', () => continueFromCurrent(1));
-  const lessonTaskOrder = ['observe', 'understand', 'practice'];
-  document.querySelectorAll('[data-lesson-task]').forEach((button) => {
-    button.addEventListener('click', () => setLessonTask(button.dataset.lessonTask));
-    button.addEventListener('keydown', (event) => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const current = lessonTaskOrder.indexOf(button.dataset.lessonTask);
-      const index = event.key === 'Home' ? 0 : event.key === 'End' ? lessonTaskOrder.length - 1 : (current + (event.key === 'ArrowLeft' ? -1 : 1) + lessonTaskOrder.length) % lessonTaskOrder.length;
-      setLessonTask(lessonTaskOrder[index], {focusTab: true});
-    });
-  });
-  document.querySelectorAll('[data-lesson-pane]').forEach((tab) => {
-    tab.addEventListener('click', () => setLessonPane(tab.dataset.lessonPane, {restore: true}));
-    tab.addEventListener('keydown', (event) => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const nextPane = event.key === 'ArrowLeft' || event.key === 'Home' ? 'explain' : 'practice';
-      setLessonPane(nextPane, {restore: true, focusTab: true});
-    });
-  });
-  lessonPaneMedia.addEventListener('change', () => setLessonPane(mobileLessonPane));
+  $('#startButton').addEventListener('click', () => openUnit(state.units[0].id));
+  document.querySelectorAll('[data-start-chapter]').forEach((button) => button.addEventListener('click', () => openUnit(`chapter-${button.dataset.startChapter}`)));
+  $('#capabilityEntrances').addEventListener('click',event=>{const button=event.target.closest('[data-start-unit]');if(button)openUnit(button.dataset.startUnit);});
+  $('#continueButton').addEventListener('click', () => openUnit(localStorage.getItem('manga-go-last-unit') || state.data.chapters.find((unit) => !state.completed.has(unit.id))?.id || state.data.chapters[0].id, localStorage.getItem('manga-go-last-stage') || 'understand'));
+  $('#prevButton').addEventListener('click', () => openUnit(state.units[state.currentIndex - 1]?.id));
+  $('#nextButton').addEventListener('click', () => openUnit(state.units[state.currentIndex + 1]?.id));
+  document.querySelectorAll('button[data-stage]').forEach((button) => button.addEventListener('click', () => setStage(button.dataset.stage)));
+  $('#stageButton').addEventListener('click', () => setStage(state.stage === 'understand' ? 'read' : 'practice'));
   $('#completeButton').addEventListener('click', async () => {
     const unit = state.units[state.currentIndex];
-    if (isReadingSupplement(unit)) {
-      const missingRequirement = completionRequirements(unit).find((item) => !item.done);
-      if (missingRequirement) {
-        renderCompletionChecklist(unit);
-        showToast(`还差：${missingRequirement.label}`);
-        return;
-      }
-      if (state.readSupplements.has(unit.id)) state.readSupplements.delete(unit.id);
-      else state.readSupplements.add(unit.id);
-      saveState(); renderNav(); renderCompletionControls();
-      showToast(state.readSupplements.has(unit.id) ? '已记录为读过；练习进度单独保存' : '已取消阅读记录');
-      return;
-    }
-    if (state.completed.has(unit.id)) { state.completed.delete(unit.id); saveState(); renderNav(); renderCompletionControls(); showToast('已取消完成标记'); return; }
-    const missingRequirement = completionRequirements(unit).find((item) => !item.done);
-    if (missingRequirement) {
-      renderCompletionChecklist(unit);
-      showToast(`还差：${missingRequirement.label}`);
-      return;
-    }
+    if (state.completed.has(unit.id)) { state.completed.delete(unit.id); saveState(); renderNav(); $('#completeButton').innerHTML = '标记本节完成 <span>✓</span>'; $('#continueUnitButton').classList.add('hidden'); showToast('已取消完成标记'); return; }
     const keys = (unit.selfCheck || []).map((_, index) => `${unit.id}:${index}`);
     const pending = keys.filter((key) => !state.answered.has(key) || state.wrong.includes(key));
-    if (pending.length) { showToast(`还有 ${pending.length} 道题需要答对`); return; }
+    if (pending.length) { showToast(`还有 ${pending.length} 道题需要确认掌握`); return; }
     if (unit.kind !== 'chapter') {
       if (unit.projectExercise && !state.practices[unit.id]?.codeOk) { showToast('先完成里程碑代码并通过固定测试'); return; }
+      if (unit.projectLab && !state.practices[unit.id]?.labOk) { showToast('先运行并通过企业实验'); return; }
       const practice = state.practices[unit.id];
+      if (unit.workshop && (!practice?.workshopOk || practice.workshopVerifierVersion !== state.data.version || !practice.workshopDigest)) { showToast('先完成五项检查'); return; }
       try {
-        const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:unit.id,quizAnswers:keys.map((key)=>state.responses[key]),challengeDigest:practice.codeDigest,challengeRunProof:practice.runProof})});
+        const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:unit.id,answers:practice?.answers || [],quizAnswers:keys.map((key)=>state.responses[key]),codeDigest:practice?.labDigest || practice?.workshopDigest || '',runProof:practice?.labRunProof || '',challengeDigest:practice?.codeDigest || '',challengeRunProof:practice?.runProof || ''})});
         const proof = await response.json();
-        if (!proof.ok || !proof.completionDigest) throw new Error('completion rejected');
-        state.practices[unit.id] = {...practice, completionDigest:proof.completionDigest};
-        state.completed.add(unit.id); saveState(); renderNav(); renderCompletionControls(); showToast('项目里程碑已完成');
-      } catch (_error) { showToast('之前的测试结果已失效，请重新运行项目测试'); }
+        if (!proof.ok || !proof.completionDigest || (!unit.projectLab && !proof.completionProof)) throw new Error('completion rejected');
+        state.practices[unit.id] = {...practice, completionDigest:proof.completionDigest, completionProof:proof.completionProof, completionArtifactDigest:proof.artifactDigest, completionVerifierVersion:proof.verifierVersion};
+        state.completed.add(unit.id); saveState(); renderNav(); $('#completeButton').innerHTML = '本节已完成 <span>✓</span>'; $('#continueUnitButton').classList.remove('hidden'); showToast(unit.projectLab ? '项目里程碑已完成' : '本节已完成');
+      } catch (_error) { showToast(unit.projectLab ? '企业实验凭证无效，请重新运行' : '本节自测凭证无效，请重新提交'); }
       return;
     }
-    const practice = state.practices[unit.id] || {};
-    if (unit.foundationLesson) {
-      if (!practice?.foundationPredictionChecked || !practice.foundationPredictionCorrect) { showToast('先把预测题答对，再用运行结果验证'); return; }
-      if (!practice.foundationBaselineRan) { showToast('先用原始代码运行一次'); return; }
-      if (!practice.foundationChangedRan || practice.foundationBaselineDigest === practice.foundationChangedDigest) { showToast('按要求只改一处，再成功运行一次'); return; }
-      if (!practice.codeOk) { showToast('先独立补完 TODO，让固定测试通过'); return; }
-      const quizAnswers = keys.map((key) => state.responses[key]);
-      try {
-        const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-          unitId:unit.id, quizAnswers, foundationPrediction:practice.foundationPrediction, codeDigest:practice.codeDigest, runProof:practice.runProof,
-          foundationBaselineDigest:practice.foundationBaselineDigest, foundationBaselineRunProof:practice.foundationBaselineRunProof,
-          foundationChangedDigest:practice.foundationChangedDigest, foundationChangedRunProof:practice.foundationChangedRunProof,
-        })});
-        const proof = await response.json();
-        if (!response.ok || !proof.ok || !proof.completionDigest) throw new Error('completion rejected');
-        state.practices[unit.id] = {...practice, completionDigest:proof.completionDigest};
-        state.completed.add(unit.id); saveState(); renderNav(); renderCompletionControls(); showToast('基础学习闭环已通过');
-      } catch (_error) { showToast('运行证据已失效，请重新运行原例、改动例和固定测试'); }
-      return;
-    }
-    if (unit.id === 'chapter-24') {
-      const quizAnswers = keys.map((key) => state.responses[key]);
-      try {
-        const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-          unitId:unit.id, quizAnswers, challengeDigest:practice.codeDigest, challengeRunProof:practice.runProof,
-          codeDigest:practice.labDigest, runProof:practice.labRunProof,
-        })});
-        const proof = await response.json();
-        if (!response.ok || !proof.ok || !proof.completionDigest) throw new Error('completion rejected');
-        state.practices[unit.id] = {...practice, completionDigest: proof.completionDigest};
-        state.completed.add(unit.id); saveState(); renderNav(); renderCompletionControls(); showToast('结业总装已通过');
-      } catch (_error) { showToast('总装证据已失效，请重新运行固定测试和项目测试'); }
-      return;
-    }
-    if (unit.kind === 'chapter' && !practice?.workshopOk) { showToast('先完成下面三项练习'); return; }
-    if (unit.workshop?.codeExercise && !practice?.codeOk) { showToast('先修改代码，让测试通过'); return; }
+    const practice = state.practices[unit.id];
+    if ((unit.kind === 'chapter' || unit.sqlLesson) && !practice?.workshopOk) { showToast(unit.sqlLesson ? '先完成 SQL 填空' : '先完成三步练习'); return; }
+    if (unit.workshop?.codeExercise && !practice?.codeOk) { showToast('先让固定 Go 测试通过'); return; }
     const quizAnswers = keys.map((key) => state.responses[key]);
     try {
       const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:unit.id,answers:practice.answers,quizAnswers,codeDigest:practice.codeDigest || '',runProof:practice.runProof || ''})});
@@ -1548,111 +1120,52 @@ async function boot() {
       if (!proof.ok || !proof.completionDigest) throw new Error('completion rejected');
       state.practices[unit.id] = {...practice, completionDigest: proof.completionDigest};
       state.completed.add(unit.id); saveState(); renderNav();
-      renderCompletionControls(); showToast('本节练习已通过，进度已保存');
-    } catch (_error) { showToast('没能保存完成记录，请检查本地服务后重试'); }
+      $('#completeButton').innerHTML = '本节已完成 <span>✓</span>'; $('#continueUnitButton').classList.remove('hidden'); showToast('这节已完成，进度已保存');
+    } catch (_error) { showToast('完成记录保存失败，请检查服务是否仍在运行'); }
   });
-  $('#backToTop').addEventListener('click', () => document.querySelector('.unit-header')?.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth'}));
-  $('#continueUnitButton').addEventListener('click', () => continueFromCurrent(1));
+  document.querySelectorAll('[data-article-jump]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();const target=document.getElementById(a.dataset.articleJump);if(target&&!target.classList.contains('hidden'))target.scrollIntoView({block:'start',behavior:'smooth'});}));
+  $('#readingNext').addEventListener('click',()=>openUnit(state.units[state.currentIndex+1]?.id));
+  $('#backToTop').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+  $('#continueUnitButton').addEventListener('click', () => openUnit(state.units[state.currentIndex + 1]?.id));
   $('#searchToggle').addEventListener('click', openSearch); $('#searchInput').addEventListener('input', (event) => renderSearch(event.target.value));
   $('#progressButton').addEventListener('click', openReview);
-  $('#themeToggle').addEventListener('click', () => { document.body.classList.toggle('dark'); localStorage.setItem('jianjian-theme', document.body.classList.contains('dark') ? 'dark' : 'light'); if (!$('#unitView').classList.contains('hidden')) renderOverviewDiagram(state.units[state.currentIndex]); });
+  $('#themeToggle').addEventListener('click', () => { document.body.classList.toggle('dark'); $('#themeToggle').setAttribute('aria-pressed',String(document.body.classList.contains('dark'))); localStorage.setItem('jianjian-theme', document.body.classList.contains('dark') ? 'dark' : 'light'); });
   if (localStorage.getItem('jianjian-theme') === 'dark') document.body.classList.add('dark');
-  $('#compactToggle').addEventListener('click', () => { document.body.classList.toggle('compact'); showToast(document.body.classList.contains('compact') ? '专注模式已开启 · Alt+C 切换' : '已退出专注模式'); });
-  $('#sidebarCollapse').addEventListener('click', () => $('.sidebar').classList.toggle('collapsed'));
+  $('#themeToggle').setAttribute('aria-pressed',String(document.body.classList.contains('dark')));
+  $('#sidebarCollapse').addEventListener('click', activateSidebarControl);
   $('#menuToggle').addEventListener('click', toggleSidebar);
   $('#sidebarOverlay').addEventListener('click', () => closeSidebar({restoreFocus: true}));
+  mobileSidebarQuery.addEventListener('change', syncSidebarMode);
   $('.brand').addEventListener('click', (event) => { event.preventDefault(); showWelcome(); });
-  const taDialog = $('#tradingagentsDialog');
-  $('#openTradingAgentsBtn')?.addEventListener('click', () => taDialog?.showModal());
-  $('#closeTradingAgentsDialog')?.addEventListener('click', () => taDialog?.close());
-  $('#copyTradingAgentsArch')?.addEventListener('click', async () => {
-    const archSummary = `【TradingAgents: AI 多智能体 + Go 后端 + Wails React 桌面端集成架构】
-1. AI 决策层 (TradingAgents - Python/LLM)：基本面、技术面、新闻情绪、宏观经济多智能体协同推演。
-2. Go 高并发风控网关 (Go Backend)：Fail-Closed 严格 JSON 校验 (DisallowUnknownFields+EOF)，未知字段与非法枚举立即拒绝。
-3. 状态一致性屏障 (Go CAS Lease & Fencing)：单账户并发锁与单调递增 Fencing Token，杜绝网络抖动与幽灵旧 Worker 重复下单。
-4. 账本与事件溯源 (Go Ledger Agent)：复式记账原子落盘，SQLite/DuckDB 高性能存储，幂等防重保障。
-5. Wails + React 展示层 (Wails v2)：公开 Go 方法通过生成绑定调用，runtime events 用于通知；React 只收集输入和展示结果。性能需在目标平台实测。`;
-    try {
-      await navigator.clipboard.writeText(archSummary);
-      showToast('全栈集成架构说明已复制');
-    } catch (_e) {
-      showToast('复制失败，请手动复制');
-    }
-  });
   closeSidebar();
-  $('#unitView').addEventListener('click', (event) => { if (event.target.closest('a')) return; });
-  const hashRaw = location.hash.slice(1);
-  const [initial, hashQuery] = hashRaw.split('?');
-  const queryParams = new URLSearchParams(hashQuery || location.search);
-  if (queryParams.get('dark') === '1') document.body.classList.add('dark');
-  const requestedStage = queryParams.get('task') || queryParams.get('stage') || (initial === localStorage.getItem('manga-go-last-unit') ? (localStorage.getItem(`manga-go-task:${initial}`) || localStorage.getItem('manga-go-last-stage') || 'observe') : 'observe');
-  if (initial && isDatabaseUnit(initial)) openDatabaseUnit(initial, {historyMode: 'replace'});
-  else if (initial && state.units.some((unit) => unit.id === initial)) openUnit(initial, requestedStage, {historyMode: 'replace'});
-  let locationHandleQueued = false;
-  const handleLocation = () => {
-    if (locationHandleQueued) return;
-    locationHandleQueued = true;
-    requestAnimationFrame(() => {
-      locationHandleQueued = false;
-    const raw = location.hash.slice(1);
-    const [id, q] = raw.split('?');
-    const stage = new URLSearchParams(q).get('task') || new URLSearchParams(q).get('stage') || 'observe';
-    if (id === 'top') showWelcome();
-      else if (id && isDatabaseUnit(id)) openDatabaseUnit(id, {historyMode: 'none', preserveScroll: true});
-      else if (id && state.units.some((unit) => unit.id === id)) openUnit(id, stage, {historyMode: 'none', preserveScroll: true});
-    });
-  };
-  window.addEventListener('popstate', handleLocation);
-  window.addEventListener('hashchange', handleLocation);
-  document.addEventListener('keydown', (event) => {
-    // Boss Key: Alt+C toggles compact office-stealth view
-    if (event.altKey && event.key.toLowerCase() === 'c') {
-      event.preventDefault();
-      document.body.classList.toggle('compact');
-      showToast(document.body.classList.contains('compact') ? '专注模式 · Esc 可关闭侧边栏' : '已退出专注模式');
-      return;
-    }
-    if (event.key === 'Escape') closeSidebar({restoreFocus: true});
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); }
-    // Code editor: Tab → indent, Shift+Tab → dedent
-    if (event.key === 'Tab' && event.target.matches('.code-editor')) {
-      event.preventDefault();
-      const el = event.target;
-      const start = el.selectionStart;
-      const end = el.selectionEnd;
-      if (event.shiftKey) {
-        // Dedent: remove up to 2 spaces or 1 tab at start of selected lines
-        const before = el.value.slice(0, start);
-        const lineStart = before.lastIndexOf('\n') + 1;
-        const lineText = el.value.slice(lineStart, lineStart + 2);
-        const toRemove = lineText.startsWith('\t') ? 1 : lineText.startsWith('  ') ? 2 : lineText.startsWith(' ') ? 1 : 0;
-        if (toRemove > 0) {
-          el.value = el.value.slice(0, lineStart) + el.value.slice(lineStart + toRemove);
-          el.selectionStart = Math.max(lineStart, start - toRemove);
-          el.selectionEnd = Math.max(lineStart, end - toRemove);
-          el.dispatchEvent(new Event('input', {bubbles: true}));
-        }
-      } else {
-        el.value = el.value.slice(0, start) + '\t' + el.value.slice(end);
-        el.selectionStart = el.selectionEnd = start + 1;
-        el.dispatchEvent(new Event('input', {bubbles: true}));
-      }
-      return;
-    }
-    // Code editor: Cmd/Ctrl+Enter → click the run button
-    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter' && event.target.matches('.code-editor')) {
-      event.preventDefault();
-      const runBtn = event.target.closest('[data-code-exercise],[data-project-exercise]')?.querySelector('[data-run-exercise]')
-        || event.target.closest('.code-exercise,.lab-callout')?.querySelector('.lab-run,.run-code');
-      runBtn?.click();
-      return;
-    }
+  $('#unitView').addEventListener('click', (event) => {
+    const link=event.target.closest('[data-pattern-unit]');if(!link)return;
+    event.preventDefault();openUnit(link.dataset.patternUnit);
+    const target=document.getElementById('pattern-'+link.dataset.patternId);
+    if(target)revealReaderTarget(target);
   });
+  const initial = location.hash.slice(1); if (initial && state.units.some((unit) => unit.id === initial)) openUnit(initial, initial === localStorage.getItem('manga-go-last-unit') ? (localStorage.getItem('manga-go-last-stage') || 'understand') : 'understand');
+  const requestedQuestion = new URLSearchParams(location.search).get('question');
+  const requestedEntry = state.data.harnessIntegration?.entries.find(item => item.radarId === requestedQuestion && item.unitId === initial);
+  if (requestedEntry) {
+    const discussion = document.querySelector(`[data-radar-id="${requestedEntry.radarId}"]`);
+    const readRequested=new URLSearchParams(location.search).get('readerTab')==='read';
+    const target = requestedEntry.sectionAnchor ? document.getElementById(requestedEntry.sectionAnchor) : (readRequested ? $('#technicalCard .engineering-section') || $('#technicalCard') : discussion);
+    if (discussion) discussion.open = true;
+    if (target) requestAnimationFrame(() => { revealReaderTarget(target); });
+  }
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (id === 'top') showWelcome();
+    else if (id && state.units[state.currentIndex]?.id !== id && state.units.some((unit) => unit.id === id)) openUnit(id);
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && mobileSidebarQuery.matches && $('#chapterSidebar').classList.contains('open')) closeSidebar({restoreFocus: true}); keepFocusInOpenSidebar(event); if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); } });
   revalidation.then(() => {
     saveState(); renderNav();
     const current = state.units[state.currentIndex];
     if (current) {
-      renderCompletionControls();
+      $('#completeButton').innerHTML = state.completed.has(current.id) ? '本节已完成 <span>✓</span>' : '标记本节完成 <span>✓</span>';
+      $('#continueUnitButton').classList.toggle('hidden', !state.completed.has(current.id) || state.currentIndex === state.units.length - 1);
     }
   });
 }

@@ -1,0 +1,19 @@
+{
+  "checkedOn": "2026-11-27",
+  "repository": "https://github.com/earendil-works/pi",
+  "commit": "ede8bdca0b76dba9e0dc77376318cc3479ba8142",
+  "files": {
+    "compaction.ts": {
+      "sha256": "d864d565e4f085a2783d32b548aa7a66f1e932e21afa8359f262b9da8e3fef3c",
+      "bytes": 35514
+    },
+    "session-manager.ts": {
+      "sha256": "dcfc5c50c046fd7df3f8770f2889cef09670425525d26c71b6497694b90efce0",
+      "bytes": 65194
+    },
+    "agent-loop.ts": {
+      "sha256": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92",
+      "bytes": 29973
+    }
+  }
+}

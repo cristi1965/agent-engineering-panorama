@@ -1,0 +1,27 @@
+[
+  {
+    "path": "runner",
+    "exit": 0,
+    "output": "ok  \tmanga-go/runner\t(cached)\n"
+  },
+  {
+    "path": "labs/minimal-agent",
+    "exit": 0,
+    "output": "ok  \texample.com/minimal-agent\t(cached)\n"
+  },
+  {
+    "path": "labs/ledger-agent",
+    "exit": 0,
+    "output": "ok  \texample.com/ledger-agent\t(cached)\n?   \texample.com/ledger-agent/cmd/server\t[no test files]\n"
+  },
+  {
+    "path": "labs/harness-lab",
+    "exit": 0,
+    "output": "ok  \tmanga-go/harness-lab\t(cached)\n"
+  },
+  {
+    "path": "labs/dev-agent",
+    "exit": 0,
+    "output": "ok  \tdev-agent\t2.436s\n"
+  }
+]

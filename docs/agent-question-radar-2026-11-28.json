@@ -1,0 +1,2329 @@
+{
+  "date": "2026-11-28",
+  "sources": [
+    {
+      "id": "D01",
+      "title": "Agent 的概念、原理与构建模式",
+      "url": "https://www.douyin.com/video/7529703060969508130",
+      "topic": "设计模式",
+      "evidence": "摘要及页面文稿索引"
+    },
+    {
+      "id": "D02",
+      "title": "智能体技术框架详解",
+      "url": "https://www.douyin.com/video/7575492518645599551",
+      "topic": "设计模式",
+      "evidence": "标题及页面文稿索引"
+    },
+    {
+      "id": "D03",
+      "title": "两个增强：Reflexion 和 ToT",
+      "url": "https://www.douyin.com/video/7704939803430767899",
+      "topic": "反思与搜索",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D04",
+      "title": "Multi Agent 什么时候可以用，什么时候别乱用",
+      "url": "https://www.douyin.com/video/7690523530508766490",
+      "topic": "多智能体",
+      "evidence": "仅标题"
+    },
+    {
+      "id": "D05",
+      "title": "开发者教程：Deep Research Agent",
+      "url": "https://www.douyin.com/video/7561693658886458634",
+      "topic": "研究型任务",
+      "evidence": "摘要及部分文稿索引"
+    },
+    {
+      "id": "D06",
+      "title": "Agent 记忆机制解析",
+      "url": "https://www.douyin.com/video/7679123398174385906",
+      "topic": "记忆",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D07",
+      "title": "如何设计 Agent 的记忆写入机制",
+      "url": "https://www.douyin.com/video/7623335016109509907",
+      "topic": "记忆写入",
+      "evidence": "仅标题；不采纳评论中的细节"
+    },
+    {
+      "id": "D08",
+      "title": "Agent 记忆怎么测",
+      "url": "https://www.douyin.com/video/7702454217902017801",
+      "topic": "记忆评测",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D09",
+      "title": "对话压短了，为什么还不叫长期记忆",
+      "url": "https://www.douyin.com/video/7666836541318204864",
+      "topic": "上下文",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D10",
+      "title": "你的 AI 该怎么记忆、复盘和管理上下文",
+      "url": "https://www.douyin.com/video/7654488251625494705",
+      "topic": "长任务",
+      "evidence": "摘要及章节索引"
+    },
+    {
+      "id": "D11",
+      "title": "新知识塞不进去，那就给 Agent 接个资料",
+      "url": "https://www.douyin.com/video/7699838687823105306",
+      "topic": "检索",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D12",
+      "title": "企业知识库怎么搭：RAG 三层架构",
+      "url": "https://www.douyin.com/video/7639201945084874018",
+      "topic": "知识库",
+      "evidence": "仅标题；不把评论当视频内容"
+    },
+    {
+      "id": "D13",
+      "title": "Agent 工具多，为何更容易用错",
+      "url": "https://www.douyin.com/video/7699746292162908004",
+      "topic": "工具选择",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D14",
+      "title": "AI 怎么替你干活",
+      "url": "https://www.douyin.com/video/7694149794813463843",
+      "topic": "工具与提示注入",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D15",
+      "title": "Agent 不会评测，做了也白做",
+      "url": "https://www.douyin.com/video/7691922481082387750",
+      "topic": "评测",
+      "evidence": "标题及摘要；不采纳未经核实的标注结论"
+    },
+    {
+      "id": "D16",
+      "title": "怎么证明你的 Agent 好用",
+      "url": "https://www.douyin.com/video/7708654178360380706",
+      "topic": "指标与监控",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D17",
+      "title": "Agent 演示跑通了，什么时候能上线",
+      "url": "https://www.douyin.com/video/7707113864323796264",
+      "topic": "上线",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D18",
+      "title": "为什么你的 AI Agent 一上线就崩",
+      "url": "https://www.douyin.com/video/7712714468056239375",
+      "topic": "可靠性",
+      "evidence": "标题及摘要；统计数字未核实、不采用"
+    },
+    {
+      "id": "D19",
+      "title": "上下文在滚雪球",
+      "url": "https://www.douyin.com/video/7710688349438217515",
+      "topic": "上下文与费用",
+      "evidence": "标题及摘要；节省比例未核实、不采用"
+    },
+    {
+      "id": "D20",
+      "title": "Agent 用户权限变更，记忆如何处理",
+      "url": "https://www.douyin.com/video/7667918171772341519",
+      "topic": "记忆与权限",
+      "evidence": "标题及摘要；页面直开仅等待页"
+    },
+    {
+      "id": "D21",
+      "title": "对话越聊越长，上下文塞不下了怎么办",
+      "url": "https://www.douyin.com/video/7682740728430152970",
+      "topic": "压缩",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D22",
+      "title": "Agent 上下文越长越容易跑偏",
+      "url": "https://www.douyin.com/video/7689105693450762715",
+      "topic": "上下文",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D23",
+      "title": "重启程序 Agent 还记得你：向量记忆库",
+      "url": "https://www.douyin.com/video/7689626154773110690",
+      "topic": "持久记忆",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D24",
+      "title": "四种伪持续改进现象",
+      "url": "https://www.douyin.com/video/7673127527367462196",
+      "topic": "经验与评测泄漏",
+      "evidence": "标题及摘要；由抖音精选索引发现"
+    },
+    {
+      "id": "D25",
+      "title": "AI 聊久了变笨还忘事",
+      "url": "https://www.douyin.com/video/7708281979724205353",
+      "topic": "上下文与子任务",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D26",
+      "title": "Agent 出错后，为什么不能先 Retry",
+      "url": "https://www.douyin.com/video/7675106327143746868",
+      "topic": "失败恢复",
+      "evidence": "标题及摘要；页面直开无可读正文"
+    },
+    {
+      "id": "D27",
+      "title": "Agent 里的沙箱到底是什么",
+      "url": "https://www.douyin.com/video/7695733120490568934",
+      "topic": "沙箱",
+      "evidence": "标题及副标题"
+    },
+    {
+      "id": "D28",
+      "title": "Agent 多世界线：隔离验证假设",
+      "url": "https://www.douyin.com/video/7689018591928126735",
+      "topic": "并行沙箱",
+      "evidence": "标题及摘要"
+    },
+    {
+      "id": "D29",
+      "title": "RAG 查询改写怎么设计，多轮检索不准怎么办",
+      "url": "https://www.douyin.com/video/7667521708655496499",
+      "topic": "查询改写",
+      "evidence": "仅标题"
+    },
+    {
+      "id": "D30",
+      "title": "RAG 工作机制详解",
+      "url": "https://www.douyin.com/video/7527593956557819177",
+      "topic": "检索与重排",
+      "evidence": "标题及页面描述索引"
+    },
+    {
+      "id": "N01",
+      "title": "蚂蚁 Agent 一面经历",
+      "url": "https://www.nowcoder.com/feed/main/detail/3b05460868c7429193e93f8d09f62794?sourceSSR=dynamic",
+      "topic": "大文件读取、并发编辑与批量评测",
+      "evidence": "公开正文；第一人称回忆；不采纳评论作为原问题",
+      "platform": "牛客"
+    },
+    {
+      "id": "N02",
+      "title": "字节 Agent 一面经历",
+      "url": "https://www.nowcoder.com/feed/main/detail/612a1c20eea744a288b142f5b43f57e1?sourceSSR=enterprise",
+      "topic": "身份权限、SSE 与执行防重",
+      "evidence": "公开正文；用户自述，不能确认公司官方要求",
+      "platform": "牛客"
+    },
+    {
+      "id": "N03",
+      "title": "字节 260901 一面记录",
+      "url": "https://www.nowcoder.com/feed/main/detail/fa50ef5521f84cb788f911cd31e5a98a",
+      "topic": "回归退化、短文检索对照与反馈回流",
+      "evidence": "公开正文；第一人称回忆",
+      "platform": "牛客"
+    },
+    {
+      "id": "N04",
+      "title": "Agent 研发与基础设施岗位经历",
+      "url": "https://api-cdn.nowcoder.com/discuss/930155293864914944?sourceSSR=post",
+      "topic": "Loop、Harness、沙箱与后端基础",
+      "evidence": "api-cdn 公开正文；第一人称回忆",
+      "platform": "牛客"
+    },
+    {
+      "id": "N05",
+      "title": "字节 Agent 实习经历",
+      "url": "https://api-cdn.nowcoder.com/feed/main/detail/8a553bb6ea8445d0b0abe11e87614cea?sourceSSR=dynamic",
+      "topic": "压缩保留策略、路径震荡与记忆",
+      "evidence": "搜索索引片段；页面打开为空壳",
+      "platform": "牛客"
+    },
+    {
+      "id": "N06",
+      "title": "蚂蚁 Agent 应用方向经历",
+      "url": "https://www.nowcoder.com/feed/main/detail/94b9da3ece204c8396942853fd5b9a33?sourceSSR=enterprise",
+      "topic": "分阶段延迟、Skill 误选与流程落库",
+      "evidence": "牛客企业列表预览；原文打开为空壳",
+      "platform": "牛客"
+    },
+    {
+      "id": "N07",
+      "title": "Agent 开发经历合集 01",
+      "url": "https://www.nowcoder.com/discuss/922659050167226368",
+      "topic": "工具清单膨胀、多 Agent 编辑与路径震荡",
+      "evidence": "公开正文；多人整理合集，不作独立频次统计",
+      "platform": "牛客"
+    },
+    {
+      "id": "N08",
+      "title": "Agent 开发经历合集 02",
+      "url": "https://www.nowcoder.com/discuss/922659486983036928",
+      "topic": "日志转评测集、ES 与向量取舍、流式事件",
+      "evidence": "公开正文前段及搜索片段；整理合集",
+      "platform": "牛客"
+    },
+    {
+      "id": "N09",
+      "title": "Agent 开发经历合集 03",
+      "url": "https://www.nowcoder.com/discuss/923740158455730176",
+      "topic": "K 值、状态存储、重排延迟与消费积压",
+      "evidence": "公开正文前段及搜索片段；部分后文付费，未访问",
+      "platform": "牛客"
+    },
+    {
+      "id": "N10",
+      "title": "Agent 开发经历与大日志处理",
+      "url": "https://www.nowcoder.com/discuss/929182786928279552",
+      "topic": "受限内存下处理大日志",
+      "evidence": "搜索索引片段；原文打开为空壳",
+      "platform": "牛客"
+    },
+    {
+      "id": "N11",
+      "title": "Agent 开发经历合集 05",
+      "url": "https://www.nowcoder.com/discuss/930603820395036672?sourceSSR=post&weFlow=true",
+      "topic": "防抖、幂等、消息一致性与计划验证",
+      "evidence": "公开正文；与 N02 有重复，不重复计为独立需求",
+      "platform": "牛客"
+    },
+    {
+      "id": "N12",
+      "title": "Agent 评测、测试与可观测性问答",
+      "url": "https://www.nowcoder.com/discuss/916878230575906816",
+      "topic": "非唯一路径、过程评测、Judge 与尾延迟",
+      "evidence": "公开教学问答；非亲历记录；仅采用付费截断前内容",
+      "platform": "牛客"
+    },
+    {
+      "id": "N13",
+      "title": "大模型与 Agent 岗位问题合集",
+      "url": "https://api-cdn.nowcoder.com/discuss/923309531445071872?sourceSSR=post",
+      "topic": "KV Cache、GQA、MLA、推理优化与后训练",
+      "evidence": "搜索可见正文片段；整理合集；不采用其中限流示例作为答案",
+      "platform": "牛客"
+    },
+    {
+      "id": "Z01",
+      "title": "Agent 是怎样长出 Harness 的：从一次模型调用到完整运行时",
+      "url": "https://zhuanlan.zhihu.com/p/2080297668425814719",
+      "topic": "Profile、结构化事件、SQLite 投影与压缩边界",
+      "evidence": "搜索索引含长正文片段，署名腾讯技术工程；直开 403，未完整核验",
+      "platform": "知乎"
+    },
+    {
+      "id": "Z02",
+      "title": "从 AI Coding 到 Harness Engineering 的端到端工程开发实践",
+      "url": "https://zhuanlan.zhihu.com/p/2056025288866378509",
+      "topic": "独立上下文、结构化状态与角色职责",
+      "evidence": "搜索索引正文片段；直开 403，属于作者实践陈述",
+      "platform": "知乎"
+    },
+    {
+      "id": "Z03",
+      "title": "如何搭建一个端到端业务需求专家 Agent",
+      "url": "https://zhuanlan.zhihu.com/p/2052772338299621419",
+      "topic": "需求澄清、验收条件与阶段产物",
+      "evidence": "搜索索引正文片段；未核验全文及作者系统实际效果",
+      "platform": "知乎"
+    },
+    {
+      "id": "Z04",
+      "title": "RAG 与上下文工程：让 Agent 读懂业务知识",
+      "url": "https://zhuanlan.zhihu.com/p/2063364521142630241",
+      "topic": "前置检索与检索工具的控制权取舍",
+      "evidence": "搜索索引正文片段；直开 403",
+      "platform": "知乎"
+    },
+    {
+      "id": "Z05",
+      "title": "为 AI Agent 高效构建上下文",
+      "url": "https://zhuanlan.zhihu.com/p/1992637122281228256",
+      "topic": "轻量索引、按需加载与渐进披露",
+      "evidence": "搜索索引正文片段；技术结论需回到官方文档核验",
+      "platform": "知乎"
+    },
+    {
+      "id": "Z06",
+      "title": "AI 如何知道做完了：任务完成判断机制",
+      "url": "https://zhuanlan.zhihu.com/p/2048760995477295781",
+      "topic": "阶段状态、重复失败与终止条件",
+      "evidence": "搜索索引正文片段；不采纳未验证的性能增长断言",
+      "platform": "知乎"
+    },
+    {
+      "id": "R01",
+      "title": "怎样调试生产中的复杂 LangGraph Agent",
+      "url": "https://www.reddit.com/r/LangChain/comments/1p6rna2/how_do_you_actually_debug_complex_langgraph/",
+      "topic": "状态变化、分支与循环定位",
+      "evidence": "已打开正文；个人调试困境；评论工具评价不作为结论",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R02",
+      "title": "Agent 循环为何不断增加费用",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1v81dzc/agent_loops_get_expensive_because_every_call_pays/",
+      "topic": "历史重复计费、预算与重复调用",
+      "evidence": "已打开正文；算例明确是假设，不采用费用倍率",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R03",
+      "title": "长任务记忆过期与互相矛盾怎么办",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1w2qo30/longrunning_ai_agents_dont_run_out_of_context/",
+      "topic": "旧事实重新召回、纠错与过期记忆",
+      "evidence": "已打开正文；个人经历；评论方案无效果验证",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R04",
+      "title": "Agent 评测是否忽略执行效率",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1t84kn8/most_ai_agent_evals_completely_ignore_execution/",
+      "topic": "重复工具调用和多余执行步骤",
+      "evidence": "已打开正文；讨论线索，无公开数据集",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R05",
+      "title": "Skills 与文件系统式 Deep Agents 能否用于生产",
+      "url": "https://www.reddit.com/r/LangChain/comments/1xsx5i7/is_anyone_using_langchain_deep_agents_in/",
+      "topic": "文件并发、持久化、成本与固定流程取舍",
+      "evidence": "已打开正文提问及评论；亲历与架构推测混合，不据此判断框架优劣",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R06",
+      "title": "过度授权的工具选择风险",
+      "url": "https://www.reddit.com/r/AgentAuthorization/comments/1ucbmt4/agentjacking_is_the_loud_failure_overprivileged/",
+      "topic": "MCP 输入污染与最小权限",
+      "evidence": "已打开正文；安全报道转述，非亲历事故；攻击细节待原始报告核验",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R07",
+      "title": "生产中多 Agent 静默失败怎样调试",
+      "url": "https://www.reddit.com/r/LangChain/comments/1nsm96e/how_do_you_actually_debug_multiagent_systems_in/",
+      "topic": "工具、上下文、超时与输出的失败归因",
+      "evidence": "已打开正文与评论；部分建议含推广，不当产品事实",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R08",
+      "title": "Agent 在生产环境怎样部署",
+      "url": "https://www.reddit.com/r/LangChain/comments/1gxnse4/how_are_you_deploying_your_agents_in_production/",
+      "topic": "单体扩容、跨 Agent 契约与请求追踪",
+      "evidence": "已打开正文；团队自述，规模与效果未独立验证",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R09",
+      "title": "Agent 上线后怎样持续评测",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1vxr42k/how_are_people_evaluating_ai_agents_after_they_go/",
+      "topic": "过期政策、人工升级与重复错误",
+      "evidence": "已打开正文；会话数量是假设场景，不作真实运行量",
+      "platform": "Reddit"
+    },
+    {
+      "id": "R10",
+      "title": "链式 LLM 调用容易，定位偏差很难",
+      "url": "https://www.reddit.com/r/LangChain/comments/1rgaj9w/chaining_llm_calls_is_easy_debugging_chained_llm/",
+      "topic": "上游偏题被摘要和审核逐级放大",
+      "evidence": "已打开正文；个人案例，无独立复现",
+      "platform": "Reddit"
+    }
+  ],
+  "groups": [
+    {
+      "id": "M01",
+      "title": "模型原理与选型",
+      "unit": "chapter-31",
+      "sourceIds": [
+        "N13"
+      ],
+      "questions": [
+        {
+          "id": "Q001",
+          "question": "稠密模型和 MoE 的计算方式有什么不同，对显存、吞吐和延迟分别有什么影响？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q002",
+          "question": "推理模型适合哪些任务，什么时候多想反而更慢、更贵？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q003",
+          "question": "小模型、蒸馏和量化各在省什么，哪些能力可能下降？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q004",
+          "question": "多模态模型怎样读取截图、日志图片和界面，怎样核对它是否看错？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q005",
+          "question": "Transformer、状态空间与混合架构的取舍是什么，和 Agent 编排是什么关系？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q006",
+          "question": "基础模型、指令模型、Embedding 和 Reranker 各负责哪一步？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q007",
+          "question": "怎么用真实研发任务比较模型，而不是只看公开排行榜？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q008",
+          "question": "长上下文窗口很大，为什么仍可能找不到关键事实？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q009",
+          "question": "什么时候改提示词、加检索、换模型或微调，怎么用对照实验决定？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q010",
+          "question": "本地部署和托管 API 怎样比较数据边界、资源成本与运维负担？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q011",
+          "question": "DeepSeek、Qwen、Claude、GPT、Gemini 等候选怎样维护版本化选型表？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q012",
+          "question": "模型换代后哪些能力需要重测，旧任务应继续用旧模型还是迁移？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q181",
+          "question": "GQA、MQA 与 MLA 分别怎样减少 KV 存储，能按具体层数、头数和精度估算一次会话的缓存占用吗？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q001"
+          ],
+          "sourceIds": [
+            "N13"
+          ],
+          "expected": "给出带模型配置和单位的估算表，区分参数显存与 KV 显存。"
+        },
+        {
+          "id": "Q182",
+          "question": "LoRA 的 rank、alpha 与目标层各影响什么，怎样证明改善来自微调而不是数据泄漏或提示词变化？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q009"
+          ],
+          "sourceIds": [
+            "N13"
+          ],
+          "expected": "提供固定保留集、基线配置、训练记录和前后对照。"
+        },
+        {
+          "id": "Q183",
+          "question": "Prefill 和 Decode 哪个阶段慢，怎样用输入长度、输出长度及并发实验定位，而不是一律换更大机器？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q002"
+          ],
+          "sourceIds": [
+            "N13"
+          ],
+          "expected": "提交分阶段延迟、吞吐与显存曲线，并注明硬件和请求分布。"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "模型 API 与流式输出",
+      "unit": "chapter-24",
+      "sourceIds": [
+        "N02",
+        "N06",
+        "N09"
+      ],
+      "questions": [
+        {
+          "id": "Q013",
+          "question": "怎样把不同厂商 API 接到统一接口，又不抹掉它们的能力差异？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q014",
+          "question": "流式事件被网络拆成半个 JSON 时，怎样组装并识别完整消息？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q015",
+          "question": "工具名和参数分片到达时，什么时候才允许执行？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q016",
+          "question": "结构化输出格式正确但业务字段错误时，怎样校验和修正？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q017",
+          "question": "模型输出被截断、拒答或内容过滤时，怎样向用户解释并继续？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q018",
+          "question": "429、超时、鉴权失败和服务端错误分别怎样处理，哪些不能重试？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q019",
+          "question": "怎样设置重试上限、退避、随机抖动与统一截止时间？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q020",
+          "question": "多模型降级怎样保持消息、工具和推理字段兼容？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q021",
+          "question": "怎样记录输入输出用量、缓存用量和实际账单差异？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q022",
+          "question": "怎样取消一次模型请求，已产生的工具调用又怎么处理？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q023",
+          "question": "连接池、并发限流和背压怎样避免一个租户占满服务？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q024",
+          "question": "API 密钥怎样轮换、按环境隔离并防止进入日志和模型上下文？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q184",
+          "question": "SSE 保活、断点续传和任务恢复各解决什么，代理缓冲或 idle timeout 会在哪一层截断连接？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q020"
+          ],
+          "sourceIds": [
+            "N02"
+          ],
+          "expected": "画出浏览器、代理、服务与 Worker 链路，演示断线仅补事件、不重跑任务。"
+        },
+        {
+          "id": "Q185",
+          "question": "意图识别、槽位抽取、检索和模型生成串成四段后，怎样找出该合并、并行或跳过哪一段？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q023"
+          ],
+          "sourceIds": [
+            "N06"
+          ],
+          "expected": "给出分段耗时与质量对照，不只展示首字时间。"
+        },
+        {
+          "id": "Q186",
+          "question": "模型工具调用结构与业务接口字段不一致时，适配层怎样转换并保留错误定位？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q012"
+          ],
+          "sourceIds": [
+            "N09"
+          ],
+          "expected": "展示 Schema、映射规则、坏参数样例和原始调用标识。"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "下一步决策与设计模式",
+      "unit": "chapter-17",
+      "sourceIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D05",
+        "D13",
+        "N05",
+        "N07",
+        "Z03",
+        "Z06",
+        "R10"
+      ],
+      "questions": [
+        {
+          "id": "Q025",
+          "question": "模型怎样根据当前目标和缺失证据，选择下一步工具？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q026",
+          "question": "固定工作流与自主 Agent 各适合什么，怎样避免不必要的自主决策？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q027",
+          "question": "ReAct 与先规划后执行有什么区别，计划失效后怎样重排？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q028",
+          "question": "路由分类不确定时，应该追问、走保守路径还是直接拒绝？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q029",
+          "question": "串行、并行和动态分工各在解决什么问题，什么时候并行得不偿失？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q030",
+          "question": "反思是改当前答案还是保存经验，怎样避免反复自我肯定？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q031",
+          "question": "多路径搜索与普通重试有什么不同，什么时候值得多花预算？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q032",
+          "question": "如何定义完成条件，让“模型说完成了”不等于任务真完成？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q033",
+          "question": "怎样识别重复调用、无进展循环和不断扩张的计划？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q034",
+          "question": "证据不足时什么时候继续查，什么时候向用户补问环境与版本？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q035",
+          "question": "一个排障任务怎样从 PRD、代码、日志走到可验证根因？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q036",
+          "question": "怎样保存每步决策依据，复盘时能解释为什么选这个工具？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q187",
+          "question": "Agent 一会儿查日志一会儿查代码，总在两条路之间来回跳，怎样识别路径震荡并让任务收敛？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q033"
+          ],
+          "sourceIds": [
+            "N05",
+            "N07"
+          ],
+          "expected": "保留状态轨迹，定义无进展条件，演示停下、补问或调整计划的出口。"
+        },
+        {
+          "id": "Q188",
+          "question": "原始 PRD、模型补出的假设和用户确认过的要求怎样分开，避免把自己的推测当成验收标准？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q035"
+          ],
+          "sourceIds": [
+            "Z03"
+          ],
+          "expected": "展示带来源和确认状态的需求表，以及修改后的重新确认机制。"
+        },
+        {
+          "id": "Q189",
+          "question": "模型没再调用工具就算完成吗，怎样核对产物存在、目标覆盖与尚未解决的问题？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q032"
+          ],
+          "sourceIds": [
+            "Z06"
+          ],
+          "expected": "给出明确完成谓词，并用空文件、失效引用和漏目标反例测试。"
+        },
+        {
+          "id": "Q224",
+          "question": "上游检索偏题却被下游摘要写得很合理，怎样在每次交接时重新核对原始目标和证据，而不是层层放大？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q036"
+          ],
+          "sourceIds": [
+            "R10"
+          ],
+          "expected": "展示端到端目标覆盖检查及带来源的交接产物，用偏题输入做注入测试。"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "会话、任务状态与断点恢复",
+      "unit": "chapter-19",
+      "sourceIds": [
+        "D23",
+        "D26",
+        "Z01",
+        "N02",
+        "N09"
+      ],
+      "questions": [
+        {
+          "id": "Q037",
+          "question": "聊天消息、运行状态、业务数据和工具回执为什么不能混为一张记录？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q038",
+          "question": "本地怎样用 SQLite 或文件保存任务，目录、表和索引怎么设计？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q039",
+          "question": "写入成功但响应丢失时，怎样判断动作是否已经执行？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q040",
+          "question": "服务重启后怎样找回未完成任务，又不重复发起已经完成的写操作？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q041",
+          "question": "浏览器断线后后台继续还是取消，怎样明确两者的生命周期？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q042",
+          "question": "多个 Worker 抢到同一任务时，怎样用租约和 fencing token 防止旧实例写回？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q043",
+          "question": "怎样把状态更新和待发送事件放在同一事务里？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q044",
+          "question": "任务暂停等审批时，需要保存哪些字段，恢复后重查什么？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q045",
+          "question": "用户同时发送新消息时，旧任务应该取消、分支还是接着执行？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q046",
+          "question": "事件回放怎样处理旧数据格式、乱序和重复事件？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q047",
+          "question": "失败应该分为等待、重试、人工处理和重新规划中的哪一种？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q048",
+          "question": "怎样演示一次“强制杀进程后恢复”，并核对副作用只生效一次？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q190",
+          "question": "消息和工具 Part 的事件怎样投影成 SQLite 视图，投影落后或写入失败后怎样重建？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q037"
+          ],
+          "sourceIds": [
+            "Z01"
+          ],
+          "expected": "展示事件序号、快照边界、幂等投影及重建测试。"
+        },
+        {
+          "id": "Q191",
+          "question": "同一次写操作被模型重提、网络重投和队列重送时，怎样保持同一个操作身份，为什么不让模型随手生成幂等键？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q039"
+          ],
+          "sourceIds": [
+            "N02"
+          ],
+          "expected": "画出服务端生成、持久化、绑定业务内容及重复查询回执的时序。"
+        },
+        {
+          "id": "Q192",
+          "question": "积压是在任务生产太快、模型限流还是 Worker 消费太慢，怎样用队列指标区分？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q043"
+          ],
+          "sourceIds": [
+            "N09"
+          ],
+          "expected": "提供队龄、到达率、完成率、重试量和消费者利用率，解释扩容边界。"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "上下文压缩与缓存",
+      "unit": "chapter-20",
+      "sourceIds": [
+        "D09",
+        "D10",
+        "D19",
+        "D21",
+        "D22",
+        "D25",
+        "N01",
+        "N05",
+        "Z05",
+        "Z01",
+        "R02"
+      ],
+      "questions": [
+        {
+          "id": "Q049",
+          "question": "历史太长时，怎样决定删原文、做摘要还是重新检索？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q050",
+          "question": "摘要必须保留哪些目标、约束、证据引用、决定和未完成项？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q051",
+          "question": "工具调用和回执怎样成对保留，避免压缩后消息结构损坏？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q052",
+          "question": "摘要怎样绑定原消息区间、版本和校验值，能回到原文核对？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q053",
+          "question": "压缩过程中又来新消息时，怎样用条件更新避免覆盖？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q054",
+          "question": "压缩失败、摘要失真或缺关键信息时，怎样回退？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q055",
+          "question": "本次上下文怎样分配系统规则、任务状态、资料和工具结果的预算？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q056",
+          "question": "工具返回超大日志时，怎样裁剪、分段存档并按需取回？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q057",
+          "question": "KV/前缀缓存、应用结果缓存和长期记忆到底有什么区别？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q058",
+          "question": "稳定前缀怎样组织，缓存命中率怎样实际测量而不是猜？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q059",
+          "question": "缓存键怎样包含租户、权限版本、模型版本和资料版本？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q060",
+          "question": "用户撤权或资料更新后，旧摘要、缓存和正在执行的请求怎样失效？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q193",
+          "question": "一个 10MB 文件只有一行 JSON 时，按行分页为什么还会爆上下文，读取工具应该返回哪些续读信息？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q056"
+          ],
+          "sourceIds": [
+            "N01"
+          ],
+          "expected": "设计字节上限、截断标识、续读游标和内容校验；测试超长单行与多字节字符。"
+        },
+        {
+          "id": "Q194",
+          "question": "压缩后漏掉用户“不允许改生产配置”的要求，怎样在继续执行前发现，而不是等工具越权才报警？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q050"
+          ],
+          "sourceIds": [
+            "N05"
+          ],
+          "expected": "建立约束保留检查和失败回退用例，证明摘要不会替代业务授权。"
+        },
+        {
+          "id": "Q195",
+          "question": "只预加载工具或 Skill 索引时，怎样决定展开哪份正文，又怎样发现索引已经过时？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q055"
+          ],
+          "sourceIds": [
+            "Z05"
+          ],
+          "expected": "展示发现、加载、版本校验、重新读取与工具调用的完整事件。"
+        },
+        {
+          "id": "Q196",
+          "question": "压缩过程中工具清单或系统约束变了，摘要提交后怎样重装当前规则而不把旧规则带回来？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q048"
+          ],
+          "sourceIds": [
+            "Z01"
+          ],
+          "expected": "提供压缩输入版本、提交条件和边界重建流程，测试并发变更。"
+        },
+        {
+          "id": "Q225",
+          "question": "把历史裁短虽然降费，却让 Agent 再查一遍刚查过的内容，怎样测出这种隐性反弹成本？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q059"
+          ],
+          "sourceIds": [
+            "R02"
+          ],
+          "expected": "同时统计输入用量、重复工具调用和每次成功任务总费用，比较压缩前后。"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "记忆写入、存储与遗忘",
+      "unit": "chapter-20",
+      "sourceIds": [
+        "D06",
+        "D07",
+        "D08",
+        "D20",
+        "D23",
+        "D24",
+        "N05",
+        "Z02",
+        "Z03",
+        "R03"
+      ],
+      "questions": [
+        {
+          "id": "Q061",
+          "question": "哪些内容只留在会话，哪些应进入任务状态，哪些值得成为长期记忆？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q062",
+          "question": "记忆写入由谁触发，怎样避免把模型猜测当成事实存下？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q063",
+          "question": "结构化事实、事件经历和操作经验分别用什么数据结构？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q064",
+          "question": "SQLite、关系库、文档库与向量库分别存什么，不必全用向量吧？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q065",
+          "question": "同一事实前后矛盾时，怎样更新、保留来源并标记过期？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q066",
+          "question": "记忆检索怎样同时考虑语义相关、时间、可信度和适用项目？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q067",
+          "question": "用户和项目之间怎样隔离记忆，共享经验需要什么条件？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q068",
+          "question": "用户权限收回后，已经召回的旧记忆怎样阻止继续使用？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q069",
+          "question": "怎样做记忆删除、纠错和审计，让用户能查看和撤回？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q070",
+          "question": "TTL、衰减和主动清理怎样设置，哪些信息不该自动遗忘？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q071",
+          "question": "跨会话恢复怎样测，怎么区分记住事实和只命中缓存？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q072",
+          "question": "怎样检验经验真的帮助新任务，而不是泄漏评测答案？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q197",
+          "question": "小模型抽取记忆更便宜，但漏掉否定词和作用范围时怎么办，怎样决定何时升级复核？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q067"
+          ],
+          "sourceIds": [
+            "N05"
+          ],
+          "expected": "构造否定、临时要求、跨项目同名事实样本，测误写率与漏写率。"
+        },
+        {
+          "id": "Q198",
+          "question": "共享状态文件里的事实、任务进度和经验由不同角色更新时，怎样避免相互覆盖和未经验证的提升？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q068"
+          ],
+          "sourceIds": [
+            "Z02"
+          ],
+          "expected": "定义字段所有者、版本校验和冲突记录，测试两个角色同时更新。"
+        },
+        {
+          "id": "Q199",
+          "question": "结项时哪些经过确认的产物才值得沉淀为项目经验，怎样避免把临时方案永久化？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q072"
+          ],
+          "sourceIds": [
+            "Z03"
+          ],
+          "expected": "每条经验附适用范围、来源、验证状态和撤销条件。"
+        },
+        {
+          "id": "Q226",
+          "question": "旧事实已经被修正，但旧摘要和向量索引仍可能召回它，怎样让纠错沿所有派生材料传播？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q065"
+          ],
+          "sourceIds": [
+            "R03"
+          ],
+          "expected": "展示 superseded 关系、来源版本及失效事件，验证旧缓存和摘要不能恢复旧结论。"
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "检索、向量库与代码理解",
+      "unit": "supplement-agent-module-context",
+      "sourceIds": [
+        "D11",
+        "D12",
+        "D29",
+        "D30",
+        "N03",
+        "N09",
+        "N08",
+        "N13"
+      ],
+      "questions": [
+        {
+          "id": "Q073",
+          "question": "PRD、前后端代码和生产日志怎样统一定位，又保留各自版本？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q074",
+          "question": "按字符切片、按标题切片和按函数/语法树切片有什么差别？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q075",
+          "question": "错误码、函数名和业务描述分别该用关键词还是向量搜索？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q076",
+          "question": "Embedding 模型换版后怎样重建索引，旧向量还能混用吗？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q077",
+          "question": "混合检索怎样合并不同分数，重排放在哪里才划算？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q078",
+          "question": "多轮问题里的“这个接口”怎样改写，怎样防止改写后问题变了？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q079",
+          "question": "没召回、召回错和读懂错分别怎样测，如何构造定位样本？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q080",
+          "question": "Agentic RAG、GraphRAG 和普通检索各解决什么，什么时候不值得增加复杂度？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q081",
+          "question": "代码调用图、依赖图和部署版本怎样帮助跨仓库排障？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q082",
+          "question": "资料更新、删除和权限变更怎样同步到索引及已取回片段？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q083",
+          "question": "检索前过滤和检索后校验各有什么作用，权限检查应该放在哪？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q084",
+          "question": "回答怎样带上可打开的文件行号、日志时间和 PRD 段落，并检查引用真能支持结论？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q200",
+          "question": "一页短规章直接整篇输入可能比切片更好，怎样设计公平对照，而不是所有文档都固定切块？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q074"
+          ],
+          "sourceIds": [
+            "N03"
+          ],
+          "expected": "固定模型与任务集，对照整篇、结构切片和检索输入的质量、延迟及费用。"
+        },
+        {
+          "id": "Q201",
+          "question": "召回 K 和重排保留数怎样联动选择，怎样证明加召回没有把无关内容一起放大？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q077"
+          ],
+          "sourceIds": [
+            "N09"
+          ],
+          "expected": "展示多组 K、重排数的召回指标、引用支持度和端到端延迟。"
+        },
+        {
+          "id": "Q202",
+          "question": "从 Elasticsearch 换成纯向量检索，会不会丢掉错误码、精确函数名和过滤聚合能力？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q075"
+          ],
+          "sourceIds": [
+            "N08"
+          ],
+          "expected": "用语义问题、错误码、范围筛选三类任务对照，说明是否保留混合方案。"
+        },
+        {
+          "id": "Q203",
+          "question": "PDF 跨页表格、大表和图片怎样切分，怎样保留表头、页码与数值单位，不让答案引用错行？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q074"
+          ],
+          "sourceIds": [
+            "N13"
+          ],
+          "expected": "展示原页到片段映射，检查跨页表头、合并单元格及扫描件反例。"
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "工具、MCP、Skill 与扩展",
+      "unit": "chapter-18",
+      "sourceIds": [
+        "D01",
+        "D13",
+        "D14",
+        "N06",
+        "N07",
+        "Z02",
+        "R06"
+      ],
+      "questions": [
+        {
+          "id": "Q085",
+          "question": "Function Calling、Tool Use、MCP、Skill 和插件分别是什么关系？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q086",
+          "question": "工具参数怎样写 Schema，哪些约束还必须在服务端检查？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q087",
+          "question": "工具很多时怎样筛选候选，怎样用反例检查描述是否会误导？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q088",
+          "question": "工具错误怎样区分参数错、权限错、业务拒绝和临时故障？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q089",
+          "question": "MCP 初始化、能力协商、工具发现和断线重连怎样组织？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q090",
+          "question": "工具清单变化或版本升级后，正在执行的任务怎样兼容？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q091",
+          "question": "MCP 传输连接身份与业务用户权限怎样映射，避免混用账号？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q092",
+          "question": "长耗时工具怎样反馈进度、取消和超时，不让模型误判完成？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q093",
+          "question": "Skill 怎样按需加载，指令和可执行脚本分别怎样约束？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q094",
+          "question": "工具回执怎样保存原始结果、摘要和外部副作用凭据？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q095",
+          "question": "工具描述或结果包含恶意指令时，系统如何不把它当成授权？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q096",
+          "question": "Pi 的精简核心与重型编排框架怎样比较，哪些扩展能力需要自己补？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q204",
+          "question": "相似工具误选、需要工具却漏调和选对工具但参数错，怎样分别定位与改进？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q087"
+          ],
+          "sourceIds": [
+            "N06"
+          ],
+          "expected": "给出三类独立标签及混淆样本，分别测选择、触发和参数准确率。"
+        },
+        {
+          "id": "Q205",
+          "question": "数千个工具定义占满提示词时，怎样按任务检索工具并保留必要依赖，不让筛选漏掉关键能力？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q087"
+          ],
+          "sourceIds": [
+            "N07"
+          ],
+          "expected": "建立候选召回集，测工具发现召回率、注入长度和漏选回退。"
+        },
+        {
+          "id": "Q206",
+          "question": "只读审查角色怎样在执行层禁止修改，为什么光写一句“只审不改”不够？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q094"
+          ],
+          "sourceIds": [
+            "Z02"
+          ],
+          "expected": "展示工具清单和写操作拒绝记录，验证角色切换不能沿用旧权限。"
+        },
+        {
+          "id": "Q227",
+          "question": "一个问题可以用窄权限查询工具完成，为什么系统却选了能执行 Shell 的大工具，怎样限制这种过度授权选择？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q095"
+          ],
+          "sourceIds": [
+            "R06"
+          ],
+          "expected": "给出任务到最小能力的映射，执行层拒绝非必要高权限动作；不依赖模型口头保证。"
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "权限、安全与人工确认",
+      "unit": "chapter-21",
+      "sourceIds": [
+        "D14",
+        "D17",
+        "D20",
+        "N02",
+        "Z03"
+      ],
+      "questions": [
+        {
+          "id": "Q097",
+          "question": "身份认证、业务授权与模型建议分别由谁负责？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q098",
+          "question": "用户、项目、租户、环境和读写动作怎样共同决定权限？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q099",
+          "question": "模型为什么不能自己判断“用户应该有权限”并直接放行？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q100",
+          "question": "PRD、日志和仓库文件里的提示注入怎样进入系统，在哪里拦截？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q101",
+          "question": "审批怎样绑定具体参数、补丁、环境和版本，避免批准后偷换动作？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q102",
+          "question": "审批过期、重复使用或审批者撤权时怎样处理？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q103",
+          "question": "多个 Agent 交接时怎样缩小委托范围，避免借工具服务账号提权？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q104",
+          "question": "密钥、个人信息和生产日志里的敏感值怎样在进入模型前处理？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q105",
+          "question": "用户撤权时，进行中的查询、摘要、记忆与缓存怎样一起处理？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q106",
+          "question": "审计怎样记录谁请求、谁批准、执行了什么而不泄漏秘密？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q107",
+          "question": "只读模式怎样真正禁止写操作，不能只写在提示词里？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q108",
+          "question": "怎样用跨租户、越权工具、恶意网页和伪造审批做攻击回归？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q207",
+          "question": "同一用户能查日志但只能改指定项目的测试配置，细粒度授权如何绑定工具参数而不是只查登录状态？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q098"
+          ],
+          "sourceIds": [
+            "N02"
+          ],
+          "expected": "给出资源、环境、动作和参数约束表，执行前用真实身份重查。"
+        },
+        {
+          "id": "Q208",
+          "question": "Token 里的权限与数据库权限不一致时谁说了算，缓存的权限版本怎样被撤销？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q105"
+          ],
+          "sourceIds": [
+            "N02"
+          ],
+          "expected": "演示撤权后旧 Token、旧会话和在途写操作的处理结果。"
+        },
+        {
+          "id": "Q209",
+          "question": "人确认过需求，不等于批准发布，怎样分清需求确认、方案确认与生产操作审批？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q100"
+          ],
+          "sourceIds": [
+            "Z03"
+          ],
+          "expected": "画出三种确认的对象、负责人、有效期和允许动作，测试不可互相代用。"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "沙箱、代码修改与执行",
+      "unit": "chapter-23",
+      "sourceIds": [
+        "D27",
+        "D28",
+        "N01",
+        "N07",
+        "R05"
+      ],
+      "questions": [
+        {
+          "id": "Q109",
+          "question": "容器、独立进程、虚拟机和远端执行环境分别提供什么隔离？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q110",
+          "question": "怎样限制命令、网络、文件路径、CPU、内存和运行时间？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q111",
+          "question": "工作目录里有恶意依赖或脚本时，为什么跑测试也可能有风险？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q112",
+          "question": "不同任务的工作区怎样隔离，怎样清理但保留必要证据？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q113",
+          "question": "依赖安装、网络下载和生产凭证访问怎样分别授权？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q114",
+          "question": "补丁怎样绑定基准提交，仓库变化后怎样识别过期结果？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q115",
+          "question": "怎样检查修改只触及目标文件，避免顺手改坏不相关行为？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q116",
+          "question": "测试通过、静态检查通过和真实业务可用为什么不是一回事？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q117",
+          "question": "多个候选补丁怎样在隔离环境比较，怎样选择而不是盲目投票？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q118",
+          "question": "执行中取消任务怎样终止子进程和清理残留资源？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q119",
+          "question": "怎样防止路径穿越、软链接逃逸和把敏感文件带出环境？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q120",
+          "question": "交付补丁时怎样附上实际命令、退出码、差异和未验证边界？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q210",
+          "question": "用户与 Agent 同时改同一个文件，编辑工具怎样用基准 hash 或版本检测冲突，并让 Agent 重读后重做补丁？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q114"
+          ],
+          "sourceIds": [
+            "N01"
+          ],
+          "expected": "并发写入测试应拒绝盲覆盖，并保留双方修改供合并。"
+        },
+        {
+          "id": "Q211",
+          "question": "沙箱已经在远端，为什么不把 Agent Loop 也全部放过去，控制面与执行面怎样决定部署位置？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q109"
+          ],
+          "sourceIds": [
+            "N01"
+          ],
+          "expected": "比较延迟、网络边界、凭证、故障域和恢复成本，不预设某一种必胜。"
+        },
+        {
+          "id": "Q212",
+          "question": "两个 Agent 修改不同文件但改坏同一接口契约，为什么没有文本冲突仍然不能直接合并？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q116"
+          ],
+          "sourceIds": [
+            "N07"
+          ],
+          "expected": "用契约测试和共同基线验证组合补丁，而非只检查 Git 冲突。"
+        },
+        {
+          "id": "Q228",
+          "question": "文件系统既是工作区又被当成共享记忆时，哪些文件可信、谁能写、怎样避免工具产物反过来改系统规则？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q112"
+          ],
+          "sourceIds": [
+            "R05"
+          ],
+          "expected": "按文件来源与用途分区，测试不可信产物无法提升权限或替换规则。"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "多智能体与长任务协作",
+      "unit": "supplement-agent-module-orchestration",
+      "sourceIds": [
+        "D03",
+        "D04",
+        "D05",
+        "D28",
+        "Z02",
+        "N01",
+        "N06",
+        "R08"
+      ],
+      "questions": [
+        {
+          "id": "Q121",
+          "question": "什么时候一个 Agent 足够，什么时候拆成多个角色才有收益？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q122",
+          "question": "子任务按数据源、专业能力还是可独立验收的产物拆分？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q123",
+          "question": "协调者怎样给每个执行者最少上下文和明确交付格式？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q124",
+          "question": "并发任务怎样分配总预算，防止每个子任务各花一份上限？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q125",
+          "question": "交接控制权与并行委派有什么不同，怎样确定谁负责收尾？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q126",
+          "question": "多个 Agent 结论冲突时，怎样根据证据而不是多数票决定？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q127",
+          "question": "一个子任务超时或失败时，是局部重试还是取消整个任务？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q128",
+          "question": "共享工作区和共享记忆会造成哪些串扰，怎样隔离？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q129",
+          "question": "子 Agent 能否再派子 Agent，怎样限制深度和数量？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q130",
+          "question": "长任务怎样显示阶段进度，避免一小时后才告诉用户失败？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q131",
+          "question": "怎样处理中途追加目标、取消或重新授权？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q132",
+          "question": "怎样用单 Agent 基线比较协作收益、费用和出错概率？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q213",
+          "question": "协调者收到子任务“完成”字符串就继续，会漏掉哪些失败，子任务交付契约应包含什么？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q123"
+          ],
+          "sourceIds": [
+            "Z02"
+          ],
+          "expected": "给出状态、产物定位、证据、失败码及未完成项的 Schema 并校验。"
+        },
+        {
+          "id": "Q214",
+          "question": "一个夜晚要跑完 5000 个沙箱任务，怎样分配模型配额、并发、超时和失败重跑？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q126"
+          ],
+          "sourceIds": [
+            "N01"
+          ],
+          "expected": "提交调度方案与小规模压测，保留任务级 checkpoint 和独立结果。"
+        },
+        {
+          "id": "Q215",
+          "question": "拆成更多角色后质量没变、延迟翻倍，怎样证明该合并角色，而不是继续增加 Agent？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q132"
+          ],
+          "sourceIds": [
+            "N06"
+          ],
+          "expected": "固定任务集比较单角色与多角色，报告失败类型、成本和端到端时间。"
+        },
+        {
+          "id": "Q229",
+          "question": "拆成跨进程 Agent 后，交接协议被不同团队各改一版，怎样做版本协商、兼容测试和关联追踪？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q125"
+          ],
+          "sourceIds": [
+            "R08"
+          ],
+          "expected": "提供交接协议版本、兼容矩阵及新旧消费者联调用例。"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "评测、数据集与失败归因",
+      "unit": "chapter-22",
+      "sourceIds": [
+        "D08",
+        "D15",
+        "D16",
+        "D24",
+        "N12",
+        "N03",
+        "N08",
+        "R04",
+        "R09"
+      ],
+      "questions": [
+        {
+          "id": "Q133",
+          "question": "什么叫一次排障成功，怎样把验收标准写成能复查的结果？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q134",
+          "question": "最终答案正确但工具越权，为什么仍然必须判失败？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q135",
+          "question": "检索、规划、工具、回答和执行分别怎样打分？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q136",
+          "question": "怎样构造正常、缺资料、错版本、越权、超时和恶意输入样本？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q137",
+          "question": "怎样划分开发集和保留集，防止提示词调到只会固定样例？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q138",
+          "question": "LLM 评分器怎样校准，怎样检查偏爱长答案和同源模型的偏差？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q139",
+          "question": "确定性校验、模型评分和人工审查怎样组合？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q140",
+          "question": "同一任务多次运行结果不同，怎样报告成功率和不确定性？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q141",
+          "question": "记忆、压缩、缓存和多 Agent 的收益怎样分别做对照？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q142",
+          "question": "怎样保留失败轨迹并归因到没查到、判断错或执行错？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q143",
+          "question": "离线成绩提高但线上用户仍不满意，怎样发现任务分布差异？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q144",
+          "question": "模型或提示词升级时，哪些关键失败必须阻止发布？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q216",
+          "question": "正确任务可以走多条工具路径时，怎样评价过程而不把唯一参考轨迹当标准答案？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q135"
+          ],
+          "sourceIds": [
+            "N12"
+          ],
+          "expected": "定义必须满足的约束与禁止动作，允许不同但有效的取证路径。"
+        },
+        {
+          "id": "Q217",
+          "question": "海量线上会话怎样去重、聚类和按风险抽样成评测集，又不把未来答案泄漏进开发数据？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q136"
+          ],
+          "sourceIds": [
+            "N03",
+            "N08"
+          ],
+          "expected": "给出采样规则、数据截止时间、脱敏记录和冻结保留集。"
+        },
+        {
+          "id": "Q218",
+          "question": "修好一个 bad case 后，怎样发现其他业务、语言和权限场景变差，而不是只看总分上涨？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q144"
+          ],
+          "sourceIds": [
+            "N03"
+          ],
+          "expected": "按任务切片展示回归结果、重复运行波动及关键失败门槛。"
+        },
+        {
+          "id": "Q230",
+          "question": "两个 Agent 都完成任务，一个绕了二十步、一个只用三步，怎样评效率又不惩罚必要的安全检查？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q134"
+          ],
+          "sourceIds": [
+            "R04"
+          ],
+          "expected": "区分必要核对与冗余调用，结合成功率、风险约束、工具次数和费用比较。"
+        },
+        {
+          "id": "Q231",
+          "question": "线上没有即时标准答案时，怎样发现该转人工却没转、旧政策仍被引用和同类错反复发生？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q143"
+          ],
+          "sourceIds": [
+            "R09"
+          ],
+          "expected": "定义风险事件、人工抽查与错例回流流程，不把低投诉率直接当高正确率。"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "观测、性能与费用",
+      "unit": "supplement-agent-module-diagnosis",
+      "sourceIds": [
+        "D16",
+        "D18",
+        "D19",
+        "N12",
+        "N02",
+        "R01",
+        "R07"
+      ],
+      "questions": [
+        {
+          "id": "Q145",
+          "question": "一次请求怎样串起页面、模型、检索、工具和业务接口的 trace？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q146",
+          "question": "怎样区分首字延迟、完整响应耗时和真正完成任务的时间？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q147",
+          "question": "成本应按一次模型调用还是一次成功任务统计，怎样避免被低单价误导？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q148",
+          "question": "缓存命中、压缩、并行和模型切换各省了什么，怎样归因？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q149",
+          "question": "怎样发现工具循环、异常重试和成本突增，并及时熔断？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q150",
+          "question": "多租户配额怎样兼顾公平、突发流量和高优先级任务？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q151",
+          "question": "上下文越来越长时，怎样找到费用增长来自哪段消息？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q152",
+          "question": "怎样做背压、排队和限流，让服务繁忙时可预测地拒绝？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q153",
+          "question": "日志怎样脱敏，观测平台是否也必须按权限隔离？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q154",
+          "question": "生产报错怎样绑定部署版本、用户动作和可复现样本？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q155",
+          "question": "用户投诉“答得慢”时，怎样区分模型慢、检索慢、工具慢和前端没刷新？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q156",
+          "question": "怎样计算质量、费用和延迟的取舍，制定每类任务的预算？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q219",
+          "question": "平均耗时正常但少数用户等很久，怎样区分 P95/P99 尾延迟与整体变慢？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q146"
+          ],
+          "sourceIds": [
+            "N12"
+          ],
+          "expected": "提供样本量、分位数、超时占比和分段 trace，避免只报平均数。"
+        },
+        {
+          "id": "Q220",
+          "question": "模型、租户和工具各有限额时，怎样原子地同时扣减，并在部分失败时避免额度被重复占用？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q150"
+          ],
+          "sourceIds": [
+            "N02"
+          ],
+          "expected": "给出多维预留、结算和释放状态机，并发与重试测试验证账目守恒。"
+        },
+        {
+          "id": "Q232",
+          "question": "模型、工具和数据库单看都正常，但任务走错分支，怎样比较两次运行的状态差异并定位首次偏离？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q145"
+          ],
+          "sourceIds": [
+            "R01",
+            "R07"
+          ],
+          "expected": "保留结构化状态 diff 和输入版本，重放到指定步骤；敏感数据按权限查看。"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "发布、版本与业务价值",
+      "unit": "supplement-agent-module-release",
+      "sourceIds": [
+        "D17",
+        "D18",
+        "D26",
+        "N03",
+        "Z03",
+        "R05",
+        "R08"
+      ],
+      "questions": [
+        {
+          "id": "Q157",
+          "question": "模型、提示词、工具、资料和索引版本怎样组成一次可追溯发布？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q158",
+          "question": "灰度时新旧任务分别走哪个版本，怎样避免中途切换？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q159",
+          "question": "如何回滚模型或工具，并兼容旧任务已经保存的状态？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q160",
+          "question": "资料和权限更新比代码发布更频繁时，怎样独立生效？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q161",
+          "question": "什么条件允许自动执行，什么情况必须人工接管？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q162",
+          "question": "生产告警、降级、停用写工具与恢复的操作手册怎样写？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q163",
+          "question": "接入内部系统时，怎样明确服务账号权限、数据保留和审计责任？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q164",
+          "question": "怎样从只读建议走到辅助改代码，再到有限自动执行？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q165",
+          "question": "怎样比较节省的排障时间与新增审核、维护和模型费用？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q166",
+          "question": "演示可用、试运行和生产可用分别需要哪些证据？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q167",
+          "question": "供应商故障、模型下线或接口变化时，怎样保持核心业务可用？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q168",
+          "question": "怎样决定一个自动化功能应该继续投入、收缩范围还是下线？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q221",
+          "question": "用户的点赞、负反馈和沉默分别能说明什么，如何避免把点击率当成排障成功率？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q164"
+          ],
+          "sourceIds": [
+            "N03"
+          ],
+          "expected": "结合有效任务、人工核验、节省时间和误操作率定义业务指标。"
+        },
+        {
+          "id": "Q222",
+          "question": "从需求到补丁再到发布的产物怎样互相引用，发布失败时如何找到对应需求确认与证据版本？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q161"
+          ],
+          "sourceIds": [
+            "Z03"
+          ],
+          "expected": "展示需求、计划、提交、测试和发布记录的可追溯链条。"
+        },
+        {
+          "id": "Q233",
+          "question": "从文件式 Agent 迁移到图编排或分布式服务时，怎样证明迁移有收益，并兼容旧会话、插件和产物？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q156"
+          ],
+          "sourceIds": [
+            "R05",
+            "R08"
+          ],
+          "expected": "列出状态迁移、工具契约、部署边界与回退方案，先用同一组任务对照。"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "前端、工作区与用户可控性",
+      "unit": "supplement-agent-module-entry",
+      "sourceIds": [
+        "D17",
+        "N08"
+      ],
+      "questions": [
+        {
+          "id": "Q169",
+          "question": "聊天页面怎样展示文字、工具调用、进度、审批和最终产物的不同状态？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q170",
+          "question": "刷新、断网与重新打开页面后，怎样按游标补回事件而不重复显示？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q171",
+          "question": "收到乱序或重复事件时，怎样维持正确的消息与任务状态？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q172",
+          "question": "停止生成与停止后台任务有什么区别，按钮怎样让用户看懂？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q173",
+          "question": "流式输出怎样避免频繁重排、代码高亮闪动和滚动位置跳变？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q174",
+          "question": "引用怎样一键打开 PRD、对应提交代码与日志时间段？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q175",
+          "question": "工具失败如何显示可操作原因，又不把内部凭证和堆栈全部暴露？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q176",
+          "question": "审批页面怎样展示确切变更、目标环境、风险和有效期？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q177",
+          "question": "工作区里的文件、Diff、终端与任务怎样共享同一个运行标识？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q178",
+          "question": "HTML 或应用产物怎样预览、编辑、发布和回滚，预览本身怎样隔离？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q179",
+          "question": "多任务并行时，怎样让用户知道谁在运行、谁在等待、谁需要处理？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q180",
+          "question": "键盘操作、手机布局、深浅主题和读屏支持怎样验证，而不是只验桌面截图？",
+          "review": "待核对深度"
+        },
+        {
+          "id": "Q223",
+          "question": "同一流里混有文字、工具开始、错误和产物事件时，前端怎样用带版本的事件 Schema 做可重放渲染？",
+          "review": "待核对深度",
+          "added": "2026-11-28-cross-platform",
+          "kind": "深化旧题",
+          "relatedQuestionIds": [
+            "Q171"
+          ],
+          "sourceIds": [
+            "N08"
+          ],
+          "expected": "提供事件序号、关联 ID、版本兼容及断线重放测试。"
+        }
+      ]
+    }
+  ],
+  "limits": "来源包括抖音、牛客、知乎与 Reddit；按各条证据范围记录。所有问题均为重新编写的工程追问，不是社区原题逐字转录，也不代表教材已全部深入覆盖。"
+}

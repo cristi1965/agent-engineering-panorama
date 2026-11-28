@@ -1,0 +1,19 @@
+{
+  "version": "19.2.0",
+  "stats": {
+    "chapters": 55,
+    "supplements": 220,
+    "dialogueTurns": 586,
+    "codeBlocks": 82
+  },
+  "added": [
+    "supplement-dewu-agent-gateway",
+    "supplement-deepseek-plugin-effects",
+    "supplement-deepseek-subagent-drain",
+    "supplement-deepseek-compaction-transaction",
+    "supplement-dewu-data-minimum",
+    "supplement-dewu-log-evidence",
+    "supplement-dewu-ai-review-gate",
+    "supplement-dewu-spec-harness"
+  ]
+}

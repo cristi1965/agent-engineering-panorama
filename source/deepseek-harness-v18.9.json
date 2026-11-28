@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/deepseek-ai/deepseek-harness",
+  "commit": "47f943859bef60e4160492346772ded9b24f765a",
+  "checkedAt": "2026-11-12",
+  "contracts": [
+    {"topic": "reversible-plugin-effects", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/docs/cordis-primer.md", "localEvidence": "docs/cordis-primer.md:9; packages/extensions/cordis-host-runner/src/lifecycle.ts:14"},
+    {"topic": "compaction-transaction", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/packages/compaction/compaction-basic/src/region.ts#L90-L165", "localEvidence": "packages/compaction/compaction-basic/src/region.ts:90-165"},
+    {"topic": "subagent-ownership-and-drain", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/packages/subagent/subagent/src/continuation.ts#L507-L720", "localEvidence": "packages/subagent/subagent/src/continuation.ts:507-720"}
+  ],
+  "boundary": "课程只复刻可测试契约，不声明 Go 练习是 DeepSeek Harness 的移植或生产实现。"
+}

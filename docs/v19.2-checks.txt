@@ -1,0 +1,17 @@
+v19.2.0 / 2026-11-25
+PASS content: 12 capability modules + project; 275 IDs exactly once; 55 article chapters; 12 task articles
+PASS source/quiz checks: 586 dialogue turns, 180 selfCheck, 41 reference answers; 155 SQL pages; 275 pages have references
+PASS original page IDs/selfCheck/projectExercise/workshop unchanged
+PASS generation idempotent
+PASS Go modules: runner, harness-lab, minimal-agent, ledger-agent, incident-agent-lab, dev-agent (some routine runs used Go cache)
+PASS SQLite transaction tests: 7
+PASS dev-agent go test and offline demo; supplier API unverified
+PASS two independent reviewers; findings closed
+PASS 12 module entrances + 275 unique routes, article order, no staged slogans, folded references, navigation order, 1440/390/320px + dark theme
+desktop-light: continuous text, summary, question, code colors, answer, draft, overflow
+small-light: continuous text, summary, question, code colors, answer, draft, overflow
+mobile-dark: continuous text, summary, question, code colors, answer, draft, overflow
+version update: old results backed up, old answers invalidated, code draft preserved
+PASS 275 routes at 390px: titles, chat bubbles, overflow, visible wording; 9 engineering chapters: sources and discussions; zero page errors
+PASS 55 article chapters x 1440/390/320px: text, discussions, section coverage, overflow; dark theme; zero page errors
+PASS 12 module entrances + 275 unique routes, article order, no staged slogans, folded references, navigation order, 1440/390/320px + dark theme

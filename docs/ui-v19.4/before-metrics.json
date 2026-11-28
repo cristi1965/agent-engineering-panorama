@@ -1,0 +1,68 @@
+[
+  {
+    "id": "supplement-anonymous-agent-project",
+    "width": 1440,
+    "height": 7516,
+    "columns": [
+      278,
+      720,
+      180
+    ],
+    "sources": 10
+  },
+  {
+    "id": "chapter-24",
+    "width": 1440,
+    "height": 9080,
+    "columns": [
+      278,
+      720,
+      180
+    ],
+    "sources": 18
+  },
+  {
+    "id": "top",
+    "width": 1440,
+    "height": 1227,
+    "columns": [
+      278,
+      0,
+      0
+    ],
+    "sources": 0
+  },
+  {
+    "id": "supplement-anonymous-agent-project",
+    "width": 390,
+    "height": 9918,
+    "columns": [
+      320,
+      354,
+      354
+    ],
+    "sources": 10
+  },
+  {
+    "id": "chapter-24",
+    "width": 390,
+    "height": 11487,
+    "columns": [
+      320,
+      354,
+      354
+    ],
+    "sources": 18
+  },
+  {
+    "id": "top",
+    "width": 390,
+    "height": 1766,
+    "columns": [
+      320,
+      0,
+      0
+    ],
+    "sources": 0
+  }
+]

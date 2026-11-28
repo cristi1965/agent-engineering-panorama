@@ -1,0 +1,1740 @@
+{
+  "checkedOn": "2026-11-27",
+  "units": [
+    {
+      "id": "chapter-1",
+      "decision": "diagram",
+      "title": "找零的两个出口",
+      "section": 1,
+      "kind": "flow",
+      "reason": "零找零与错误附带的零容易混淆。"
+    },
+    {
+      "id": "supplement-go-control-flow-declarations",
+      "decision": "diagram",
+      "title": "分支里的同名变量",
+      "section": 1,
+      "kind": "data",
+      "reason": "内层声明不会替外层保存结果。"
+    },
+    {
+      "id": "supplement-go-real-test-file",
+      "decision": "diagram",
+      "title": "断言是否真的生效",
+      "section": 2,
+      "kind": "flow",
+      "reason": "绿色结果也可能没有覆盖预期用例。"
+    },
+    {
+      "id": "chapter-2",
+      "decision": "diagram",
+      "title": "JSON 到有效账单",
+      "section": 2,
+      "kind": "flow",
+      "reason": "格式正确与业务有效需要两个门槛。"
+    },
+    {
+      "id": "supplement-go-utf8-string-byte-rune",
+      "decision": "diagram",
+      "title": "文本长度的三个单位",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "字节、码点、可见字符不能互换。"
+    },
+    {
+      "id": "supplement-go-strict-json-contract",
+      "decision": "diagram",
+      "title": "严格解码的多道关卡",
+      "section": 2,
+      "kind": "flow",
+      "reason": "未知字段、重复键和尾随对象是不同风险。"
+    },
+    {
+      "id": "chapter-3",
+      "decision": "diagram",
+      "title": "切片复制与数组共享",
+      "section": 1,
+      "kind": "data",
+      "reason": "赋值切片不产生独立快照。"
+    },
+    {
+      "id": "supplement-go-container-contracts",
+      "decision": "diagram",
+      "title": "空集合的不同出口",
+      "section": 0,
+      "kind": "data",
+      "reason": "同为零长度却有不同写入和 JSON 行为。"
+    },
+    {
+      "id": "chapter-4",
+      "decision": "diagram",
+      "title": "接口替换的行为边界",
+      "section": 3,
+      "kind": "relationship",
+      "reason": "方法签名相同不等于错误语义相同。"
+    },
+    {
+      "id": "supplement-go-interface-typed-nil",
+      "decision": "diagram",
+      "title": "接口为何不为空",
+      "section": 0,
+      "kind": "data",
+      "reason": "接口同时保存动态类型与动态值。"
+    },
+    {
+      "id": "supplement-go-generics-when-useful",
+      "decision": "diagram",
+      "title": "泛型约束来自操作",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "类型参数的约束应由算法需要决定。"
+    },
+    {
+      "id": "chapter-5",
+      "decision": "diagram",
+      "title": "包依赖与组装入口",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "组装具体存储与业务依赖接口需要区分。"
+    },
+    {
+      "id": "supplement-go-module-diagnostics",
+      "decision": "diagram",
+      "title": "追踪模块从何引入",
+      "section": 1,
+      "kind": "flow",
+      "reason": "版本问题要沿导入链定位而非盲目清缓存。"
+    },
+    {
+      "id": "supplement-go-workspace-boundaries",
+      "decision": "diagram",
+      "title": "本地联调与独立构建",
+      "section": 1,
+      "kind": "flow",
+      "reason": "工作区可能掩盖尚未发布的模块依赖。"
+    },
+    {
+      "id": "chapter-6",
+      "decision": "diagram",
+      "title": "错误原因穿过调用链",
+      "section": 2,
+      "kind": "flow",
+      "reason": "内部根因与外部响应不应直接混在一起。"
+    },
+    {
+      "id": "supplement-go-error-chain",
+      "decision": "diagram",
+      "title": "类别和字段各怎样读取",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "Is 与 As 解决不同的错误判断需求。"
+    },
+    {
+      "id": "supplement-go-defer-panic-recover",
+      "decision": "diagram",
+      "title": "panic 的捕获边界",
+      "section": 2,
+      "kind": "flow",
+      "reason": "一个 goroutine 的 recover 不能捕获另一个的 panic。"
+    },
+    {
+      "id": "supplement-go-testing-fuzz-cleanup",
+      "decision": "diagram",
+      "title": "模糊输入与资源归属",
+      "section": 2,
+      "kind": "flow",
+      "reason": "并行样本共享资源会把环境冲突误认成业务缺陷。"
+    },
+    {
+      "id": "chapter-7",
+      "decision": "diagram",
+      "title": "互斥与等待各管什么",
+      "section": 2,
+      "kind": "relationship",
+      "reason": "WaitGroup 等完成并不能保护共享计数。"
+    },
+    {
+      "id": "supplement-go-memory-model-race",
+      "decision": "diagram",
+      "title": "发布数据需要同步",
+      "section": 0,
+      "kind": "data",
+      "reason": "sleep 和观察顺序不能建立内存可见性保证。"
+    },
+    {
+      "id": "supplement-go-sync-tool-choice",
+      "decision": "diagram",
+      "title": "锁与原子操作怎样取舍",
+      "section": 0,
+      "kind": "relationship",
+      "reason": "单字段安全不自动保护跨字段业务约束。"
+    },
+    {
+      "id": "chapter-8",
+      "decision": "diagram",
+      "title": "取消时也要结束发送",
+      "section": 3,
+      "kind": "flow",
+      "reason": "通知取消不会自动中断阻塞发送或底层调用。"
+    },
+    {
+      "id": "supplement-go-goroutine-lifecycle",
+      "decision": "diagram",
+      "title": "启动之前先约定退出",
+      "section": 0,
+      "kind": "state",
+      "reason": "后台任务要有可达的退出与等待路径。"
+    },
+    {
+      "id": "chapter-9",
+      "decision": "diagram",
+      "title": "身份、权限与输入关卡",
+      "section": 1,
+      "kind": "flow",
+      "reason": "登录身份有效并不代表能操作指定账单。"
+    },
+    {
+      "id": "supplement-go-io-boundaries",
+      "decision": "diagram",
+      "title": "一次读取可以有数据也有错",
+      "section": 1,
+      "kind": "flow",
+      "reason": "忽略带错误返回的字节可能丢失尾部数据。"
+    },
+    {
+      "id": "supplement-go-http-client-server",
+      "decision": "diagram",
+      "title": "网络成功还要看状态码",
+      "section": 0,
+      "kind": "flow",
+      "reason": "Client.Do 无错误不代表业务请求成功。"
+    },
+    {
+      "id": "supplement-go-httptest-contract",
+      "decision": "diagram",
+      "title": "两种 HTTP 检查的边界",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "直接调用处理器不会证明真实入口的所有中间件。"
+    },
+    {
+      "id": "supplement-backend-09-authn-oidc",
+      "decision": "diagram",
+      "title": "令牌到可信身份",
+      "section": 0,
+      "kind": "flow",
+      "reason": "解码令牌字段不等于验证签名与身份。"
+    },
+    {
+      "id": "supplement-backend-09-object-authz",
+      "decision": "diagram",
+      "title": "授权与写入靠近同一边界",
+      "section": 1,
+      "kind": "flow",
+      "reason": "先检查后无条件更新会留下状态变化窗口。"
+    },
+    {
+      "id": "supplement-backend-09-http-boundary",
+      "decision": "diagram",
+      "title": "关服时停止流入再收尾",
+      "section": 2,
+      "kind": "flow",
+      "reason": "停止监听与后台任务完成不是同一时刻。"
+    },
+    {
+      "id": "chapter-10",
+      "decision": "diagram",
+      "title": "请求穿过三层再返回",
+      "section": 3,
+      "kind": "flow",
+      "reason": "协议转换、业务规则和持久化职责不能混放。"
+    },
+    {
+      "id": "supplement-backend-10-tenant-defense",
+      "decision": "diagram",
+      "title": "租户边界贯穿存储关系",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "单次查询过滤不能替关系约束保护跨租户引用。"
+    },
+    {
+      "id": "chapter-11",
+      "decision": "diagram",
+      "title": "重复请求与未知结果",
+      "section": 2,
+      "kind": "flow",
+      "reason": "提交回执丢失时重做可能造成重复账单。"
+    },
+    {
+      "id": "supplement-backend-11-transaction-helper",
+      "decision": "diagram",
+      "title": "事务三个结束状态",
+      "section": 1,
+      "kind": "state",
+      "reason": "提交错误不能总是标为确定回滚。"
+    },
+    {
+      "id": "supplement-backend-11-isolation-locks",
+      "decision": "diagram",
+      "title": "版本冲突拒绝旧状态",
+      "section": 1,
+      "kind": "flow",
+      "reason": "读后写需要明确识别调用方看到的版本。"
+    },
+    {
+      "id": "supplement-backend-11-connection-pool",
+      "decision": "diagram",
+      "title": "连接从等待到归还",
+      "section": 1,
+      "kind": "flow",
+      "reason": "池排队也消耗请求期限，泄漏会阻塞后续请求。"
+    },
+    {
+      "id": "supplement-backend-11-outbox-inbox",
+      "decision": "diagram",
+      "title": "消息重复怎样被消化",
+      "section": 1,
+      "kind": "flow",
+      "reason": "业务提交和消息发送分离后需容忍重复投递。"
+    },
+    {
+      "id": "chapter-12",
+      "decision": "diagram",
+      "title": "缓存失效与旧值回填",
+      "section": 2,
+      "kind": "flow",
+      "reason": "提交后删缓存仍存在旧读取回填窗口。"
+    },
+    {
+      "id": "chapter-13",
+      "decision": "diagram",
+      "title": "名额覆盖整个任务",
+      "section": 2,
+      "kind": "state",
+      "reason": "提前释放名额会使真实执行数越过限制。"
+    },
+    {
+      "id": "supplement-backend-13-worker-pool",
+      "decision": "diagram",
+      "title": "有限队列的接受边界",
+      "section": 1,
+      "kind": "flow",
+      "reason": "固定处理者不限制排队长度，入队成功也不是完成。"
+    },
+    {
+      "id": "supplement-backend-13-resilience",
+      "decision": "diagram",
+      "title": "重试共用同一预算",
+      "section": 1,
+      "kind": "flow",
+      "reason": "每次重试重置期限会突破入口承诺并放大负载。"
+    },
+    {
+      "id": "chapter-14",
+      "decision": "diagram",
+      "title": "页面连接与任务分开存在",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "页面断开只说明通知通道结束，不能推断任务成败。"
+    },
+    {
+      "id": "supplement-backend-14-stream-slow-client",
+      "decision": "diagram",
+      "title": "慢订阅的退出与恢复",
+      "section": 1,
+      "kind": "flow",
+      "reason": "无限缓冲会让慢页面耗尽服务内存。"
+    },
+    {
+      "id": "chapter-15",
+      "decision": "diagram",
+      "title": "把耗时拆到具体等待",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "只有总耗时无法定位排队、数据库与模型等待。"
+    },
+    {
+      "id": "supplement-go-benchmark-profile-trace",
+      "decision": "diagram",
+      "title": "热点与等待分开测量",
+      "section": 1,
+      "kind": "flow",
+      "reason": "CPU 热点不能解释所有墙钟耗时。"
+    },
+    {
+      "id": "supplement-backend-15-observability-slo",
+      "decision": "diagram",
+      "title": "异步成功从何开始计时",
+      "section": 1,
+      "kind": "data",
+      "reason": "快速返回接收状态不能替代最终任务成功。"
+    },
+    {
+      "id": "chapter-16",
+      "decision": "diagram",
+      "title": "回退前先判断数据兼容",
+      "section": 3,
+      "kind": "flow",
+      "reason": "旧镜像不能撤销已发生的数据迁移和外部副作用。"
+    },
+    {
+      "id": "supplement-go-daily-tooling-gate",
+      "decision": "diagram",
+      "title": "每道检查覆盖什么",
+      "section": 0,
+      "kind": "relationship",
+      "reason": "工具通过的证据不能互相替代。"
+    },
+    {
+      "id": "supplement-go-lifecycle-graceful-shutdown",
+      "decision": "diagram",
+      "title": "依赖倒序关闭资源",
+      "section": 1,
+      "kind": "flow",
+      "reason": "HTTP 关闭后后台工作可能仍在使用数据库。"
+    },
+    {
+      "id": "supplement-backend-16-config-container",
+      "decision": "diagram",
+      "title": "秘密从引用到使用",
+      "section": 1,
+      "kind": "data",
+      "reason": "改文件名再打入镜像仍会长期保留秘密。"
+    },
+    {
+      "id": "supplement-backend-16-deploy-restore",
+      "decision": "diagram",
+      "title": "兼容迁移逐步收紧退路",
+      "section": 0,
+      "kind": "state",
+      "reason": "删除旧结构后不能仍承诺随时切旧程序。"
+    },
+    {
+      "id": "supplement-backend-16-release-gates",
+      "decision": "diagram",
+      "title": "发布门槛先于结果固定",
+      "section": 2,
+      "kind": "flow",
+      "reason": "无效样本与未终结任务不能被统计成全部成功。"
+    },
+    {
+      "id": "supplement-go-ai-01",
+      "decision": "diagram",
+      "title": "取消与重试共享期限",
+      "section": 1,
+      "kind": "flow",
+      "reason": "处理器返回不等于下游停止。"
+    },
+    {
+      "id": "supplement-go-ai-02",
+      "decision": "diagram",
+      "title": "全部校验后才有副作用",
+      "section": 1,
+      "kind": "flow",
+      "reason": "JSON 形状合法不代表业务内容可信。"
+    },
+    {
+      "id": "supplement-go-ai-03",
+      "decision": "diagram",
+      "title": "去重不授予查看权",
+      "section": 1,
+      "kind": "flow",
+      "reason": "命中旧任务仍可能发生权限泄露。"
+    },
+    {
+      "id": "supplement-go-ai-04",
+      "decision": "diagram",
+      "title": "工具名合法仍要查对象",
+      "section": 1,
+      "kind": "flow",
+      "reason": "白名单不能替代具体资源授权。"
+    },
+    {
+      "id": "supplement-go-ai-05",
+      "decision": "diagram",
+      "title": "旧执行者的写回被挡住",
+      "section": 1,
+      "kind": "state",
+      "reason": "租约过期不保证旧进程消失。"
+    },
+    {
+      "id": "supplement-go-ai-06",
+      "decision": "diagram",
+      "title": "重连补消息不重做任务",
+      "section": 0,
+      "kind": "flow",
+      "reason": "事件游标不能绕过当前任务可见性。"
+    },
+    {
+      "id": "supplement-go-ai-07",
+      "decision": "diagram",
+      "title": "评测绑定版本",
+      "section": 1,
+      "kind": "flow",
+      "reason": "同时换题目与模型会让差异失去解释力。"
+    },
+    {
+      "id": "supplement-go-ai-08",
+      "decision": "diagram",
+      "title": "故障注入沿连接链验收",
+      "section": 1,
+      "kind": "flow",
+      "reason": "错误返回不能单独证明系统已释放资源且可恢复。"
+    },
+    {
+      "id": "chapter-17",
+      "decision": "diagram",
+      "title": "决策循环的三个出口",
+      "section": 1,
+      "kind": "flow",
+      "reason": "必须把模型建议、真实执行和停止条件分开。"
+    },
+    {
+      "id": "supplement-dewu-agent-gateway",
+      "decision": "diagram",
+      "title": "任务入口按需要分流",
+      "section": 0,
+      "kind": "flow",
+      "reason": "聊天、调度与工具不是同一层能力。"
+    },
+    {
+      "id": "chapter-18",
+      "decision": "diagram",
+      "title": "响应丢失先对账",
+      "section": 3,
+      "kind": "state",
+      "reason": "超时不能被误读为远端未执行。"
+    },
+    {
+      "id": "supplement-deepseek-plugin-effects",
+      "decision": "diagram",
+      "title": "登记与清理方向相反",
+      "section": 1,
+      "kind": "flow",
+      "reason": "部分启动失败会遗留已注册资源。"
+    },
+    {
+      "id": "supplement-harness-tool-contract-gate",
+      "decision": "diagram",
+      "title": "预检查不提前执行",
+      "section": 0,
+      "kind": "flow",
+      "reason": "审核前产生副作用会使审批失去意义。"
+    },
+    {
+      "id": "chapter-19",
+      "decision": "diagram",
+      "title": "按检查点分类恢复",
+      "section": 3,
+      "kind": "state",
+      "reason": "已完成、待查和未发送不能共用重试出口。"
+    },
+    {
+      "id": "supplement-deepseek-subagent-drain",
+      "decision": "diagram",
+      "title": "先禁派生再逐层退出",
+      "section": 1,
+      "kind": "flow",
+      "reason": "关停时继续派生会使任务树无法收敛。"
+    },
+    {
+      "id": "supplement-harness-approval-reservation",
+      "decision": "diagram",
+      "title": "待查时不释放审批预留",
+      "section": 1,
+      "kind": "state",
+      "reason": "本地错误不能证明远端没有执行。"
+    },
+    {
+      "id": "supplement-harness-run-step-checkpoint",
+      "decision": "diagram",
+      "title": "等待状态不能合并",
+      "section": 1,
+      "kind": "state",
+      "reason": "重试等待与结果待查代表不同的安全条件。"
+    },
+    {
+      "id": "chapter-20",
+      "decision": "diagram",
+      "title": "摘要候选的条件提交",
+      "section": 2,
+      "kind": "data",
+      "reason": "生成完成与活动摘要切换之间存在并发窗口。"
+    },
+    {
+      "id": "supplement-workbench-revocable-context",
+      "decision": "diagram",
+      "title": "撤销先挡住模型入口",
+      "section": 1,
+      "kind": "data",
+      "reason": "源材料失效必须传播到摘要与缓存。"
+    },
+    {
+      "id": "supplement-workbench-capability-truth",
+      "decision": "diagram",
+      "title": "能力结论沿真实链路收窄",
+      "section": 1,
+      "kind": "flow",
+      "reason": "替身通过不能证明凭证与供应商已接通。"
+    },
+    {
+      "id": "supplement-deepseek-compaction-transaction",
+      "decision": "diagram",
+      "title": "候选摘要不是当前摘要",
+      "section": 2,
+      "kind": "data",
+      "reason": "生成期间新消息会让旧快照过时。"
+    },
+    {
+      "id": "chapter-21",
+      "decision": "diagram",
+      "title": "凭证留在模型之外",
+      "section": 0,
+      "kind": "data",
+      "reason": "模型工具名不能变成直接取凭证的许可。"
+    },
+    {
+      "id": "supplement-dewu-data-minimum",
+      "decision": "diagram",
+      "title": "数字先算再让模型解释",
+      "section": 1,
+      "kind": "data",
+      "reason": "模型不能成为精确金额的权威来源。"
+    },
+    {
+      "id": "supplement-harness-mcp-untrusted-adapter",
+      "decision": "diagram",
+      "title": "协议接通后仍需核对",
+      "section": 1,
+      "kind": "flow",
+      "reason": "服务自报只读不能自行决定风险等级。"
+    },
+    {
+      "id": "supplement-harness-sandbox-data-policy",
+      "decision": "diagram",
+      "title": "进程限制与数据出口两道门",
+      "section": 2,
+      "kind": "flow",
+      "reason": "限制文件访问仍可能通过日志泄密。"
+    },
+    {
+      "id": "chapter-22",
+      "decision": "diagram",
+      "title": "固定条件再比较轨迹",
+      "section": 3,
+      "kind": "flow",
+      "reason": "总分差异不能单独证明某个机制有效。"
+    },
+    {
+      "id": "supplement-dewu-log-evidence",
+      "decision": "diagram",
+      "title": "分页完整才支撑完整结论",
+      "section": 1,
+      "kind": "flow",
+      "reason": "未读到报错不代表整个窗口无报错。"
+    },
+    {
+      "id": "supplement-dewu-ai-review-gate",
+      "decision": "diagram",
+      "title": "候选意见先核实再采纳",
+      "section": 0,
+      "kind": "flow",
+      "reason": "模型措辞详细不证明缺陷真实。"
+    },
+    {
+      "id": "supplement-harness-budget-ledger",
+      "decision": "diagram",
+      "title": "调用之前先原子预留",
+      "section": 1,
+      "kind": "state",
+      "reason": "并发读取余额后各自放行会超卖。"
+    },
+    {
+      "id": "supplement-harness-signed-manifest-envelope",
+      "decision": "diagram",
+      "title": "签名先定正文再验信任",
+      "section": 1,
+      "kind": "data",
+      "reason": "正文包含自身签名会使计算顺序循环。"
+    },
+    {
+      "id": "supplement-harness-replay-eval-matrix",
+      "decision": "diagram",
+      "title": "回放与重新执行分流",
+      "section": 1,
+      "kind": "flow",
+      "reason": "查看历史不能偷偷再次调用外部写工具。"
+    },
+    {
+      "id": "supplement-harness-durable-event-spine",
+      "decision": "diagram",
+      "title": "事务保存状态与待发事件",
+      "section": 0,
+      "kind": "data",
+      "reason": "状态成功但事件丢失会破坏恢复与审计。"
+    },
+    {
+      "id": "chapter-23",
+      "decision": "diagram",
+      "title": "补丁阶段不能猜",
+      "section": 3,
+      "kind": "state",
+      "reason": "中断后重复应用 diff 会破坏工作区。"
+    },
+    {
+      "id": "supplement-dewu-spec-harness",
+      "decision": "diagram",
+      "title": "规格与验收形成闭环",
+      "section": 2,
+      "kind": "flow",
+      "reason": "相似功能复用前必须核对当前角色与口径。"
+    },
+    {
+      "id": "supplement-harness-candidate-lifecycle",
+      "decision": "diagram",
+      "title": "批准不等于已经合并",
+      "section": 1,
+      "kind": "state",
+      "reason": "候选阶段与补丁身份必须持久关联。"
+    },
+    {
+      "id": "chapter-24",
+      "decision": "diagram",
+      "title": "完整流才产生工具提议",
+      "section": 2,
+      "kind": "data",
+      "reason": "合法结束信号与传输完整性缺一不可。"
+    },
+    {
+      "id": "supplement-harness-handler-worker-skeleton",
+      "decision": "diagram",
+      "title": "旧任务返回也要复核权限",
+      "section": 1,
+      "kind": "flow",
+      "reason": "相同编号与租户不能自动授予其他用户访问。"
+    },
+    {
+      "id": "supplement-anonymous-agent-project",
+      "decision": "diagram",
+      "title": "发布结果以服务端对象为准",
+      "section": 4,
+      "kind": "flow",
+      "reason": "页面提前成功会掩盖字段不匹配和真实拒绝。"
+    },
+    {
+      "id": "supplement-agent-module-entry",
+      "decision": "diagram",
+      "title": "便利入口共用可信信封",
+      "section": 0,
+      "kind": "data",
+      "reason": "右键片段与浏览器身份字段都不能成为权限来源。"
+    },
+    {
+      "id": "supplement-agent-module-context",
+      "decision": "diagram",
+      "title": "索引先验完整再切换",
+      "section": 4,
+      "kind": "data",
+      "reason": "半个新索引会混用不同版本的事实。"
+    },
+    {
+      "id": "supplement-agent-module-orchestration",
+      "decision": "diagram",
+      "title": "缺条件走未知分支",
+      "section": 1,
+      "kind": "flow",
+      "reason": "空字段自动当 false 会意外通过流程。"
+    },
+    {
+      "id": "supplement-agent-module-tools",
+      "decision": "diagram",
+      "title": "外部写入绑定独立意图",
+      "section": 2,
+      "kind": "flow",
+      "reason": "只读排查编号不能直接当所有外部动作的幂等键。"
+    },
+    {
+      "id": "supplement-agent-module-questions",
+      "decision": "diagram",
+      "title": "同一夹具比较旧版与候选",
+      "section": 5,
+      "kind": "flow",
+      "reason": "只检查成功文字会让已知坏版本假通过。"
+    },
+    {
+      "id": "supplement-agent-module-gateway",
+      "decision": "diagram",
+      "title": "降级只能从安全断点开始",
+      "section": 3,
+      "kind": "flow",
+      "reason": "备用模型不能拼接残缺提议或重复已完成工具。"
+    },
+    {
+      "id": "supplement-agent-module-release",
+      "decision": "diagram",
+      "title": "回退必须选择兼容组合",
+      "section": 3,
+      "kind": "flow",
+      "reason": "只退前端可能回到已知字段不兼容状态。"
+    },
+    {
+      "id": "supplement-agent-module-diagnosis",
+      "decision": "diagram",
+      "title": "静态边不能冒充运行边",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "源码只能证明可能路径，请求标识才关联这次执行。"
+    },
+    {
+      "id": "chapter-25",
+      "decision": "diagram",
+      "title": "文本到位置向量",
+      "section": 0,
+      "kind": "data",
+      "reason": "区分文字、词表编号与向量，避免把编号误作业务事实。"
+    },
+    {
+      "id": "chapter-26",
+      "decision": "diagram",
+      "title": "可见位置怎样汇合",
+      "section": 0,
+      "kind": "data",
+      "reason": "显式标出因果可见范围，防止误解为读取未来或验证事实。"
+    },
+    {
+      "id": "chapter-27",
+      "decision": "diagram",
+      "title": "逐词元生成与停止",
+      "section": 0,
+      "kind": "flow",
+      "reason": "表现输出回接输入的循环，避免把一段生成文本当外部回执。"
+    },
+    {
+      "id": "chapter-28",
+      "decision": "diagram",
+      "title": "词元的专家路由",
+      "section": 0,
+      "kind": "data",
+      "reason": "区分网络内的稀疏专家与外部 Agent 工具路由。"
+    },
+    {
+      "id": "chapter-29",
+      "decision": "diagram",
+      "title": "提议怎样成为受控动作",
+      "section": 2,
+      "kind": "flow",
+      "reason": "把模型提议、执行准入与真实回执拆开。"
+    },
+    {
+      "id": "chapter-30",
+      "decision": "diagram",
+      "title": "资料怎样成为回答证据",
+      "section": 1,
+      "kind": "data",
+      "reason": "展示召回与重排的职责，并保留进入模型前的权限边界。"
+    },
+    {
+      "id": "chapter-31",
+      "decision": "diagram",
+      "title": "模型与运行系统的层次",
+      "section": 4,
+      "kind": "relationship",
+      "reason": "分开模型计算、接口适配、动作组织和企业权限。"
+    },
+    {
+      "id": "chapter-32",
+      "decision": "diagram",
+      "title": "顾客与订单的关系",
+      "section": 0,
+      "kind": "relationship",
+      "reason": "解释主键与外键对应关系及一人多单的行数。"
+    },
+    {
+      "id": "supplement-sql-video-001",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-002",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-003",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-004",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-005",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-006",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-33",
+      "decision": "diagram",
+      "title": "筛选与返回结果的含义",
+      "section": 0,
+      "kind": "data",
+      "reason": "区分行条件、输出列和排序限量，不误画物理执行顺序。"
+    },
+    {
+      "id": "supplement-sql-video-007",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-008",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-009",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-010",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-011",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-012",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-013",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-014",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-015",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-016",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-017",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-34",
+      "decision": "diagram",
+      "title": "左连接怎样保留空匹配",
+      "section": 0,
+      "kind": "data",
+      "reason": "用真实样本展示一对多扩行与 NULL 补齐。"
+    },
+    {
+      "id": "supplement-sql-video-018",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-019",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-020",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-021",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-022",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-023",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-024",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-025",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-026",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-027",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-028",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-029",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-030",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-35",
+      "decision": "diagram",
+      "title": "条件修改与核对边界",
+      "section": 0,
+      "kind": "flow",
+      "reason": "说明预查、写入范围与结果核对，避免误以为预查能锁定并发状态。"
+    },
+    {
+      "id": "supplement-sql-video-031",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-032",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-033",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-034",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-035",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-036",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-037",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-038",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-039",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-040",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-36",
+      "decision": "diagram",
+      "title": "分组与空订单计数",
+      "section": 1,
+      "kind": "data",
+      "reason": "解释 COUNT(*) 与 COUNT(订单编号) 在左连接中的关键差异。"
+    },
+    {
+      "id": "supplement-sql-video-041",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-042",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-043",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-044",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-37",
+      "decision": "diagram",
+      "title": "平均值作为筛选条件",
+      "section": 0,
+      "kind": "data",
+      "reason": "区分标量子查询的输入与外层关系，避免声称引擎必先执行内层。"
+    },
+    {
+      "id": "supplement-sql-video-045",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-046",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-047",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-048",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-049",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-050",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-051",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-052",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-053",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-054",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-38",
+      "decision": "diagram",
+      "title": "条件表达式与空值替换",
+      "section": 0,
+      "kind": "data",
+      "reason": "明确 CASE 与 COALESCE 各自转换什么，避免把展示转换等同过滤。"
+    },
+    {
+      "id": "supplement-sql-video-055",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-056",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-057",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-058",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-059",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-060",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-061",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-062",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-39",
+      "decision": "diagram",
+      "title": "视图定义与查询结果",
+      "section": 0,
+      "kind": "data",
+      "reason": "避免误以为创建视图就创建持久汇总缓存。"
+    },
+    {
+      "id": "supplement-sql-video-063",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-064",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-065",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-066",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-067",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-40",
+      "decision": "diagram",
+      "title": "过程参数到结果集",
+      "section": 0,
+      "kind": "flow",
+      "reason": "展开一次 CALL 背后的参数过滤与结果返回。"
+    },
+    {
+      "id": "supplement-sql-video-068",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-069",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-070",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-071",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-072",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-073",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-074",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-075",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-076",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-077",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-078",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-41",
+      "decision": "diagram",
+      "title": "行更新触发审计",
+      "section": 0,
+      "kind": "flow",
+      "reason": "展示隐式审计分支，避免误认为每次 UPDATE 都必新增日志。"
+    },
+    {
+      "id": "supplement-sql-video-079",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-080",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-081",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-082",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-083",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-084",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-42",
+      "decision": "diagram",
+      "title": "多步写入的事务边界",
+      "section": 0,
+      "kind": "state",
+      "reason": "分清待提交、提交、回滚和断线不确定，避免假定客户端报错必未提交。"
+    },
+    {
+      "id": "supplement-sql-video-085",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-086",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-087",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-088",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-089",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-090",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-091",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-092",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-093",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-094",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-43",
+      "decision": "diagram",
+      "title": "金额写入的约束门槛",
+      "section": 0,
+      "kind": "flow",
+      "reason": "把类型精度、必填、外键和金额正值条件与拒绝分支对应。"
+    },
+    {
+      "id": "supplement-sql-video-095",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-096",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-097",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-098",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-099",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-100",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-101",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-102",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-103",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-44",
+      "decision": "diagram",
+      "title": "订单明细连接两端",
+      "section": 0,
+      "kind": "relationship",
+      "reason": "表达多对多的中间实体以及历史成交价归属。"
+    },
+    {
+      "id": "supplement-sql-video-104",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-105",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-106",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-107",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-108",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-109",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-110",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-111",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-112",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-113",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-114",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-115",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-116",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-117",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-118",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-119",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-120",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-121",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-122",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-123",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-124",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-125",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-126",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-127",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-128",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-129",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-130",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-131",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-132",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-133",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-134",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-45",
+      "decision": "diagram",
+      "title": "联合索引与计划选择",
+      "section": 1,
+      "kind": "relationship",
+      "reason": "说明过滤排序可用性与优化器成本选择，避免宣称建索引必使用。"
+    },
+    {
+      "id": "supplement-sql-video-135",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-136",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-137",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-138",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-139",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-140",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-141",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-142",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-143",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-144",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-145",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-146",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "chapter-46",
+      "decision": "diagram",
+      "title": "逐行读取与资源释放",
+      "section": 2,
+      "kind": "flow",
+      "reason": "明确逐行读取的错误检查与关闭路径，解释连接资源的占用边界。"
+    },
+    {
+      "id": "supplement-sql-video-147",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-148",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-149",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-150",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-151",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-152",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-153",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-154",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    },
+    {
+      "id": "supplement-sql-video-155",
+      "decision": "preserve-video-example",
+      "reason": "延伸视频页保留SQL例子、输出与填空；避免重复所属主章的抽象机制图。"
+    }
+  ]
+}

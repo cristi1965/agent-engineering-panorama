@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "chapter-1",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-control-flow-declarations",
+    "height": 2293
+  },
+  {
+    "id": "supplement-go-real-test-file",
+    "height": 2268
+  },
+  {
+    "id": "chapter-2",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-utf8-string-byte-rune",
+    "height": 2268
+  },
+  {
+    "id": "supplement-go-strict-json-contract",
+    "height": 2293
+  },
+  {
+    "id": "chapter-3",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-container-contracts",
+    "height": 3096
+  },
+  {
+    "id": "chapter-4",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-interface-typed-nil",
+    "height": 3006
+  },
+  {
+    "id": "supplement-go-generics-when-useful",
+    "height": 2268
+  },
+  {
+    "id": "chapter-5",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-module-diagnostics",
+    "height": 2268
+  },
+  {
+    "id": "supplement-go-workspace-boundaries",
+    "height": 2293
+  },
+  {
+    "id": "chapter-6",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-error-chain",
+    "height": 2293
+  },
+  {
+    "id": "supplement-go-defer-panic-recover",
+    "height": 2293
+  },
+  {
+    "id": "supplement-go-testing-fuzz-cleanup",
+    "height": 2268
+  },
+  {
+    "id": "chapter-7",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-memory-model-race",
+    "height": 2941
+  },
+  {
+    "id": "supplement-go-sync-tool-choice",
+    "height": 3121
+  },
+  {
+    "id": "chapter-8",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-goroutine-lifecycle",
+    "height": 2916
+  },
+  {
+    "id": "chapter-9",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-io-boundaries",
+    "height": 2280
+  },
+  {
+    "id": "supplement-go-http-client-server",
+    "height": 2916
+  },
+  {
+    "id": "supplement-go-httptest-contract",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-09-authn-oidc",
+    "height": 3012
+  },
+  {
+    "id": "supplement-backend-09-object-authz",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-09-http-boundary",
+    "height": 2268
+  },
+  {
+    "id": "chapter-10",
+    "height": 2296
+  },
+  {
+    "id": "supplement-backend-10-tenant-defense",
+    "height": 2268
+  },
+  {
+    "id": "chapter-11",
+    "height": 2296
+  },
+  {
+    "id": "supplement-backend-11-transaction-helper",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-11-isolation-locks",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-11-connection-pool",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-11-outbox-inbox",
+    "height": 2268
+  },
+  {
+    "id": "chapter-12",
+    "height": 2296
+  },
+  {
+    "id": "chapter-13",
+    "height": 2296
+  },
+  {
+    "id": "supplement-backend-13-worker-pool",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-13-resilience",
+    "height": 2268
+  },
+  {
+    "id": "chapter-14",
+    "height": 2296
+  },
+  {
+    "id": "supplement-backend-14-stream-slow-client",
+    "height": 2268
+  },
+  {
+    "id": "chapter-15",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-benchmark-profile-trace",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-15-observability-slo",
+    "height": 2268
+  },
+  {
+    "id": "chapter-16",
+    "height": 2296
+  },
+  {
+    "id": "supplement-go-daily-tooling-gate",
+    "height": 3096
+  },
+  {
+    "id": "supplement-go-lifecycle-graceful-shutdown",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-16-config-container",
+    "height": 2268
+  },
+  {
+    "id": "supplement-backend-16-deploy-restore",
+    "height": 2929
+  },
+  {
+    "id": "supplement-backend-16-release-gates",
+    "height": 2268
+  },
+  {
+    "id": "supplement-go-ai-01",
+    "height": 2008
+  },
+  {
+    "id": "supplement-go-ai-02",
+    "height": 2008
+  },
+  {
+    "id": "supplement-go-ai-03",
+    "height": 2034
+  },
+  {
+    "id": "supplement-go-ai-04",
+    "height": 2008
+  },
+  {
+    "id": "supplement-go-ai-05",
+    "height": 2008
+  },
+  {
+    "id": "supplement-go-ai-06",
+    "height": 2759
+  },
+  {
+    "id": "supplement-go-ai-07",
+    "height": 2008
+  },
+  {
+    "id": "supplement-go-ai-08",
+    "height": 2008
+  },
+  {
+    "id": "chapter-17",
+    "height": 2560
+  },
+  {
+    "id": "supplement-dewu-agent-gateway",
+    "height": 2833
+  },
+  {
+    "id": "chapter-18",
+    "height": 2890
+  },
+  {
+    "id": "supplement-deepseek-plugin-effects",
+    "height": 2322
+  },
+  {
+    "id": "supplement-harness-tool-contract-gate",
+    "height": 3006
+  },
+  {
+    "id": "chapter-19",
+    "height": 2659
+  },
+  {
+    "id": "supplement-deepseek-subagent-drain",
+    "height": 2095
+  },
+  {
+    "id": "supplement-harness-approval-reservation",
+    "height": 2268
+  },
+  {
+    "id": "supplement-harness-run-step-checkpoint",
+    "height": 2268
+  },
+  {
+    "id": "chapter-20",
+    "height": 2556
+  },
+  {
+    "id": "supplement-workbench-revocable-context",
+    "height": 2181
+  },
+  {
+    "id": "supplement-workbench-capability-truth",
+    "height": 2181
+  },
+  {
+    "id": "supplement-deepseek-compaction-transaction",
+    "height": 2095
+  },
+  {
+    "id": "chapter-21",
+    "height": 3420
+  },
+  {
+    "id": "supplement-dewu-data-minimum",
+    "height": 2095
+  },
+  {
+    "id": "supplement-harness-mcp-untrusted-adapter",
+    "height": 2268
+  },
+  {
+    "id": "supplement-harness-sandbox-data-policy",
+    "height": 2268
+  },
+  {
+    "id": "chapter-22",
+    "height": 2383
+  },
+  {
+    "id": "supplement-dewu-log-evidence",
+    "height": 2095
+  },
+  {
+    "id": "supplement-dewu-ai-review-gate",
+    "height": 2776
+  },
+  {
+    "id": "supplement-harness-budget-ledger",
+    "height": 2268
+  },
+  {
+    "id": "supplement-harness-signed-manifest-envelope",
+    "height": 2268
+  },
+  {
+    "id": "supplement-harness-replay-eval-matrix",
+    "height": 2293
+  },
+  {
+    "id": "supplement-harness-durable-event-spine",
+    "height": 3044
+  },
+  {
+    "id": "chapter-23",
+    "height": 2383
+  },
+  {
+    "id": "supplement-dewu-spec-harness",
+    "height": 2095
+  },
+  {
+    "id": "supplement-harness-candidate-lifecycle",
+    "height": 2268
+  },
+  {
+    "id": "chapter-24",
+    "height": 2383
+  },
+  {
+    "id": "supplement-harness-handler-worker-skeleton",
+    "height": 2268
+  },
+  {
+    "id": "supplement-anonymous-agent-project",
+    "height": 2235
+  },
+  {
+    "id": "supplement-agent-module-entry",
+    "height": 2931
+  },
+  {
+    "id": "supplement-agent-module-context",
+    "height": 2492
+  },
+  {
+    "id": "supplement-agent-module-orchestration",
+    "height": 2920
+  },
+  {
+    "id": "supplement-agent-module-tools",
+    "height": 2194
+  },
+  {
+    "id": "supplement-agent-module-questions",
+    "height": 2194
+  },
+  {
+    "id": "supplement-agent-module-gateway",
+    "height": 2181
+  },
+  {
+    "id": "supplement-agent-module-release",
+    "height": 2394
+  },
+  {
+    "id": "supplement-agent-module-diagnosis",
+    "height": 2206
+  },
+  {
+    "id": "chapter-25",
+    "height": 2772
+  },
+  {
+    "id": "chapter-26",
+    "height": 2868
+  },
+  {
+    "id": "chapter-27",
+    "height": 2815
+  },
+  {
+    "id": "chapter-28",
+    "height": 2862
+  },
+  {
+    "id": "chapter-29",
+    "height": 2124
+  },
+  {
+    "id": "chapter-30",
+    "height": 2124
+  },
+  {
+    "id": "chapter-31",
+    "height": 2136
+  },
+  {
+    "id": "chapter-32",
+    "height": 2755
+  },
+  {
+    "id": "supplement-sql-video-001",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-002",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-003",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-004",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-005",
+    "height": 1216
+  },
+  {
+    "id": "supplement-sql-video-006",
+    "height": 1439
+  },
+  {
+    "id": "chapter-33",
+    "height": 2361
+  },
+  {
+    "id": "supplement-sql-video-007",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-008",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-009",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-010",
+    "height": 1411
+  },
+  {
+    "id": "supplement-sql-video-011",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-012",
+    "height": 1355
+  },
+  {
+    "id": "supplement-sql-video-013",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-014",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-015",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-016",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-017",
+    "height": 1383
+  },
+  {
+    "id": "chapter-34",
+    "height": 2560
+  },
+  {
+    "id": "supplement-sql-video-018",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-019",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-020",
+    "height": 1216
+  },
+  {
+    "id": "supplement-sql-video-021",
+    "height": 1531
+  },
+  {
+    "id": "supplement-sql-video-022",
+    "height": 1244
+  },
+  {
+    "id": "supplement-sql-video-023",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-024",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-025",
+    "height": 1503
+  },
+  {
+    "id": "supplement-sql-video-026",
+    "height": 1188
+  },
+  {
+    "id": "supplement-sql-video-027",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-028",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-029",
+    "height": 1447
+  },
+  {
+    "id": "supplement-sql-video-030",
+    "height": 1439
+  },
+  {
+    "id": "chapter-35",
+    "height": 2372
+  },
+  {
+    "id": "supplement-sql-video-031",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-032",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-033",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-034",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-035",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-036",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-037",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-038",
+    "height": 1467
+  },
+  {
+    "id": "supplement-sql-video-039",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-040",
+    "height": 1386
+  },
+  {
+    "id": "chapter-36",
+    "height": 1724
+  },
+  {
+    "id": "supplement-sql-video-041",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-042",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-043",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-044",
+    "height": 1386
+  },
+  {
+    "id": "chapter-37",
+    "height": 2360
+  },
+  {
+    "id": "supplement-sql-video-045",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-046",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-047",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-048",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-049",
+    "height": 1411
+  },
+  {
+    "id": "supplement-sql-video-050",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-051",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-052",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-053",
+    "height": 1439
+  },
+  {
+    "id": "supplement-sql-video-054",
+    "height": 1414
+  },
+  {
+    "id": "chapter-38",
+    "height": 2366
+  },
+  {
+    "id": "supplement-sql-video-055",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-056",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-057",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-058",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-059",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-060",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-061",
+    "height": 1383
+  },
+  {
+    "id": "supplement-sql-video-062",
+    "height": 1467
+  },
+  {
+    "id": "chapter-39",
+    "height": 2292
+  },
+  {
+    "id": "supplement-sql-video-063",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-064",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-065",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-066",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-067",
+    "height": 1358
+  },
+  {
+    "id": "chapter-40",
+    "height": 2393
+  },
+  {
+    "id": "supplement-sql-video-068",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-069",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-070",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-071",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-072",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-073",
+    "height": 1439
+  },
+  {
+    "id": "supplement-sql-video-074",
+    "height": 1467
+  },
+  {
+    "id": "supplement-sql-video-075",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-076",
+    "height": 1498
+  },
+  {
+    "id": "supplement-sql-video-077",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-078",
+    "height": 1160
+  },
+  {
+    "id": "chapter-41",
+    "height": 2638
+  },
+  {
+    "id": "supplement-sql-video-079",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-080",
+    "height": 1330
+  },
+  {
+    "id": "supplement-sql-video-081",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-082",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-083",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-084",
+    "height": 1160
+  },
+  {
+    "id": "chapter-42",
+    "height": 2541
+  },
+  {
+    "id": "supplement-sql-video-085",
+    "height": 1414
+  },
+  {
+    "id": "supplement-sql-video-086",
+    "height": 1439
+  },
+  {
+    "id": "supplement-sql-video-087",
+    "height": 1442
+  },
+  {
+    "id": "supplement-sql-video-088",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-089",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-090",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-091",
+    "height": 1132
+  },
+  {
+    "id": "supplement-sql-video-092",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-093",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-094",
+    "height": 1160
+  },
+  {
+    "id": "chapter-43",
+    "height": 2587
+  },
+  {
+    "id": "supplement-sql-video-095",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-096",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-097",
+    "height": 1132
+  },
+  {
+    "id": "supplement-sql-video-098",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-099",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-100",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-101",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-102",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-103",
+    "height": 1160
+  },
+  {
+    "id": "chapter-44",
+    "height": 2572
+  },
+  {
+    "id": "supplement-sql-video-104",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-105",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-106",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-107",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-108",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-109",
+    "height": 1330
+  },
+  {
+    "id": "supplement-sql-video-110",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-111",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-112",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-113",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-114",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-115",
+    "height": 1188
+  },
+  {
+    "id": "supplement-sql-video-116",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-117",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-118",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-119",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-120",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-121",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-122",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-123",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-124",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-125",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-126",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-127",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-128",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-129",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-130",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-131",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-132",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-133",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-134",
+    "height": 1358
+  },
+  {
+    "id": "chapter-45",
+    "height": 1636
+  },
+  {
+    "id": "supplement-sql-video-135",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-136",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-137",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-138",
+    "height": 1330
+  },
+  {
+    "id": "supplement-sql-video-139",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-140",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-141",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-142",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-143",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-144",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-145",
+    "height": 1386
+  },
+  {
+    "id": "supplement-sql-video-146",
+    "height": 1358
+  },
+  {
+    "id": "chapter-46",
+    "height": 1702
+  },
+  {
+    "id": "supplement-sql-video-147",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-148",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-149",
+    "height": 1188
+  },
+  {
+    "id": "supplement-sql-video-150",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-151",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-152",
+    "height": 1358
+  },
+  {
+    "id": "supplement-sql-video-153",
+    "height": 1160
+  },
+  {
+    "id": "supplement-sql-video-154",
+    "height": 1330
+  },
+  {
+    "id": "supplement-sql-video-155",
+    "height": 1442
+  }
+]

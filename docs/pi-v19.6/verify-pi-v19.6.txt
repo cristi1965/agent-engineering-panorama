@@ -1,0 +1,1 @@
+PASS Pi v19.6: 8 integrated comparison sections / tables / behavioral checks; visible official sources and outline links; 1440/390px no overflow; unchanged dialogue counts; chapter hash retained; zero page errors

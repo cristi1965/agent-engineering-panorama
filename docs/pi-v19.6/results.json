@@ -1,0 +1,32 @@
+[
+  {
+    "command": "node tools/verify-content-v19.5.cjs",
+    "exit": 0,
+    "seconds": 0.2
+  },
+  {
+    "command": "node tools/verify-dialogue-v18.9.cjs",
+    "exit": 0,
+    "seconds": 0.1
+  },
+  {
+    "command": "node tools/verify-reader-v19.2.cjs",
+    "exit": 0,
+    "seconds": 0.0
+  },
+  {
+    "command": "node tools/verify-all-pages-v19.cjs",
+    "exit": 0,
+    "seconds": 8.3
+  },
+  {
+    "command": "node tools/verify-reader-v19.3-ui.cjs",
+    "exit": 0,
+    "seconds": 9.7
+  },
+  {
+    "command": "node tools/verify-reader-v19.4-ui.cjs",
+    "exit": 0,
+    "seconds": 17.7
+  }
+]

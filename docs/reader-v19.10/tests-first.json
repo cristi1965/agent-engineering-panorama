@@ -1,0 +1,22 @@
+[
+  {
+    "test": "verify-dialogue-v18.9.cjs",
+    "code": 0,
+    "output": "{\n  \"chapters\": 55,\n  \"supplements\": 220,\n  \"turns\": 586,\n  \"longest\": 60\n}\n"
+  },
+  {
+    "test": "verify-reader-v19.2.cjs",
+    "code": 0,
+    "output": "PASS 12 capability groups + project + independent SQL library; 275 IDs exactly once; 55 article chapters; 12 project task articles\n"
+  },
+  {
+    "test": "verify-reader-v19.3-ui.cjs",
+    "code": 0,
+    "output": "PASS 5 widths x 2 themes: outline, route retention, focus, code clipboard, toast contrast, mobile menu/Escape, no overflow/page errors\n"
+  },
+  {
+    "test": "verify-reader-v19.4-ui.cjs",
+    "code": 0,
+    "output": "PASS v19.4: references deduplicated/visible, redundant flow hidden, quick jumps/hash/focus, foldable questions, filter/SQL branches/275 IDs, 140–440px editors/mirror scroll/drafts, 12 home cards, Go/JSON escaping, 4 widths x 2 themes\n"
+  }
+]

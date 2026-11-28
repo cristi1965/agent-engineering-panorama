@@ -1,0 +1,1179 @@
+[
+  {
+    "id": "supplement-dewu-agent-gateway",
+    "kind": "supplement",
+    "number": "17.A",
+    "chapter": 17,
+    "title": "聊天、Agent、工具和网关各管一层",
+    "kicker": "得物 Agent 实践 · 从 Chat 到交付，再到统一模型入口",
+    "goal": "分清回答、编排、动作和流量治理，避免把所有 AI 能力塞进一个大函数。",
+    "opening": [
+      "用户只是问一个术语，系统却启动三层 Agent、打开日志工具、走昂贵模型。",
+      "另一次写操作又绕过网关直接调用供应商 API，预算和审计都断了。"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "最终都调用模型，为什么还要分这么多层？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "Chat 回答，Agent 围绕目标编排，Tool 执行动作，Gateway 管统一入口和预算。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "导游、司机、售票员和车站不是一个人，但要接得起来。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "先按目标决定 model 或 agent；涉及工具再过白名单，模型流量统一做预算与观测。"
+      }
+    ],
+    "closing": "分层不是为了画图，而是让失败、权限、成本和证据各有归属。",
+    "analogy": "像车站：服务台回答，调度员规划，司机执行，总站管线路、票额和告警。",
+    "eli5": {
+      "purpose": "让简单问答不必启动复杂 Agent，让工具动作和模型流量都经过正确的门。",
+      "analogy": "像车站：服务台回答，调度员规划，司机执行，总站管线路、票额和告警。",
+      "mechanism": "无工具目标走 model；需要多步和工具的目标走 agent；工具查白名单；gateway 先做预算、路由和观测。",
+      "whenItMatters": "同时接多个模型、存在工具调用、需要成本控制，或从 Chat 升级为 Agent 时。"
+    },
+    "sourceRefs": [
+      {
+        "label": "得物技术 · Chat 进化为 Agent",
+        "url": "https://tech.dewu.com/article?id=173",
+        "use": "回答中心与交付中心的区别"
+      },
+      {
+        "label": "得物技术 · OBS 数据分析 Agent",
+        "url": "https://tech.dewu.com/article?id=195",
+        "use": "查询 Tool、元数据和报告链路"
+      },
+      {
+        "label": "得物技术 · 大模型网关",
+        "url": "https://tech.dewu.com/article?id=204",
+        "use": "统一接入、调度、成本与稳定性"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Chat",
+        "meaning": "围绕一轮问题生成回答"
+      },
+      {
+        "term": "Agent",
+        "meaning": "围绕目标规划步骤并调用工具"
+      },
+      {
+        "term": "Gateway",
+        "meaning": "业务到多个模型之间的统一流量入口"
+      }
+    ],
+    "principles": [
+      "简单问答不必升级成 Agent。",
+      "工具是受控动作接口，不等于 Agent 本身。",
+      "模型调用统一经过预算、路由和观测入口。"
+    ],
+    "pitfalls": [
+      "一切请求都启动昂贵 Agent",
+      "Agent 直接使用未授权工具",
+      "业务各自直连供应商，预算和证据碎片化"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "查询日志并汇总根因，应该怎样分工？",
+        "answer": "Agent 编排步骤，受控 Tool 读取日志，Gateway 管模型流量。",
+        "choices": [
+          "Agent 编排步骤，受控 Tool 读取日志，Gateway 管模型流量。",
+          "只让 Gateway 直接读日志。",
+          "让 Chat 猜日志内容。"
+        ],
+        "correctIndex": 0,
+        "feedback": [
+          "职责分清后，Agent 才能编排有证据的诊断。",
+          "Gateway 只管模型入口，读取日志要交给受控 Tool。",
+          "Chat 没有读取日志，猜测不能当根因。"
+        ]
+      },
+      {
+        "question": "Gateway 的主要职责是什么？",
+        "answer": "统一模型接入、路由、预算、流控和观测，不替 Agent 做业务规划。",
+        "choices": [
+          "代替所有工具执行写操作。",
+          "统一模型接入、路由、预算、流控和观测，不替 Agent 做业务规划。",
+          "保存所有用户原始数据给模型。"
+        ],
+        "correctIndex": 1,
+        "feedback": [
+          "Gateway 不替工具执行写操作，写权限仍由工具边界控制。",
+          "Gateway 管接入、路由、预算和观测。",
+          "原始数据不该为了路由而全部送入模型。"
+        ]
+      }
+    ],
+    "code": "func RouteRequestToLayer(req RouteRequest, policy GatewayPolicy) RouteDecision",
+    "codeGuides": [
+      "先检查输入和 token 预算。",
+      "没有工具的简单目标走 model。",
+      "有工具时先查白名单，再交给 agent。"
+    ],
+    "beginnerCode": null,
+    "task": "补全确定性路由，给简单问答、Agent 任务和拒绝路径明确归属。",
+    "accept": "简单问答走 model；授权工具任务走 agent；超预算或未授权工具失败关闭。",
+    "nextHook": "分层之后，第 18 章再看插件怎样安全进入运行时。",
+    "learning": {
+      "level": 3,
+      "label": "入门实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 17 章主线"
+    },
+    "exerciseKey": "gateway",
+    "projectExercise": {
+      "title": "把请求送到正确的那一层",
+      "prompt": "补全路由，预算和工具白名单先于模型调用。",
+      "testIntent": "model 路由、agent 路由、未知工具、空白 Goal、负 token 和超预算拒绝。",
+      "hints": [
+        "Goal 为空和 token 为负都应拒绝。",
+        "Tool 为空不需要 Agent。",
+        "有 Tool 时必须查 AllowedTools。"
+      ],
+      "failureHint": "若 db.write 也 Allowed，说明把 Agent 能规划误当成工具已经授权。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  },
+  {
+    "id": "supplement-deepseek-plugin-effects",
+    "kind": "supplement",
+    "number": "18.B",
+    "chapter": 18,
+    "title": "插件装得上，也要卸得干净",
+    "kicker": "DeepSeek Harness 源码实战 · effect、回滚与逆序释放",
+    "goal": "让插件启动失败时不留半注册状态，并让关闭动作可重复、可预测。",
+    "opening": [
+      "events 已登记，tools 却启动失败；服务表只亮一半，下次启动又撞上重复名字。",
+      "陈平安想重启，宁姚先问：刚才成功的登记，谁负责一件件撤销？"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "插件失败，进程退出不就清干净了吗？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "测试和热重载不会总退出进程，半注册状态会留在同一条运行链里。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "搭帐篷到一半下雨，也得把已经钉下去的钉子拔掉。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "每个 effect 成功就登记 disposer；后一步失败时按相反顺序执行，关闭还要幂等。"
+      }
+    ],
+    "closing": "插件生命周期不是调用 start 就完事，而是一叠必须能逆序撤销的 effect。",
+    "analogy": "像叠盘子：放上去从下到上，收走必须从上到下。",
+    "eli5": {
+      "purpose": "防止插件只装上一半，留下重复注册、旧监听器或脏服务。",
+      "analogy": "像叠盘子：放上去从下到上，收走必须从上到下。",
+      "mechanism": "每个成功动作登记 disposer；失败或关闭时逆序执行，重复关闭不再产生副作用。",
+      "whenItMatters": "插件热加载、测试隔离、动态工具注册、服务启动中途失败时。"
+    },
+    "sourceRefs": [
+      {
+        "label": "DeepSeek Harness · Cordis Primer",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/docs/cordis-primer.md",
+        "use": "effect 与 disposer 的官方说明"
+      },
+      {
+        "label": "DeepSeek Harness · lifecycle.ts",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/packages/extensions/cordis-host-runner/src/lifecycle.ts",
+        "use": "动态插件失败后的清理路径"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "effect",
+        "meaning": "会改变运行时状态的注册或订阅动作"
+      },
+      {
+        "term": "disposer",
+        "meaning": "撤销对应 effect 的清理函数"
+      },
+      {
+        "term": "幂等关闭",
+        "meaning": "重复关闭不会再次产生副作用"
+      }
+    ],
+    "principles": [
+      "成功 effect 立刻登记撤销动作。",
+      "失败与正常关闭都按逆序释放。",
+      "生命周期清理不等于权限隔离或远端副作用回滚。"
+    ],
+    "pitfalls": [
+      "只清最后失败的插件",
+      "按启动顺序释放依赖",
+      "把 disposer 当安全沙箱"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "为什么释放顺序通常与启动顺序相反？",
+        "answer": "后启动的插件可能依赖先启动的服务，逆序释放先拆依赖者。",
+        "choices": [
+          "因为反向遍历更快。",
+          "因为逆序会回滚数据库写入。",
+          "后启动的插件可能依赖先启动的服务，逆序释放先拆依赖者。"
+        ],
+        "correctIndex": 2,
+        "feedback": [
+          "逆序释放是为了依赖关系，不是为了遍历速度。",
+          "清理运行时 effect 不等于回滚数据库写入。",
+          "先拆后启动的依赖者，先启动的服务才能安全退出。"
+        ]
+      },
+      {
+        "question": "disposer 能证明什么？",
+        "answer": "它证明对应运行时 effect 有清理路径，不证明远端副作用已回滚。",
+        "choices": [
+          "它证明对应运行时 effect 有清理路径，不证明远端副作用已回滚。",
+          "它证明插件获得所有权限。",
+          "它证明进程退出能撤销所有动作。"
+        ],
+        "correctIndex": 0,
+        "feedback": [
+          "disposer 说明运行时 effect 有清理路径。",
+          "清理函数不代表插件获得额外权限。",
+          "进程退出不会自动撤销已经发生的远端动作。"
+        ]
+      }
+    ],
+    "code": "func (r *Registry) Start(names []string, failAt string) error\nfunc (r *Registry) StopAll()",
+    "codeGuides": [
+      "记录每个成功注册的名字。",
+      "失败或重复时逆序撤销本批成功项。",
+      "StopAll 重复调用保持 no-op。"
+    ],
+    "beginnerCode": null,
+    "task": "补全 Registry 的 Start 和 StopAll，让失败启动零残留。",
+    "accept": "失败逆序回滚、重复名拒绝、正常关闭逆序、重复关闭不重复释放。",
+    "nextHook": "插件能收干净后，下一章处理继续活着的子 Agent。",
+    "learning": {
+      "level": 4,
+      "label": "进阶实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 18 章主线"
+    },
+    "exerciseKey": "effects",
+    "projectExercise": {
+      "title": "把半启动插件完整收回",
+      "prompt": "补全 Start 与 StopAll，维护 Active、Order 和 Disposed。",
+      "testIntent": "失败回滚、重复注册、逆序释放和幂等关闭。",
+      "hints": [
+        "started 只记本次成功项。",
+        "从 started 最后一个开始回滚。",
+        "StopAll 后清空 Order。"
+      ],
+      "failureHint": "若 Active 仍有项目，说明只返回错误，没有撤销前面成功的 effect。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  },
+  {
+    "id": "supplement-deepseek-subagent-drain",
+    "kind": "supplement",
+    "number": "19.C",
+    "chapter": 19,
+    "title": "子 Agent 不是关掉一个 goroutine",
+    "kicker": "DeepSeek Harness 源码实战 · 所有权、中断与 child-first drain",
+    "goal": "把中断一轮和关闭整棵 Agent 树分开，并用 child-first 顺序收束资源。",
+    "opening": [
+      "父 Agent 点了停止，孙 Agent 还在取数据；父会话先释放后，孩子回报时已找不到收件箱。",
+      "另一条兄弟分支本来没出错，却被一刀全部取消。"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "cancel 一次 context，不就等于子 Agent 都结束了吗？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "那只取消当前 turn；独立 session、队列和已发布结果可能仍要保留。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "先关学校大门，再让每个班排队离校，不能校长先走。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "关闭整树先封 admission，等已接纳创建收敛，再从最深孩子向父节点释放。"
+      }
+    ],
+    "closing": "中断是一次动作，drain 是一棵树的生命周期，不能用同一个停止糊过去。",
+    "analogy": "像闭馆：先停止放新游客，再让最里面展厅的人先往外走。",
+    "eli5": {
+      "purpose": "防止父节点先消失、孩子还在回报，也防止误杀无关兄弟分支。",
+      "analogy": "像闭馆：先停止放新游客，再让最里面展厅的人先往外走。",
+      "mechanism": "校验 parent/child 所有权，封住新建入口，等待已接纳创建完成，再 child-first dispose。",
+      "whenItMatters": "可继续子任务、并行 Agent、独立 session、服务优雅关闭时。"
+    },
+    "sourceRefs": [
+      {
+        "label": "DeepSeek Harness · continuation.ts",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/packages/subagent/subagent/src/continuation.ts#L507-L720",
+        "use": "所有权、中断和收束源码"
+      },
+      {
+        "label": "DeepSeek Harness · tool-subagent README",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/packages/subagent/tool-subagent/README.md",
+        "use": "独立子 Agent session 边界"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "turn",
+        "meaning": "Agent 的一次处理轮次，不等于整个 session"
+      },
+      {
+        "term": "admission",
+        "meaning": "是否还接受新子任务"
+      },
+      {
+        "term": "child-first",
+        "meaning": "孩子先释放，父节点最后释放"
+      }
+    ],
+    "principles": [
+      "中断当前 turn 不删除 durable session。",
+      "只有明确所有权才能操作子 Agent。",
+      "整树关闭先封 admission，再 child-first drain。"
+    ],
+    "pitfalls": [
+      "把 cancel 当作回滚外部动作",
+      "父节点先释放",
+      "一个分支失败就杀全部兄弟"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "为什么 drain 要先封住 admission？",
+        "answer": "否则关闭期间仍会创建新孩子，整棵树无法收敛。",
+        "choices": [
+          "因为这样能回滚工具调用。",
+          "否则关闭期间仍会创建新孩子，整棵树无法收敛。",
+          "因为父节点必须第一个释放。"
+        ],
+        "correctIndex": 1,
+        "feedback": [
+          "封入口不能撤销已经执行的工具调用。",
+          "先停止创建新孩子，树才能逐步收束。",
+          "孩子仍在运行时先释放父节点会丢失所有权。"
+        ]
+      },
+      {
+        "question": "中断一个 turn 会自动删除什么？",
+        "answer": "不会自动删除 durable session、已发布结果或外部副作用。",
+        "choices": [
+          "会删除整棵 Agent 树。",
+          "会撤销所有写操作。",
+          "不会自动删除 durable session、已发布结果或外部副作用。"
+        ],
+        "correctIndex": 2,
+        "feedback": [
+          "中断一轮不会自动删除整棵 Agent 树。",
+          "中断不会把已经写出的数据自动撤销。",
+          "持久会话、已发布结果和外部副作用仍需分别处理。"
+        ]
+      }
+    ],
+    "code": "func DrainOrder(nodes []AgentNode) ([]string, error)",
+    "codeGuides": [
+      "验证 ID、父节点和环。",
+      "按输入顺序遍历孩子，保证证据稳定。",
+      "遍历孩子后再 append 当前节点。"
+    ],
+    "beginnerCode": null,
+    "task": "补全 DrainOrder，验证树结构并输出 child-first 顺序。",
+    "accept": "孙先于子、子先于父；缺父和环失败；inactive 不释放。",
+    "nextHook": "Agent 树能收束后，再看摘要如何避免半提交。",
+    "learning": {
+      "level": 5,
+      "label": "高阶实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 19 章主线"
+    },
+    "exerciseKey": "subagent",
+    "projectExercise": {
+      "title": "排出 Agent 树的安全离场顺序",
+      "prompt": "补全 DrainOrder，拒绝坏树并返回 child-first 顺序。",
+      "testIntent": "稳定顺序、缺父、环、空白或重复 ID、空白父 ID 和 inactive。",
+      "hints": [
+        "先建 byID 和 children。",
+        "DFS visiting 状态识别环。",
+        "遍历孩子后再 append 自己。"
+      ],
+      "failureHint": "若 root 最先出现，就是 parent-first；若环不报错，会无限递归。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  },
+  {
+    "id": "supplement-deepseek-compaction-transaction",
+    "kind": "supplement",
+    "number": "20.C",
+    "chapter": 20,
+    "title": "摘要也要有事务边界",
+    "kicker": "DeepSeek Harness 源码实战 · compaction/start、error end 与尾部保留",
+    "goal": "让摘要失败留下带错误的 end，只有关闭标记也写不进去时才留下 orphan start。",
+    "opening": [
+      "摘要器写到一半失败了，系统却没有记录失败 end；恢复时只能猜这次压缩到底结束没有。",
+      "保留尾部从 tool_result 开始，模型看见结果，却不知道对应哪次调用。"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "摘要不就是把旧消息换成一段短文字吗？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "摘要失败时要尝试写带错误的 end；只有 end 也写不进去，才留下未闭合 start。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "转账失败也要记一笔失败回执；回执本身丢了，才只剩处理中。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "先写 start，保留尾部且不拆工具对；成功写正常 end，失败尽力写 error end。"
+      }
+    ],
+    "closing": "error end 让失败可见，orphan start 让关闭失败可见；两者都不能伪装成成功。",
+    "analogy": "像银行转账：失败也有失败回执，只有回执系统也坏了才一直显示处理中。",
+    "eli5": {
+      "purpose": "让成功、摘要失败和关闭标记失败成为三种可区分状态，也避免工具调用只剩半边。",
+      "analogy": "像银行转账：失败也有失败回执，只有回执系统也坏了才一直显示处理中。",
+      "mechanism": "start -> 选完整区域 -> 摘要 -> 复核区域 -> 原子替换 -> end；中间失败尝试写 error end，写 end 也失败才留下 orphan start。",
+      "whenItMatters": "长会话压缩、工具结果多、摘要器会超时或进程可能崩溃时。"
+    },
+    "sourceRefs": [
+      {
+        "label": "DeepSeek Harness · compaction region.ts",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/47f943859bef60e4160492346772ded9b24f765a/packages/compaction/compaction-basic/src/region.ts#L136-L228",
+        "use": "压缩区域、start、正常 end、error end 与关闭失败"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "compaction",
+        "meaning": "用较短摘要替换较老上下文"
+      },
+      {
+        "term": "tool pair",
+        "meaning": "一次工具调用和对应结果"
+      },
+      {
+        "term": "orphan start",
+        "meaning": "end 自身写入失败或硬崩溃后留下的 start，表示状态未闭合"
+      }
+    ],
+    "principles": [
+      "成功 end、error end 和 orphan start 必须能区分。",
+      "保留尾部不拆工具对。",
+      "提交前复核选区；摘要不替代原始证据。"
+    ],
+    "pitfalls": [
+      "先删原文再异步写摘要",
+      "只保留 tool_result",
+      "用 end 证明摘要绝对正确"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "什么情况才会留下未闭合 compaction/start？",
+        "answer": "写 end 自身失败或进程硬崩溃，不能把它当成已闭合。",
+        "choices": [
+          "写 end 自身失败或进程硬崩溃，不能把它当成已闭合。",
+          "摘要一定正确。",
+          "原始证据已安全删除。"
+        ],
+        "correctIndex": 0,
+        "feedback": [
+          "end 写入失败或硬崩溃才会留下 orphan start。",
+          "未闭合 start 不是摘要正确的证明。",
+          "未闭合状态不能证明原始证据已经安全删除。"
+        ]
+      },
+      {
+        "question": "为什么不能拆开 tool call/result？",
+        "answer": "模型要同时知道调用了什么和得到什么，半对会制造错误因果。",
+        "choices": [
+          "因为字符数相同。",
+          "模型要同时知道调用了什么和得到什么，半对会制造错误因果。",
+          "因为拆开 token 一定更多。"
+        ],
+        "correctIndex": 1,
+        "feedback": [
+          "字符数不能决定工具调用与结果能否拆开。",
+          "调用和结果成对保留，模型才能理解因果。",
+          "问题在语义完整性，不是 token 一定变多。"
+        ]
+      }
+    ],
+    "code": "func Compact(events []Event, retain int, failAt string) CompactResult // EndError 区分 error end",
+    "codeGuides": [
+      "复制原事件，摘要失败不能原地破坏。",
+      "尾部从 tool_result 开始时带上配对 call。",
+      "summary 失败要 Ended=true 且带 EndError；end 失败才 Ended=false。"
+    ],
+    "beginnerCode": null,
+    "task": "补全 Compact，区分正常 end、error end 和 orphan start，并保证工具对完整。",
+    "accept": "摘要失败闭合为 error end；end 失败保持未闭合；成功正常闭合；输入不变。",
+    "nextHook": "压缩保证流程，下一节把敏感数据挡在模型门外。",
+    "learning": {
+      "level": 5,
+      "label": "高阶实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 20 章主线"
+    },
+    "exerciseKey": "compaction",
+    "projectExercise": {
+      "title": "让每种压缩结果留下不同证词",
+      "prompt": "补全 Compact，区分成功、摘要失败和 end 写入失败。",
+      "testIntent": "正常 end、error end、orphan start、工具对完整和输入不可变。",
+      "hints": [
+        "先复制 events。",
+        "起点是 tool_result 时向前找配对 call。",
+        "failAt=summary 写 error end；failAt=end 不设 Ended。"
+      ],
+      "failureHint": "若 summary 和 end 两种失败都 Ended=false，就是把 error end 和 orphan start 混在了一起。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  },
+  {
+    "id": "supplement-dewu-data-minimum",
+    "kind": "supplement",
+    "number": "21.C",
+    "chapter": 21,
+    "title": "数字让 Go 算，模型只负责讲人话",
+    "kicker": "得物 Agent 实践 · 模型外确定性计算与模型前最小披露",
+    "goal": "把金额和比例交给 Go 计算，只把脱敏汇总结果交给模型叙事。",
+    "opening": [
+      "系统把每笔交易、手机号和身份证都塞进提示词，还让模型自己算平均金额。",
+      "报告文字很顺，但金额错了一位，敏感数据也进入了不需要知道它们的运行时。"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "模型既会总结，顺便算总额不是更省事吗？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "精确数值交给可测试代码，模型只拿算好的结构化结果写叙事。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "请人写菜单，不必把顾客身份证贴在厨房墙上。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "数据确权在前，敏感字段不进模型；空分母返回 Unknown，不让模型补数。"
+      }
+    ],
+    "closing": "最小披露和确定性计算不是提示词技巧，而是模型调用前的系统结构。",
+    "analogy": "收银机算账，播报员只念总额；播报员不需要看顾客证件。",
+    "eli5": {
+      "purpose": "避免模型算错关键数字，也避免发出任务不需要的个人数据。",
+      "analogy": "收银机算账，播报员只念总额；播报员不需要看顾客证件。",
+      "mechanism": "Go 计算 Metrics；空集合显式 Unknown；NarrativeInput 只含汇总字段。",
+      "whenItMatters": "财务、数仓、周报、指标分析、含个人信息的数据 Agent。"
+    },
+    "sourceRefs": [
+      {
+        "label": "得物技术 · App 数仓深度集成",
+        "url": "https://tech.dewu.com/article?id=217",
+        "use": "数据确权、标准 I/O、脱敏与计算分层"
+      },
+      {
+        "label": "得物技术 · 财务数仓 AI Coding",
+        "url": "https://tech.dewu.com/article?id=220",
+        "use": "高准确性数据域的规则、测试与人工复核"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "最小披露",
+        "meaning": "只给完成任务真正需要的数据"
+      },
+      {
+        "term": "确定性计算",
+        "meaning": "同样输入由代码得到可复测结果"
+      },
+      {
+        "term": "Unknown",
+        "meaning": "条件不足时明确不知道"
+      }
+    ],
+    "principles": [
+      "精确金额和比例由 Go 计算。",
+      "模型输入只含授权后的最小汇总字段。",
+      "分母缺失返回 Unknown，口径由人确认。"
+    ],
+    "pitfalls": [
+      "原始交易和 PII 全量入模",
+      "让模型算金额",
+      "空数据时生成平均值"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "为什么 NarrativeInput 不应带手机号？",
+        "answer": "汇总叙事不需要手机号，携带它违反最小披露。",
+        "choices": [
+          "因为手机号不能序列化。",
+          "因为模型一定泄露手机号。",
+          "汇总叙事不需要手机号，携带它违反最小披露。"
+        ],
+        "correctIndex": 2,
+        "feedback": [
+          "手机号可以序列化，问题是这次叙事根本用不到。",
+          "风险不能说成必然泄露，仍应减少无关数据。",
+          "只传汇总值，才符合最小披露。"
+        ]
+      },
+      {
+        "question": "空集合的平均值怎样表达？",
+        "answer": "显式 AverageKnown=false，不补成 0，也不让模型猜。",
+        "choices": [
+          "显式 AverageKnown=false，不补成 0，也不让模型猜。",
+          "统一写成 0。",
+          "按上周数据估计。"
+        ],
+        "correctIndex": 0,
+        "feedback": [
+          "AverageKnown=false 明确表示没有分母。",
+          "没有样本时写 0 会伪造一个平均值。",
+          "借上周数据估算会把猜测混进本周事实。"
+        ]
+      }
+    ],
+    "code": "func ComputeWeeklyMetrics(rows []Row) Metrics\nfunc BuildNarrativeInput(metrics Metrics) NarrativeInput",
+    "codeGuides": [
+      "Go 累加金额和数量。",
+      "Count 大于零才设置平均 Known。",
+      "NarrativeInput 只复制汇总字段。"
+    ],
+    "beginnerCode": null,
+    "task": "补全确定性计算和最小叙事输入。",
+    "accept": "总额平均准确；空集合 Unknown；NarrativeInput 不暴露手机号身份证。",
+    "nextHook": "数据边界明确后，再训练诊断证据完整性。",
+    "learning": {
+      "level": 4,
+      "label": "进阶实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 21 章主线"
+    },
+    "exerciseKey": "data",
+    "projectExercise": {
+      "title": "把收银机和播报员分开",
+      "prompt": "补全 Metrics 计算和 NarrativeInput 构建。",
+      "testIntent": "金额、数量、平均值、空分母和最小字段。",
+      "hints": [
+        "TotalCents 用 int64。",
+        "Count 为零不设 AverageKnown。",
+        "不要给 NarrativeInput 加原始 Row。"
+      ],
+      "failureHint": "空集合若 Known=true，就是把没有数据误写成真实零值。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  },
+  {
+    "id": "supplement-dewu-log-evidence",
+    "kind": "supplement",
+    "number": "22.E",
+    "chapter": 22,
+    "title": "日志没读完，就不能宣布根因",
+    "kicker": "得物 Agent 实践 · 诊断 Skill、只读工具、分页证据与 Incomplete",
+    "goal": "让诊断报告只引用真实读到的日志，并在分页不完整时明确返回 Incomplete。",
+    "opening": [
+      "第一页有一条 ERROR，Agent 立刻宣布数据库坏了；第二页其实记录了上游主动取消。",
+      "报告很肯定，却没写读了几页，也没保存 cursor。"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "看到 ERROR 还不能下结论吗？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "ERROR 是线索，不是根因；先确认同一 trace 的分页证据是否完整。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "侦探只看监控第一帧，不能说看完整部电影。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "Skill 固定 SOP，Tool 只读数据；循环 cursor、超页或错误都必须返回 Incomplete。"
+      }
+    ],
+    "closing": "完整性状态先于根因措辞；没读完时最诚实的答案就是证据不完整。",
+    "analogy": "像拼图：少一块可以说看见了什么，但不能宣布整幅图是什么。",
+    "eli5": {
+      "purpose": "防止 Agent 只看第一页或一条错误日志就自信猜根因。",
+      "analogy": "像拼图：少一块可以说看见了什么，但不能宣布整幅图是什么。",
+      "mechanism": "按 traceId 分页读取；记录 cursor；检测循环、错误和页数上限；正常终点才 Complete。",
+      "whenItMatters": "日志诊断、告警巡检、跨服务 trace、搜索分页或有限窗口取证时。"
+    },
+    "sourceRefs": [
+      {
+        "label": "得物技术 · 日志诊断 Skill",
+        "url": "https://tech.dewu.com/article?id=219",
+        "use": "Skill SOP、MCP 动态日志与分页完整性"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "cursor",
+        "meaning": "下一页读取位置的稳定标记"
+      },
+      {
+        "term": "Incomplete",
+        "meaning": "证据不足，结论必须降级"
+      },
+      {
+        "term": "SOP",
+        "meaning": "按固定顺序执行的诊断步骤"
+      }
+    ],
+    "principles": [
+      "Skill 负责步骤，Tool 负责只读数据。",
+      "分页检测循环、上限和错误。",
+      "Incomplete 时不输出假根因。"
+    ],
+    "pitfalls": [
+      "只看第一页",
+      "cursor 循环",
+      "超页仍返回 Complete"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "超过 maxPages 后怎样报告？",
+        "answer": "返回 Incomplete 和原因，保留已读证据但不宣布根因。",
+        "choices": [
+          "把最后一页当完整结论。",
+          "返回 Incomplete 和原因，保留已读证据但不宣布根因。",
+          "让模型补缺失日志。"
+        ],
+        "correctIndex": 1,
+        "feedback": [
+          "到上限只表示停止读取，不表示证据读全。",
+          "标记 Incomplete，并保留已读证据与原因。",
+          "模型不能补写没有读取到的日志。"
+        ]
+      },
+      {
+        "question": "Skill 和日志 Tool 分别负责什么？",
+        "answer": "Skill 固定诊断步骤，Tool 只读提供动态日志。",
+        "choices": [
+          "Skill 直接访问生产库，Tool 决定根因。",
+          "两者只负责自然语言。",
+          "Skill 固定诊断步骤，Tool 只读提供动态日志。"
+        ],
+        "correctIndex": 2,
+        "feedback": [
+          "Skill 定步骤，不该直接拿生产库权限；Tool 提供只读日志。",
+          "Skill 和 Tool 还承担步骤约束与真实取数。",
+          "固定步骤和动态只读数据分工清楚。"
+        ]
+      }
+    ],
+    "code": "func CollectTraceEvidence(src LogSource, traceID string, maxPages int) EvidenceReport",
+    "codeGuides": [
+      "从空 cursor 开始逐页读。",
+      "seen 检测 cursor 循环。",
+      "只有 Next 为空才 Complete。"
+    ],
+    "beginnerCode": null,
+    "task": "补全分页收集器，读完或明确降级。",
+    "accept": "多页收齐；循环、错误、空 trace 和超页 Incomplete；只保留目标 trace。",
+    "nextHook": "证据读全后，还要判断 AI 提的结论是否真能过门。",
+    "learning": {
+      "level": 4,
+      "label": "进阶实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 22 章主线"
+    },
+    "exerciseKey": "logs",
+    "projectExercise": {
+      "title": "让诊断报告承认还没读完",
+      "prompt": "补全分页收集器，不完整路径不能 Complete。",
+      "testIntent": "正常多页、空白 trace、查询错误、cursor 循环、页数上限和 trace 过滤。",
+      "hints": [
+        "查询前检查当前 cursor。",
+        "Next 为空才是正常终点。",
+        "错误和上限写 Reason。"
+      ],
+      "failureHint": "maxPages=1 若仍 Complete，就是把停止读取误当成已经读完。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  },
+  {
+    "id": "supplement-dewu-ai-review-gate",
+    "kind": "supplement",
+    "number": "22.F",
+    "chapter": 22,
+    "title": "AI 提的是候选，验收还得看证据",
+    "kicker": "得物 Agent 实践 · AI CR、测试点生成、智能巡检与人工终审",
+    "goal": "让 AI 生成的测试点和 CR 问题先成为候选，再经过去重、证据、覆盖与人工确认。",
+    "opening": [
+      "AI 生成 30 条测试，看似全面；其实 12 条重复，失败路径一条没有。",
+      "流水线报告严重问题，没有行号和复现证据，却自动阻断发布。"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "AI 找到问题，为什么不能直接算验收失败？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "它先提供候选；要有稳定 ID、位置或测试证据，还要覆盖正常、边界和失败路径。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "体检机器圈出阴影，医生还得看原片，不能直接开手术单。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "去重、证据和测试先过门，高风险结论再由人确认；AI CR 不替代最终人工 CR。"
+      }
+    ],
+    "closing": "自动生成扩大搜索面，确定性测试和人工复核决定哪些候选能成为结论。",
+    "analogy": "像体检筛查：机器圈可疑点，医生结合原片和复查才下诊断。",
+    "eli5": {
+      "purpose": "避免生成很多被误当成覆盖完整，也避免误报直接变成发布结论。",
+      "analogy": "像体检筛查：机器圈可疑点，医生结合原片和复查才下诊断。",
+      "mechanism": "候选有唯一 ID、类别和证据；去重；覆盖 happy/boundary/failure；人工确认后才通过。",
+      "whenItMatters": "AI 生成测试、代码审查、UI 巡检、自动告警和发布门禁。"
+    },
+    "sourceRefs": [
+      {
+        "label": "得物技术 · 流水线 AI CR",
+        "url": "https://tech.dewu.com/article?id=214",
+        "use": "自动触发、结构化报告与人工 CR"
+      },
+      {
+        "label": "得物技术 · App 智能巡检",
+        "url": "https://tech.dewu.com/article?id=199",
+        "use": "自动化现场、模型识别和人工复现"
+      },
+      {
+        "label": "得物技术 · AI 生成功能设计用例",
+        "url": "https://tech.dewu.com/article?id=178",
+        "use": "PRD、测试点、用例和人工编辑"
+      },
+      {
+        "label": "得物技术 · AIGC 测试用例实践",
+        "url": "https://tech.dewu.com/article?id=159",
+        "use": "候选、人工修订、采纳率与覆盖率"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "候选",
+        "meaning": "尚未被证据和责任人确认的建议"
+      },
+      {
+        "term": "覆盖",
+        "meaning": "必需场景类别都有有效用例"
+      },
+      {
+        "term": "误报",
+        "meaning": "报告问题但证据不足或实际不是缺陷"
+      }
+    ],
+    "principles": [
+      "AI CR 和生成用例扩大搜索面，不自动生成最终结论。",
+      "候选有稳定 ID、类别、证据并去重。",
+      "正常、边界、失败分别检查，高风险保留人工终审。"
+    ],
+    "pitfalls": [
+      "用生成条数代表覆盖率",
+      "重复候选占满报告",
+      "无证据也阻断发布"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "为什么 30 条 AI 用例不等于覆盖完整？",
+        "answer": "条数可能重复或集中在正常路径，必须按类别和证据检查覆盖。",
+        "choices": [
+          "条数可能重复或集中在正常路径，必须按类别和证据检查覆盖。",
+          "因为 AI 最多只能生成 20 条。",
+          "因为人工用例一定更多。"
+        ],
+        "correctIndex": 0,
+        "feedback": [
+          "去重后按正常、边界、失败路径核对证据。",
+          "用例条数没有固定上限，也不能代表覆盖。",
+          "人工写得多也不能代替按类别检查。"
+        ]
+      },
+      {
+        "question": "AI CR 最适合扮演什么角色？",
+        "answer": "自动提出带证据候选，帮助人工把问题前置。",
+        "choices": [
+          "不经证据直接决定上线。",
+          "自动提出带证据候选，帮助人工把问题前置。",
+          "替代所有确定性测试。"
+        ],
+        "correctIndex": 1,
+        "feedback": [
+          "缺证据的 AI 结论不能直接决定上线。",
+          "AI 提候选，测试和人工复核确认结论。",
+          "AI CR 不能替代确定性测试。"
+        ]
+      }
+    ],
+    "code": "func GateCandidates(candidates []Candidate, requiredKinds []string) GateReport",
+    "codeGuides": [
+      "稳定 ID 去重。",
+      "无 Evidence 或未确认的候选 Rejected。",
+      "检查 requiredKinds 覆盖。"
+    ],
+    "beginnerCode": null,
+    "task": "补全候选 gate，让候选经过证据、去重、覆盖和人工确认。",
+    "accept": "完整计划通过；重复、无证据、未确认或缺类别都失败。",
+    "nextHook": "候选证据过门后，第 23 章把同样思想用于 AI 写代码。",
+    "learning": {
+      "level": 4,
+      "label": "进阶实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 22 章主线"
+    },
+    "exerciseKey": "review",
+    "projectExercise": {
+      "title": "不给看起来很多发通过证",
+      "prompt": "补全候选 gate，覆盖不全或证据不足不能 Passed。",
+      "testIntent": "完整覆盖、人工确认、空白 ID/类别/证据、缺失类别和重复 ID。",
+      "hints": [
+        "seen map 去重 ID。",
+        "只有证据非空且确认才算覆盖。",
+        "同时检查 Missing 和 Rejected。"
+      ],
+      "failureHint": "未确认候选若能补齐 coverage，就是把 AI 建议升级成验收事实。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  },
+  {
+    "id": "supplement-dewu-spec-harness",
+    "kind": "supplement",
+    "number": "23.B",
+    "chapter": 23,
+    "title": "先把施工单写清，再让 AI 动代码",
+    "kicker": "得物 Agent 实践 · Harness、SDD、参考实现与编码前规格 gate",
+    "goal": "把模糊需求变成带 Why、范围、非目标、任务输入、验收和验证命令的施工单。",
+    "opening": [
+      "一句做个结束语管理交给 AI，前后端各写一套字段，目录和命名也像两个项目。",
+      "AI 并不懒，它只是没有参考对象，也不知道哪些行为不能改。"
+    ],
+    "dialogue": [
+      {
+        "speaker": "陈平安",
+        "text": "需求都写了，为什么还要 proposal、spec 和 tasks？"
+      },
+      {
+        "speaker": "阮秀",
+        "text": "需求说想要什么；施工单还要说明为什么、改哪里、不改哪里、怎样验收。"
+      },
+      {
+        "speaker": "周米粒",
+        "text": "让新木匠照着旧柜子做，比只说做个柜子靠谱。"
+      },
+      {
+        "speaker": "宁姚",
+        "text": "先给参考实现和前后端契约，再过 ValidateChange；缺一项就不进入编码。"
+      }
+    ],
+    "closing": "Harness 不是多写一份文档，而是把 AI 的自由发挥缩进可验证范围。",
+    "analogy": "像装修施工单：先定图纸、不能动的墙、每道工序和验收尺，再开工。",
+    "eli5": {
+      "purpose": "避免 AI 写出能跑但不像本项目、前后端对不上、验收才发现方向错的代码。",
+      "analogy": "像装修施工单：先定图纸、不能动的墙、每道工序和验收尺，再开工。",
+      "mechanism": "参考已有实现；proposal/design/spec/tasks 表达 Why、范围和任务；编码前过规格 gate，完成后分阶段验证。",
+      "whenItMatters": "跨文件功能、重构、前后端联动、多 Agent 并行或团队规范多时。"
+    },
+    "sourceRefs": [
+      {
+        "label": "得物技术 · Harness + SDD + 多仓实践",
+        "url": "https://tech.dewu.com/article?id=221",
+        "use": "参考实现、双端 SDD 与三阶段验证"
+      },
+      {
+        "label": "得物技术 · Spec Coding 项目实战",
+        "url": "https://tech.dewu.com/article?id=212",
+        "use": "proposal 到 tasks 的复盘"
+      },
+      {
+        "label": "得物技术 · Claude Code + OpenSpec",
+        "url": "https://tech.dewu.com/article?id=216",
+        "use": "Proposal、Apply、Archive"
+      },
+      {
+        "label": "得物技术 · Cursor Rules 优化",
+        "url": "https://tech.dewu.com/article?id=183",
+        "use": "规则分层与示例驱动"
+      },
+      {
+        "label": "得物技术 · AI 团队协作",
+        "url": "https://tech.dewu.com/article?id=202",
+        "use": "共享中间产物与分层验证"
+      },
+      {
+        "label": "得物技术 · 后端 Claude Code 工作流",
+        "url": "https://tech.dewu.com/article?id=213",
+        "use": "Skill、子 Agent 与恢复"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "SDD",
+        "meaning": "先写可评审规格，再按规格实现验证"
+      },
+      {
+        "term": "Harness",
+        "meaning": "限制 AI 范围并提供参考、工具和验收"
+      },
+      {
+        "term": "NonGoals",
+        "meaning": "本次明确不做的事情"
+      }
+    ],
+    "principles": [
+      "规格含 Why、范围、非目标和可验收任务。",
+      "参考实现提供风格线索，不是无脑复制许可。",
+      "SDD 不等于完整需求，隐性行为仍要复核。"
+    ],
+    "pitfalls": [
+      "只有愿景，没有任务验收",
+      "前后端各自发明字段",
+      "复制参考模块所有隐性行为"
+    ],
+    "diagrams": [],
+    "selfCheck": [
+      {
+        "question": "为什么要写 NonGoals？",
+        "answer": "它把本次不允许扩张的范围写死，防止顺手重构或新增能力。",
+        "choices": [
+          "它让模型获得更多权限。",
+          "它用于隐藏失败测试。",
+          "它把本次不允许扩张的范围写死，防止顺手重构或新增能力。"
+        ],
+        "correctIndex": 2,
+        "feedback": [
+          "NonGoals 是范围边界，不会授予模型权限。",
+          "非目标应公开约束范围，不能藏失败测试。",
+          "写清不做什么，才能阻止任务顺手扩张。"
+        ]
+      },
+      {
+        "question": "参考实现能替代需求确认吗？",
+        "answer": "不能；它只提供风格和行为线索，当前需求仍要明确取舍。",
+        "choices": [
+          "不能；它只提供风格和行为线索，当前需求仍要明确取舍。",
+          "能，照抄不会错。",
+          "能，编译通过就正确。"
+        ],
+        "correctIndex": 0,
+        "feedback": [
+          "先明确本次取舍，再借鉴参考实现。",
+          "参考实现可能不符合当前需求，不能照抄。",
+          "编译通过只证明语法和部分行为，不等于需求正确。"
+        ]
+      }
+    ],
+    "code": "func ValidateChange(spec ChangeSpec) []string",
+    "codeGuides": [
+      "检查 Why、Scope 和 NonGoals。",
+      "逐项检查 Input、Acceptance、VerifyCommand。",
+      "缺项返回 violation，不进入编码。"
+    ],
+    "beginnerCode": null,
+    "task": "补全 ValidateChange，把模糊施工单挡在编码前。",
+    "accept": "完整规格通过；缺任一关键字段返回明确问题。",
+    "nextHook": "施工单过门后，再进入候选工作区和测试审查。",
+    "learning": {
+      "level": 4,
+      "label": "进阶实战",
+      "required": true,
+      "readingMinutes": 9,
+      "practiceMinutes": 14,
+      "estimatedMinutes": 23,
+      "prerequisite": "先完成第 23 章主线"
+    },
+    "exerciseKey": "spec",
+    "projectExercise": {
+      "title": "给 AI 开工前加一道规格门",
+      "prompt": "补全 ValidateChange，缺项就返回 violation。",
+      "testIntent": "Why、范围、非目标逐条非空白、任务完整性和完整规格通过。",
+      "hints": [
+        "TrimSpace 处理空格。",
+        "任务列表空也失败。",
+        "检查每个任务四字段。"
+      ],
+      "failureHint": "空任务也通过，就是只检查顶层描述，没检查施工步骤。"
+    },
+    "codeKind": "go",
+    "runnable": false,
+    "verified": false,
+    "syntaxVerified": true,
+    "verificationCommand": ""
+  }
+]

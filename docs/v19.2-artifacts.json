@@ -1,0 +1,34 @@
+{
+  "version": "19.2.0",
+  "sha256": {
+    "interactive/data/book.json": "2212eeaab78e71a03b0d82a217da4404c6d063cf9382e0703132b0d6fc602a00",
+    "interactive/app.js": "b3b68f33e02aa8e205de9ab63d383b93336ce939e214dfef481d3a09e2c5f77e",
+    "interactive/styles.css": "82d8690084a144b076a8c4059731e834e9d56ff82be94738d3434b29f7f9e844",
+    "interactive/index.html": "f0665c537584f7863b8e36f14e58fdeccd2105a01477d4cb33917715d6d031de",
+    "tools/navigation-v19.2.cjs": "5dcb409eb0570fd811a7b130ca777ca7608da292ebafb847709d6a5d05f912e6",
+    "tools/reader-v19.2.cjs": "44500df5980e65f8388e2bffd47139d5080378604e8a889edefb00a8d2715d20",
+    "tools/reader-go-v19.2.cjs": "2f45975b490c1e8f6ccd982568a203d1f8d6996ee128064df25a4d0c41e4c3c2",
+    "tools/reader-model-v19.2.cjs": "43edfaa73d951bc18ac8a8de56b0dde837c627c0410c41bd5660fb0080c6eb67",
+    "tools/module-practice-v19.2.cjs": "3484d7ca557cb8749adc6a1e4d77c951d96b38ee2960b6e00736af2d242b1363",
+    "docs/v19.2-checks.txt": "ebd59aec55e44bec2afe2cf03ef60982d76641147766ba8034770e5fbf53ede7",
+    "labs/dev-agent/provider.go": "c09913381c783499b97382001d76e22daa8d064dddf0210075cb81590669aa4d",
+    "labs/dev-agent/go.mod": "685f33086da76adfe49a9f19607003ab2efa3fd37dca7ce133c349a8580c38aa",
+    "labs/dev-agent/store.go": "f6358bd5c5b6835f622c451ef70e4c771764e958da5de1995b5f5044b46e4184",
+    "labs/dev-agent/types.go": "d21ea22222a9d190e5677f15fa6adb47ef9108a9a1b978d4fcbe6880380c7745",
+    "labs/dev-agent/materials.go": "ab4660faff108867cbf8748a431aab5b04a5019b0bcd07c4d1d289c6276c1bef",
+    "labs/dev-agent/README.md": "4e10077f3d96aaca2b24df1bd5a398a0c8722914ee4be7fd8839cd4e8c15237e",
+    "labs/dev-agent/agent.go": "b9b948b315e2fe155f5c1e25789efff99e47ca2ef863fa13012ddca4777e50a4",
+    "labs/dev-agent/agent_test.go": "4b34e3741ac5776a0a7ab6066fa1679c6bfed016e2e84da414cc6cd40f1c012b",
+    "labs/dev-agent/main.go": "851f7663ad8a6466520f252e84e48a78e24830ae960700899c0697e2f679e678",
+    "labs/dev-agent/materials/backend.go.txt": "73640c747689afae19d49e3f8df8179d35f51c2b9d0f214ab5ec5e12beb25a6b",
+    "labs/dev-agent/materials/prd.md": "5bed81d0deb7850783bd2fc9d22404ed97ffad2a3077c7cf01b15c5e0f82e13c",
+    "labs/dev-agent/materials/frontend.js": "035976af00b1c6c4094ce81257ae5a67cf03847d7c9c67ece1fb289ebe131b93",
+    "labs/dev-agent/materials/request.log": "40a4eee65a55a08a77625a0ff3c11e3c6a03ddad5ebda7a1c201c4d29ebb5445",
+    "labs/dev-agent/materials/deployment.md": "f1802e0e14181d93324144ab966bf8fc6b7b52e2f790b7167eb0232b8c2cc6e6"
+  },
+  "limits": [
+    "No real supplier API credential test",
+    "Single-host file snapshots only",
+    "Citation existence does not prove model reasoning"
+  ]
+}

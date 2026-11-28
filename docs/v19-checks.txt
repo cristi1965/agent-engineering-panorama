@@ -1,0 +1,84 @@
+. $ node tools/integrate-v18.9.cjs
+{
+  "version": "19.0.0",
+  "stats": {
+    "chapters": 55,
+    "supplements": 220,
+    "dialogueTurns": 586,
+    "codeBlocks": 82
+  },
+  "added": [
+    "supplement-dewu-agent-gateway",
+    "supplement-deepseek-plugin-effects",
+    "supplement-deepseek-subagent-drain",
+    "supplement-deepseek-compaction-transaction",
+    "supplement-dewu-data-minimum",
+    "supplement-dewu-log-evidence",
+    "supplement-dewu-ai-review-gate",
+    "supplement-dewu-spec-harness"
+  ]
+}
+EXIT 0
+
+. $ node tools/verify-dialogue-v18.9.cjs
+{
+  "chapters": 55,
+  "supplements": 220,
+  "turns": 586,
+  "longest": 60
+}
+EXIT 0
+
+. $ node tools/verify-questions-v18.9.cjs
+{
+  "units": 275,
+  "questions": 180,
+  "codeAnswers": 41,
+  "interviewSummaries": 275
+}
+EXIT 0
+
+. $ node tools/verify-frontier-sources-v18.10.cjs
+PASS 275/275 pages have source references
+EXIT 0
+
+. $ node tools/verify-ai-depth-v18.11.cjs
+PASS AI depth: 8 main chapters, implementation steps, local session storage and compaction boundaries
+EXIT 0
+
+. $ node tools/verify-model-foundations-v18.11.cjs
+PASS 7 model chapters, 15 semantic answers and workshop positions
+EXIT 0
+
+. $ node tools/verify-sql-video-index-v18.16.cjs
+PASS 155 authored SQL pages, 15 topics, 32 topic examples, 23 topic blanks, 47 project points
+EXIT 0
+
+runner $ go test ./...
+ok  	manga-go/runner	17.023s
+EXIT 0
+
+labs/harness-lab $ go test ./...
+ok  	manga-go/harness-lab	(cached)
+EXIT 0
+
+labs/minimal-agent $ go test ./...
+ok  	example.com/minimal-agent	(cached)
+EXIT 0
+
+labs/ledger-agent $ go test ./...
+ok  	example.com/ledger-agent	(cached)
+?   	example.com/ledger-agent/cmd/server	[no test files]
+EXIT 0
+
+. $ node tools/verify-reader-ui-v18.9.cjs
+desktop-light: continuous text, summary, question, code colors, answer, draft, overflow
+small-light: continuous text, summary, question, code colors, answer, draft, overflow
+mobile-dark: continuous text, summary, question, code colors, answer, draft, overflow
+version update: old results backed up, old answers invalidated, code draft preserved
+EXIT 0
+
+. $ node tools/verify-all-pages-v19.cjs
+PASS 275 routes at 390px: titles, chat bubbles, overflow, visible wording; 9 engineering chapters: sources and discussions; zero page errors
+EXIT 0
+

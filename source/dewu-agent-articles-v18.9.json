@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-11-12",
+  "publisher": "得物技术",
+  "officialSite": "https://tech.dewu.com/",
+  "notes": "标题、日期与链接来自得物技术官方文章页；文章案例数字属于作者自报，不作为本课程独立验证结果。",
+  "articles": [
+    {"id": 221, "date": "2026-11-09", "title": "基于 Harness + SDD + 多仓管理模式的 AI 全栈开发实践", "url": "https://tech.dewu.com/article?id=221", "courseUse": "参考实现、双端契约、分阶段验证与隐性行为复核"},
+    {"id": 220, "date": "2026-07-13", "title": "财务数仓 Claude AI Coding 应用实战", "url": "https://tech.dewu.com/article?id=220", "courseUse": "高准确性领域中的规则、测试与人工复核"},
+    {"id": 219, "date": "2026-07-08", "title": "日志诊断 Skill：用 AI + MCP 一键解决BUG", "url": "https://tech.dewu.com/article?id=219", "courseUse": "诊断 SOP、分页证据与完整性状态"},
+    {"id": 217, "date": "2026-06-22", "title": "Claude在得物App数仓的深度集成与效能演进", "url": "https://tech.dewu.com/article?id=217", "courseUse": "数据确权、模型前脱敏与确定性计算"},
+    {"id": 216, "date": "2026-06-15", "title": "Claude Code + OpenSpec 正在加速 AICoding 落地：从模型博弈到工程化的范式转移", "url": "https://tech.dewu.com/article?id=216", "courseUse": "Proposal、Apply、Archive 与 working context"},
+    {"id": 214, "date": "2026-06-09", "title": "基于 Cursor Agent 的流水线 AI CR 实践", "url": "https://tech.dewu.com/article?id=214", "courseUse": "自动触发、结构化问题报告与人工终审"},
+    {"id": 213, "date": "2026-05-27", "title": "从IDE到Terminal：适合后端宝宝体质的Claude Code工作流", "url": "https://tech.dewu.com/article?id=213", "courseUse": "Skill 渐进披露、子 Agent 紧凑返回与工作区快照"},
+    {"id": 212, "date": "2026-05-21", "title": "AI编程能力边界探索：基于 Claude Code 的 Spec Coding 项目实战", "url": "https://tech.dewu.com/article?id=212", "courseUse": "编码前规格 gate 与约束、示范、视觉三层输入"},
+    {"id": 204, "date": "2026-03-12", "title": "大模型网关：大模型时代的智能交通枢纽", "url": "https://tech.dewu.com/article?id=204", "courseUse": "统一接入、模型调度、成本与稳定性观测"},
+    {"id": 202, "date": "2026-02-27", "title": "AI编程实践：从Claude Code实践到团队协作的优化思考", "url": "https://tech.dewu.com/article?id=202", "courseUse": "共享中间产物、角色边界和分层验证"},
+    {"id": 199, "date": "2026-01-30", "title": "得物App智能巡检技术的探索与实践", "url": "https://tech.dewu.com/article?id=199", "courseUse": "自动化现场、模型判断与人工复现的证据分层"},
+    {"id": 195, "date": "2025-12-26", "title": "从0到1搭建一个智能分析OBS埋点数据的AI Agent", "url": "https://tech.dewu.com/article?id=195", "courseUse": "查询工具、元数据、SQL 候选与结果报告"},
+    {"id": 183, "date": "2025-06-26", "title": "Cursor Rules优化实战：构建高效稳定的AI代码生成规范体系", "url": "https://tech.dewu.com/article?id=183", "courseUse": "规则分层、职责分离、按需调用和示例驱动"},
+    {"id": 178, "date": "2025-05-21", "title": "AI生成功能设计用例", "url": "https://tech.dewu.com/article?id=178", "courseUse": "PRD 到测试点再到用例的人工可编辑链路"},
+    {"id": 173, "date": "2025-03-27", "title": "AI应用如何从 Chat 进化为 Agent？开源项目源码深度揭秘", "url": "https://tech.dewu.com/article?id=173", "courseUse": "从回答问题到围绕交付调用工具的职责变化"},
+    {"id": 159, "date": "2024-12-31", "title": "得物基于AIGC生成测试用例的探索与实践", "url": "https://tech.dewu.com/article?id=159", "courseUse": "AI 生成候选、人工修订、采纳率与覆盖率分开"}
+  ]
+}

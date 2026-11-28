@@ -1,0 +1,1 @@
+PASS all 275 unit exercise/self-check/workshop/project-lab/runnable/verified fields equal original snapshot; 41 exercise definitions unchanged; all 49 lab source files HTTP accessible and byte-identical.

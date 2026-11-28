@@ -1,0 +1,14 @@
+{
+  "version": "19.0.0",
+  "sha256": {
+    "interactive/data/book.json": "43cfa81a1064c59beedf10d8a39cd22b38dff0aa8d092634cb1464e18dabd35a",
+    "interactive/app.js": "ea388d05bbf0158a2bd1e37159b187384460c78a9522738bf1ca446d19998fb9",
+    "interactive/styles.css": "e2698fc52bc11e8751e16a30ede3a115dff9bdde4122706d13019862b3222863",
+    "interactive/index.html": "25a6f503d1f16122a60dbae8ea1750e19983cd55bdd18976fbbc4ded3a3b8711",
+    "runner/exercises.json": "b123ac0ab6392ae1153efb6363c0376f50ace6bde9b82bef112e473a15d80fe8",
+    "runner/rubrics.json": "4bd1dbb64f71d06d192a5952405caac1eecaaa9a11f22854f43196d272a4980b",
+    "runner/reference-solutions-v18.9.json": "080fd9cb281244f6cfbc44ec6e1d76907eb49edbb1d35b9b22360a5ab4731b4f",
+    "tools/verify-reader-ui-v18.9.cjs": "da988116d28de153fefe3f5c425682ce86f9716105c888d3f979408253a739bc",
+    "tools/verify-all-pages-v19.cjs": "88a27b8eb440024857b6921f59cbbfa100468cc4a6ab64b49f8706914916a4df"
+  }
+}

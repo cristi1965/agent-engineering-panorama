@@ -1,0 +1,78 @@
+{
+  "repository": "https://github.com/cristi1965/agent-workbench",
+  "visibility": "private",
+  "commit": "9fe5cb1082c16f655b7e8833c0d22b0d1649611d",
+  "retrievedAt": "2026-11-11T11:33:39+08:00",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "13ad5982da0a422e81f3a6c35a5bc84bdc4d1de490a076b047941a3081bc1ee0",
+      "use": "project scope and explicit non-goals"
+    },
+    {
+      "path": "internal/memory/memory.go",
+      "sha256": "50dba0d85aa7eb1f44a74641d12c9fddd3873be77298e84d011d223033eef1a1",
+      "use": "scoped memory, provenance graph, epoch and delivery checks"
+    },
+    {
+      "path": "internal/memory/memory_test.go",
+      "sha256": "342c58b9fd0ecffc988609ebf6f8dc3ad6f04c251f622eec5619d751ca0bf26d",
+      "use": "verified behavior and failure cases"
+    },
+    {
+      "path": "internal/desktop/service.go",
+      "sha256": "b80761f33893ff3278d7df90157a82097398c3d3533534762a785601e2703bd9",
+      "use": "implemented Wails desktop service paths"
+    },
+    {
+      "path": "internal/desktop/service_test.go",
+      "sha256": "ab7d8221024989e4d4f8f9c876ec07cceb5508a28c74daf7b8835d5fa2322605",
+      "use": "automated desktop behavior coverage and its limits"
+    },
+    {
+      "path": "internal/remoteauth/oauth.go",
+      "sha256": "2ac8e2f5b3b814a382cd7b215cea301665c78a9acba196f41b0502f05d148758",
+      "use": "OAuth adapter implementation boundary"
+    },
+    {
+      "path": "internal/remoteauth/oauth_test.go",
+      "sha256": "0e08d241806a89fac6425b8e1e15aa23387ee3afbbd2345d66b74db2f069e2d2",
+      "use": "OAuth adapter-only test evidence"
+    },
+    {
+      "path": "internal/actions/actions.go",
+      "sha256": "e861fa798fcd97a70258e8e406a8dea97fc54a8d5c7e04519a7a2f7811d1807d",
+      "use": "local action ledger implementation"
+    },
+    {
+      "path": "internal/actions/actions_test.go",
+      "sha256": "354c0ef7a33a1b1a1bb6f299f36500a22d9a92bdfa97cd747faac8b9a547dd16",
+      "use": "action ledger behavior versus production approval gap"
+    },
+    {
+      "path": "docs/desktop.md",
+      "sha256": "76a95315a5902477a2e9f9050f26ba86d516f668b79501d9147023641b55199b",
+      "use": "implemented versus unintegrated desktop capabilities"
+    },
+    {
+      "path": "docs/prototype.md",
+      "sha256": "ed81d88672119a4582c64c8b797692984245b3af8fcbd0e67cb3ff64e032a215",
+      "use": "prototype verification record and explicit non-capabilities"
+    },
+    {
+      "path": "docs/advanced-design.md",
+      "sha256": "dbcaf36d1448b4cb54ff856623e533f32bbbbeeefdaca9dd2cc828f91fa6c5c5",
+      "use": "design-only capability boundary"
+    },
+    {
+      "path": "docs/contracts.md",
+      "sha256": "f58b51f82674710b536907aa4b3f255ada471a97c05bb198ae7ee03bbc7fea04",
+      "use": "unverified full-run contract boundary"
+    }
+  ],
+  "exclusions": [
+    "No source prose is quoted as original book dialogue.",
+    "The course fixture does not copy the SQLite implementation.",
+    "Design-only MCP, model, approval and multi-agent capabilities are not presented as implemented."
+  ]
+}

@@ -1,6 +1,29 @@
-# 漫画Go学习
+# Agent 工程全景
 
-这是一个面向 Go、后端工程与 Harness AI 工程实践的互动教材工程。
+版本 `19.10.1`。这是可运行的 HTML 教材、课程 JSON、Go 运行器和实验代码快照，不包含原稿生成器、PDF 或依赖包。课程数据已生成在 `interactive/data/book.json`；v18.9 新增内容可由 `source/` 和 `tools/integrate-v18.9.cjs` 重建，但旧版主线原稿仍不在本快照中。
+
+本版覆盖六卷、55 章与 220 个专题；智能体工程围绕公司内部 PRD、各端代码与生产日志展开。
+
+本版保留第 20 章的 Agent Workbench 可撤销上下文与能力证据分级，并新增 8 个 DeepSeek Harness / 得物 Agent ELI5 工程专题、16 篇得物原文书架及对应 Go 固定练习。移动端目录、桌面折叠回流和 320px 顶部栏也已完成交互回归。来源提交、文件哈希和“已实现/仅设计”边界见 `provenance/`、`source/` 与 `specs/`。
+
+## 本地运行
+
+需要 Go 1.24+ 和 macOS（运行器使用 `sandbox-exec` 隔离学员代码）。在本目录运行：
+
+```sh
+cd runner && go test ./... && cd ..
+./run-preview.sh
+```
+
+打开 <http://127.0.0.1:4173/>，并用 <http://127.0.0.1:4173/api/health> 核对版本与项目根目录。保持终端服务运行；直接打开 `index.html` 无法调用代码运行与验收接口。`labs/` 是运行器使用的实验源码，`interactive/labs/` 是浏览器可阅读的副本。
+
+本地代码执行器仅适合在可信电脑上个人使用。它没有面向公网部署的隔离保证；不要把服务绑定到公网上。其他操作系统应重新审计沙箱与进程限制后再使用。
+
+工程验收和原稿重建的现状见[交接文档](docs/manga-go-v18-handoff.md)。
+
+当前阅读交互见 [v19.10 验收记录](docs/reader-v19.10/report.md)，蜜雪冰城虚构门店案例与全书检查见 [场景检查报告](docs/mixue-scenario/report.md)。
+
+门店案例贯穿订单与 MySQL 内容；内部研发 Agent 仍围绕 PRD、前后端源码及生产日志组织。配套项目位于 `labs/`，网页可读副本位于 `interactive/labs/`。
 
 ## 一封留在主页上的信 · A Note Left Here
 
@@ -16,62 +39,3 @@ Some accounts are like old signposts. The road remains, but the sign is no longe
 
 I leave this note here not as proof, but as a quiet place for something I lost: an old login, a former chapter, a door that would not open again. The account is gone, but the code can still grow, and the story is not finished.
 
-## 内容
-
-- Go 基础、错误处理、测试、并发与工程化
-- HTTP、JSON、认证、领域建模、存储与异步任务
-- Harness AI、Tool Calling、Run/Step、审批、幂等与恢复
-- Wails + React 路线，用桌面应用场景练习 Go 语法
-- 数据库基础、MySQL 与 Redis，共 23 个独立练习单元
-- 漫画式对话、术语点击解释、Mermaid 流程图/领域图/时序图
-- CodeMirror 代码编辑器、本地运行器与固定测试
-
-## 当前学习主线
-
-当前学习体验基线是 **v24**。Go、后端与 AI 共 79 个章节/补充单元；单课界面使用“看现象 / 懂规则 / 动手过关”三个稳定任务，但底层教学合同仍按预测、修改、运行、解释和迁移等语义动作记录证据。
-
-推荐从首页按自己的起点进入：
-
-- 第一次接触后端：数据库基础 -> MySQL -> Redis -> Go 基础。
-- 主要学习 Go：Go 基础 -> 后端工程 -> Wails + React 实践。
-- 已有 Go 基础：Harness AI -> Agent 工程 -> 可恢复项目实验。
-
-跨单元导航不会强制锁课；“已完成”状态则必须由该单元声明的预测、代码改动、真实运行、固定测试或迁移任务证据支持，不能只靠点击或本地勾选获得。
-
-## 运行
-
-打开 `interactive/index.html` 可阅读静态课程。完整的代码编译、固定测试和项目验收需要启动本地预览服务：
-
-```sh
-./run-preview.sh
-```
-
-课程网站的 GitHub Pages 版本是静态阅读版；本地版才提供 Go 运行与判题服务。
-
-## 能力边界
-
-- 静态 Pages：用于阅读、目录浏览和不依赖本地 runner 的交互。
-- 本地预览：提供受限 Go 运行、固定测试和课程完成证明。
-- 教学 SQL 校验器不等同于真实 MySQL/InnoDB；没有真实 Redis 服务时，不把内存行为描述成真实 Redis 验证。
-- 自动化审计证明内容结构、运行约束、浏览器交互和教学代理指标，不等于真人保持率或迁移效果已经得到验证。
-
-## 验收
-
-验收需要 Go 工具链、Chrome 和 Node.js 18 或更高版本。先启动本地预览，再在另一个终端运行需要浏览器的检查：
-
-```sh
-./run-preview.sh
-npm run verify:course
-```
-
-也可以分别运行：
-
-```sh
-npm run test:runner       # Go runner 与固定测试
-npm run audit:learning    # 单课连续学习流
-npm run audit:navigation  # 首页、目录、跨单元和数据库导航
-npm run audit:enterprise  # AI 项目里程碑与运行证明
-npm run audit:browser     # 全单元桌面/移动/暗色/无障碍回归
-```
-
-这些命令分别生成或输出自己的证据，不能用其中一个通过替代其他层面的验收。当前设计与通用 Skill 沉淀边界见 [`specs/interactive-tutorial-skill-v25.md`](specs/interactive-tutorial-skill-v25.md)。

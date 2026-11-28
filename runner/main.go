@@ -3,9 +3,9 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
-	_ "embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -28,63 +28,31 @@ import (
 	"time"
 )
 
-//go:embed exercises.json
-var embeddedExercises []byte
-
-//go:embed rubrics.json
-var embeddedRubrics []byte
-
-//go:embed database_curriculum.json
-var embeddedDatabaseCurriculum []byte
-
 const maxOutput = 32 << 10
 const maxCode = 64 << 10
 
 type unit struct {
-	ID               string            `json:"id"`
-	Code             string            `json:"code"`
-	Goal             string            `json:"goal"`
-	Task             string            `json:"task"`
-	Accept           string            `json:"accept"`
-	FoundationLesson *foundationLesson `json:"foundationLesson"`
-	Supplements      []unit            `json:"supplements"`
-	SelfCheck        []struct {
+	ID          string `json:"id"`
+	Kind        string `json:"kind"`
+	Code        string `json:"code"`
+	Goal        string `json:"goal"`
+	Task        string `json:"task"`
+	Accept      string `json:"accept"`
+	Supplements []unit `json:"supplements"`
+	SelfCheck   []struct {
 		CorrectIndex int `json:"correctIndex"`
 	} `json:"selfCheck"`
 	ProjectLab struct {
 		ID string `json:"id"`
 	} `json:"projectLab"`
-}
-
-type foundationLesson struct {
-	Code               string `json:"code"`
-	ChangeMarker       string `json:"changeMarker"`
-	ChangedOutputCheck string `json:"changedOutputCheck"`
-	Prediction         struct {
-		CorrectIndex int `json:"correctIndex"`
-	} `json:"prediction"`
+	ProjectExercise struct {
+		Code string `json:"code"`
+	} `json:"projectExercise"`
 }
 
 type book struct {
 	Version  string `json:"version"`
 	Chapters []unit `json:"chapters"`
-}
-
-type databaseCurriculum struct {
-	Version string `json:"version"`
-	Tracks  []struct {
-		Units []databaseCourseUnit `json:"units"`
-	} `json:"tracks"`
-}
-
-type databaseCourseUnit struct {
-	ID         string `json:"id"`
-	Prediction struct {
-		CorrectIndex int `json:"correctIndex"`
-	} `json:"prediction"`
-	Quiz struct {
-		CorrectIndex int `json:"correctIndex"`
-	} `json:"quiz"`
 }
 
 type runRequest struct {
@@ -103,18 +71,14 @@ type runResponse struct {
 }
 
 type checkRequest struct {
-	UnitID                     string   `json:"unitId"`
-	Answers                    []string `json:"answers"`
-	QuizAnswers                []int    `json:"quizAnswers,omitempty"`
-	CodeDigest                 string   `json:"codeDigest,omitempty"`
-	RunProof                   string   `json:"runProof,omitempty"`
-	FoundationBaselineDigest   string   `json:"foundationBaselineDigest,omitempty"`
-	FoundationBaselineRunProof string   `json:"foundationBaselineRunProof,omitempty"`
-	FoundationChangedDigest    string   `json:"foundationChangedDigest,omitempty"`
-	FoundationChangedRunProof  string   `json:"foundationChangedRunProof,omitempty"`
-	FoundationPrediction       *int     `json:"foundationPrediction,omitempty"`
-	ChallengeDigest            string   `json:"challengeDigest,omitempty"`
-	ChallengeRunProof          string   `json:"challengeRunProof,omitempty"`
+	UnitID            string   `json:"unitId"`
+	Answers           []string `json:"answers"`
+	QuizAnswers       []int    `json:"quizAnswers,omitempty"`
+	CodeDigest        string   `json:"codeDigest,omitempty"`
+	RunProof          string   `json:"runProof,omitempty"`
+	ChallengeDigest   string   `json:"challengeDigest,omitempty"`
+	ChallengeRunProof string   `json:"challengeRunProof,omitempty"`
+	CompletionProof   string   `json:"completionProof,omitempty"`
 }
 
 type checkResponse struct {
@@ -122,6 +86,7 @@ type checkResponse struct {
 	Message          string `json:"message"`
 	ArtifactDigest   string `json:"artifactDigest,omitempty"`
 	CompletionDigest string `json:"completionDigest,omitempty"`
+	CompletionProof  string `json:"completionProof,omitempty"`
 	VerifierVersion  string `json:"verifierVersion"`
 }
 
@@ -133,6 +98,7 @@ type codeExercise struct {
 
 type projectSeam struct {
 	Number   string
+	UnitID   string
 	LabName  string
 	Function string
 	Inputs   []string
@@ -147,166 +113,19 @@ var projectSeams = []projectSeam{
 	{Number: "05", LabName: "worker", Function: "validateFence", Inputs: []string{"time.Time", "*record", "Lease"}, Outputs: []string{"error"}},
 	{Number: "06", LabName: "events", Function: "copyEventsAfter", Inputs: []string{"[]Event", "int64"}, Outputs: []string{"[]Event"}},
 	{Number: "07", LabName: "eval", Function: "AssessEval", Inputs: []string{"EvidenceVersions", "EvalPolicy", "[]EvalResult"}, Outputs: []string{"EvalReport"}},
-	{Number: "08", LabName: "backpressure", Function: "reserveWorkerSlot", Inputs: []string{"chan struct{}"}, Outputs: []string{"bool"}},
-}
-
-const milestone01LearnerContract = `package ledgeragent
-
-import (
-	"context"
-	"errors"
-	"testing"
-	"time"
-)
-
-type learnerDeadlineProvider func(context.Context, ProviderRequest) ([]byte, error)
-
-func (f learnerDeadlineProvider) Decide(ctx context.Context, req ProviderRequest) ([]byte, error) {
-	return f(ctx, req)
-}
-
-func TestLearner01ProviderDeadline(t *testing.T) {
-	call := func(parent context.Context, timeout time.Duration) <-chan error {
-		result := make(chan error, 1)
-		probe := learnerDeadlineProvider(func(ctx context.Context, _ ProviderRequest) ([]byte, error) {
-			<-ctx.Done()
-			return nil, ctx.Err()
-		})
-		go func() {
-			_, err := invokeProvider(parent, probe, timeout, ProviderRequest{})
-			result <- err
-		}()
-		return result
-	}
-
-	select {
-	case err := <-call(context.Background(), 5*time.Millisecond):
-		if !errors.Is(err, context.DeadlineExceeded) {
-			t.Fatalf("derived timeout was not propagated: got %v, want context deadline exceeded", err)
-		}
-	case <-time.After(250 * time.Millisecond):
-		t.Fatal("invokeProvider did not return within 250ms; derive a timeout context and pass it to Provider.Decide")
-	}
-
-	parent, cancel := context.WithCancel(context.Background())
-	cancel()
-	select {
-	case err := <-call(parent, time.Second):
-		if !errors.Is(err, context.Canceled) {
-			t.Fatalf("parent cancellation was not propagated: got %v, want context canceled", err)
-		}
-	case <-time.After(250 * time.Millisecond):
-		t.Fatal("invokeProvider ignored an already canceled parent context")
-	}
-}
-`
-
-const milestone01Support = `package ledgeragent
-
-import "context"
-
-type ProviderRequest struct {
-	TenantID string
-	RunID string
-	Prompt string
-}
-
-type Provider interface {
-	Decide(context.Context, ProviderRequest) ([]byte, error)
-}
-`
-
-const capstoneFlowContract = `package main
-
-import (
-	"crypto/sha256"
-	"errors"
-	"fmt"
-	"reflect"
-	"testing"
-)
-
-func TestCapstoneInputDraftConfirmBillReceipt(t *testing.T) {
-	events := []string{"input"}
-	calls := 0
-	receipt, err := CoordinateAndReceipt(RunRequest{
-		TenantID: "tenant-shop", RunID: "run-entry-0827", Input: "milk-tea:1200",
-	}, "call-create-bill-0827", func(input string) (string, error) {
-		calls++
-		if input != "milk-tea:1200" {
-			t.Fatalf("pipeline input = %q, want original request input", input)
-		}
-		events = append(events, "draft", "confirm", "bill")
-		return "bill-0827", nil
-	})
-	events = append(events, "receipt")
-	if err != nil {
-		t.Fatalf("successful pipeline returned error: %v", err)
-	}
-	if calls != 1 {
-		t.Fatalf("trusted draft-confirm-bill pipeline called %d times, want exactly once", calls)
-	}
-	if want := []string{"input", "draft", "confirm", "bill", "receipt"}; !reflect.DeepEqual(events, want) {
-		t.Fatalf("pipeline events = %v, want %v", events, want)
-	}
-	wantDigest := fmt.Sprintf("sha256:%x", sha256.Sum256([]byte("bill-0827")))
-	if receipt.TenantID != "tenant-shop" || receipt.RunID != "run-entry-0827" || receipt.CallID != "call-create-bill-0827" || receipt.Outcome != "succeeded" || receipt.Digest != wantDigest {
-		t.Fatalf("success receipt does not preserve identity and bill digest: %#v", receipt)
-	}
-}
-
-func TestCapstoneRejectsInvalidIdentityBeforeDraft(t *testing.T) {
-	called := false
-	_, err := CoordinateAndReceipt(RunRequest{RunID: "run-entry-0827", Input: "milk-tea:1200"}, "call-create-bill-0827", func(string) (string, error) {
-		called = true
-		return "bill-0827", nil
-	})
-	if !errors.Is(err, ErrInvalidRun) {
-		t.Fatalf("invalid identity error = %v, want ErrInvalidRun", err)
-	}
-	if called {
-		t.Fatal("draft-confirm-bill pipeline ran before tenant identity validation")
-	}
-}
-
-func TestCapstoneFailedBillHasNoSuccessDigest(t *testing.T) {
-	receipt, err := CoordinateAndReceipt(RunRequest{
-		TenantID: "tenant-shop", RunID: "run-entry-0827", Input: "milk-tea:1200",
-	}, "call-create-bill-0827", func(string) (string, error) {
-		return "", errors.New("confirmation required")
-	})
-	if err != nil {
-		t.Fatalf("failed pipeline should be recorded as a receipt outcome, got error: %v", err)
-	}
-	if receipt.TenantID != "tenant-shop" || receipt.RunID != "run-entry-0827" || receipt.CallID != "call-create-bill-0827" || receipt.Outcome != "failed" || receipt.Digest != "" {
-		t.Fatalf("failed bill forged a success receipt: %#v", receipt)
-	}
-}
-`
-
-const capstoneTestPattern = `^(TestCoordinateAndReceipt|TestCapstoneInputDraftConfirmBillReceipt|TestCapstoneRejectsInvalidIdentityBeforeDraft|TestCapstoneFailedBillHasNoSuccessDigest)$`
-
-var projectSeamImports = map[string]map[string]bool{
-	"01": {"context": true, "time": true},
-	"02": {"bytes": true, "encoding/json": true, "fmt": true},
-	"03": {"fmt": true},
-	"04": {"errors": true, "path/filepath": true},
-	"05": {"time": true},
-	"06": {"encoding/json": true},
-	"07": {},
-	"08": {},
+	{Number: "08", LabName: "all", Function: "reserveWorkerSlot", Inputs: []string{"chan struct{}"}, Outputs: []string{"bool"}},
+	{Number: "09", UnitID: "supplement-workbench-revocable-context", LabName: "memory", Function: "evaluateContext", Inputs: []string{"[]MemoryRecord", "string", "ContextBundle", "string", "int64"}, Outputs: []string{"ContextDecision"}},
 }
 
 type server struct {
-	root      string
-	book      book
-	exercises map[string]codeExercise
-	rubrics   map[string][][]string
-	database  map[string]databaseCourseUnit
-	dbVersion string
-	slots     chan struct{}
-	proofMu   sync.Mutex
-	runProofs map[string]runProof
+	root          string
+	book          book
+	exercises     map[string]codeExercise
+	rubrics       map[string][][]string
+	slots         chan struct{}
+	proofMu       sync.Mutex
+	runProofs     map[string]runProof
+	completionKey []byte
 }
 
 type runProof struct {
@@ -351,26 +170,24 @@ func main() {
 	if err := json.Unmarshal(data, &content); err != nil {
 		log.Fatal(err)
 	}
+	exerciseData, err := os.ReadFile(filepath.Join(root, "runner", "exercises.json"))
+	if err != nil {
+		log.Fatal(err)
+	}
 	exercises := make(map[string]codeExercise)
-	if err := json.Unmarshal(embeddedExercises, &exercises); err != nil {
+	if err := json.Unmarshal(exerciseData, &exercises); err != nil {
+		log.Fatal(err)
+	}
+	rubricData, err := os.ReadFile(filepath.Join(root, "runner", "rubrics.json"))
+	if err != nil {
 		log.Fatal(err)
 	}
 	rubrics := make(map[string][][]string)
-	if err := json.Unmarshal(embeddedRubrics, &rubrics); err != nil {
+	if err := json.Unmarshal(rubricData, &rubrics); err != nil {
 		log.Fatal(err)
-	}
-	var databaseContent databaseCurriculum
-	if err := json.Unmarshal(embeddedDatabaseCurriculum, &databaseContent); err != nil {
-		log.Fatal(err)
-	}
-	databaseUnits := make(map[string]databaseCourseUnit)
-	for _, track := range databaseContent.Tracks {
-		for _, lesson := range track.Units {
-			databaseUnits[lesson.ID] = lesson
-		}
 	}
 
-	s := &server{root: root, book: content, exercises: exercises, rubrics: rubrics, database: databaseUnits, dbVersion: databaseContent.Version, slots: make(chan struct{}, 2), runProofs: make(map[string]runProof)}
+	s := &server{root: root, book: content, exercises: exercises, rubrics: rubrics, slots: make(chan struct{}, 2), runProofs: make(map[string]runProof)}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -383,7 +200,7 @@ func main() {
 	if address == "" {
 		address = "127.0.0.1:4173"
 	}
-	log.Printf("GO GOOD: http://%s/", address)
+	log.Printf("DeepSeek Harness: http://%s/", address)
 	httpServer := &http.Server{
 		Addr:              address,
 		Handler:           mux,
@@ -398,7 +215,7 @@ func main() {
 func (s *server) check(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	if !sameOrigin(r) {
-		writeError(w, http.StatusForbidden, "拒绝非同源页面调用本机验收器")
+		writeError(w, http.StatusForbidden, "请从本机预览页面提交练习")
 		return
 	}
 	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
@@ -410,28 +227,16 @@ func (s *server) check(w http.ResponseWriter, r *http.Request) {
 	decoder := json.NewDecoder(r.Body)
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&request); err != nil {
-		writeError(w, http.StatusBadRequest, "验收答案格式不正确")
+		writeError(w, http.StatusBadRequest, "提交的答案格式不正确，请重新提交")
 		return
 	}
 	if err := decoder.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
 		writeError(w, http.StatusBadRequest, "请求只能包含一个 JSON 对象")
 		return
 	}
-	if lesson, ok := s.database[request.UnitID]; ok {
-		predictionOK := request.FoundationPrediction != nil && *request.FoundationPrediction == lesson.Prediction.CorrectIndex
-		quizOK := len(request.QuizAnswers) == 1 && request.QuizAnswers[0] == lesson.Quiz.CorrectIndex
-		runOK := s.validRunProof(request.RunProof, request.UnitID, request.CodeDigest)
-		if !predictionOK || !quizOK || !runOK {
-			writeError(w, http.StatusUnprocessableEntity, "预测、运行凭证或迁移题不一致，请在当前课重新完成")
-			return
-		}
-		digest := sha256.Sum256([]byte(s.dbVersion + "\x00" + request.UnitID + "\x00" + request.CodeDigest + "\x00" + strconv.Itoa(*request.FoundationPrediction) + "\x00" + strconv.Itoa(request.QuizAnswers[0])))
-		_ = json.NewEncoder(w).Encode(checkResponse{OK: true, Message: "预测、运行与迁移理解均已通过。", ArtifactDigest: request.CodeDigest, CompletionDigest: fmt.Sprintf("sha256:%x", digest), VerifierVersion: s.dbVersion})
-		return
-	}
 	item, ok := s.find(request.UnitID)
 	if !ok {
-		writeError(w, http.StatusNotFound, "未找到本章演练")
+		writeError(w, http.StatusNotFound, "找不到这节练习，请刷新页面")
 		return
 	}
 	if item.ProjectLab.ID != "" {
@@ -444,44 +249,124 @@ func (s *server) check(w http.ResponseWriter, r *http.Request) {
 		}
 		_, hasChallenge := s.exercises[request.UnitID]
 		challengeOK := hasChallenge && s.validRunProof(request.ChallengeRunProof, request.UnitID, request.ChallengeDigest)
-		labOK := true
-		if strings.HasPrefix(request.UnitID, "chapter-") {
-			labOK = s.validBoundRunProof(request.RunProof, item.ProjectLab.ID, request.CodeDigest, request.ChallengeDigest)
-		}
+		labOK := s.validBoundRunProof(request.RunProof, item.ProjectLab.ID, request.CodeDigest, request.ChallengeDigest)
 		if !quizOK || !challengeOK || !labOK {
-			writeError(w, http.StatusUnprocessableEntity, "里程碑答案或代码凭证无效，请重新验收")
+			writeError(w, http.StatusUnprocessableEntity, "答案、代码测试或项目测试未通过，请检查后重试")
 			return
 		}
 		quizJSON, _ := json.Marshal(request.QuizAnswers)
 		digest := sha256.Sum256([]byte(s.book.Version + "\x00" + request.UnitID + "\x00" + string(quizJSON) + "\x00" + request.ChallengeDigest + "\x00" + request.CodeDigest))
-		response := checkResponse{OK: true, Message: "里程碑代码、真实项目测试与理解证据均已通过。", ArtifactDigest: request.ChallengeDigest, CompletionDigest: fmt.Sprintf("sha256:%x", digest), VerifierVersion: s.book.Version}
+		response := checkResponse{OK: true, Message: "答案、代码和项目测试都已通过。", ArtifactDigest: request.CodeDigest, CompletionDigest: fmt.Sprintf("sha256:%x", digest), VerifierVersion: s.book.Version}
 		_ = json.NewEncoder(w).Encode(response)
 		return
 	}
-	if !strings.HasPrefix(request.UnitID, "chapter-") {
-		writeError(w, http.StatusNotFound, "未找到本章演练")
-		return
-	}
-	if item.FoundationLesson != nil {
-		quizOK := len(request.QuizAnswers) == len(item.SelfCheck)
+	if item.Kind == "supplement" {
+		if strings.HasPrefix(request.UnitID, "supplement-sql-") {
+			rubric, structured := s.rubrics[request.UnitID]
+			if !structured || len(request.Answers) != len(rubric) {
+				writeError(w, http.StatusUnprocessableEntity, "SQL 填空数量不对，请刷新页面")
+				return
+			}
+			for index, decision := range rubric {
+				if len(decision) == 0 || !strings.EqualFold(strings.TrimSpace(request.Answers[index]), decision[0]) {
+					writeError(w, http.StatusUnprocessableEntity, "还有 SQL 填空不正确，请对照示例再检查")
+					return
+				}
+			}
+			if request.QuizAnswers != nil && len(request.QuizAnswers) != 0 {
+				writeError(w, http.StatusUnprocessableEntity, "这页只需提交 SQL 填空")
+				return
+			}
+			normalized := make([]string, len(request.Answers))
+			for index, answer := range request.Answers {
+				normalized[index] = strings.ToLower(strings.TrimSpace(answer))
+			}
+			artifact := sha256.Sum256([]byte(s.book.Version + "\x00" + request.UnitID + "\x00" + strings.Join(normalized, "\x00")))
+			artifactDigest := fmt.Sprintf("sha256:%x", artifact)
+			response := checkResponse{OK: true, Message: fmt.Sprintf("%d 处 SQL 填空都正确。", len(rubric)), ArtifactDigest: artifactDigest, VerifierVersion: s.book.Version}
+			if request.QuizAnswers != nil {
+				completion := sha256.Sum256([]byte(artifactDigest + "\x00[]\x00" + request.CodeDigest))
+				response.CompletionDigest = fmt.Sprintf("sha256:%x", completion)
+				response.CompletionProof = s.signCompletion(request.UnitID, response.CompletionDigest)
+				if response.CompletionProof == "" {
+					writeError(w, http.StatusInternalServerError, "暂时无法保存完成记录，请重试")
+					return
+				}
+			}
+			_ = json.NewEncoder(w).Encode(response)
+			return
+		}
+		artifactDigest := ""
+		if rubric, structured := s.rubrics[request.UnitID]; structured {
+			answersOK := len(request.Answers) == len(rubric)
+			for index, decision := range rubric {
+				if !answersOK || request.Answers[index] != decision[0] {
+					answersOK = false
+					break
+				}
+			}
+			if !answersOK {
+				writeError(w, http.StatusUnprocessableEntity, "有选项与项目代码不符，请重新检查")
+				return
+			}
+			normalized := make([]string, len(request.Answers))
+			for index, answer := range request.Answers {
+				normalized[index] = strings.ToLower(strings.Join(strings.Fields(answer), " "))
+			}
+			artifact := sha256.Sum256([]byte(s.book.Version + "\x00" + request.UnitID + "\x00" + strings.Join(normalized, "\x00")))
+			artifactDigest = fmt.Sprintf("sha256:%x", artifact)
+			if request.QuizAnswers == nil {
+				_ = json.NewEncoder(w).Encode(checkResponse{OK: true, Message: "五项检查都与当前项目一致。", ArtifactDigest: artifactDigest, VerifierVersion: s.book.Version})
+				return
+			}
+			if request.CodeDigest != artifactDigest {
+				writeError(w, http.StatusUnprocessableEntity, "这次检查记录已过期，请重新提交")
+				return
+			}
+		}
+		quizOK := len(request.QuizAnswers) == len(item.SelfCheck) && len(item.SelfCheck) > 0
 		for index, quiz := range item.SelfCheck {
 			if !quizOK || request.QuizAnswers[index] != quiz.CorrectIndex {
 				quizOK = false
 				break
 			}
 		}
-		predictionOK := request.FoundationPrediction != nil && *request.FoundationPrediction == item.FoundationLesson.Prediction.CorrectIndex
-		baselineOK := s.validBoundRunProof(request.FoundationBaselineRunProof, request.UnitID, request.FoundationBaselineDigest, "foundation-baseline")
-		changedOK := s.validBoundRunProof(request.FoundationChangedRunProof, request.UnitID, request.FoundationChangedDigest, "foundation-change")
-		codeOK := s.validRunProof(request.RunProof, request.UnitID, request.CodeDigest)
-		if !predictionOK || !quizOK || !baselineOK || !changedOK || !codeOK || request.FoundationBaselineDigest == request.FoundationChangedDigest {
-			writeError(w, http.StatusUnprocessableEntity, "需要原例运行、不同代码的改动后运行、固定测试和迁移题四项证据")
+		if !quizOK {
+			writeError(w, http.StatusUnprocessableEntity, "还有题目没答对，请检查答案")
 			return
 		}
 		quizJSON, _ := json.Marshal(request.QuizAnswers)
-		digest := sha256.Sum256([]byte(s.book.Version + "\x00" + request.UnitID + "\x00" + request.FoundationBaselineDigest + "\x00" + request.FoundationChangedDigest + "\x00" + request.CodeDigest + "\x00" + string(quizJSON)))
-		response := checkResponse{OK: true, Message: "原例、改动、独立测试与迁移理解均已通过。", ArtifactDigest: request.CodeDigest, CompletionDigest: fmt.Sprintf("sha256:%x", digest), VerifierVersion: s.book.Version}
-		_ = json.NewEncoder(w).Encode(response)
+		challengeDigest := ""
+		if item.ProjectExercise.Code != "" {
+			_, hasChallenge := s.exercises[request.UnitID]
+			if !hasChallenge || !s.validRunProof(request.ChallengeRunProof, request.UnitID, request.ChallengeDigest) {
+				writeError(w, http.StatusUnprocessableEntity, "代码测试结果已过期，请重新运行测试")
+				return
+			}
+			challengeDigest = request.ChallengeDigest
+		}
+		if artifactDigest == "" {
+			artifact := sha256.Sum256([]byte(s.book.Version + "\x00" + request.UnitID + "\x00" + string(quizJSON) + "\x00" + challengeDigest))
+			artifactDigest = fmt.Sprintf("sha256:%x", artifact)
+		}
+		completion := sha256.Sum256([]byte(artifactDigest + "\x00" + challengeDigest + "\x00supplement"))
+		completionDigest := fmt.Sprintf("sha256:%x", completion)
+		completionProof := request.CompletionProof
+		if completionProof == "" {
+			completionProof = s.signCompletion(request.UnitID, completionDigest)
+		} else if !s.validCompletionProof(completionProof, request.UnitID, completionDigest) {
+			writeError(w, http.StatusUnprocessableEntity, "完成记录已过期，请重新提交")
+			return
+		}
+		if completionProof == "" {
+			writeError(w, http.StatusInternalServerError, "暂时无法保存完成记录，请重试")
+			return
+		}
+		_ = json.NewEncoder(w).Encode(checkResponse{OK: true, Message: "练习和答题都已通过。", ArtifactDigest: artifactDigest, CompletionDigest: completionDigest, CompletionProof: completionProof, VerifierVersion: s.book.Version})
+		return
+	}
+	if !strings.HasPrefix(request.UnitID, "chapter-") {
+		writeError(w, http.StatusNotFound, "找不到这节练习，请刷新页面")
 		return
 	}
 	expected := []string{item.Goal, item.Task, item.Accept}
@@ -489,7 +374,16 @@ func (s *server) check(w http.ResponseWriter, r *http.Request) {
 	if rubric, structured := s.rubrics[request.UnitID]; structured {
 		passed = len(request.Answers) == len(rubric)
 		for index, decision := range rubric {
-			if !passed || request.Answers[index] != decision[0] {
+			if !passed {
+				break
+			}
+			answer := request.Answers[index]
+			expectedAnswer := decision[0]
+			if request.UnitID == "chapter-32" {
+				answer = strings.ToUpper(strings.TrimSpace(answer))
+				expectedAnswer = strings.ToUpper(expectedAnswer)
+			}
+			if !passed || answer != expectedAnswer {
 				passed = false
 				break
 			}
@@ -506,7 +400,10 @@ func (s *server) check(w http.ResponseWriter, r *http.Request) {
 	status := http.StatusUnprocessableEntity
 	if passed {
 		status = http.StatusOK
-		response.Message = "三步路线成立，过关凭证已生成。"
+		response.Message = "三步都选对了，完成记录已保存。"
+		if request.UnitID == "chapter-32" {
+			response.Message = fmt.Sprintf("%d 处 SQL 填空都正确。", len(request.Answers))
+		}
 		normalized := make([]string, len(request.Answers))
 		for index, answer := range request.Answers {
 			normalized[index] = strings.ToLower(strings.Join(strings.Fields(answer), " "))
@@ -523,7 +420,7 @@ func (s *server) check(w http.ResponseWriter, r *http.Request) {
 			}
 			if !quizOK {
 				response.OK = false
-				response.Message = "三道自测答案与当前教材不一致。"
+				response.Message = "有题目没答对，请检查答案。"
 				response.ArtifactDigest = ""
 				w.WriteHeader(http.StatusUnprocessableEntity)
 				_ = json.NewEncoder(w).Encode(response)
@@ -532,7 +429,7 @@ func (s *server) check(w http.ResponseWriter, r *http.Request) {
 			if _, requiresCode := s.exercises[request.UnitID]; requiresCode {
 				if !s.validRunProof(request.RunProof, request.UnitID, request.CodeDigest) {
 					response.OK = false
-					response.Message = "代码运行凭证无效或已过期，请重新运行固定测试。"
+					response.Message = "代码测试结果已过期，请重新运行测试。"
 					response.ArtifactDigest = ""
 					w.WriteHeader(http.StatusUnprocessableEntity)
 					_ = json.NewEncoder(w).Encode(response)
@@ -544,16 +441,42 @@ func (s *server) check(w http.ResponseWriter, r *http.Request) {
 			response.CompletionDigest = fmt.Sprintf("sha256:%x", completion)
 		}
 	} else {
-		response.Message = "路线里还有一步经不起失败验证，请重新检查边界、动作和证据。"
+		response.Message = "三步中还有选错的地方，请重新检查。"
+		if request.UnitID == "chapter-32" {
+			response.Message = "还有 SQL 填空不正确，请对照示例再检查。"
+		}
 	}
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(response)
 }
 
+func (s *server) signCompletion(unitID, digest string) string {
+	s.proofMu.Lock()
+	if len(s.completionKey) == 0 {
+		s.completionKey = make([]byte, 32)
+		if _, err := rand.Read(s.completionKey); err != nil {
+			s.completionKey = nil
+			s.proofMu.Unlock()
+			return ""
+		}
+	}
+	key := append([]byte(nil), s.completionKey...)
+	s.proofMu.Unlock()
+
+	mac := hmac.New(sha256.New, key)
+	_, _ = mac.Write([]byte(s.book.Version + "\x00" + unitID + "\x00" + digest))
+	return fmt.Sprintf("completion:%x", mac.Sum(nil))
+}
+
+func (s *server) validCompletionProof(proof, unitID, digest string) bool {
+	expected := s.signCompletion(unitID, digest)
+	return proof != "" && expected != "" && hmac.Equal([]byte(proof), []byte(expected))
+}
+
 func (s *server) run(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	if !sameOrigin(r) {
-		writeError(w, http.StatusForbidden, "拒绝非同源页面调用本机编译器")
+		writeError(w, http.StatusForbidden, "请从本机预览页面运行代码")
 		return
 	}
 	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
@@ -608,31 +531,10 @@ func (s *server) run(w http.ResponseWriter, r *http.Request) {
 		status = http.StatusUnprocessableEntity
 	}
 	w.WriteHeader(status)
-	verifierVersion := s.book.Version
-	if strings.HasPrefix(request.UnitID, "db-") {
-		verifierVersion = databaseFoundationVerifierVersion
-	} else if strings.HasPrefix(request.UnitID, "mysql-") {
-		verifierVersion = mysqlTeachingVerifierVersion
-	} else if strings.HasPrefix(request.UnitID, "redis-") {
-		verifierVersion = "redis-real-v1"
-	}
-	response := runResponse{OK: err == nil, Command: command, Output: output, Duration: time.Since(started).Milliseconds(), VerifierVersion: verifierVersion}
-	if err == nil && (strings.HasPrefix(request.UnitID, "chapter-") || strings.HasPrefix(request.UnitID, "exercise-") || strings.HasPrefix(request.UnitID, "ledger-agent-lab/") || isDatabaseCourseUnit(request.UnitID)) {
+	response := runResponse{OK: err == nil, Command: command, Output: output, Duration: time.Since(started).Milliseconds(), VerifierVersion: s.book.Version}
+	if err == nil && (strings.HasPrefix(request.UnitID, "exercise-") || strings.HasPrefix(request.UnitID, "ledger-agent-lab/")) {
 		digestInput := s.book.Version + "\x00" + request.UnitID + "\x00" + request.Code
 		binding := ""
-		if strings.HasPrefix(request.UnitID, "chapter-") {
-			if item, ok := s.find(request.UnitID); ok && item.FoundationLesson != nil {
-				source := strings.TrimSpace(request.Code)
-				switch {
-				case source == strings.TrimSpace(item.FoundationLesson.Code):
-					binding = "foundation-baseline"
-				case foundationChangeMatches(request.UnitID, item.FoundationLesson, request.Code, output):
-					binding = "foundation-change"
-				default:
-					binding = "foundation-unverified"
-				}
-			}
-		}
 		if strings.HasPrefix(request.UnitID, "ledger-agent-lab/") {
 			digestInput = s.book.Version + "\x00" + request.UnitID + "\x00" + request.Code + "\x00" + output
 			if projectID, ok := s.projectForLab(request.UnitID); ok {
@@ -646,46 +548,6 @@ func (s *server) run(w http.ResponseWriter, r *http.Request) {
 		response.RunProof = s.issueRunProof(proofUnit, response.ArtifactDigest, binding)
 	}
 	_ = json.NewEncoder(w).Encode(response)
-}
-
-func foundationChangeMatches(unitID string, lesson *foundationLesson, source, output string) bool {
-	fset := token.NewFileSet()
-	file, err := parser.ParseFile(fset, "main.go", source, 0)
-	if err != nil {
-		return false
-	}
-	if unitID == "chapter-5" {
-		hasNumberField := false
-		hasNumberSelector := false
-		hasNumberLiteralKey := false
-		ast.Inspect(file, func(node ast.Node) bool {
-			switch value := node.(type) {
-			case *ast.TypeSpec:
-				if value.Name.Name == "Bill" {
-					if structure, ok := value.Type.(*ast.StructType); ok {
-						for _, field := range structure.Fields.List {
-							for _, name := range field.Names {
-								hasNumberField = hasNumberField || name.Name == "Number"
-							}
-						}
-					}
-				}
-			case *ast.SelectorExpr:
-				hasNumberSelector = hasNumberSelector || value.Sel.Name == "Number"
-			case *ast.KeyValueExpr:
-				if key, ok := value.Key.(*ast.Ident); ok {
-					hasNumberLiteralKey = hasNumberLiteralKey || key.Name == "Number"
-				}
-			}
-			return true
-		})
-		return hasNumberField && hasNumberSelector && hasNumberLiteralKey && strings.Contains(output, lesson.ChangedOutputCheck)
-	}
-	var normalized bytes.Buffer
-	if err := format.Node(&normalized, fset, file); err != nil {
-		return false
-	}
-	return lesson.ChangeMarker != "" && strings.Contains(normalized.String(), lesson.ChangeMarker) && strings.Contains(output, lesson.ChangedOutputCheck)
 }
 
 func (s *server) issueRunProof(unitID, digest string, binding ...string) string {
@@ -724,9 +586,6 @@ func (s *server) validBoundRunProof(token, unitID, digest, binding string) bool 
 
 func (s *server) projectForLab(labID string) (string, bool) {
 	for _, chapter := range s.book.Chapters {
-		if chapter.ProjectLab.ID == labID {
-			return chapter.ID, true
-		}
 		for _, supplement := range chapter.Supplements {
 			if supplement.ProjectLab.ID == labID {
 				return supplement.ID, true
@@ -754,30 +613,13 @@ func (s *server) validRunProof(token, unitID, digest string) bool {
 }
 
 func (s *server) execute(ctx context.Context, id, editedCode string) (string, string, error) {
-	if strings.HasPrefix(id, "db-") {
-		result, err := runDatabaseFoundation(id, editedCode)
-		if err != nil {
-			return "database-foundation-verifier " + id, err.Error(), err
-		}
-		return result.Command, result.Output, err
-	}
-	if strings.HasPrefix(id, "mysql-") {
-		result, err := runMySQLLesson(id, editedCode)
-		if err != nil {
-			return "mysql-teaching-verifier " + id, err.Error(), err
-		}
-		return result.Command, result.Output, err
-	}
-	if strings.HasPrefix(id, "redis-") {
-		return runRedisLesson(ctx, id, editedCode)
-	}
 	if chapterID, ok := strings.CutPrefix(id, "exercise-"); ok {
 		if seam, project := projectSeamForUnit(chapterID); project {
 			return s.runProjectSeam(ctx, seam, editedCode)
 		}
 		exercise, exists := s.exercises[chapterID]
 		if !exists {
-			return "", "这个练习不存在。", errors.New("exercise missing")
+			return "", "找不到这节练习，请刷新页面。", errors.New("exercise missing")
 		}
 		if strings.TrimSpace(editedCode) == "" {
 			editedCode = exercise.Code
@@ -792,36 +634,11 @@ func (s *server) execute(ctx context.Context, id, editedCode string) (string, st
 			"exercise_test.go": exercise.Test,
 		}, "go", args...)
 	}
-	if lesson, ok := strings.CutPrefix(id, "wails-go-syntax/"); ok {
-		tests := map[string]struct {
-			name string
-			race bool
-		}{
-			"all":         {race: true},
-			"struct-json": {name: "TestStructJSON"},
-			"method":      {name: "TestMethodReceiver"},
-			"interface":   {name: "TestInterfaceBoundary"},
-			"errors":      {name: "TestErrorChain"},
-			"concurrency": {name: "TestConcurrentRefresh", race: true},
-			"context":     {name: "TestContextCancellation", race: true},
-		}
-		test, exists := tests[lesson]
-		if !exists {
-			return "", "Wails Go 语法实验不存在。", errors.New("wails go lesson missing")
-		}
-		args := []string{"test", "-v", "-run", "^" + test.name + "$", "./..."}
-		if lesson == "all" {
-			args = []string{"test", "-race", "-v", "./..."}
-		} else if test.race {
-			args = []string{"test", "-race", "-v", "-run", "^" + test.name + "$", "./..."}
-		}
-		return runExternalCommand(ctx, filepath.Join(s.root, "labs", "wails-go-syntax"), "go", args...)
-	}
 	switch id {
-	case "chapter-1", "chapter-2", "chapter-3", "chapter-4", "chapter-5", "chapter-6", "chapter-7", "chapter-8":
+	case "chapter-1", "chapter-3":
 		item, ok := s.find(id)
 		if !ok {
-			return "", "教材单元不存在", errors.New("unit missing")
+			return "", "找不到这节内容，请刷新页面。", errors.New("unit missing")
 		}
 		if strings.TrimSpace(editedCode) != "" {
 			item.Code = editedCode
@@ -840,23 +657,20 @@ func (s *server) execute(ctx context.Context, id, editedCode string) (string, st
 		}, "go", "test")
 	case "harness-lab":
 		return runExternalCommand(ctx, filepath.Join(s.root, "labs", "harness-lab"), "go", "test", "./...")
-	case "ledger-agent-quickstart":
-		return runExternalCommand(ctx, filepath.Join(s.root, "labs", "ledger-agent"), "go", "test", "-v", "-run", "^(TestWorkerCompletesAnswer|TestAPIAcceptedRunCompletesAfterRequestReturns)$", "./...")
-	case "ledger-agent-lab/capstone":
-		return s.runCapstone(ctx, editedCode)
 	default:
 		if seam, ok := projectSeamForLab(id); ok {
 			return s.runProjectSeam(ctx, seam, editedCode)
 		}
-		return "", "这个单元是讲解片段，暂不支持直接运行。", errors.New("unit not allowed")
+		return "", "这段内容不能直接运行，请打开带运行按钮的代码。", errors.New("unit not allowed")
 	}
 }
 
-func isDatabaseCourseUnit(id string) bool {
-	return strings.HasPrefix(id, "db-") || strings.HasPrefix(id, "mysql-") || strings.HasPrefix(id, "redis-")
-}
-
 func projectSeamForUnit(unitID string) (projectSeam, bool) {
+	for _, seam := range projectSeams {
+		if seam.UnitID == unitID {
+			return seam, true
+		}
+	}
 	prefix := "supplement-go-ai-"
 	if !strings.HasPrefix(unitID, prefix) {
 		return projectSeam{}, false
@@ -885,7 +699,7 @@ func projectSeamForLab(labID string) (projectSeam, bool) {
 
 func (s *server) runProjectSeam(ctx context.Context, seam projectSeam, source string) (string, string, error) {
 	if strings.TrimSpace(source) == "" {
-		return "source policy", "企业项目代码不能为空，请实现当前关卡的函数。", errors.New("empty project source")
+		return "source policy", "代码是空的。请先写出这节要求的函数。", errors.New("empty project source")
 	}
 	fileName := "seam_" + seam.Number + "_learner.go"
 	if err := validateProjectSeamSource(fileName, source, seam); err != nil {
@@ -915,43 +729,20 @@ func (s *server) runProjectSeam(ctx context.Context, seam projectSeam, source st
 	if err := learnerFile.Close(); err != nil {
 		return "prepare ledger-agent", err.Error(), err
 	}
-	projectID := "supplement-go-ai-" + seam.Number
+	projectID := seam.UnitID
+	if projectID == "" {
+		projectID = "supplement-go-ai-" + seam.Number
+	}
 	exercise, ok := s.exercises[projectID]
 	if !ok || strings.TrimSpace(exercise.Test) == "" {
-		return "prepare ledger-agent", "当前关卡缺少受信的固定契约测试。", errors.New("project contract test missing")
-	}
-	contractSource := exercise.Test
-	if seam.Number == "01" {
-		contractSource = milestone01LearnerContract
+		return "prepare ledger-agent", "这节的项目测试文件缺失，暂时无法检查代码。", errors.New("project contract test missing")
 	}
 	contractFile := filepath.Join(dir, "seam_"+seam.Number+"_contract_test.go")
-	if err := os.WriteFile(contractFile, []byte(contractSource), 0o600); err != nil {
+	if err := os.WriteFile(contractFile, []byte(exercise.Test), 0o600); err != nil {
 		return "prepare ledger-agent", err.Error(), err
 	}
 
 	pattern := "^(TestMilestone" + seam.Number + "|TestLearner" + seam.Number + ")"
-	if seam.Number == "01" {
-		contractCommand, contractOutput, contractErr := runFiles(ctx, map[string]string{
-			"go.mod":                   "module manga-go-provider-contract\n\ngo 1.22\n",
-			"provider.go":              milestone01Support,
-			"seam_01_learner.go":       source,
-			"seam_01_contract_test.go": milestone01LearnerContract,
-		}, "go", "test", "-tags", "learner01", "-timeout", "2s", "-v", "-run", "^TestLearner01", ".")
-		if contractErr != nil {
-			return contractCommand, contractOutput, contractErr
-		}
-		milestoneArgs := []string{"test", "-race", "-tags", "learner01", "-timeout", "2s", "-v", "-run", "^TestMilestone01", "./..."}
-		milestoneCommand, milestoneOutput, milestoneErr := runSandboxedProjectCommand(ctx, dir, "go", milestoneArgs...)
-		command := contractCommand + " && " + milestoneCommand
-		output := contractOutput + "\n" + milestoneOutput
-		if milestoneErr != nil {
-			return command, output, milestoneErr
-		}
-		if err := validateProjectTestOutput(seam.Number, output); err != nil {
-			return command, output + "\n" + err.Error(), err
-		}
-		return command, output, nil
-	}
 	args := []string{"test", "-race", "-tags", "learner" + seam.Number, "-v", "-run", pattern, "./..."}
 	command, output, err := runSandboxedProjectCommand(ctx, dir, "go", args...)
 	if err != nil {
@@ -963,89 +754,10 @@ func (s *server) runProjectSeam(ctx context.Context, seam projectSeam, source st
 	return command, output, nil
 }
 
-func (s *server) runCapstone(ctx context.Context, source string) (string, string, error) {
-	if strings.TrimSpace(source) == "" {
-		return "source policy", "第 24 章总装代码不能为空，请实现 StartOrResume。", errors.New("empty capstone source")
-	}
-	if err := validateCapstoneSource(source); err != nil {
-		return "source policy", err.Error(), err
-	}
-	exercise, ok := s.exercises["chapter-24"]
-	if !ok || strings.TrimSpace(exercise.Test) == "" {
-		return "prepare capstone", "第 24 章缺少受信的固定契约测试。", errors.New("capstone contract test missing")
-	}
-	command, output, err := runFiles(ctx, map[string]string{
-		"go.mod":                      "module manga-go-capstone\n\ngo 1.22\n",
-		"capstone.go":                 source,
-		"chapter_24_contract_test.go": exercise.Test,
-		"capstone_flow_test.go":       capstoneFlowContract,
-	}, "go", "test", "-race", "-timeout", "5s", "-v", "-run", capstoneTestPattern)
-	if err != nil {
-		return command, output, err
-	}
-	for _, name := range []string{
-		"TestCoordinateAndReceipt",
-		"TestCapstoneInputDraftConfirmBillReceipt",
-		"TestCapstoneRejectsInvalidIdentityBeforeDraft",
-		"TestCapstoneFailedBillHasNoSuccessDigest",
-	} {
-		if !strings.Contains(output, "--- PASS: "+name) {
-			err := fmt.Errorf("总装验收输出不完整：缺少 %s", name)
-			return command, output + "\n" + err.Error(), err
-		}
-	}
-	sandboxRoot := "/private/var/tmp/manga-go-sandboxes"
-	if err := os.MkdirAll(sandboxRoot, 0o700); err != nil {
-		return command, output, err
-	}
-	projectDir, err := os.MkdirTemp(sandboxRoot, "capstone-project-")
-	if err != nil {
-		return command, output, err
-	}
-	defer os.RemoveAll(projectDir)
-	if err := copyRegularTree(filepath.Join(s.root, "labs", "ledger-agent"), projectDir); err != nil {
-		return command, output, err
-	}
-	projectCommand, projectOutput, projectErr := runSandboxedProjectCommand(ctx, projectDir, "go", "test", "-race", "./...")
-	command += " && " + projectCommand
-	output += "\n\n完整订单 Agent 回归：\n" + projectOutput
-	if projectErr != nil {
-		return command, output, projectErr
-	}
-	return command, output, nil
-}
-
-func validateCapstoneSource(source string) error {
-	parsed, err := parser.ParseFile(token.NewFileSet(), "capstone.go", source, 0)
-	if err != nil {
-		return fmt.Errorf("第 24 章代码无法解析: %w", err)
-	}
-	if parsed.Name.Name != "main" {
-		return errors.New("第 24 章总装代码必须使用 package main")
-	}
-	allowedImports := map[string]bool{"crypto/sha256": true, "errors": true, "fmt": true}
-	for _, item := range parsed.Imports {
-		path, unquoteErr := strconv.Unquote(item.Path.Value)
-		if unquoteErr != nil || !allowedImports[path] {
-			return fmt.Errorf("第 24 章总装代码禁止导入 %s", item.Path.Value)
-		}
-	}
-	for _, declaration := range parsed.Decls {
-		function, ok := declaration.(*ast.FuncDecl)
-		if !ok {
-			continue
-		}
-		if function.Name.Name == "main" || function.Name.Name == "init" || strings.HasPrefix(function.Name.Name, "Test") {
-			return fmt.Errorf("第 24 章总装代码禁止声明函数 %s", function.Name.Name)
-		}
-	}
-	return nil
-}
-
 func validateProjectTestOutput(number, output string) error {
 	for _, required := range []string{"--- PASS: TestMilestone" + number, "--- PASS: TestLearner" + number} {
 		if !strings.Contains(output, required) {
-			return fmt.Errorf("项目验收输出不完整：缺少 %s: %w", required, errors.New("project tests did not complete"))
+			return fmt.Errorf("项目测试没有跑完：缺少 %s: %w", required, errors.New("project tests did not complete"))
 		}
 	}
 	return nil
@@ -1054,18 +766,19 @@ func validateProjectTestOutput(number, output string) error {
 func validateProjectSeamSource(name, source string, seam projectSeam) error {
 	parsed, err := parser.ParseFile(token.NewFileSet(), name, source, 0)
 	if err != nil {
-		return fmt.Errorf("当前关卡代码无法解析: %w", err)
+		return fmt.Errorf("这段代码无法解析: %w", err)
 	}
 	if parsed.Name.Name != "ledgeragent" {
-		return errors.New("企业项目代码必须使用 package ledgeragent")
+		return errors.New("请把第一行的包名写成 package ledgeragent")
 	}
-	allowedImports, ok := projectSeamImports[seam.Number]
-	if !ok {
-		return errors.New("当前关卡缺少导入白名单")
+	forbiddenImports := map[string]bool{
+		"log": true, "net": true, "net/http": true, "os": true,
+		"os/exec": true, "plugin": true, "runtime": true, "syscall": true,
+		"testing": true, "unsafe": true,
 	}
 	for _, item := range parsed.Imports {
 		path, unquoteErr := strconv.Unquote(item.Path.Value)
-		if unquoteErr != nil || !allowedImports[path] {
+		if unquoteErr != nil || forbiddenImports[path] {
 			return fmt.Errorf("企业项目代码禁止导入 %s", item.Path.Value)
 		}
 	}
@@ -1074,11 +787,11 @@ func validateProjectSeamSource(name, source string, seam projectSeam) error {
 		switch value := declaration.(type) {
 		case *ast.GenDecl:
 			if value.Tok != token.IMPORT {
-				return errors.New("当前关卡只允许声明目标函数；请勿复制类型、变量或参考实现")
+				return errors.New("这里请只写题目要求的函数，不要复制类型、变量或参考答案")
 			}
 		case *ast.FuncDecl:
 			if value.Recv != nil || declared != "" || value.Name.Name != seam.Function {
-				return fmt.Errorf("当前关卡只能声明函数 %s", seam.Function)
+				return fmt.Errorf("这道练习只能声明函数 %s", seam.Function)
 			}
 			inputs, err := fieldTypeNames(value.Type.Params)
 			if err != nil || !equalStrings(inputs, seam.Inputs) {
@@ -1090,11 +803,11 @@ func validateProjectSeamSource(name, source string, seam projectSeam) error {
 			}
 			declared = value.Name.Name
 		default:
-			return errors.New("当前关卡包含不允许的顶层声明")
+			return errors.New("这段代码包含题目未要求的顶层声明，请只保留目标函数")
 		}
 	}
 	if declared == "" {
-		return fmt.Errorf("缺少当前关卡函数 %s", seam.Function)
+		return fmt.Errorf("缺少练习要求的函数 %s", seam.Function)
 	}
 	if err := validateLearningSource(name, source); err != nil {
 		return err
@@ -1200,10 +913,6 @@ func runFiles(ctx context.Context, files map[string]string, name string, args ..
 		return "", err.Error(), err
 	}
 	defer os.RemoveAll(dir)
-	tempDir := filepath.Join(dir, ".tmp")
-	if err := os.MkdirAll(tempDir, 0o700); err != nil {
-		return "", err.Error(), err
-	}
 	for name, content := range files {
 		if strings.HasSuffix(name, ".go") {
 			if err := validateLearningSource(name, content); err != nil {
@@ -1231,7 +940,7 @@ func runFiles(ctx context.Context, files map[string]string, name string, args ..
 	// small `ulimit -u` can prevent the Go compiler itself from starting. The
 	// server's semaphore and wall-clock timeout bound exercise process usage.
 	shell := "ulimit -t 8; ulimit -n 64; ulimit -f 131072; exec " + shellJoin(name, args...)
-	env := []string{"PATH=" + os.Getenv("PATH"), "LANG=C.UTF-8", "LC_ALL=C.UTF-8", "CGO_ENABLED=0", "GO111MODULE=on", "GOWORK=off", "GOPROXY=off", "GOSUMDB=off", "GOTELEMETRY=off", "GOMAXPROCS=2", "HOME=" + dir, "TMPDIR=" + tempDir, "GOCACHE=" + filepath.Join(dir, "go-cache"), "GOMODCACHE=" + filepath.Join(dir, "go-mod-cache")}
+	env := []string{"PATH=" + os.Getenv("PATH"), "LANG=C.UTF-8", "LC_ALL=C.UTF-8", "CGO_ENABLED=0", "GO111MODULE=off", "GOWORK=off", "GOPROXY=off", "GOTELEMETRY=off", "GOMAXPROCS=2", "HOME=" + dir, "TMPDIR=" + dir, "GOCACHE=" + filepath.Join(dir, "go-cache"), "GOMODCACHE=" + filepath.Join(dir, "go-mod-cache")}
 	return runCommandFiles(ctx, dir, env, command, "sandbox-exec", "-p", profile, "/bin/sh", "-c", shell)
 }
 

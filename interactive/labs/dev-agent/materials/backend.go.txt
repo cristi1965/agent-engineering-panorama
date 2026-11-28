@@ -1,0 +1,8 @@
+// staging service / api-b2 / commit b222222
+// request.State 仅从 JSON 字段 state 读取，不接受 display_state 别名。
+if request.State == "" {
+    return HTTPError(400, "FIELD_MISSING")
+}
+if request.State != "ready" {
+    return HTTPError(409, "NOT_READY")
+}
