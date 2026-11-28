@@ -1,4 +1,4 @@
-import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.10.4';
+import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.10.5';
 
 function readStoredJSON(key, fallback, validate) {
   try {
@@ -63,7 +63,7 @@ function renderOutline() {
   $('#outlineDisclosure').open=window.innerWidth>1200;
   $('#outlineLinks').innerHTML=targets.map(({node,label,sub},i)=>`<a href="#${esc(state.units[state.currentIndex].id)}" data-outline="${i}" class="${sub?'outline-sub':''}">${esc(label)}</a>`).join('');
   const activate=index=>{const node=targets[index]?.node;if(node){const sections=[...document.querySelectorAll('[data-reading-section]')];const current=sections.filter(a=>{const target=$('#'+a.dataset.readingSection);return target===node||Boolean(target.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING);}).pop();sections.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}aside.querySelectorAll('[data-outline]').forEach(a=>{const on=Number(a.dataset.outline)===index;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});};
-  syncArticleOutline=()=>{if(readerTab!=='read'||readerAll||articleContinuous)return false;const node=document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')[articleIndex];const index=targets.findIndex(t=>t.node===node);if(index<0)return false;activate(index);return true;};
+  syncArticleOutline=()=>false;
   const jump=index=>{const node=targets[index].node;revealReaderTarget(node);activate(index);if(window.innerWidth<=1200)$('#outlineDisclosure').open=false;};
   aside.querySelectorAll('[data-outline]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jump(Number(a.dataset.outline));}));
   outlineObserver=new IntersectionObserver(entries=>{if(syncArticleOutline())return;const entering=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(entering.length)activate(targets.findIndex(t=>t.node===entering[0].target));},{rootMargin:'-80px 0px -60% 0px'});
@@ -82,7 +82,7 @@ function switchNavigation(view) {
  localStorage.setItem('manga-go-navigation-view',view);state.units=flattenUnits(state.data);state.currentIndex=Math.max(0,state.units.findIndex(unit=>unit.id===currentId));
  if($('#unitView').classList.contains('hidden'))renderNav();else openUnit(currentId,state.stage);
 }
-let readerTab='read', readerAll=false, articleIndex=0, articleContinuous=false;
+let readerTab='read', readerAll=false;
 const focusPanels={read:['incidentCard','predictionCard','technicalCard','architectureMap','chatCard'],practice:['labRouteCard','codeCard','exerciseCard','supplementList'],reference:['interviewSummary','referenceCard']};
 function arrangeReader(){
  const view=$('#unitView');
@@ -97,25 +97,9 @@ function arrangeReader(){
  }
 }
 function updateArticlePage(){
- const sections=[...document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')];
- sections.forEach((node,i)=>node.hidden=!readerAll&&!articleContinuous&&i!==articleIndex);
- const verification=$('#technicalCard .engineering-verification');if(verification)verification.hidden=!readerAll&&!articleContinuous&&articleIndex!==sections.length-1;
- const select=$('#articlePageSelect');if(select)select.value=String(articleIndex);
- const back=$('[data-article-prev]'),next=$('[data-article-next]');if(back)back.disabled=articleIndex===0;if(next)next.disabled=articleIndex>=sections.length-1;
- $('#articlePager')?.classList.toggle('hidden',readerAll);
- const hint=$('#readerViewHint');if(hint&&readerTab==='read'&&!readerAll)hint.textContent=sections.length<2?'当前是正文，图解与对话都在这里。':articleContinuous?'当前显示整章正文。点击“每次只看一小节”可恢复分节浏览。':'当前是正文。下方每次显示一个小节，用“下一小节”继续。';
- const toggle=$('[data-article-continuous]');if(toggle){toggle.setAttribute('aria-pressed',String(articleContinuous));toggle.textContent=articleContinuous?'每次只看一小节':'显示整章正文';}
+ // Article sections stay visible: navigation scrolls instead of replacing content.
+ document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section, #technicalCard .engineering-verification').forEach(node=>node.hidden=false);
  updateChapterProgress();
- syncArticleOutline();
-}
-function setupArticlePager(){
- articleIndex=0;articleContinuous=false;
- const sections=[...document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')];if(sections.length<2)return;
- const pager=document.createElement('nav');pager.id='articlePager';pager.className='article-pager';pager.setAttribute('aria-label','正文分节');
- pager.innerHTML=`<div><span class="pager-label">正文小节</span><select id="articlePageSelect" aria-label="选择正文小节">${sections.map((node,i)=>`<option value="${i}">${i+1} / ${sections.length} · ${esc(node.querySelector('h4').textContent.replace(/^\d+\s*/,''))}</option>`).join('')}</select></div><div class="pager-actions"><button data-article-prev aria-label="上一小节">← 上一小节</button><button data-article-next aria-label="下一小节">下一小节 →</button><button data-article-continuous aria-pressed="false" title="只展开正文小节，不展开练习与问答">显示整章正文</button></div>`;
- $('#technicalCard').prepend(pager);
- const change=i=>{articleIndex=Math.max(0,Math.min(sections.length-1,i));updateArticlePage();revealReaderTarget(sections[articleIndex]);};
- $('#articlePageSelect').onchange=e=>change(Number(e.target.value));$('[data-article-prev]').onclick=()=>change(articleIndex-1);$('[data-article-next]').onclick=()=>change(articleIndex+1);$('[data-article-continuous]').onclick=()=>{articleContinuous=!articleContinuous;updateArticlePage();};
 }
 function renderPrediction(unit){
  const card=$('#predictionCard');card.replaceChildren();const quiz=unit.selfCheck?.[0];card.hidden=!quiz||unit.sqlVideoPart||Number.isInteger(state.responses[unit.id+':0']);if(card.hidden)return;
@@ -124,7 +108,7 @@ function renderPrediction(unit){
 }
 function setReaderTab(tab,focus=false){
  if(!focusPanels[tab])return;readerTab=tab;
- const guide=$('#readerViewHint');if(guide)guide.textContent=readerAll?'当前显示本章全部内容。点击“返回分页”恢复分开浏览。':({read:'当前是正文。下方每次显示一个小节，用“下一小节”继续。',practice:'当前是练习。这里提供任务、代码和结果检查；正文在左侧入口。',reference:'当前是问答。点击问题展开回答，参考资料在页面下方。'}[tab]);
+ const guide=$('#readerViewHint');if(guide)guide.textContent=readerAll?'当前合并显示正文、练习和问答。点击“分开查看”恢复三个入口。':({read:'正文连续显示，向下阅读即可；用本章目录可直接跳到某个小节。',practice:'当前是练习。这里提供任务、代码和结果检查；正文在左侧入口。',reference:'当前是问答。点击问题展开回答，参考资料在页面下方。'}[tab]);
  for(const panel of document.querySelectorAll('[data-reader-panel]'))panel.hidden=!readerAll&&panel.dataset.readerPanel!==tab;
  document.querySelectorAll('[data-reader-tab]').forEach(button=>{const active=button.dataset.readerTab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;});
  $('#unitView').dataset.readerTab=tab;$('#unitView').classList.toggle('reader-all',readerAll);updateArticlePage();
@@ -134,7 +118,7 @@ function setReaderTab(tab,focus=false){
 }
 function revealReaderTarget(node){
  const panel=node.closest('[data-reader-panel]');if(panel&&!readerAll)setReaderTab(panel.dataset.readerPanel);
- const section=node.closest('.engineering-section');if(section){const sections=[...document.querySelectorAll('#technicalCard > .engineering-article > .engineering-section')];const i=sections.indexOf(section);if(i>=0){articleIndex=i;updateArticlePage();}}
+
  node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'start',behavior:'auto'});
 }
 function updateChapterProgress(){
@@ -152,8 +136,8 @@ function renderReadingSections(){
  $('#readingSections').innerHTML=`<div role="tablist" aria-label="章节内容"><button role="tab" id="reader-tab-read" aria-controls="reader-panel-read" data-reader-tab="read"><b>正文</b><small>文章、图解与对话</small></button><button role="tab" id="reader-tab-practice" aria-controls="reader-panel-practice" data-reader-tab="practice"><b>练习</b><small>写代码、运行与检查</small></button><button role="tab" id="reader-tab-reference" aria-controls="reader-panel-reference" data-reader-tab="reference" data-reading-section="interviewSummary"><b>问答</b><small>常见追问与参考资料</small></button></div><button id="readerExpandAll" aria-pressed="false" title="在一页显示正文、练习和问答，适合连续浏览或打印">全文浏览</button>`;
  let hint=$('#readerViewHint');if(!hint){hint=document.createElement('p');hint.id='readerViewHint';hint.className='reader-view-hint';$('#readingSections').after(hint);}
  $('#readingSections').querySelectorAll('[data-reader-tab]').forEach(button=>{button.onclick=()=>setReaderTab(button.dataset.readerTab,true);button.onkeydown=e=>{const tabs=[...$('#readingSections').querySelectorAll('[role=tab]')],i=tabs.indexOf(button);if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const index=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;setReaderTab(tabs[index].dataset.readerTab);tabs[index].focus();}};});
- $('#readerExpandAll').onclick=e=>{readerAll=!readerAll;e.currentTarget.setAttribute('aria-pressed',String(readerAll));e.currentTarget.textContent=readerAll?'返回分页':'全文浏览';setReaderTab(readerTab);};
- setupArticlePager();renderPrediction(unit);setReaderTab(state.stage==='practice'?'practice':'read');
+ $('#readerExpandAll').onclick=e=>{readerAll=!readerAll;e.currentTarget.setAttribute('aria-pressed',String(readerAll));e.currentTarget.textContent=readerAll?'分开查看':'全文浏览';setReaderTab(readerTab);};
+ renderPrediction(unit);setReaderTab(state.stage==='practice'?'practice':'read');
 }
 function collectReferences() {
   const card=$('#referenceCard');card.replaceChildren();
@@ -1097,7 +1081,7 @@ function renderSearch(query) {
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.10.4', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.10.5', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
   knowledgeSearch=createKnowledgeSearch(state.data.chapters.flatMap(chapter=>[chapter,...chapter.supplements]));
