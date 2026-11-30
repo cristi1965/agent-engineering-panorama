@@ -1,4 +1,4 @@
-/* Playback follows numbered nodes; it is a reading aid, not an execution engine. */
+/* Controls for explicit edge playback and separate node reading. */
 .diagram-playback { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 24px; border-bottom:1px solid var(--line); color:var(--muted); background:var(--paper); }
 .diagram-playback button { border:1px solid var(--line); color:var(--ink); }
 .diagram-playback button[aria-pressed="true"] { background:var(--teal); color:var(--blue); }
@@ -26,4 +26,43 @@
 }
 @media(prefers-reduced-motion:reduce) {
  .mechanism-diagram *, .diagram-dialog * { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
+
+/* Mechanism cards: a quiet surface, semantic tints, one moving message. */
+.mechanism-diagram { --motion-accent:#0f766e; --motion-wash:#edf6f3; border-radius:16px; box-shadow:0 4px 18px rgb(28 36 35 / 3%); }
+.mechanism-diagram[data-kind="state"] { --motion-accent:#8363a0; --motion-wash:#f4eff8; }
+.mechanism-diagram[data-kind="data"] { --motion-accent:#396d9c; --motion-wash:#eef4fa; }
+.mechanism-diagram[data-kind="relationship"] { --motion-accent:#a37532; --motion-wash:#faf5e9; }
+.mechanism-diagram figcaption { border-top:3px solid var(--motion-accent); }
+.mechanism-diagram .diagram-type { color:var(--motion-accent); }
+.mechanism-diagram .diagram-canvas { background:linear-gradient(135deg,var(--paper-strong),var(--motion-wash)); }
+.mechanism-diagram .diagram-node rect { rx:12px; }
+.mechanism-diagram .diagram-node[aria-pressed="true"] rect,
+.mechanism-diagram .diagram-node[aria-pressed="true"] polygon { fill:var(--motion-wash); stroke:var(--motion-accent); stroke-width:2; }
+.mechanism-diagram .diagram-edge.active path { stroke:var(--motion-accent); stroke-width:2.5; }
+.diagram-packet { fill:var(--motion-accent); stroke:var(--paper-strong); stroke-width:2; filter:drop-shadow(0 0 4px var(--motion-accent)); pointer-events:none; }
+.diagram-playback button { border-radius:7px; padding:6px 10px; font-size:12px; background:var(--paper-strong); }
+.diagram-playback button[aria-pressed="true"] { background:var(--motion-accent); color:#fff; border-color:var(--motion-accent); }
+.diagram-playback [data-diagram-play] { color:var(--motion-accent); border-color:var(--motion-accent); }
+.diagram-playback [data-diagram-play][aria-pressed="true"] { color:#fff; }
+.diagram-playback button[hidden] { display:none; }
+.diagram-speed { display:flex; align-items:center; gap:4px; font-size:11px; margin-left:auto; }
+.diagram-speed select { width:auto; min-height:30px; padding:3px 5px; font-size:11px; border:1px solid var(--line); border-radius:6px; background:var(--paper-strong); color:var(--ink); }
+.diagram-playback small { flex-basis:100%; line-height:1.6; }
+.diagram-routes { display:flex; flex-wrap:wrap; gap:8px; padding:12px 24px; border-bottom:1px solid var(--line); }
+.diagram-routes:empty { display:none; }
+.diagram-routes button { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; max-width:100%; text-align:left; overflow-wrap:anywhere; border:1px solid var(--line); border-radius:8px; padding:9px 12px; color:var(--ink); background:var(--paper-strong); font-size:12px; line-height:1.5; }
+.diagram-routes button span { color:var(--motion-accent); font-weight:600; }
+.diagram-routes button:hover { border-color:var(--motion-accent); background:var(--motion-wash); }
+.diagram-routes button:focus-visible { outline:2px solid var(--motion-accent); outline-offset:3px; }
+.mechanism-diagram[data-view="sequence"] .diagram-routes { display:none; }
+body.dark .mechanism-diagram { --motion-accent:#78cbbb; --motion-wash:#203b35; }
+body.dark .mechanism-diagram[data-kind="state"] { --motion-accent:#c2a7e2; --motion-wash:#302a3d; }
+body.dark .mechanism-diagram[data-kind="data"] { --motion-accent:#91bde7; --motion-wash:#243443; }
+body.dark .mechanism-diagram[data-kind="relationship"] { --motion-accent:#dfbc7c; --motion-wash:#3b3426; }
+@media(max-width:650px) {
+ .diagram-routes { padding:10px 16px; }
+ .diagram-routes button { flex:1 1 150px; }
+ .diagram-speed { margin-left:0; }
+ .diagram-playback { gap:6px; }
 }
