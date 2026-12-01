@@ -1,4 +1,4 @@
-import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.11.1';
+import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.12.0';
 
 function readStoredJSON(key, fallback, validate) {
   try {
@@ -920,7 +920,7 @@ function openUnit(id, stage = 'understand') {
     const articleText=$('#technicalCard').querySelector('.engineering-article')?.textContent||'';
     const storeArticle=unit.sqlLesson||unit.sqlVideoPart||/蜜雪|奶茶|门店|饮品|找零|收款/.test(articleText);
     $(storeArticle?'#reader-panel-read':'#reader-panel-practice').prepend(note);
-  }enhanceArticleCode();ReaderDiagrams.bind($('#technicalCard'));
+  }enhanceArticleCode();ReaderDiagrams.bind($('#technicalCard'));ReaderProse.enhance($('#unitView'));
   $('#completeButton').innerHTML = state.completed.has(unit.id) ? '本节已完成 <span>✓</span>' : '标记本节完成 <span>✓</span>';
   $('#continueUnitButton').classList.toggle('hidden', !state.completed.has(unit.id) || index === state.units.length - 1);
   $('#prevButton').disabled = index === 0; $('#nextButton').disabled = index === state.units.length - 1;
@@ -1089,7 +1089,7 @@ function renderSearch(query) {
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.11.1', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.12.0', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
   knowledgeSearch=createKnowledgeSearch(state.data.chapters.flatMap(chapter=>[chapter,...chapter.supplements]));

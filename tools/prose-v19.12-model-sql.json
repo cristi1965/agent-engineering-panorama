@@ -1,0 +1,4045 @@
+{
+  "reviewedUnits": [
+    "chapter-25",
+    "chapter-26",
+    "chapter-27",
+    "chapter-28",
+    "chapter-29",
+    "chapter-30",
+    "chapter-31",
+    "chapter-32",
+    "supplement-sql-video-001",
+    "supplement-sql-video-002",
+    "supplement-sql-video-003",
+    "supplement-sql-video-004",
+    "supplement-sql-video-005",
+    "supplement-sql-video-006",
+    "chapter-33",
+    "supplement-sql-video-007",
+    "supplement-sql-video-008",
+    "supplement-sql-video-009",
+    "supplement-sql-video-010",
+    "supplement-sql-video-011",
+    "supplement-sql-video-012",
+    "supplement-sql-video-013",
+    "supplement-sql-video-014",
+    "supplement-sql-video-015",
+    "supplement-sql-video-016",
+    "supplement-sql-video-017",
+    "chapter-34",
+    "supplement-sql-video-018",
+    "supplement-sql-video-019",
+    "supplement-sql-video-020",
+    "supplement-sql-video-021",
+    "supplement-sql-video-022",
+    "supplement-sql-video-023",
+    "supplement-sql-video-024",
+    "supplement-sql-video-025",
+    "supplement-sql-video-026",
+    "supplement-sql-video-027",
+    "supplement-sql-video-028",
+    "supplement-sql-video-029",
+    "supplement-sql-video-030",
+    "chapter-35",
+    "supplement-sql-video-031",
+    "supplement-sql-video-032",
+    "supplement-sql-video-033",
+    "supplement-sql-video-034",
+    "supplement-sql-video-035",
+    "supplement-sql-video-036",
+    "supplement-sql-video-037",
+    "supplement-sql-video-038",
+    "supplement-sql-video-039",
+    "supplement-sql-video-040",
+    "chapter-36",
+    "supplement-sql-video-041",
+    "supplement-sql-video-042",
+    "supplement-sql-video-043",
+    "supplement-sql-video-044",
+    "chapter-37",
+    "supplement-sql-video-045",
+    "supplement-sql-video-046",
+    "supplement-sql-video-047",
+    "supplement-sql-video-048",
+    "supplement-sql-video-049",
+    "supplement-sql-video-050",
+    "supplement-sql-video-051",
+    "supplement-sql-video-052",
+    "supplement-sql-video-053",
+    "supplement-sql-video-054",
+    "chapter-38",
+    "supplement-sql-video-055",
+    "supplement-sql-video-056",
+    "supplement-sql-video-057",
+    "supplement-sql-video-058",
+    "supplement-sql-video-059",
+    "supplement-sql-video-060",
+    "supplement-sql-video-061",
+    "supplement-sql-video-062",
+    "chapter-39",
+    "supplement-sql-video-063",
+    "supplement-sql-video-064",
+    "supplement-sql-video-065",
+    "supplement-sql-video-066",
+    "supplement-sql-video-067",
+    "chapter-40",
+    "supplement-sql-video-068",
+    "supplement-sql-video-069",
+    "supplement-sql-video-070",
+    "supplement-sql-video-071",
+    "supplement-sql-video-072",
+    "supplement-sql-video-073",
+    "supplement-sql-video-074",
+    "supplement-sql-video-075",
+    "supplement-sql-video-076",
+    "supplement-sql-video-077",
+    "supplement-sql-video-078",
+    "chapter-41",
+    "supplement-sql-video-079",
+    "supplement-sql-video-080",
+    "supplement-sql-video-081",
+    "supplement-sql-video-082",
+    "supplement-sql-video-083",
+    "supplement-sql-video-084",
+    "chapter-42",
+    "supplement-sql-video-085",
+    "supplement-sql-video-086",
+    "supplement-sql-video-087",
+    "supplement-sql-video-088",
+    "supplement-sql-video-089",
+    "supplement-sql-video-090",
+    "supplement-sql-video-091",
+    "supplement-sql-video-092",
+    "supplement-sql-video-093",
+    "supplement-sql-video-094",
+    "chapter-43",
+    "supplement-sql-video-095",
+    "supplement-sql-video-096",
+    "supplement-sql-video-097",
+    "supplement-sql-video-098",
+    "supplement-sql-video-099",
+    "supplement-sql-video-100",
+    "supplement-sql-video-101",
+    "supplement-sql-video-102",
+    "supplement-sql-video-103",
+    "chapter-44",
+    "supplement-sql-video-104",
+    "supplement-sql-video-105",
+    "supplement-sql-video-106",
+    "supplement-sql-video-107",
+    "supplement-sql-video-108",
+    "supplement-sql-video-109",
+    "supplement-sql-video-110",
+    "supplement-sql-video-111",
+    "supplement-sql-video-112",
+    "supplement-sql-video-113",
+    "supplement-sql-video-114",
+    "supplement-sql-video-115",
+    "supplement-sql-video-116",
+    "supplement-sql-video-117",
+    "supplement-sql-video-118",
+    "supplement-sql-video-119",
+    "supplement-sql-video-120",
+    "supplement-sql-video-121",
+    "supplement-sql-video-122",
+    "supplement-sql-video-123",
+    "supplement-sql-video-124",
+    "supplement-sql-video-125",
+    "supplement-sql-video-126",
+    "supplement-sql-video-127",
+    "supplement-sql-video-128",
+    "supplement-sql-video-129",
+    "supplement-sql-video-130",
+    "supplement-sql-video-131",
+    "supplement-sql-video-132",
+    "supplement-sql-video-133",
+    "supplement-sql-video-134",
+    "chapter-45",
+    "supplement-sql-video-135",
+    "supplement-sql-video-136",
+    "supplement-sql-video-137",
+    "supplement-sql-video-138",
+    "supplement-sql-video-139",
+    "supplement-sql-video-140",
+    "supplement-sql-video-141",
+    "supplement-sql-video-142",
+    "supplement-sql-video-143",
+    "supplement-sql-video-144",
+    "supplement-sql-video-145",
+    "supplement-sql-video-146",
+    "chapter-46",
+    "supplement-sql-video-147",
+    "supplement-sql-video-148",
+    "supplement-sql-video-149",
+    "supplement-sql-video-150",
+    "supplement-sql-video-151",
+    "supplement-sql-video-152",
+    "supplement-sql-video-153",
+    "supplement-sql-video-154",
+    "supplement-sql-video-155"
+  ],
+  "edits": [
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "模型接收的文字要先经过编码。理解这条转换链，才能解释同样长度的两份材料为什么消耗不同额度，也才能判断删掉哪些内容会破坏证据。",
+      "after": "- 文字要先切成词元、转换成编号，再映射为向量，才能进入模型计算。\n- 因此，字数相同的两份材料可能消耗不同的词元额度。\n- 缩短输入时，也要检查是否删掉了判断所需的条件和来源。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "title"
+      ],
+      "before": "训练与调用使用同一表示入口",
+      "after": "提供上下文不等于训练模型",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "注意力机制让模型计算不同位置之间的关系。它解释了上下文为什么有用，也揭示了长输入与高并发为何会增加计算和存储压力。",
+      "after": "- 注意力机制计算不同位置之间的关系，让模型能够参考前文。\n- 输入越长，需要处理的位置越多。\n- 并发请求增加时，还要为更多序列保存中间结果。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "注意力为位置表示计算查询向量、键向量和值向量，通常写作 Q、K、V。查询与可见位置的键比较得到分数，归一化之后形成权重，再对值加权汇合。多头机制允许并行形成不同的关系表示。",
+      "after": "- 模型根据各位置的表示计算查询向量 Q、键向量 K 和值向量 V。\n- 当前查询与可见位置的键比较，得到一组分数。\n- 将分数归一化为权重后，模型按权重对值向量求和。\n- 多头注意力并行执行多组这样的计算，表示不同的位置关系。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "diagram",
+        "title"
+      ],
+      "before": "可见位置怎样汇合",
+      "after": "模型怎样组合可见位置的信息",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "大语言模型依据已有序列产生后续内容。流畅表达来自概率计算与逐步生成，而事实确认、工具执行和业务成功仍需要外部证据。",
+      "after": "- 大语言模型根据已有内容，逐个词元生成回答。\n- 它可以生成流畅文字。\n- 要确认文字中的事实、工具是否执行成功，仍需查询资料或核对外部系统的返回结果。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "title"
+      ],
+      "before": "生成意图与执行结果采用不同证据",
+      "after": "模型提出操作后，还要核对执行结果",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "opening",
+        0
+      ],
+      "before": "模型标着巨大总参数，部署成本却不能按每次激活参数直接估。",
+      "after": "模型的总参数量很大，部署成本却不能只按每次激活的参数量估算。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "interviewSummary",
+        "problem"
+      ],
+      "before": "模型标着巨大总参数，部署成本却不能按每次激活参数直接估。",
+      "after": "模型的总参数量很大，部署成本却不能只按每次激活的参数量估算。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "混合专家通过稀疏激活扩大模型容量，同时控制每个词元参与的计算。判断它的部署代价，要把计算、权重存储与设备通信分别列出来。",
+      "after": "- 混合专家模型包含多个计算模块，每个词元通常只使用其中一部分。\n- 这让模型能容纳更多参数，而不必每次计算所有参数。\n- 估算部署成本时，要分别计算运算量、权重存储和设备间通信。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "title"
+      ],
+      "before": "总参数与激活参数回答不同问题",
+      "after": "总参数量和激活参数量怎样影响部署",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "推理模型可投入更多生成阶段的计算处理多步约束，但这不是外部操作的执行权。模型提出判断与系统完成行动，需要两套不同的边界和证据。",
+      "after": "推理模型可以在生成阶段花更多计算，比较方案并检查多个条件。模型即使给出了完整计划，系统也必须检查操作权限，再调用工具，并核对工具是否执行成功。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "title"
+      ],
+      "before": "训练形成能力，调用消耗预算",
+      "after": "训练修改参数，调用使用已有参数",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "不同接口可能提供预算或力度选项，其含义和可见内容并不一致。调用方应依接口约定计费、限制和取消，不依赖获取隐藏推理过程。对用户交付的是可核对结论、简要依据及证据缺口。",
+      "after": "- 有些接口允许设置推理预算或推理力度，但不同接口的选项含义、可见内容可能不同。\n- 程序要按各接口的规定处理计费、限制和取消，不依赖获取隐藏推理过程。\n- 向用户提供可核对的结论、简要依据和尚缺哪些证据。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "title"
+      ],
+      "before": "更多计算有价值也有边际成本",
+      "after": "增加推理计算是否值得，要看成功率和成本",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "diagram",
+        "nodes",
+        3,
+        "label"
+      ],
+      "before": "回执入状态",
+      "after": "保存工具返回的结果",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "预算耗尽时保存已核对证据与尚未解决的问题，允许任务有界停止。最终检查还要区分计划质量与执行成功率：更完整的方案可能仍因连接器失败而未完成；失败回执应如实影响最终状态。",
+      "after": "- 预算用完时，保存已核对的证据和尚未解决的问题，然后停止任务。\n- 检查结果时，要分别评价计划和执行：计划即使完整，也可能因连接器失败而没有完成。\n- 最终状态必须反映这些失败。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "closing"
+      ],
+      "before": "写入、取回、更新、过期、删除和权限是完整闭环，向量库只是其中一个索引。",
+      "after": "记忆系统要处理写入、取回、更新、过期和删除，并在各步检查权限。向量库只负责其中一类索引。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "检索增强生成把外部资料带入回答过程。它的价值来自可更新、可追溯的证据供给；长上下文和缓存改变了资源使用方式，却没有取消资料选择和权限控制。",
+      "after": "- 检索增强生成先查找外部资料，再让模型据此回答。\n- 资料可以更新，回答也能回查来源。\n- 即使模型支持长上下文或前缀缓存，系统仍要选择相关材料，并检查用户是否有权读取。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "title"
+      ],
+      "before": "召回与重排分别减少哪种遗漏",
+      "after": "先找候选资料，再按问题排序",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "title"
+      ],
+      "before": "资料更新必须传播到派生内容",
+      "after": "原资料变了，索引、摘要和缓存也要更新",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "每个片段应携带来源、版本、时间与访问范围，答案引用能回查原文。资料撤销或更新时，依赖它的索引、摘要和业务答案缓存都要纳入失效；只更新文档正文可能让旧摘要继续传播错误结论。",
+      "after": "- 每个资料片段都应记录来源、版本、时间和访问范围，让读者能从答案引用回查原文。\n- 原资料更新或撤销后，还要更新或停用依赖它的索引、摘要和答案缓存。\n- 只改正文，旧摘要仍可能把错误内容带入回答。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "closing"
+      ],
+      "before": "Agent 先按任务拆角色，再用真实工具闭环测成功率、成本、延迟和安全。",
+      "after": "先按任务分配 Agent 的职责，再接入真实工具，测量任务成功率、成本和延迟，并检查权限限制。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "title"
+      ],
+      "before": "模型路线怎样对应任务约束",
+      "after": "怎样按任务选择模型",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "模型结构、训练方法、输入模态和部署方式描述不同维度。选择路线需要明确任务和资源约束，再用完整调用链的结果比较，不能把不同维度排成一条名次。",
+      "after": "- 选模型前，先明确要完成什么任务、能使用多少资源。\n- 模型结构、训练方法、支持的输入类型和部署方式各有含义。\n- 应在完整调用流程中比较效果，不能把这些标签直接排出高低。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "title"
+      ],
+      "before": "调用接口相近仍需适配契约",
+      "after": "接口格式相似，也要核对具体行为",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "title"
+      ],
+      "before": "用任务证据选择部署组合",
+      "after": "用实际任务比较模型与部署方式",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        6,
+        "title"
+      ],
+      "before": "让 LoRA 的收益有一个干净对照",
+      "after": "固定比较条件，再检查 LoRA 的效果",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "why"
+      ],
+      "before": "一张表存一类东西，编号用来把表连起来。",
+      "after": "顾客和订单分别存表。每行顾客用 customer_id 标识，订单记录这个编号，查询时便能找到订单所属的顾客。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "sqlLesson",
+        "sections",
+        1,
+        "why"
+      ],
+      "before": "每个后续查询都用这几行，结果可以自己算出来。",
+      "after": "后续查询沿用这组顾客和订单。数据量很小，可以手算结果，再与查询返回的行逐项核对。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "一张表存一类东西，编号用来把表连起来。",
+      "after": "顾客和订单分别存表。每行顾客用 customer_id 标识，订单记录这个编号，查询时便能找到订单所属的顾客。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "diagram",
+        "nodes",
+        1,
+        "label"
+      ],
+      "before": "订单外键",
+      "after": "订单中的顾客编号",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "每个后续查询都用这几行，结果可以自己算出来。",
+      "after": "后续查询沿用这组顾客和订单。数据量很小，可以手算结果，再与查询返回的行逐项核对。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-33",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-33",
+      "path": [
+        "sqlLesson",
+        "sections",
+        1,
+        "why"
+      ],
+      "before": "IN 选几个值，BETWEEN 包含两端，LIKE 找固定模式；没有值要用 IS NULL，不能写 = NULL。",
+      "after": "- IN 判断列值是否在给定列表中。\n- BETWEEN 判断是否在指定范围内，并包含两端。\n- LIKE 按文字模式匹配。\n- NULL 表示未知或缺失，要用 IS NULL 判断，不能写 = NULL。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-33",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "diagram",
+        "caption"
+      ],
+      "before": "图是查询的关系语义说明；优化器可选择不同物理计划。",
+      "after": "- 图中展示筛选、选列和排序分别决定哪些结果。\n- 数据库实际采用的执行计划由优化器选择。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-33",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "IN 选几个值，BETWEEN 包含两端，LIKE 找固定模式；没有值要用 IS NULL，不能写 = NULL。",
+      "after": "- IN 判断列值是否在给定列表中。\n- BETWEEN 判断是否在指定范围内，并包含两端。\n- LIKE 按文字模式匹配。\n- NULL 表示未知或缺失，要用 IS NULL 判断，不能写 = NULL。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "sqlLesson",
+        "sections",
+        2,
+        "why"
+      ],
+      "before": "UNION 把两组同列数、相容类型的结果接起来并去重；需要保留重复行用 UNION ALL。",
+      "after": "UNION 合并两组查询结果，并去掉重复行。两组结果的列数必须相同，对应列的类型要相容。若需要保留重复行，使用 UNION ALL。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "UNION 把两组同列数、相容类型的结果接起来并去重；需要保留重复行用 UNION ALL。",
+      "after": "UNION 合并两组查询结果，并去掉重复行。两组结果的列数必须相同，对应列的类型要相容。若需要保留重复行，使用 UNION ALL。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-35",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-36",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-37",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-38",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-39",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-40",
+      "path": [
+        "dialogue",
+        1,
+        "text"
+      ],
+      "before": "写存储过程并传入顾客编号；DELIMITER 只服务客户端，不是过程语句。",
+      "after": "写存储过程，传入顾客编号；DELIMITER 用来设置客户端分隔符，不是过程语句。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-40",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-41",
+      "path": [
+        "opening",
+        1
+      ],
+      "before": "每行触发器在后台执行，调用方没意识到额外写入。",
+      "after": "每更新一行都会执行触发器，调用方没有计入这些额外写入。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-41",
+      "path": [
+        "dialogue",
+        1,
+        "text"
+      ],
+      "before": "用触发器写审计表；先建日志表，并测试隐式副作用与执行顺序。",
+      "after": "用触发器写审计表；先建日志表，再检查执行顺序、额外写入和锁等待。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-41",
+      "path": [
+        "eli5",
+        "whenItMatters"
+      ],
+      "before": "每行触发器在后台执行，调用方没意识到额外写入。",
+      "after": "每更新一行都会执行触发器，调用方没有计入这些额外写入。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-41",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "why"
+      ],
+      "before": "需要同成同败的写入放在事务里；失败 ROLLBACK，成功 COMMIT。",
+      "after": "- 订单状态和积分需要一起修改，就把两次写入放在同一个事务中。\n- 全部成功后用 COMMIT 提交。\n- 执行失败则用 ROLLBACK 撤销尚未提交的修改。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "RR 为什么不等于永远读旧数据？ InnoDB 一致性读使用 Read View 与 undo 版本；加锁读和写操作读取并锁定当前记录。混用时必须明确语义，不能用快照余额直接保证扣款。 用条件更新余额和受影响行数保证扣减条件，必要时加锁读取。",
+      "after": "- 可重复读（RR）为什么不总是读旧数据？\n- InnoDB 的普通一致性读通过 Read View 确定可见版本，并从 undo 记录取得旧版本。\n- 加锁读和写操作则读取并锁定当前记录。\n- 不能只凭快照中的余额就决定扣款。\n- 应使用带余额条件的更新并检查受影响行数，必要时先加锁读取。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "需要同成同败的写入放在事务里；失败 ROLLBACK，成功 COMMIT。",
+      "after": "- 订单状态和积分需要一起修改，就把两次写入放在同一个事务中。\n- 全部成功后用 COMMIT 提交。\n- 执行失败则用 ROLLBACK 撤销尚未提交的修改。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "dialogue",
+        1,
+        "text"
+      ],
+      "before": "金额用 DECIMAL，日期未知用 NULL；再用非空、外键和 CHECK 约束守住边界。",
+      "after": "金额用 DECIMAL，日期未知用 NULL；非空、外键和 CHECK 分别检查对应条件。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "closing"
+      ],
+      "before": "类型和约束共同表达金额、空值与引用边界，避免用假值掩盖未知。",
+      "after": "- 用类型和约束限制金额、空值和表间引用。\n- 值未知时保留 NULL，不要填入假值。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "why"
+      ],
+      "before": "金额要用 DECIMAL，不能用会出现舍入误差的浮点数。NOT NULL、外键和 CHECK 在写入时守住底线。",
+      "after": "- 金额用 DECIMAL 保存，避免二进制浮点带来的精度问题。\n- NOT NULL 拒绝空值，外键检查引用是否存在，CHECK 检查指定条件。\n- 不满足约束的写入会被拒绝。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "金额要用 DECIMAL，不能用会出现舍入误差的浮点数。NOT NULL、外键和 CHECK 在写入时守住底线。",
+      "after": "- 金额用 DECIMAL 保存，避免二进制浮点带来的精度问题。\n- NOT NULL 拒绝空值，外键检查引用是否存在，CHECK 检查指定条件。\n- 不满足约束的写入会被拒绝。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-44",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "why"
+      ],
+      "before": "索引像目录，能减少扫描，但写入要维护它；先测查询再决定。",
+      "after": "- 索引可以帮助数据库定位符合条件的行，减少扫描量。\n- 插入和更新数据时，数据库也要维护索引。\n- 先测查询耗时和扫描量，再决定是否新增索引。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "sqlLesson",
+        "sections",
+        1,
+        "why"
+      ],
+      "before": "按顾客查订单并按编号排序时，联合索引可以同时服务过滤和顺序。列顺序要跟常见查询一起判断。",
+      "after": "- 经常按顾客筛选订单、再按订单编号排序时，可以考虑包含这两列的联合索引。\n- 它可能同时帮助筛选和排序。\n- 列的先后顺序要根据常用查询决定。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "索引像目录，能减少扫描，但写入要维护它；先测查询再决定。",
+      "after": "- 索引可以帮助数据库定位符合条件的行，减少扫描量。\n- 插入和更新数据时，数据库也要维护索引。\n- 先测查询耗时和扫描量，再决定是否新增索引。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "按顾客查订单并按编号排序时，联合索引可以同时服务过滤和顺序。列顺序要跟常见查询一起判断。",
+      "after": "- 经常按顾客筛选订单、再按订单编号排序时，可以考虑包含这两列的联合索引。\n- 它可能同时帮助筛选和排序。\n- 列的先后顺序要根据常用查询决定。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "diagram",
+        "nodes",
+        3,
+        "label"
+      ],
+      "before": "实际计划证据",
+      "after": "查看执行计划",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "supplement-sql-video-135",
+      "path": [
+        "sqlPageLesson",
+        "heading"
+      ],
+      "before": "索引章节先明确目标",
+      "after": "先确定查询慢在哪里",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "JOIN 连表，GROUP BY 合账。",
+      "after": "JOIN 按条件连接表，GROUP BY 将记录分组后计算汇总值。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "sqlLesson",
+        "sections",
+        2,
+        "why"
+      ],
+      "before": "QueryContext 返回的是逐行读取的结果；每行 Scan，最后检查 rows.Err。查询超时和连接池也由服务管理。",
+      "after": "QueryContext 成功后返回结果集。用 Next 逐行推进，用 Scan 读取当前行，循环结束后检查 rows.Err。服务还要设置查询超时并管理连接池。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "QueryContext 返回的是逐行读取的结果；每行 Scan，最后检查 rows.Err。查询超时和连接池也由服务管理。",
+      "after": "QueryContext 成功后返回结果集。用 Next 逐行推进，用 Scan 读取当前行，循环结束后检查 rows.Err。服务还要设置查询超时并管理连接池。",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "diagram",
+        "nodes",
+        5,
+        "label"
+      ],
+      "before": "关闭结果返回",
+      "after": "关闭结果集后返回",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "supplement-sql-video-147",
+      "path": [
+        "sqlPageLesson",
+        "heading"
+      ],
+      "before": "权限章节先画出角色",
+      "after": "先区分应用、报表和管理账号",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "supplement-sql-video-155",
+      "path": [
+        "sqlPageLesson",
+        "heading"
+      ],
+      "before": "收尾：按真实任务串起 SQL",
+      "after": "按任务组合查询、事务和索引",
+      "reason": "写清具体机制，减少抽象表达"
+    },
+    {
+      "unitId": "supplement-sql-video-155",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "从“查哪张表”开始，逐步加筛选、连接、汇总；写入前预览范围，跨步修改放事务，慢查询看计划，账号只给必要权限。能解释结果和失败边界，才算真的能用。",
+      "after": "- 先确定查哪张表，再加筛选、连接和汇总。\n- 写入前预览影响范围，需要一起完成的修改放在同一事务中。\n- 慢查询要看执行计划，账号只授必要权限。\n- 还要能解释返回结果和操作失败的条件。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "eli5",
+        "analogy"
+      ],
+      "before": "像处理一份办事材料：先看输入怎样编码，再看计算和记忆各花什么资源。",
+      "after": "分词器先把文字切成词元并编号，嵌入层再把编号映射为向量。编号本身不表示金额是否正确。",
+      "reason": "用真实机制替换重复且无关的比喻"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "eli5",
+        "analogy"
+      ],
+      "before": "像处理一份办事材料：先看输入怎样编码，再看计算和记忆各花什么资源。",
+      "after": "- 当前位置用查询向量与可见位置的键比较，再按权重组合值向量。\n- 这种关联不能证明资料真实。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "eli5",
+        "analogy"
+      ],
+      "before": "像处理一份办事材料：先看输入怎样编码，再看计算和记忆各花什么资源。",
+      "after": "模型每次选出下一个词元，再把它接到已有序列后继续生成。格式和业务值仍由程序校验。",
+      "reason": "用真实机制替换重复且无关的比喻"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "eli5",
+        "analogy"
+      ],
+      "before": "像处理一份办事材料：先看输入怎样编码，再看计算和记忆各花什么资源。",
+      "after": "路由器选择少数前馈网络参与当前词元的计算，其他专家的权重仍要保存。",
+      "reason": "用真实机制替换重复且无关的比喻"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "eli5",
+        "analogy"
+      ],
+      "before": "像处理一份办事材料：先看输入怎样编码，再看计算和记忆各花什么资源。",
+      "after": "- 模型在一次调用中分析问题。\n- Agent 运行系统检查提议、调用工具，并根据返回结果决定下一步。",
+      "reason": "拆成短句和要点，写清具体机制"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "eli5",
+        "analogy"
+      ],
+      "before": "像处理一份办事材料：先看输入怎样编码，再看计算和记忆各花什么资源。",
+      "after": "检索负责找到相关资料，上下文负责容纳本次输入，前缀缓存负责复用计算。三者都要遵守访问权限。",
+      "reason": "用真实机制替换重复且无关的比喻"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "eli5",
+        "analogy"
+      ],
+      "before": "像处理一份办事材料：先看输入怎样编码，再看计算和记忆各花什么资源。",
+      "after": "模型结构、训练方法和输入类型描述不同方面，应在同一任务和资源条件下比较。",
+      "reason": "用真实机制替换重复且无关的比喻"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "一个汉字一定是一个 token 吗？ 不是。分词器把文本映射为词表中的片段，中文、数字、空格和代码的切法依模型而变；不能用字符数直接算费用。 用目标模型的 tokenizer 检查同一段中文、JSON 和转义后的文本。",
+      "after": "- 一个汉字一定是一个 token 吗？\n- 不是。\n- 分词器把文本映射为词表中的片段，中文、数字、空格和代码的切法依模型而变。\n- 不能用字符数直接算费用。\n- 用目标模型的 tokenizer 检查同一段中文、JSON 和转义后的文本。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "预算为什么要预留输出？ 上下文窗口通常要同时容纳输入和输出，还要关注接口对推理内容的计算方式。先给系统规则、工具说明、资料和输出分别定额度，超限先删重复材料。 工具返回一万行时，在哪一层限制，而不是等供应商报错？",
+      "after": "- 预算为什么要预留输出？\n- 上下文窗口通常要同时容纳输入和输出，还要关注接口对推理内容的计算方式。\n- 先给系统规则、工具说明、资料和输出分别定额度，超限先删重复材料。\n- 工具返回一万行时，在哪一层限制，而不是等供应商报错？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "词元（token）是分词器依据词表和规则得到的片段，可以是一部分单词、一个符号，也可能由多个字符组成。分词器把文本变成编号序列；编号只是索引，没有金额、权限或事实真伪这样的业务含义。",
+      "after": "- 词元（token）是分词器依据词表和规则得到的片段，可以是一部分单词、一个符号，也可能由多个字符组成。\n- 分词器把文本变成编号序列。\n- 编号只是索引，没有金额、权限或事实真伪这样的业务含义。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "嵌入层再把编号映射为向量，供后续网络计算。不同模型可能采用不同词表与聊天模板，因此不能把一个汉字固定换算成一个词元，也不能将某个模型的编号直接交给另一个模型解释。",
+      "after": "- 嵌入层再把编号映射为向量，供后续网络计算。\n- 不同模型可能采用不同词表与聊天模板，因此不能把一个汉字固定换算成一个词元，也不能将某个模型的编号直接交给另一个模型解释。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "以“定位发布故障”为例，输入包含目标环境、部署编号、对应提交、错误日志，以及“只给证据和候选原因”的要求。这些材料编码后进入模型；模型输出可以是“提交包含配置变更，但日志所属部署尚未确认，请补充部署映射”。",
+      "after": "- 以“定位发布故障”为例，输入包含目标环境、部署编号、对应提交、错误日志，以及“只给证据和候选原因”的要求。\n- 这些材料编码后进入模型。\n- 模型输出可以是“提交包含配置变更，但日志所属部署尚未确认，请补充部署映射”。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "这个输出说明下一项缺失证据，并不说明模型已经查过线上环境。如果输入只有错误现象，没有部署映射，分词和向量转换也不会补出真实映射。任务所需事实必须由有来源的材料提供。",
+      "after": "- 这个输出说明下一项缺失证据，并不说明模型已经查过线上环境。\n- 如果输入只有错误现象，没有部署映射，分词和向量转换也不会补出真实映射。\n- 任务所需事实必须由有来源的材料提供。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "可见消息之外，系统规则、工具定义、引用片段和历史输出也可能占据输入额度。上下文窗口限制一次计算容纳的序列，接口还可能单独限制输出；推理内容怎样计入用量，要以所用接口的定义为准。",
+      "after": "- 可见消息之外，系统规则、工具定义、引用片段和历史输出也可能占据输入额度。\n- 上下文窗口限制一次计算容纳的序列，接口还可能单独限制输出。\n- 推理内容怎样计入用量，要以所用接口的定义为准。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "先为规则、证据和输出分配预算，再用目标分词器检查完整请求。代码堆栈、转义后的 JSON 与重复工具说明常让估算偏离。压缩时保留环境、版本、否定条件和来源，不能只追求字符更少。",
+      "after": "- 先为规则、证据和输出分配预算，再用目标分词器检查完整请求。\n- 代码堆栈、转义后的 JSON 与重复工具说明常让估算偏离。\n- 压缩时保留环境、版本、否定条件和来源，不能只追求字符更少。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "训练阶段根据大量序列调整模型参数，调用阶段通常使用已确定的参数处理当前输入。把新日志写进提示词，是提供当前上下文，并不等于修改参数，也不意味着下一次独立请求仍然知道这份日志。",
+      "after": "- 训练阶段根据大量序列调整模型参数，调用阶段通常使用已确定的参数处理当前输入。\n- 把新日志写进提示词，是提供当前上下文，并不等于修改参数，也不意味着下一次独立请求仍然知道这份日志。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "更换模型时，用固定材料比较实际输入与输出用量，记录模型版本及模板版本。费用上涨应拆分为请求变长、输出变长、调用次数增加或计价变化；只统计用户输入字数无法区分这些原因。",
+      "after": "- 更换模型时，用固定材料比较实际输入与输出用量，记录模型版本及模板版本。\n- 费用上涨应拆分为请求变长、输出变长、调用次数增加或计价变化。\n- 只统计用户输入字数无法区分这些原因。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value；因果掩码阻止它看未来。注意力权重不是事实证据，更不是授权结果。",
+      "after": "- 每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value。\n- 因果掩码阻止它看未来。\n- 注意力权重不是事实证据，更不是授权结果。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value；因果掩码阻止它看未来。注意力权重不是事实证据，更不是授权结果。",
+      "after": "- 每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value。\n- 因果掩码阻止它看未来。\n- 注意力权重不是事实证据，更不是授权结果。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "principles",
+        1
+      ],
+      "before": "普通注意力近似为 2 × 层数 × 序列长度 × KV 头数 × 每头维度 × 每元素字节，再乘并发批量。2 代表 Key 和 Value；滑动窗口、量化或 MLA 会改变计算。",
+      "after": "- 普通注意力的 KV 缓存内存约为：2 × 层数 × 序列长度 × KV 头数 × 每头维度 × 每元素字节。\n- 2 代表 Key 和 Value。多条序列并发时，再计入各序列的缓存。\n- 滑动窗口、量化或 MLA 会改变缓存的计算方式。",
+      "reason": "根据独立复查澄清含义并拆短句"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "principles",
+        2
+      ],
+      "before": "Prefill 处理整个输入；decode 逐 token 生成并读取已有 KV。长输入增加首字延迟，长输出和高并发会继续占用缓存与带宽。",
+      "after": "- Prefill 处理整个输入。\n- decode 逐 token 生成并读取已有 KV。\n- 长输入增加首字延迟，长输出和高并发会继续占用缓存与带宽。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value；因果掩码阻止它看未来。注意力权重不是事实证据，更不是授权结果。",
+      "after": "- 每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value。\n- 因果掩码阻止它看未来。\n- 注意力权重不是事实证据，更不是授权结果。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "Attention 为什么能联系前文？ 每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value；因果掩码阻止它看未来。注意力权重不是事实证据，更不是授权结果。 一份无权资料进入上下文后，掩码能不能把它变成安全资料？",
+      "after": "- Attention 为什么能联系前文？\n- 每个位置用 Query 与可见位置的 Key 比较，再按权重汇合 Value。\n- 因果掩码阻止它看未来。\n- 注意力权重不是事实证据，更不是授权结果。\n- 一份无权资料进入上下文后，掩码能不能把它变成安全资料？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "KV 缓存大约占多少内存？ 普通注意力近似为 2 × 层数 × 序列长度 × KV 头数 × 每头维度 × 每元素字节，再乘并发批量。2 代表 Key 和 Value；滑动窗口、量化或 MLA 会改变计算。 用 32 层、8 个 KV 头、128 维、4096 token、FP16 算得单序列约 512 MiB。",
+      "after": "- KV 缓存大约占多少内存？\n- 普通注意力的 KV 缓存内存约为：2 × 层数 × 序列长度 × KV 头数 × 每头维度 × 每元素字节。\n- 2 代表 Key 和 Value。多条序列并发时，再计入各序列的缓存。\n- 滑动窗口、量化或 MLA 会改变缓存的计算方式。\n- 例如 32 层、8 个 KV 头、每头 128 维、4096 个词元、FP16，单序列约占 512 MiB。",
+      "reason": "根据独立复查澄清含义并拆短句"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "为什么首字慢和后续慢要分开看？ Prefill 处理整个输入；decode 逐 token 生成并读取已有 KV。长输入增加首字延迟，长输出和高并发会继续占用缓存与带宽。 分别量首 token 延迟、每 token 延迟和并发下的尾延迟。",
+      "after": "- 为什么首字慢和后续慢要分开看？\n- Prefill 处理整个输入。\n- decode 逐 token 生成并读取已有 KV。\n- 长输入增加首字延迟，长输出和高并发会继续占用缓存与带宽。\n- 分别量首 token 延迟、每 token 延迟和并发下的尾延迟。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "因果语言模型用掩码限制当前位置不能读取后续位置，并通过位置表示区分先后关系。计算出的权重反映网络内部关联，不能直接作为某条日志真实、某个提交有错或某份文件可访问的证明。",
+      "after": "- 因果语言模型用掩码限制当前位置不能读取后续位置，并通过位置表示区分先后关系。\n- 计算出的权重反映网络内部关联，不能直接作为某条日志真实、某个提交有错或某份文件可访问的证明。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "标准全注意力在序列位置之间形成大量配对，输入增长会显著增加预填充计算；具体实现可能通过优化减少中间存储。长窗口增加可容纳材料的上限，却不保证模型在所有位置都准确提取所需信息。",
+      "after": "- 标准全注意力在序列位置之间形成大量配对，输入增长会显著增加预填充计算。\n- 具体实现可能通过优化减少中间存储。\n- 长窗口增加可容纳材料的上限，却不保证模型在所有位置都准确提取所需信息。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "排障时混入多个环境的相似日志，会增加错误关联机会。应先过滤项目、环境和时间范围，再保留定位所需片段及其来源。模型可以关联两个片段，部署记录才能证明它们属于同一次发布。",
+      "after": "- 排障时混入多个环境的相似日志，会增加错误关联机会。\n- 应先过滤项目、环境和时间范围，再保留定位所需片段及其来源。\n- 模型可以关联两个片段，部署记录才能证明它们属于同一次发布。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "键值缓存（KV cache）保存已处理位置的键和值，让逐词元生成时复用历史表示，避免每步重新计算完整前缀。预填充处理输入序列，解码阶段不断添加新位置；两阶段的耗时和资源瓶颈可能不同。",
+      "after": "- 键值缓存（KV cache）保存已处理位置的键和值，让逐词元生成时复用历史表示，避免每步重新计算完整前缀。\n- 预填充处理输入序列，解码阶段不断添加新位置。\n- 两阶段的耗时和资源瓶颈可能不同。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "缓存容量随层数、长度、键值头数、数值精度和并发变化。分组查询、量化、滑动窗口或潜在注意力等结构会改变开销，不能用一个简式覆盖所有架构。并发增加时，权重能装下也不代表缓存仍有空间。",
+      "after": "- 缓存容量随层数、长度、键值头数、数值精度和并发变化。\n- 分组查询、量化、滑动窗口或潜在注意力等结构会改变开销，不能用一个简式覆盖所有架构。\n- 并发增加时，权重能装下也不代表缓存仍有空间。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "键值缓存复用模型计算，业务缓存复用查询结果或最终回答。前者命中不证明材料仍然有效，后者还必须考虑身份、权限、数据版本和失效时间。不能因为前缀相同，就向另一位用户返回旧排障结论。",
+      "after": "- 键值缓存复用模型计算，业务缓存复用查询结果或最终回答。\n- 前者命中不证明材料仍然有效，后者还必须考虑身份、权限、数据版本和失效时间。\n- 不能因为前缀相同，就向另一位用户返回旧排障结论。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-26",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "验证服务能力时分别观察首个词元延迟、后续生成速度和并发下的尾延迟，再对照显存与缓存占用。只看整段响应平均耗时，会掩盖长输入造成的等待，也可能遗漏解码阶段的带宽压力。",
+      "after": "- 验证服务能力时分别观察首个词元延迟、后续生成速度和并发下的尾延迟，再对照显存与缓存占用。\n- 只看整段响应平均耗时，会掩盖长输入造成的等待，也可能遗漏解码阶段的带宽压力。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "principles",
+        1
+      ],
+      "before": "不等于。JSON 模式主要约束可解析格式；约束解码可进一步限制结构，具体以供应商能力为准。服务端仍须验证必填字段、枚举、范围与权限。",
+      "after": "- 不等于。\n- JSON 模式主要约束可解析格式。\n- 约束解码可进一步限制结构，具体以供应商能力为准。\n- 服务端仍须验证必填字段、枚举、范围与权限。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "Temperature 和 Top-p 分别控制什么？ 温度调整概率分布的尖锐程度，Top-p 只在累计概率覆盖阈值的候选中采样。降低随机性不能保证事实正确，也不能代替工具参数校验。 固定模型与提示词重复运行，观察字段和答案变化。",
+      "after": "- Temperature 和 Top-p 分别控制什么？\n- 温度调整概率分布的尖锐程度，Top-p 只在累计概率覆盖阈值的候选中采样。\n- 降低随机性不能保证事实正确，也不能代替工具参数校验。\n- 固定模型与提示词重复运行，观察字段和答案变化。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "JSON 模式等于严格 schema 吗？ 不等于。JSON 模式主要约束可解析格式；约束解码可进一步限制结构，具体以供应商能力为准。服务端仍须验证必填字段、枚举、范围与权限。 截断、空响应、合法 JSON 但错误业务值分别如何处理？",
+      "after": "- JSON 模式等于严格 schema 吗？\n- 不等于。\n- JSON 模式主要约束可解析格式。\n- 约束解码可进一步限制结构，具体以供应商能力为准。\n- 服务端仍须验证必填字段、枚举、范围与权限。\n- 截断、空响应、合法 JSON 但错误业务值分别如何处理？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "自回归语言模型根据当前上下文计算下一词元的分数，转换成候选概率，再按解码策略选取结果。选中的词元接到序列末尾，成为下一步的输入之一，循环直到停止条件满足或达到输出上限。",
+      "after": "- 自回归语言模型根据当前上下文计算下一词元的分数，转换成候选概率，再按解码策略选取结果。\n- 选中的词元接到序列末尾，成为下一步的输入之一，循环直到停止条件满足或达到输出上限。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "训练通过目标和数据调整参数，推理则使用这些参数计算当前输出。模型参数包含从训练材料中形成的统计规律，却不是随时更新的数据库。生成过程中出现一个具体版本号，也不能据此确认它对应当前部署。",
+      "after": "- 训练通过目标和数据调整参数，推理则使用这些参数计算当前输出。\n- 模型参数包含从训练材料中形成的统计规律，却不是随时更新的数据库。\n- 生成过程中出现一个具体版本号，也不能据此确认它对应当前部署。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "温度调整候选分布的尖锐程度，核采样（top-p）从累计概率达到阈值的候选集合中选择。它们改变输出的变化程度和表达范围，具体组合效果仍受模型与解码实现影响。",
+      "after": "- 温度调整候选分布的尖锐程度，核采样（top-p）从累计概率达到阈值的候选集合中选择。\n- 它们改变输出的变化程度和表达范围，具体组合效果仍受模型与解码实现影响。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "降低随机性有助于减少某些重复请求的差异，但不保证事实正确，也不总能得到完全相同结果。若输入缺少环境信息，稳定地产生同一错误结论并不更可靠；应补齐证据或明确保留未知。",
+      "after": "- 降低随机性有助于减少某些重复请求的差异，但不保证事实正确，也不总能得到完全相同结果。\n- 若输入缺少环境信息，稳定地产生同一错误结论并不更可靠。\n- 应补齐证据或明确保留未知。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "结构化输出可限制字段、类型或枚举，具体保证取决于接口支持及所用模式。可解析的 JSON 与满足模式的 JSON 是两层要求；即使两层都满足，字段指向错误环境或金额超出范围仍然属于业务错误。",
+      "after": "- 结构化输出可限制字段、类型或枚举，具体保证取决于接口支持及所用模式。\n- 可解析的 JSON 与满足模式的 JSON 是两层要求。\n- 即使两层都满足，字段指向错误环境或金额超出范围仍然属于业务错误。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "服务端应在完整响应到达后检查终止状态、解析结果、字段范围和对象权限。流式片段适合提前展示文字，但半个工具参数对象不能进入执行器。断线或截断应留下未完成状态，不能拼出成功回执。",
+      "after": "- 服务端应在完整响应到达后检查终止状态、解析结果、字段范围和对象权限。\n- 流式片段适合提前展示文字，但半个工具参数对象不能进入执行器。\n- 断线或截断应留下未完成状态，不能拼出成功回执。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "工具调用也是模型生成的候选结构，运行时验证后才执行。模型写出“已完成发布”只是文本；部署系统返回可关联的任务编号和状态，再经必要核对，才支持完成声明。",
+      "after": "- 工具调用也是模型生成的候选结构，运行时验证后才执行。\n- 模型写出“已完成发布”只是文本。\n- 部署系统返回可关联的任务编号和状态，再经必要核对，才支持完成声明。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "评估时固定输入来源与模型版本，分别检查事实、格式、参数、拒绝和停止原因。对缺证据、工具失败及输出截断设置独立样本，能够识别漂亮文字掩盖的失败，避免单用表达评分代替任务结果。",
+      "after": "- 评估时固定输入来源与模型版本，分别检查事实、格式、参数、拒绝和停止原因。\n- 对缺证据、工具失败及输出截断设置独立样本，能够识别漂亮文字掩盖的失败，避免单用表达评分代替任务结果。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "principles",
+        2
+      ],
+      "before": "不是。MoE 改变前馈层的计算分配；MLA 用低维潜表示压缩注意力的 KV 表示。两者可以共同使用，但分别影响不同资源瓶颈。",
+      "after": "- 不是。\n- MoE 改变前馈层的计算分配。\n- MLA 用低维潜表示压缩注意力的 KV 表示。\n- 两者可以共同使用，但分别影响不同资源瓶颈。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "为什么要做路由负载均衡？ 大量 token 都选同一专家会造成热点，部分设备拥堵、其他设备空闲。训练和部署要考虑专家利用率、容量与通信，而不只看总 FLOPs。 观察专家负载分布与尾延迟，怎样识别路由热点？",
+      "after": "- 为什么要做路由负载均衡？\n- 大量 token 都选同一专家会造成热点，部分设备拥堵、其他设备空闲。\n- 训练和部署要考虑专家利用率、容量与通信，而不只看总 FLOPs。\n- 观察专家负载分布与尾延迟，怎样识别路由热点？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "MLA 和 MoE 是一回事吗？ 不是。MoE 改变前馈层的计算分配；MLA 用低维潜表示压缩注意力的 KV 表示。两者可以共同使用，但分别影响不同资源瓶颈。 分开比较权重内存、KV 内存、专家通信和每 token 延迟。",
+      "after": "- MLA 和 MoE 是一回事吗？\n- 不是。\n- MoE 改变前馈层的计算分配。\n- MLA 用低维潜表示压缩注意力的 KV 表示。\n- 两者可以共同使用，但分别影响不同资源瓶颈。\n- 分开比较权重内存、KV 内存、专家通信和每 token 延迟。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "混合专家（MoE）通常用多个专家前馈网络替代部分普通前馈层。路由器依据当前位置的表示选择少数专家，专家输出按权重汇合后继续传给后续层；有些架构另设共享专家处理公共成分。",
+      "after": "- 混合专家（MoE）通常用多个专家前馈网络替代部分普通前馈层。\n- 路由器依据当前位置的表示选择少数专家，专家输出按权重汇合后继续传给后续层。\n- 有些架构另设共享专家处理公共成分。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "这里的专家是参数化网络模块，不是具备独立身份、工具和目标的 Agent。它们的分工由训练形成，不能仅凭名称认定某个专家负责数据库或发布，也不能把一次路由解释成完成了专业审核。",
+      "after": "- 这里的专家是参数化网络模块，不是具备独立身份、工具和目标的 Agent。\n- 它们的分工由训练形成，不能仅凭名称认定某个专家负责数据库或发布，也不能把一次路由解释成完成了专业审核。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "总参数量描述模型全部参数的规模，激活参数量描述一次位置计算使用的部分规模。稀疏激活可以减少前馈计算，但注意力、共享模块与路由本身仍有开销，因此总参数不能直接换算每次调用的速度。",
+      "after": "- 总参数量是模型保存的全部参数数量。\n- 激活参数量是处理一个词元时，实际参与计算的参数数量。\n- 稀疏激活减少部分前馈计算。注意力、共享模块和路由仍有开销。\n- 因此，不能只按总参数量推算调用速度。",
+      "reason": "根据独立复查澄清含义并拆短句"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "部署通常仍需存放全部专家权重，可能跨设备分布或按实现进行卸载。只按激活参数估算显存，会忽略未激活权重的存储和搬运；只按总参数判断计算成本，又会抹掉稀疏激活的意义。",
+      "after": "- 部署通常仍需存放全部专家权重，可能跨设备分布或按实现进行卸载。\n- 只按激活参数估算显存，会忽略未激活权重的存储和搬运。\n- 只按总参数判断计算成本，又会抹掉稀疏激活的意义。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "当大量词元集中选择同一批专家时，会出现热点，其他设备却可能空闲。训练时可用负载均衡相关目标或策略缓解偏斜；具体路由和容量约束依架构而异，不能假定所有实现都会丢弃超额词元。",
+      "after": "- 当大量词元集中选择同一批专家时，会出现热点，其他设备却可能空闲。\n- 训练时可用负载均衡相关目标或策略缓解偏斜。\n- 具体路由和容量约束依架构而异，不能假定所有实现都会丢弃超额词元。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "分布式专家并行需要把表示送往专家所在设备，再汇合结果。互连带宽、批量大小和调度会影响这段通信，因此较少浮点计算不一定转化成较低尾延迟。部署评估应同时看路由负载、通信和输出质量。",
+      "after": "- 分布式专家并行需要把表示送往专家所在设备，再汇合结果。\n- 互连带宽、批量大小和调度会影响这段通信，因此较少浮点计算不一定转化成较低尾延迟。\n- 部署评估应同时看路由负载、通信和输出质量。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "MoE 主要改变部分前馈计算的组织，多头潜在注意力等机制则压缩或组织键值表示，两者可以组合。前者不能自动消除长上下文的缓存压力，后者也不自动解决专家设备之间的热点。",
+      "after": "- MoE 主要改变部分前馈计算的组织，多头潜在注意力等机制则压缩或组织键值表示，两者可以组合。\n- 前者不能自动消除长上下文的缓存压力，后者也不自动解决专家设备之间的热点。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "选择路线时在相同任务、精度、硬件与并发条件下比较成功率、首字等待、生成速度和资源开销。模型内部用了多个专家，并不替代外部权限检查；读取生产日志的资格仍由执行服务确认。",
+      "after": "- 选择路线时在相同任务、精度、硬件与并发条件下比较成功率、首字等待、生成速度和资源开销。\n- 模型内部用了多个专家，并不替代外部权限检查。\n- 读取生产日志的资格仍由执行服务确认。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "推理模型可花更多推理计算提出方案；Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。内部推理不等于已经完成外部操作。",
+      "after": "- 推理模型可花更多推理计算提出方案。\n- Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。\n- 内部推理不等于已经完成外部操作。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "推理模型可花更多推理计算提出方案；Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。内部推理不等于已经完成外部操作。",
+      "after": "- 推理模型可花更多推理计算提出方案。\n- Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。\n- 内部推理不等于已经完成外部操作。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "推理模型可花更多推理计算提出方案；Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。内部推理不等于已经完成外部操作。",
+      "after": "- 推理模型可花更多推理计算提出方案。\n- Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。\n- 内部推理不等于已经完成外部操作。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "推理模型与 Agent 谁决定做事？ 推理模型可花更多推理计算提出方案；Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。内部推理不等于已经完成外部操作。 怎样用工具回执证明数据库真的发生变化？",
+      "after": "- 推理模型与 Agent 谁决定做事？\n- 推理模型可花更多推理计算提出方案。\n- Agent 运行时接收方案，再按工具、权限、预算与停止规则执行。\n- 内部推理不等于已经完成外部操作。\n- 怎样用工具回执证明数据库真的发生变化？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "推理模型通常经过针对多步问题的训练或后续优化，使其能够利用较多推理计算组织候选与检查约束。训练改变参数；推理时增加计算预算，通常是在既有参数上生成更长或更充分的求解过程。",
+      "after": "- 推理模型通常经过针对多步问题的训练或后续优化，使其能够利用较多推理计算组织候选与检查约束。\n- 训练改变参数。\n- 推理时增加计算预算，通常是在既有参数上生成更长或更充分的求解过程。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "需要同时满足多个限制、比较候选方案或检查复杂代码路径的任务，可能从更多推理计算中获益。固定类别判断、短字段提取与简单格式转换，往往应先建立较低成本基线，再检查额外预算是否值得。",
+      "after": "- 需要同时满足多个限制、比较候选方案或检查复杂代码路径的任务，可能从更多推理计算中获益。\n- 固定类别判断、短字段提取与简单格式转换，往往应先建立较低成本基线，再检查额外预算是否值得。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "增加计算不保证每次都更准确，模型仍可能围绕错误前提反复展开。评估应把任务成功率、等待时间和费用放在一起，并检查困难样本收益是否来自更高预算，而非输入资料或工具权限发生变化。",
+      "after": "- 增加计算不保证每次都更准确，模型仍可能围绕错误前提反复展开。\n- 评估应把任务成功率、等待时间和费用放在一起，并检查困难样本收益是否来自更高预算，而非输入资料或工具权限发生变化。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "Agent 是组织模型、状态和工具的运行系统。推理模型可以建议下一步查询日志，运行时则检查环境、参数、授权和剩余额度，再调用工具；工具回执进入状态后，模型才有新证据继续判断。",
+      "after": "- Agent 是组织模型、状态和工具的运行系统。\n- 推理模型可以建议下一步查询日志，运行时则检查环境、参数、授权和剩余额度，再调用工具。\n- 工具回执进入状态后，模型才有新证据继续判断。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "一次调用即使产生了完整计划，也没有证明计划已被执行。模型更换后，授权、幂等、停止条件与回执关联仍然保留在运行系统里，不能因为模型自称有把握，就绕过原有动作限制。",
+      "after": "- 一次调用即使产生了完整计划，也没有证明计划已被执行。\n- 模型更换后，授权、幂等、停止条件与回执关联仍然保留在运行系统里，不能因为模型自称有把握，就绕过原有动作限制。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "可以让较快模型处理明确的入口分类，把证据矛盾、约束冲突或首次回答未达门槛的任务升级。升级条件应来自可检查状态，例如缺少来源、格式失败或工具对象无法消歧，而非仅信任模型自报信心。",
+      "after": "- 可以让较快模型处理明确的入口分类，把证据矛盾、约束冲突或首次回答未达门槛的任务升级。\n- 升级条件应来自可检查状态，例如缺少来源、格式失败或工具对象无法消歧，而非仅信任模型自报信心。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "长上下文扩大一次可看的材料；RAG 决定找哪些材料；前缀缓存复用相同前缀的计算。三者能组合，缓存命中不代表资料仍有效或答案正确。",
+      "after": "- 长上下文扩大一次可看的材料。\n- RAG 决定找哪些材料。\n- 前缀缓存复用相同前缀的计算。\n- 三者能组合，缓存命中不代表资料仍有效或答案正确。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "长上下文扩大一次可看的材料；RAG 决定找哪些材料；前缀缓存复用相同前缀的计算。三者能组合，缓存命中不代表资料仍有效或答案正确。",
+      "after": "- 长上下文扩大一次可看的材料。\n- RAG 决定找哪些材料。\n- 前缀缓存复用相同前缀的计算。\n- 三者能组合，缓存命中不代表资料仍有效或答案正确。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "principles",
+        1
+      ],
+      "before": "关键词擅长编号和精确词，向量擅长近义表达。先做权限过滤，再合并候选并重排，最后限制片段数量；重排不能修复已泄露的越权候选。",
+      "after": "- 关键词擅长编号和精确词，向量擅长近义表达。\n- 先做权限过滤，再合并候选并重排，最后限制片段数量。\n- 重排不能修复已泄露的越权候选。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "principles",
+        2
+      ],
+      "before": "把稳定规则和工具定义放在稳定位置，变化的用户输入放后面；供应商的缓存键、粒度和生命周期要按文档确认。摘要更新或工具版本变化可能让命中失效。",
+      "after": "- 把稳定规则和工具定义放在稳定位置，变化的用户输入放后面。\n- 供应商的缓存键、粒度和生命周期要按文档确认。\n- 摘要更新或工具版本变化可能让命中失效。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "长上下文扩大一次可看的材料；RAG 决定找哪些材料；前缀缓存复用相同前缀的计算。三者能组合，缓存命中不代表资料仍有效或答案正确。",
+      "after": "- 长上下文扩大一次可看的材料。\n- RAG 决定找哪些材料。\n- 前缀缓存复用相同前缀的计算。\n- 三者能组合，缓存命中不代表资料仍有效或答案正确。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "长上下文、RAG 和缓存如何分工？ 长上下文扩大一次可看的材料；RAG 决定找哪些材料；前缀缓存复用相同前缀的计算。三者能组合，缓存命中不代表资料仍有效或答案正确。 少量固定手册与不断更新的百万文档，各选什么主方案？",
+      "after": "- 长上下文、RAG 和缓存如何分工？\n- 长上下文扩大一次可看的材料。\n- RAG 决定找哪些材料。\n- 前缀缓存复用相同前缀的计算。\n- 三者能组合，缓存命中不代表资料仍有效或答案正确。\n- 少量固定手册与不断更新的百万文档，各选什么主方案？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "混合检索为什么还要重排？ 关键词擅长编号和精确词，向量擅长近义表达。先做权限过滤，再合并候选并重排，最后限制片段数量；重排不能修复已泄露的越权候选。 精确题号检索失败时，先查切块、索引还是嵌入模型？",
+      "after": "- 混合检索为什么还要重排？\n- 关键词擅长编号和精确词，向量擅长近义表达。\n- 先做权限过滤，再合并候选并重排，最后限制片段数量。\n- 重排不能修复已泄露的越权候选。\n- 精确题号检索失败时，先查切块、索引还是嵌入模型？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "前缀怎样更容易命中？ 把稳定规则和工具定义放在稳定位置，变化的用户输入放后面；供应商的缓存键、粒度和生命周期要按文档确认。摘要更新或工具版本变化可能让命中失效。 分别监控缓存命中、首字延迟、费用与答案质量，避免只优化一个数。",
+      "after": "- 前缀怎样更容易命中？\n- 把稳定规则和工具定义放在稳定位置，变化的用户输入放后面。\n- 供应商的缓存键、粒度和生命周期要按文档确认。\n- 摘要更新或工具版本变化可能让命中失效。\n- 分别监控缓存命中、首字延迟、费用与答案质量，避免只优化一个数。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "检索增强生成（RAG）先根据问题取得相关材料，再把材料及来源交给模型生成回答。资料可以来自文档索引、结构化查询或其他受控读取，并不要求所有信息都进入向量库。",
+      "after": "- 检索增强生成（RAG）先根据问题取得相关材料，再把材料及来源交给模型生成回答。\n- 资料可以来自文档索引、结构化查询或其他受控读取，并不要求所有信息都进入向量库。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "长上下文提供一次容纳更多材料的能力，检索负责选择哪些材料值得放入。少量固定手册可以直接组织进上下文，大规模持续变化资料通常仍需检索；两者可以组合，不能仅凭窗口变大判断检索已无价值。",
+      "after": "- 长上下文提供一次容纳更多材料的能力，检索负责选择哪些材料值得放入。\n- 少量固定手册可以直接组织进上下文，大规模持续变化资料通常仍需检索。\n- 两者可以组合，不能仅凭窗口变大判断检索已无价值。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "关键词检索擅长精确编号和专用词，向量检索利用表示相近程度寻找语义相关片段。混合召回合并两类候选，重排再结合问题挑出更相关的材料；切块边界和元数据同样会影响能否找全证据。",
+      "after": "- 关键词检索擅长精确编号和专用词，向量检索利用表示相近程度寻找语义相关片段。\n- 混合召回合并两类候选，重排再结合问题挑出更相关的材料。\n- 切块边界和元数据同样会影响能否找全证据。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "权限应在材料进入模型前执行，并尽可能在候选阶段落实可见范围。重排只能改善相关性，不能修复已泄露材料。为部署编号查询设计精确过滤，通常比只调整向量相似度更能保留对象身份。",
+      "after": "- 权限应在材料进入模型前执行，并尽可能在候选阶段落实可见范围。\n- 重排只能改善相关性，不能修复已泄露材料。\n- 为部署编号查询设计精确过滤，通常比只调整向量相似度更能保留对象身份。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "长期记忆需要明确写入、更新、冲突、过期与删除规则。用户偏好、任务事件、结构化事实和文档引用的生命周期不同，不能都当成永久文本堆积。存在矛盾时保留版本差异，交由明确规则决定采用哪项。",
+      "after": "- 长期记忆需要明确写入、更新、冲突、过期与删除规则。\n- 用户偏好、任务事件、结构化事实和文档引用的生命周期不同，不能都当成永久文本堆积。\n- 存在矛盾时保留版本差异，交由明确规则决定采用哪项。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "前缀缓存可能复用相同输入前缀的模型计算，业务缓存则保存查询结果或答案。它们各有匹配与有效期条件，前者命中不等于事实新鲜，后者命中也不等于当前主体仍有权访问。",
+      "after": "- 前缀缓存可能复用相同输入前缀的模型计算，业务缓存则保存查询结果或答案。\n- 它们各有匹配与有效期条件，前者命中不等于事实新鲜，后者命中也不等于当前主体仍有权访问。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "稳定规则和工具定义可以放在稳定前缀，变化证据放在后面，但不能为命中牺牲权限隔离。评估时同时统计召回是否找全、引用是否支持结论、资料是否新鲜以及成本与延迟，避免只用命中率宣布系统可靠。",
+      "after": "- 稳定规则和工具定义可以放在稳定前缀，变化证据放在后面，但不能为命中牺牲权限隔离。\n- 评估时同时统计召回是否找全、引用是否支持结论、资料是否新鲜以及成本与延迟，避免只用命中率宣布系统可靠。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        4,
+        "paragraphs",
+        0
+      ],
+      "before": "内部研发问题常需要同时搜索PRD、源码和生产日志。先按项目、环境与版本缩小范围，再用关键词、符号或向量等方式找候选资料；候选相关不等于结论正确，还需核对时间、提交与实际内容是否支持问题。",
+      "after": "- 内部研发问题常需要同时搜索PRD、源码和生产日志。\n- 先按项目、环境与版本缩小范围，再用关键词、符号或向量等方式找候选资料。\n- 候选相关不等于结论正确，还需核对时间、提交与实际内容是否支持问题。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        4,
+        "paragraphs",
+        1
+      ],
+      "before": "检索方式由材料决定：请求编号适合精确匹配，函数调用关系适合代码索引，语义描述可以用向量或混合检索。长上下文适合带入一批已选资料；它不会替代权限过滤，也不会让错误版本的日志变成有效证据。RAG仍是一类可组合方式，不能笼统说已经过时。",
+      "after": "- 检索方式由材料决定：请求编号适合精确匹配，函数调用关系适合代码索引，语义描述可以用向量或混合检索。\n- 长上下文适合带入一批已选资料。\n- 它不会替代权限过滤，也不会让错误版本的日志变成有效证据。\n- RAG仍是一类可组合方式，不能笼统说已经过时。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-30",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        4,
+        "paragraphs",
+        2
+      ],
+      "before": "若资料不足，允许在预算内重写检索问题或追问用户。最终结论附可追溯引用，并标明仍未确认的假设。评测时分开检查“有没有找全”“有没有权限”和“引用能否支持结论”，避免把相关度分数误当事实正确率。",
+      "after": "- 若资料不足，允许在预算内重写检索问题或追问用户。\n- 最终结论附可追溯引用，并标明仍未确认的假设。\n- 评测时分开检查“有没有找全”“有没有权限”和“引用能否支持结论”，避免把相关度分数误当事实正确率。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "稠密与 MoE 描述计算组织；状态空间和注意力描述序列处理路线。它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。",
+      "after": "- 稠密与 MoE 描述计算组织。\n- 状态空间和注意力描述序列处理路线。\n- 它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "稠密与 MoE 描述计算组织；状态空间和注意力描述序列处理路线。它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。",
+      "after": "- 稠密与 MoE 描述计算组织。\n- 状态空间和注意力描述序列处理路线。\n- 它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "principles",
+        1
+      ],
+      "before": "蒸馏把大模型行为迁移到较小模型；小模型降低资源需求；量化降低数值精度与内存。各自可能损失能力，应在工具参数、长文本和边界样本上验证。",
+      "after": "- 蒸馏把大模型行为迁移到较小模型。\n- 小模型降低资源需求。\n- 量化降低数值精度与内存。\n- 各自可能损失能力，应在工具参数、长文本和边界样本上验证。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "visual",
+        "nodes",
+        2,
+        "detail"
+      ],
+      "before": "用更多思考步数换更难问题的正确率；代表有 DeepSeek-R1、OpenAI reasoning、Claude reasoning。",
+      "after": "- 用更多思考步数换更难问题的正确率。\n- 代表有 DeepSeek-R1、OpenAI reasoning、Claude reasoning。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "稠密与 MoE 描述计算组织；状态空间和注意力描述序列处理路线。它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。",
+      "after": "- 稠密与 MoE 描述计算组织。\n- 状态空间和注意力描述序列处理路线。\n- 它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        3,
+        "answer"
+      ],
+      "before": "MHA/GQA/MQA分别代入KV头数32/8/1，示例得到4 GiB/1 GiB/128 MiB；MLA按潜变量加位置键计算为288 MiB。先核对实际布局与精度，再加分页等开销；这些值独立于权重显存。",
+      "after": "- MHA/GQA/MQA分别代入KV头数32/8/1，示例得到4 GiB/1 GiB/128 MiB。\n- MLA按潜变量加位置键计算为288 MiB。\n- 先核对实际布局与精度，再加分页等开销。\n- 这些值独立于权重显存。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        4,
+        "answer"
+      ],
+      "before": "标准LoRA的r控制低秩容量，alpha/r缩放增量，目标层控制改动范围。事故分组隔离保留集，并固定模型、提示与检索，另设提示变化组，才能排除近重复泄漏及提示收益；拒绝与工具参数也要回归。",
+      "after": "- 标准LoRA的r控制低秩容量，alpha/r缩放增量，目标层控制改动范围。\n- 事故分组隔离保留集，并固定模型、提示与检索，另设提示变化组，才能排除近重复泄漏及提示收益。\n- 拒绝与工具参数也要回归。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        5,
+        "answer"
+      ],
+      "before": "交叉改变输入长度、输出上限和并发，分开计量排队、引擎prefill与token间隔；TTFT并不等于纯prefill。根据阶段证据调整材料、调度或带宽资源，最后比较完整任务成功成本。",
+      "after": "- 交叉改变输入长度、输出上限和并发，分开计量排队、引擎prefill与token间隔。\n- TTFT并不等于纯prefill。\n- 根据阶段证据调整材料、调度或带宽资源，最后比较完整任务成功成本。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        6,
+        "answer"
+      ],
+      "before": "稠密模型让每个token经过完整的稠密层，MoE按路由只激活部分专家，因此活跃参数少不等于全部权重都能少装。专家权重、KV缓存及通信共同占用资源。吞吐收益取决于批量与硬件，跨卡专家通信或路由不均可能拉高尾延迟，不能只按活跃参数估算显存与速度。",
+      "after": "- 稠密模型让每个token经过完整的稠密层，MoE按路由只激活部分专家，因此活跃参数少不等于全部权重都能少装。\n- 专家权重、KV缓存及通信共同占用资源。\n- 吞吐收益取决于批量与硬件，跨卡专家通信或路由不均可能拉高尾延迟，不能只按活跃参数估算显存与速度。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        7,
+        "answer"
+      ],
+      "before": "推理模型适合约束冲突、复杂代码关联与多步假设检验，额外推理预算可能提高正确率，但仍需要真实工具证据。固定字段抽取、已知错误码查询通常不值得长时间推演。比较相同材料下的成功率、完整延迟和费用；缺少部署版本时，多想不能生成事实，应转为补问或检索。",
+      "after": "- 推理模型适合约束冲突、复杂代码关联与多步假设检验，额外推理预算可能提高正确率，但仍需要真实工具证据。\n- 固定字段抽取、已知错误码查询通常不值得长时间推演。\n- 比较相同材料下的成功率、完整延迟和费用。\n- 缺少部署版本时，多想不能生成事实，应转为补问或检索。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        8,
+        "answer"
+      ],
+      "before": "小模型减少参数和通常的计算开销；蒸馏把教师输出或其他信号迁移到学生；量化降低权重或中间表示的数值精度。三者能组合，但不是同一操作。工具参数、罕见编号与长文证据定位可能先退化；权重量化也不会自动降低KV精度，应分别记录配置和边界样本结果。",
+      "after": "- 小模型减少参数和通常的计算开销。\n- 蒸馏把教师输出或其他信号迁移到学生。\n- 量化降低权重或中间表示的数值精度。\n- 三者能组合，但不是同一操作。\n- 工具参数、罕见编号与长文证据定位可能先退化。\n- 权重量化也不会自动降低KV精度，应分别记录配置和边界样本结果。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        9,
+        "answer"
+      ],
+      "before": "截图先按请求要求编码并保留原始尺寸与来源，模型从视觉表示中判断布局、文字及关系。对小字号日志要提供局部放大或原始文本，金额、错误码和坐标另用解析器复核。通过同图裁剪、缩放及已知标注样本比较输出，若读数改变就标记不确定，不把流畅描述当作识别准确。",
+      "after": "- 截图先按请求要求编码并保留原始尺寸与来源，模型从视觉表示中判断布局、文字及关系。\n- 对小字号日志要提供局部放大或原始文本，金额、错误码和坐标另用解析器复核。\n- 通过同图裁剪、缩放及已知标注样本比较输出，若读数改变就标记不确定，不把流畅描述当作识别准确。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        10,
+        "answer"
+      ],
+      "before": "Transformer注意力显式关联序列位置，状态空间结构通过递归状态组织历史，混合架构结合不同计算路径。它们影响长序列资源和任务表现，但具体效果取决于实现与模型训练。Agent编排在模型外决定工具、权限和停止条件；换序列结构不会自动获得恢复能力，也不能用理论复杂度替代同任务测量。",
+      "after": "- Transformer 的注意力计算不同位置之间的关联。\n- 状态空间结构逐步更新内部状态，用它携带此前的信息。\n- 混合架构组合不同的计算方式。\n- 实际资源消耗和任务表现，仍取决于具体实现与训练。\n- Agent 在模型外安排工具、权限和停止条件。\n- 换模型结构不会自动获得任务恢复能力。是否更快、更省资源，还要用相同任务测量。",
+      "reason": "根据独立复查澄清含义并拆短句"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        11,
+        "answer"
+      ],
+      "before": "基础模型提供预训练的续写能力，指令模型进一步适配任务与对话；Embedding把查询和资料映射成向量以召回候选，Reranker再对查询与候选逐对评分排序。最终回答由生成模型结合证据组织。召回漏掉原文时重排无法找回，向量相似也不等于事实一致，权限过滤须覆盖整个检索链。",
+      "after": "- 基础模型提供预训练的续写能力，指令模型进一步适配任务与对话。\n- Embedding把查询和资料映射成向量以召回候选，Reranker再对查询与候选逐对评分排序。\n- 最终回答由生成模型结合证据组织。\n- 召回漏掉原文时重排无法找回，向量相似也不等于事实一致，权限过滤须覆盖整个检索链。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        12,
+        "answer"
+      ],
+      "before": "把内部故障按事故隔离成固定任务集，冻结PRD、各端commit、日志窗口及工具权限，让候选完成同一闭环。分别统计根因证据覆盖、参数正确率、拒绝行为、失败恢复、延迟及费用。保留未知部署等缺证反例；只评分最终文字会奖励编造完整结论，不能证明研发排障可用。",
+      "after": "- 把内部故障按事故隔离成固定任务集，冻结PRD、各端commit、日志窗口及工具权限，让候选完成同一闭环。\n- 分别统计根因证据覆盖、参数正确率、拒绝行为、失败恢复、延迟及费用。\n- 保留未知部署等缺证反例。\n- 只评分最终文字会奖励编造完整结论，不能证明研发排障可用。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        13,
+        "answer"
+      ],
+      "before": "窗口容量只说明允许接收多少token，不保证每处事实都被准确使用。无关材料、互相冲突版本和关键线索位置都会干扰回答。把必要证据按目标检索并保留定位，再移动关键事实位置或加入干扰项做对照；若答案随位置变化，优先缩小材料和核对引用，而不是继续堆更长日志。",
+      "after": "- 窗口容量只说明允许接收多少token，不保证每处事实都被准确使用。\n- 无关材料、互相冲突版本和关键线索位置都会干扰回答。\n- 把必要证据按目标检索并保留定位，再移动关键事实位置或加入干扰项做对照。\n- 若答案随位置变化，优先缩小材料和核对引用，而不是继续堆更长日志。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        14,
+        "answer"
+      ],
+      "before": "先按失败类型选干预：指令歧义改提示，动态事实缺失加检索，能力上限不足换模型，稳定领域行为偏差才考虑微调。每次只改变一个因素，冻结事故保留集、工具和资料版本，比较闭环成功率与总成本。微调不能更新瞬时生产状态，检索也不能修复完全缺失的推理或工具能力。",
+      "after": "- 先按失败类型选干预：指令歧义改提示，动态事实缺失加检索，能力上限不足换模型，稳定领域行为偏差才考虑微调。\n- 每次只改变一个因素，冻结事故保留集、工具和资料版本，比较闭环成功率与总成本。\n- 微调不能更新瞬时生产状态，检索也不能修复完全缺失的推理或工具能力。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        15,
+        "answer"
+      ],
+      "before": "先列资料是否允许离开内网、日志保留、访问审计和供应商处理边界，再比较相同请求分布的总成本。本地计入设备折旧、驻留权重、KV、峰值冗余和运维；托管计入用量、网络、配额及失败重试。内网部署不自动安全，托管也不自动违规，最终由具体数据契约及可核查配置决定。",
+      "after": "- 先列资料是否允许离开内网、日志保留、访问审计和供应商处理边界，再比较相同请求分布的总成本。\n- 本地计入设备折旧、驻留权重、KV、峰值冗余和运维。\n- 托管计入用量、网络、配额及失败重试。\n- 内网部署不自动安全，托管也不自动违规，最终由具体数据契约及可核查配置决定。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        16,
+        "answer"
+      ],
+      "before": "选型表以供应商、精确模型ID或快照、接口版本及验证日期为主键，记录工具能力、上下文限制、数据边界、计价口径和固定任务结果。别名指向可能变化，不能只写某模型家族最好。升级后新增一行并保留原配置及回退入口；未核验字段标未知，不能把接口形似当作语义相同。",
+      "after": "- 选型表以供应商、精确模型ID或快照、接口版本及验证日期为主键，记录工具能力、上下文限制、数据边界、计价口径和固定任务结果。\n- 别名指向可能变化，不能只写某模型家族最好。\n- 升级后新增一行并保留原配置及回退入口。\n- 未核验字段标未知，不能把接口形似当作语义相同。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "interviewSummary",
+        "questions",
+        17,
+        "answer"
+      ],
+      "before": "换代后重测工具参数、流式终止、拒绝、长文定位、结构化输出、成本和故障恢复，尤其检查少见但高影响样本。旧任务默认保留原模型与适配器版本；迁移应建立新attempt并核对历史消息兼容。已有外部副作用先查回执，不能借模型升级从头重放；收益不足或边界退化就保留旧配置。",
+      "after": "- 换代后重测工具参数、流式终止、拒绝、长文定位、结构化输出、成本和故障恢复，尤其检查少见但高影响样本。\n- 旧任务默认保留原模型与适配器版本。\n- 迁移应建立新attempt并核对历史消息兼容。\n- 已有外部副作用先查回执，不能借模型升级从头重放。\n- 收益不足或边界退化就保留旧配置。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "稠密、MoE、状态空间模型怎样比较？ 稠密与 MoE 描述计算组织；状态空间和注意力描述序列处理路线。它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。 列出模型路线后，还需要哪些测量才能决定上线？",
+      "after": "- 稠密、MoE、状态空间模型怎样比较？\n- 稠密与 MoE 描述计算组织。\n- 状态空间和注意力描述序列处理路线。\n- 它们并非同一维度的互斥标签，要看目标任务、上下文、硬件和部署实现。\n- 列出模型路线后，还需要哪些测量才能决定上线？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "蒸馏、小模型与量化分别换来什么？ 蒸馏把大模型行为迁移到较小模型；小模型降低资源需求；量化降低数值精度与内存。各自可能损失能力，应在工具参数、长文本和边界样本上验证。 为什么普通问答通过不能证明工具调用也可靠？",
+      "after": "- 蒸馏、小模型与量化分别换来什么？\n- 蒸馏把大模型行为迁移到较小模型。\n- 小模型降低资源需求。\n- 量化降低数值精度与内存。\n- 各自可能损失能力，应在工具参数、长文本和边界样本上验证。\n- 为什么普通问答通过不能证明工具调用也可靠？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "稠密与混合专家描述参数计算的组织方式，注意力与状态空间描述序列处理方式，多模态描述能够接收和生成哪些信息。它们不是同一维度的互斥标签，一个模型可以同时具有其中多项特征。",
+      "after": "- 稠密与混合专家描述参数怎样参与计算。\n- 注意力与状态空间描述怎样处理序列。\n- 多模态描述能够接收和生成哪些类型的信息。\n- 这些标签不互斥，同一个模型可以同时具备多项特征。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "状态空间路线通过递归状态组织序列信息，注意力路线允许位置间显式关联，混合结构可以结合两者。理论复杂度只说明部分资源趋势，实际效果还取决于任务、实现、硬件和上下文使用方式。",
+      "after": "- 状态空间路线通过递归状态组织序列信息，注意力路线允许位置间显式关联，混合结构可以结合两者。\n- 理论复杂度只说明部分资源趋势，实际效果还取决于任务、实现、硬件和上下文使用方式。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "小模型指参数规模较小；蒸馏利用较强模型提供的输出或其他信号训练目标模型；量化用较低精度表示参数或中间数据。三者可以组合，但改变的对象不同，不能统称为无损压缩。",
+      "after": "- 小模型指参数规模较小。\n- 蒸馏利用较强模型的输出或其他信号训练目标模型。\n- 量化用较低精度表示参数或中间数据。\n- 三种方法可以组合，但改变的对象不同，不能都称为无损压缩。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "较低存储和计算开销可能伴随能力损失，损失也可能集中在少量关键任务。应分别检查工具参数、少见编号、长输入和拒绝行为。离线文本分数接近，不代表接入相同工具后具有相同成功率。",
+      "after": "- 较低存储和计算开销可能伴随能力损失，损失也可能集中在少量关键任务。\n- 应分别检查工具参数、少见编号、长输入和拒绝行为。\n- 离线文本分数接近，不代表接入相同工具后具有相同成功率。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "供应商接口可能采用相似消息格式，但工具参数、流式事件、推理预算、图像编码和错误类型仍可能不同。业务层宜使用稳定的模型调用契约，由适配层处理具体协议，记录请求与模型版本。",
+      "after": "- 供应商接口可能采用相似消息格式，但工具参数、流式事件、推理预算、图像编码和错误类型仍可能不同。\n- 业务层宜使用稳定的模型调用契约，由适配层处理具体协议，记录请求与模型版本。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "适配器需要处理取消、超时、限流、部分响应和停止原因。重试前判断外部动作是否可能已发生，不能将模型请求重试自动扩大成工具写入重放。可解析输出只是完整链路中的一道检查。",
+      "after": "- 适配器需要处理取消、超时、限流、部分响应和停止原因。\n- 重试前判断外部动作是否可能已发生，不能将模型请求重试自动扩大成工具写入重放。\n- 可解析输出只是完整链路中的一道检查。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "固定字段提取先比较较小模型和规则校验，复杂约束分析再比较推理预算，多模态材料则检查图像或音频实际支持范围。动态事实仍通过检索和工具取得，模型规模不会替代数据更新。",
+      "after": "- 固定字段提取先比较较小模型和规则校验，复杂约束分析再比较推理预算，多模态材料则检查图像或音频实际支持范围。\n- 动态事实仍通过检索和工具取得，模型规模不会替代数据更新。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "在相同资料、工具和权限下记录成功率、失败恢复、首字等待、尾延迟、费用及部署限制。路线升级先跑固定样本并准备回退配置；最终目标是满足任务门槛，不是让每一步都采用同一款最大模型。",
+      "after": "- 在相同资料、工具和权限下记录成功率、失败恢复、首字等待、尾延迟、费用及部署限制。\n- 路线升级先跑固定样本并准备回退配置。\n- 最终目标是满足任务门槛，不是让每一步都采用同一款最大模型。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        4,
+        "paragraphs",
+        0
+      ],
+      "before": "MoE、稠密网络等讨论的是模型怎样计算；Pi 讨论的是怎样把模型接到工具、会话与执行环境中。DeepSeek 这样的模型服务可以放进适配层，Pi 则负责组织请求、记录结果和推进工作。换一个 Harness 不会改变所选模型的网络结构，换一个更大模型也不会自动补出任务恢复或业务权限。",
+      "after": "- MoE、稠密网络等讨论的是模型怎样计算。\n- Pi 讨论的是怎样把模型接到工具、会话与执行环境中。\n- DeepSeek 这样的模型服务可以放进适配层，Pi 则负责组织请求、记录结果和推进工作。\n- 换一个 Harness 不会改变所选模型的网络结构，换一个更大模型也不会自动补出任务恢复或业务权限。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        4,
+        "paragraphs",
+        1
+      ],
+      "before": "因此选型要拆成两轮：先用同样输入验证模型在代码、日志和工具参数上的表现，再验证 Harness 能否保留状态、控制执行和接入工作台。供应商兼容接口只能减少接线工作；工具调用、上下文容量、推理字段、缓存与费用仍需要逐个模型核对。Pi 支持多供应商并不表示每个模型的行为完全相同。",
+      "after": "- 因此选型要拆成两轮：先用同样输入验证模型在代码、日志和工具参数上的表现，再验证 Harness 能否保留状态、控制执行和接入工作台。\n- 供应商兼容接口只能减少接线工作。\n- 工具调用、上下文容量、推理字段、缓存与费用仍需要逐个模型核对。\n- Pi 支持多供应商并不表示每个模型的行为完全相同。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        4,
+        "paragraphs",
+        2
+      ],
+      "before": "本书把 Pi 的详细比较放到第17–24章与贯穿项目，分别检查循环、MCP、会话、压缩、安全和宿主接入。这里先记住选择关系：模型决定一次请求能给出什么提议，Harness 决定提议怎样进入真实工作流程，企业服务再负责谁有权操作哪些项目与环境。",
+      "after": "- 本书把 Pi 的详细比较放到第17–24章与贯穿项目，分别检查循环、MCP、会话、压缩、安全和宿主接入。\n- 这里先记住选择关系：模型决定一次请求能给出什么提议，Harness 决定提议怎样进入真实工作流程，企业服务再负责谁有权操作哪些项目与环境。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        5,
+        "paragraphs",
+        0
+      ],
+      "before": "研发 Agent 把 PRD、三个端的源码和生产日志放进一次请求时，权重只解释固定开销，随会话增长的是 KV 缓存。对普通注意力，逻辑缓存字节数为 B×T×L×Hkv×(Dk+Dv)×s；B 是同时驻留的序列数，T 包含输入与已生成 token，L 是层数，s 是每元素字节数。这个公式不包括分页碎片、工作区、复制与分布式通信开销。",
+      "after": "- 研发 Agent 读入需求文档、各端代码和日志时，模型权重是固定开销。会话越长，KV 缓存通常越大。\n- 普通注意力的逻辑缓存字节数为 B×T×L×Hkv×(Dk+Dv)×s。\n- B 是同时驻留的序列数；T 是输入和已生成词元的总数；L 是层数。\n- Hkv 是键值头数；Dk、Dv 分别是每个键向量和值向量的维度；s 是每个元素占用的字节数。\n- 公式不包括分页碎片、工作区、复制和分布式通信的额外开销。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        5,
+        "paragraphs",
+        1
+      ],
+      "before": "取一套自定义对照配置：32 层、32 个查询头、头维 128、8192 token、单序列、BF16 每元素 2 字节。MHA 用32个 KV 头得到4 GiB，GQA用8个得到1 GiB，MQA用1个得到128 MiB。它们共享的范围不同，并非把查询头一起删掉；权重量化到4 bit也不意味着KV自动变为4 bit。",
+      "after": "- 采用自定义配置：32 层、32 个查询头、每头 128 维、8192 token、单序列。BF16 每元素占 2 字节。\n- MHA 用 32 个 KV 头，逻辑缓存为 4 GiB。GQA 用 8 个，为 1 GiB；MQA 用 1 个，为 128 MiB。\n- 三者共享键值头的方式不同，并没有一起删掉查询头。\n- 权重量化到 4 bit，不表示 KV 缓存也自动变成 4 bit。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        5,
+        "paragraphs",
+        2
+      ],
+      "before": "MLA 应按实际压缩布局另算。DeepSeek-V2 的设计保存联合潜变量及解耦的位置键，可用 B×T×L×(dc+dRoPE)×s 估算这两项逻辑存储。为便于对照，仍用32层并假设dc=512、dRoPE=64，结果是288 MiB；这是合成配置，不是DeepSeek-V2整机实测。若后端展开缓存或复制位置键，必须按后端实际布局重算。",
+      "after": "- MLA 要按实际压缩布局计算。DeepSeek-V2 保存联合潜变量和解耦的位置键。\n- 联合潜变量是压缩后保存的信息，dc 表示其维度；dRoPE 表示单独保存的位置键的维度。\n- 这两项逻辑存储可用 B×T×L×(dc+dRoPE)×s 估算。\n- 沿用 32 层，假设 dc=512、dRoPE=64，结果为 288 MiB。\n- 这是合成配置，不是 DeepSeek-V2 整机实测。后端若展开缓存或复制位置键，必须按实际布局重算。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        6,
+        "paragraphs",
+        0
+      ],
+      "before": "内部故障分类经常混淆网关超时与业务拒绝，可以先固定同一基础权重、提示、检索快照和工具定义，比较原模型与挂载适配器的模型。标准LoRA把权重增量写成(alpha/r)BA：rank r决定低秩容量及可训练参数量，alpha控制缩放，target_modules决定改动投影层的范围。PEFT中的rsLoRA采用不同缩放，配置必须记录，不能只抄一个rank。",
+      "after": "- 故障分类若经常混淆网关超时和业务拒绝，可以比较原模型与挂载适配器的模型。比较时固定基础权重、提示、检索快照和工具定义。\n- 标准 LoRA 的权重增量是 (alpha/r)BA。rank r 决定低秩容量和可训练参数量。\n- alpha 控制缩放，target_modules 指定修改哪些投影层。\n- PEFT 中的 rsLoRA 使用不同缩放。必须记录完整配置，不能只记录 rank。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        6,
+        "paragraphs",
+        1
+      ],
+      "before": "把同一事故的日志、PRD派生题和近重复提交归入同一数据分组，再按事故或时间隔离训练与保留集。记录数据哈希、基础模型版本、r、alpha、目标层、随机种子和训练步数；保留集不进入提示示例、检索库或调参循环。否则提高的可能是见过答案的能力。",
+      "after": "- 同一事故的日志、PRD 派生题和近重复提交归入同一组。再按事故或时间分开训练集与保留集。\n- 记录数据哈希、基础模型版本、r、alpha、目标层、随机种子和训练步数。\n- 保留集不能进入提示示例、检索库或调参循环。否则模型可能只是见过答案。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        6,
+        "paragraphs",
+        2
+      ],
+      "before": "对照至少保留原模型原提示、原模型新提示、适配器原提示三组，并单独验证工具参数正确率、越权拒绝和未见事故成功率。若只能改善熟悉措辞而新事故失败，优先补证据检索或调整任务定义，不把权重适配当作更新生产事实的途径。",
+      "after": "- 对照至少保留原模型原提示、原模型新提示、适配器原提示三组，并单独验证工具参数正确率、越权拒绝和未见事故成功率。\n- 若只能改善熟悉措辞而新事故失败，优先补证据检索或调整任务定义，不把权重适配当作更新生产事实的途径。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        7,
+        "paragraphs",
+        0
+      ],
+      "before": "Prefill处理输入并建立缓存，Decode在已有状态上逐步生成。长PRD通常增加前者负担，长报告会拉长后者；但首token等待还包含队列、网络和调度，不能直接当纯prefill耗时。低并发decode常受带宽影响，实际瓶颈仍取决于批量、模型和内核。",
+      "after": "- Prefill 处理输入并建立缓存，Decode 在已有状态上逐步生成。\n- 长 PRD 通常增加读入负担，长报告通常延长生成时间。\n- 首 token 等待还包含排队、网络和调度，不能直接当作纯 prefill 耗时。\n- 低并发 decode 常受带宽影响，实际瓶颈仍取决于批量、模型和内核。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        7,
+        "paragraphs",
+        1
+      ],
+      "before": "固定硬件、模型版本、缓存命中条件与到达模式，用输入2k/16k、输出128/1024、并发1/8做实验矩阵。分别采集排队、引擎prefill、首token、token间隔、完成时间、总token吞吐和KV峰值；冷启动另记。输入变长主要推高读入阶段，才尝试缩短检索材料或分块prefill；并发增加后队龄上升则先处理准入和调度。",
+      "after": "- 固定硬件、模型版本、缓存命中条件和请求到达模式。\n- 比较输入 2k/16k、输出 128/1024、并发 1/8 的组合。\n- 分别记录排队、引擎 prefill、首 token、token 间隔和完成时间。另记总 token 吞吐、KV 峰值和冷启动。\n- 若输入变长主要增加读入耗时，再尝试缩短检索材料或分块 prefill。\n- 若并发增加后请求排队更久，先调整请求准入和调度。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        7,
+        "paragraphs",
+        2
+      ],
+      "before": "分块prefill能减少长输入对decode的阻塞，但块大小会改变首token与token间隔的取舍。所有调优都应回到相同故障集的完整成功率和每次成功费用，避免以首字更快掩盖整份分析更慢。",
+      "after": "- 分块prefill能减少长输入对decode的阻塞，但块大小会改变首token与token间隔的取舍。\n- 所有调优都应回到相同故障集的完整成功率和每次成功费用，避免以首字更快掩盖整份分析更慢。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "字符集控制可存的字符，排序规则控制比较与排序；默认值变化会影响唯一键和字符串相等判断。初始化应可重复执行并区分测试与生产。",
+      "after": "- 字符集控制可存的字符，排序规则控制比较与排序。\n- 默认值变化会影响唯一键和字符串相等判断。\n- 初始化应可重复执行并区分测试与生产。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "字符集控制可存的字符，排序规则控制比较与排序；默认值变化会影响唯一键和字符串相等判断。初始化应可重复执行并区分测试与生产。",
+      "after": "- 字符集控制可存的字符，排序规则控制比较与排序。\n- 默认值变化会影响唯一键和字符串相等判断。\n- 初始化应可重复执行并区分测试与生产。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "字符集控制可存的字符，排序规则控制比较与排序；默认值变化会影响唯一键和字符串相等判断。初始化应可重复执行并区分测试与生产。",
+      "after": "- 字符集控制可存的字符，排序规则控制比较与排序。\n- 默认值变化会影响唯一键和字符串相等判断。\n- 初始化应可重复执行并区分测试与生产。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "字符集控制可存的字符，排序规则控制比较与排序；默认值变化会影响唯一键和字符串相等判断。初始化应可重复执行并区分测试与生产。",
+      "after": "- 字符集控制可存的字符，排序规则控制比较与排序。\n- 默认值变化会影响唯一键和字符串相等判断。\n- 初始化应可重复执行并区分测试与生产。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "建库脚本为什么要显式指定字符集和排序规则？ 字符集控制可存的字符，排序规则控制比较与排序；默认值变化会影响唯一键和字符串相等判断。初始化应可重复执行并区分测试与生产。 建表后检查 SHOW CREATE TABLE，确认引擎、主键、字符集与约束。",
+      "after": "- 建库脚本为什么要显式指定字符集和排序规则？\n- 字符集控制可存的字符，排序规则控制比较与排序。\n- 默认值变化会影响唯一键和字符串相等判断。\n- 初始化应可重复执行并区分测试与生产。\n- 建表后检查 SHOW CREATE TABLE，确认引擎、主键、字符集与约束。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-32",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "初始化失败一半怎么办？ DDL 可能隐式提交，不能假定用一个事务撤回全部建表；用版本化迁移记录和明确重建策略。 同一条排序查询在不同排序规则下为何顺序不同？",
+      "after": "- 初始化失败一半怎么办？\n- DDL 可能隐式提交，不能假定用一个事务撤回全部建表。\n- 用版本化迁移记录和明确重建策略。\n- 同一条排序查询在不同排序规则下为何顺序不同？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-001",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "小店有顾客和订单。要找“CA 区域有哪些顾客”，就从顾客表取行；要知道“谁买了东西”，还要把订单连进来。SQL 是向数据库说明想要哪些数据的语言。",
+      "after": "- 小店有顾客和订单。\n- 要找“CA 区域有哪些顾客”，就从顾客表取行。\n- 要知道“谁买了东西”，还要把订单连进来。\n- SQL 是向数据库说明想要哪些数据的语言。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-002",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "表像一张有固定列名的清单，每行是一条记录。SELECT 只读取，不会改表；INSERT、UPDATE、DELETE 才会改数据。先分清“看”和“改”。",
+      "after": "- 表像一张有固定列名的清单，每行是一条记录。\n- SELECT 只读取，不会改表。\n- INSERT、UPDATE、DELETE 才会改数据。\n- 先分清“看”和“改”。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-003",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "安装服务器后，先确认服务已启动，再用客户端连接。连接失败先查服务状态、地址、端口和账号；不要通过关闭权限检查解决。用 SELECT VERSION() 核对实际连到的版本。",
+      "after": "- 安装服务器后，先确认服务已启动，再用客户端连接。\n- 连接失败先查服务状态、地址、端口和账号。\n- 不要通过关闭权限检查解决。\n- 用 SELECT VERSION() 核对实际连到的版本。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-005",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "数据库是几张相关表的容器。先建立 sql_store，再切换进去；重复运行 CREATE DATABASE 会报已存在，可以按需使用 IF NOT EXISTS。",
+      "after": "- 数据库是几张相关表的容器。\n- 先建立 sql_store，再切换进去。\n- 重复运行 CREATE DATABASE 会报已存在，可以按需使用 IF NOT EXISTS。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-33",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "WHERE 和 LIMIT 为什么不能保证快？ 没有合适访问路径时，数据库可能先扫描大量行再筛选。用过滤、排序和唯一键一起设计索引，再看实际扫描量。 OFFSET 很大时改用稳定游标，如 created_at 与 order_id 组合；游标必须包含完整排序条件。",
+      "after": "- WHERE 和 LIMIT 为什么不能保证快？\n- 没有合适访问路径时，数据库可能先扫描大量行再筛选。\n- 用过滤、排序和唯一键一起设计索引，再看实际扫描量。\n- OFFSET 很大时改用稳定游标，如 created_at 与 order_id 组合。\n- 游标必须包含完整排序条件。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-33",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "为什么翻页会重复？ 排序列不唯一或两页之间数据变化会造成重复或漏行；明确快照需求，用唯一键打破并列。 插入一行新数据后，对比 offset 翻页与游标翻页是否重复或漏行。",
+      "after": "- 为什么翻页会重复？\n- 排序列不唯一或两页之间数据变化会造成重复或漏行。\n- 明确快照需求，用唯一键打破并列。\n- 插入一行新数据后，对比 offset 翻页与游标翻页是否重复或漏行。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-010",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "AND 是两个条件都要真；OR 是至少一个真；NOT 把条件反过来。AND 与 OR 混用时加括号，让人和数据库都按同一个意思理解。",
+      "after": "- AND 是两个条件都要真。\n- OR 是至少一个真。\n- NOT 把条件反过来。\n- AND 与 OR 混用时加括号，让人和数据库都按同一个意思理解。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-013",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "百分号 % 代表任意长度的字符，下划线 _ 代表一个字符。'A%' 是以 A 开头；'%A' 是以 A 结尾。实际项目还要考虑字符集和大小写规则。",
+      "after": "- 百分号 % 代表任意长度的字符，下划线 _ 代表一个字符。\n- 'A%' 是以 A 开头。\n- '%A' 是以 A 结尾。\n- 实际项目还要考虑字符集和大小写规则。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-014",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "LIKE 不够表达“以 A 或 C 开头”时，可用正则表达式。正则适合少量清楚的规则；过于复杂的模式难维护，也可能让普通索引帮不上忙。",
+      "after": "- LIKE 不够表达“以 A 或 C 开头”时，可用正则表达式。\n- 正则适合少量清楚的规则。\n- 过于复杂的模式难维护，也可能让普通索引帮不上忙。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-017",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "先排序，再取前几行，否则“前 2 个”没有稳定含义。OFFSET 可以跳过前面若干行；数据量大或频繁变动时，要评估翻页遗漏与性能。",
+      "after": "- 先排序，再取前几行，否则“前 2 个”没有稳定含义。\n- OFFSET 可以跳过前面若干行。\n- 数据量大或频繁变动时，要评估翻页遗漏与性能。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "why"
+      ],
+      "before": "样本里 Ana 的 customer_id 对应订单 101、102，所以她在结果中出现两行；Bo 只对应订单 103，因此出现一行。Cy 没有匹配的 orders 行，但 LEFT JOIN 仍保留这位顾客；右侧 order_id 和 total 用 NULL 表示缺少订单。",
+      "after": "- 样本里 Ana 的 customer_id 对应订单 101、102，所以她在结果中出现两行。\n- Bo 只对应订单 103，因此出现一行。\n- Cy 没有匹配的 orders 行，但 LEFT JOIN 仍保留这位顾客。\n- 右侧 order_id 和 total 用 NULL 表示缺少订单。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "result"
+      ],
+      "before": "核对匹配关系，共有四行：Ana 对应 101、102，Bo 对应 103，Cy 的订单列为 NULL；未写 ORDER BY 时不保证返回顺序。",
+      "after": "- 核对匹配关系，共有四行：Ana 对应 101、102，Bo 对应 103，Cy 的订单列为 NULL。\n- 未写 ORDER BY 时不保证返回顺序。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "JOIN 为什么会放大金额？ 一对多连接会为每个匹配行复制主表行。若订单金额在每条明细重复求和，就被重复累计；先按订单聚合或分别聚合再关联。 用一单两件商品的最小数据手算行数，再逐张表加入查询。",
+      "after": "- JOIN 为什么会放大金额？\n- 一对多连接会为每个匹配行复制主表行。\n- 若订单金额在每条明细重复求和，就被重复累计。\n- 先按订单聚合或分别聚合再关联。\n- 用一单两件商品的最小数据手算行数，再逐张表加入查询。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "LEFT JOIN 的条件放 WHERE 有什么坑？ WHERE 过滤右表列时可能排除 NULL 扩展行，把未匹配顾客漏掉；保留语义需要结合 ON 与明确的空值处理。 一个订单两件商品、三笔退款，直接连接会产生几行？",
+      "after": "- LEFT JOIN 的条件放 WHERE 有什么坑？\n- WHERE 过滤右表列时可能排除 NULL 扩展行，把未匹配顾客漏掉。\n- 保留语义需要结合 ON 与明确的空值处理。\n- 一个订单两件商品、三笔退款，直接连接会产生几行？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "样本里 Ana 的 customer_id 对应订单 101、102，所以她在结果中出现两行；Bo 只对应订单 103，因此出现一行。",
+      "after": "- 样本里 Ana 的 customer_id 对应订单 101、102，所以她在结果中出现两行。\n- Bo 只对应订单 103，因此出现一行。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "Cy 没有匹配的 orders 行，但 LEFT JOIN 仍保留这位顾客；右侧 order_id 和 total 用 NULL 表示缺少订单。",
+      "after": "- Cy 没有匹配的 orders 行，但 LEFT JOIN 仍保留这位顾客。\n- 右侧 order_id 和 total 用 NULL 表示缺少订单。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-34",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "result"
+      ],
+      "before": "核对匹配关系，共有四行：Ana 对应 101、102，Bo 对应 103，Cy 的订单列为 NULL；未写 ORDER BY 时不保证返回顺序。",
+      "after": "- 核对匹配关系，共有四行：Ana 对应 101、102，Bo 对应 103，Cy 的订单列为 NULL。\n- 未写 ORDER BY 时不保证返回顺序。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-023",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "旧式写法把两表放在 FROM，再把连接条件塞进 WHERE；漏掉条件就会把每行配给另一表的每行。显式 JOIN ... ON 更容易检查。",
+      "after": "- 旧式写法把两表放在 FROM，再把连接条件塞进 WHERE。\n- 漏掉条件就会把每行配给另一表的每行。\n- 显式 JOIN ... ON 更容易检查。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-025",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "顾客没有订单，也就没有订单明细。要保留这些顾客，后续关系也应按需要用 LEFT JOIN；若把右表条件放到 WHERE，可能意外滤掉空行。",
+      "after": "- 顾客没有订单，也就没有订单明细。\n- 要保留这些顾客，后续关系也应按需要用 LEFT JOIN。\n- 若把右表条件放到 WHERE，可能意外滤掉空行。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-027",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "两表连接列名字相同，可用 USING(customer_id) 简写。它仍表示按该列相等连接；如果列名不同，继续用 ON。",
+      "after": "- 两表连接列名字相同，可用 USING(customer_id) 简写。\n- 它仍表示按该列相等连接。\n- 如果列名不同，继续用 ON。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-030",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "两次 SELECT 必须给出相同数量的列且类型兼容。UNION 去重，UNION ALL 保留重复；最终顺序需在整个结果末尾写 ORDER BY。",
+      "after": "- 两次 SELECT 必须给出相同数量的列且类型兼容。\n- UNION 去重，UNION ALL 保留重复。\n- 最终顺序需在整个结果末尾写 ORDER BY。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-35",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "唯一索引怎样防重复？ 在数据库用租户与业务请求键建立唯一约束，重复请求核对输入摘要并返回已有结果；先查后插在并发下仍可能同时通过。 同键不同金额必须冲突，不可直接返回旧结果。",
+      "after": "- 唯一索引怎样防重复？\n- 在数据库用租户与业务请求键建立唯一约束，重复请求核对输入摘要并返回已有结果。\n- 先查后插在并发下仍可能同时通过。\n- 同键不同金额必须冲突，不可直接返回旧结果。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-35",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "UPDATE 成功为什么还要看行数？ 带旧状态或版本条件的更新可能影响零行，表示状态已变或对象不存在；SQL 无错误不等于业务成功。 同一个请求重试时带了不同金额，应该返回旧结果还是冲突？",
+      "after": "- UPDATE 成功为什么还要看行数？\n- 带旧状态或版本条件的更新可能影响零行，表示状态已变或对象不存在。\n- SQL 无错误不等于业务成功。\n- 同一个请求重试时带了不同金额，应该返回旧结果还是冲突？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-35",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "写库后发消息失败怎么办？ 将业务写入与 Outbox 事件放同一事务，后台可靠投递；消费者仍做幂等。 数据库已提交但通知失败时，怎样保证最终补发且业务不重复？",
+      "after": "- 写库后发消息失败怎么办？\n- 将业务写入与 Outbox 事件放同一事务，后台可靠投递。\n- 消费者仍做幂等。\n- 数据库已提交但通知失败时，怎样保证最终补发且业务不重复？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-034",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "订单中的 customer_id 指向顾客。外键生效时，给不存在的顾客插订单会失败。先插顾客，再插它的订单；多步写入需要一起成功时放进事务。",
+      "after": "- 订单中的 customer_id 指向顾客。\n- 外键生效时，给不存在的顾客插订单会失败。\n- 先插顾客，再插它的订单。\n- 多步写入需要一起成功时放进事务。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-035",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "CREATE TABLE ... AS SELECT 可以根据查询结果建新表并复制数据，但不要假定原表的主键、索引、外键和默认值都自动复制；备份和迁移要核对结构。",
+      "after": "- CREATE TABLE ... AS SELECT 可以根据查询结果建新表并复制数据，但不要假定原表的主键、索引、外键和默认值都自动复制。\n- 备份和迁移要核对结构。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-040",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "前面 INSERT、UPDATE、DELETE 会改变结果。继续做题前，重新执行建表和初始数据脚本；真实业务库不能用这个办法恢复，必须用备份与恢复流程。",
+      "after": "- 前面 INSERT、UPDATE、DELETE 会改变结果。\n- 继续做题前，重新执行建表和初始数据脚本。\n- 真实业务库不能用这个办法恢复，必须用备份与恢复流程。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-36",
+      "path": [
+        "sqlLesson",
+        "sections",
+        1,
+        "why"
+      ],
+      "before": "LEFT JOIN 会给 Cy 留一行空订单。COUNT(*) 会数这行；COUNT(o.order_id) 只数真实订单编号。",
+      "after": "- Cy 没有订单，LEFT JOIN 仍保留她的顾客记录。右侧订单字段都是 NULL。\n- COUNT(*) 会把这条连接结果计为一行。\n- COUNT(o.order_id) 跳过 NULL，因此 Cy 的订单数是零。",
+      "reason": "根据独立复查澄清含义并拆短句"
+    },
+    {
+      "unitId": "chapter-36",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "COUNT(*) 和 COUNT(列) 差在哪里？ 前者数结果行，后者只数该列非 NULL 的值。LEFT JOIN 之后应按真实订单主键计数，才能把无订单记为零。 按顾客聚合时先定义一行代表什么，防止把明细粒度当订单粒度。",
+      "after": "- COUNT(*) 和 COUNT(列) 差在哪里？\n- 前者数结果行，后者只数该列非 NULL 的值。\n- LEFT JOIN 之后应按真实订单主键计数，才能把无订单记为零。\n- 按顾客聚合时先定义一行代表什么，防止把明细粒度当订单粒度。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-36",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "WHERE 与 HAVING 何时过滤？ WHERE 限定进入聚合的数据；HAVING 限定聚合结果。能前置的条件前置，但不能把 SUM 条件直接挪成普通行条件。 给空值和无匹配行各造一条数据，对比 COUNT 的差异。",
+      "after": "- WHERE 与 HAVING 何时过滤？\n- WHERE 限定进入聚合的数据。\n- HAVING 限定聚合结果。\n- 能前置的条件前置，但不能把 SUM 条件直接挪成普通行条件。\n- 给空值和无匹配行各造一条数据，对比 COUNT 的差异。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-36",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "LEFT JOIN 会给 Cy 留一行空订单。COUNT(*) 会数这行；COUNT(o.order_id) 只数真实订单编号。",
+      "after": "- Cy 没有订单，LEFT JOIN 仍保留她的顾客记录。右侧订单字段都是 NULL。\n- COUNT(*) 会把这条连接结果计为一行。\n- COUNT(o.order_id) 跳过 NULL，因此 Cy 的订单数是零。",
+      "reason": "根据独立复查澄清含义并拆短句"
+    },
+    {
+      "unitId": "supplement-sql-video-042",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "不分组时所有订单合成一个总数；按 customer_id 分组时，每位顾客各有一个总数。SELECT 里展示的非汇总列要与分组规则一致。",
+      "after": "- 不分组时所有订单合成一个总数。\n- 按 customer_id 分组时，每位顾客各有一个总数。\n- SELECT 里展示的非汇总列要与分组规则一致。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-043",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "WHERE 在分组前筛每笔订单；HAVING 在分组后筛每个人的总额。要找花费超过 100 的顾客，先 GROUP BY 再 HAVING。",
+      "after": "- WHERE 在分组前筛每笔订单。\n- HAVING 在分组后筛每个人的总额。\n- 要找花费超过 100 的顾客，先 GROUP BY 再 HAVING。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-044",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "按顾客汇总后，ROLLUP 还能在末尾算全店总额。总计行的 customer_id 为 NULL；不要把它误认成编号缺失的顾客。",
+      "after": "- 按顾客汇总后，ROLLUP 还能在末尾算全店总额。\n- 总计行的 customer_id 为 NULL。\n- 不要把它误认成编号缺失的顾客。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-37",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "NOT IN 为什么受 NULL 影响？ 与 NULL 的比较为 UNKNOWN，WHERE 不保留 UNKNOWN。用 NOT EXISTS 表达不存在关系时，仍要写清关联键及 NULL 的业务含义。 先单独运行内层查询检查 NULL 和重复值，再核对外层筛选。",
+      "after": "- NOT IN 为什么受 NULL 影响？\n- 与 NULL 的比较为 UNKNOWN，WHERE 不保留 UNKNOWN。\n- 用 NOT EXISTS 表达不存在关系时，仍要写清关联键及 NULL 的业务含义。\n- 先单独运行内层查询检查 NULL 和重复值，再核对外层筛选。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-37",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "相关子查询一定逐行执行吗？ 优化器可能做半连接、物化等转换，不能只看 SQL 外形断言性能；比较执行计划和实际行数。 子查询返回一个 NULL 时，NOT IN 为什么可能一个结果都没有？",
+      "after": "- 相关子查询一定逐行执行吗？\n- 优化器可能做半连接、物化等转换，不能只看 SQL 外形断言性能。\n- 比较执行计划和实际行数。\n- 子查询返回一个 NULL 时，NOT IN 为什么可能一个结果都没有？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-37",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "怎样选 EXISTS 与 JOIN？ 只问存在优先写存在语义，确实需要明细列才连表；最终以等价结果和计划验证。 一对多关联只需判断存在时，JOIN 为什么可能还需去重？",
+      "after": "- 怎样选 EXISTS 与 JOIN？\n- 只问存在优先写存在语义，确实需要明细列才连表。\n- 最终以等价结果和计划验证。\n- 一对多关联只需判断存在时，JOIN 为什么可能还需去重？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-048",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "只想知道“有没有”，EXISTS 或 IN 容易表述；想同时展示两张表的列，JOIN 更直接。先求正确结果，再用真实数据和 EXPLAIN 比性能。",
+      "after": "- 只想知道“有没有”，EXISTS 或 IN 容易表述。\n- 想同时展示两张表的列，JOIN 更直接。\n- 先求正确结果，再用真实数据和 EXPLAIN 比性能。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-052",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "找一条匹配订单就足够，不需要返回全部订单；SELECT 1 表示这里只关心存在与否。NOT EXISTS 可以找从未下单的人。",
+      "after": "- 找一条匹配订单就足够，不需要返回全部订单。\n- SELECT 1 表示这里只关心存在与否。\n- NOT EXISTS 可以找从未下单的人。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-38",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "result"
+      ],
+      "before": "101 和 102 都是已付款。当前表没有日期列；真实按月查询可用 created_at >= 月初 AND created_at < 下月月初。",
+      "after": "- 101 和 102 都是已付款。\n- 当前表没有日期列。\n- 真实按月查询可用 created_at >= 月初 AND created_at < 下月月初。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-38",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "DATE(created_at)=某日有什么代价？ 普通列索引未必能直接支持函数表达式的等值定位；优先写原列的半开区间，或按需求设计函数索引并验证。 明确时区，把一天转为准确起止时间，避免月底和夏令时边界。",
+      "after": "- DATE(created_at)=某日有什么代价？\n- 普通列索引未必能直接支持函数表达式的等值定位。\n- 优先写原列的半开区间，或按需求设计函数索引并验证。\n- 明确时区，把一天转为准确起止时间，避免月底和夏令时边界。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-38",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "COALESCE 能解决所有空值吗？ 它只替换表达式结果，不能修复错误的数据模型；零金额与未知金额是否等价要由业务定义。 比较 DATE(created_at)=某天 与时间半开区间的执行计划。",
+      "after": "- COALESCE 能解决所有空值吗？\n- 它只替换表达式结果，不能修复错误的数据模型。\n- 零金额与未知金额是否等价要由业务定义。\n- 比较 DATE(created_at)=某天 与时间半开区间的执行计划。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-38",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "金额计算用什么类型？ 精确金额优先 DECIMAL 或最小货币单位整数，并规定舍入位置；浮点误差不能靠展示格式修复。 跨夏令时的一天，为什么不能永远按 24 小时计算？",
+      "after": "- 金额计算用什么类型？\n- 精确金额优先 DECIMAL 或最小货币单位整数，并规定舍入位置。\n- 浮点误差不能靠展示格式修复。\n- 跨夏令时的一天，为什么不能永远按 24 小时计算？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-38",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "result"
+      ],
+      "before": "101 和 102 都是已付款。当前表没有日期列；真实按月查询可用 created_at >= 月初 AND created_at < 下月月初。",
+      "after": "- 101 和 102 都是已付款。\n- 当前表没有日期列。\n- 真实按月查询可用 created_at >= 月初 AND created_at < 下月月初。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-056",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "CONCAT 拼接，TRIM 去首尾空格，LOWER 转小写。展示格式可以在查询里做；身份编号等关键字段不要随意格式化后再比较。",
+      "after": "- CONCAT 拼接，TRIM 去首尾空格，LOWER 转小写。\n- 展示格式可以在查询里做。\n- 身份编号等关键字段不要随意格式化后再比较。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-059",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "DATE_ADD 可加天、月等；跨月时不要把“一个月”简单当作 30 天。时间区间常用左闭右开，避免一天末尾的秒数被漏掉。",
+      "after": "- DATE_ADD 可加天、月等。\n- 跨月时不要把“一个月”简单当作 30 天。\n- 时间区间常用左闭右开，避免一天末尾的秒数被漏掉。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-060",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "IFNULL 只能选一个备用值；COALESCE 可以从多个候选里找第一个非 NULL 的值。展示用默认值与真正写入默认值是两回事。",
+      "after": "- IFNULL 只能选一个备用值。\n- COALESCE 可以从多个候选里找第一个非 NULL 的值。\n- 展示用默认值与真正写入默认值是两回事。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-39",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "视图是不是缓存？ 通常不是。优化器可能合并视图定义或物化中间结果，具体看查询；使用视图仍需分析底层访问路径。 给视图加业务名字能减少重复 SQL，但不要隐藏昂贵连接。",
+      "after": "- 视图是不是缓存？\n- 通常不是。\n- 优化器可能合并视图定义或物化中间结果，具体看查询。\n- 使用视图仍需分析底层访问路径。\n- 给视图加业务名字能减少重复 SQL，但不要隐藏昂贵连接。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-39",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "视图改了谁会受影响？ 列名和结果语义就是接口；发布前检查依赖查询、兼容性与回退版本。 应用账号能查视图却不能查底表时，如何核对授权链？",
+      "after": "- 视图改了谁会受影响？\n- 列名和结果语义就是接口。\n- 发布前检查依赖查询、兼容性与回退版本。\n- 应用账号能查视图却不能查底表时，如何核对授权链？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-064",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "业务在用的视图改列名可能让下游查询失败。改定义可用 CREATE OR REPLACE VIEW；不用了再 DROP VIEW。先确认依赖方。",
+      "after": "- 业务在用的视图改列名可能让下游查询失败。\n- 改定义可用 CREATE OR REPLACE VIEW。\n- 不用了再 DROP VIEW。\n- 先确认依赖方。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-40",
+      "path": [
+        "sqlLesson",
+        "sections",
+        0,
+        "result"
+      ],
+      "before": "返回 Ana 的 101、102 两笔订单；DELIMITER 是客户端指令，不属于存储过程本身。Go 服务的业务规则仍需明确归属。",
+      "after": "- 返回 Ana 的 101、102 两笔订单。\n- DELIMITER 是客户端指令，不属于存储过程本身。\n- Go 服务的业务规则仍需明确归属。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-40",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "逻辑放数据库还是服务端？ 贴近数据的固定批处理可放过程，但版本管理、测试和观测会更集中在数据库；跨服务规则通常留在服务层。 明确事务由调用方还是过程开启，避免层层嵌套的错误假设。",
+      "after": "- 逻辑放数据库还是服务端？\n- 贴近数据的固定批处理可放过程，但版本管理、测试和观测会更集中在数据库。\n- 跨服务规则通常留在服务层。\n- 明确事务由调用方还是过程开启，避免层层嵌套的错误假设。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-40",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "动态 SQL 参数安全吗？ 值参数可绑定，表名等标识符不能随意绑定，必须使用服务端白名单；拼接外部文本会扩大注入面。 改变业务规则后，数据库过程与服务代码怎样一起发布和回退？",
+      "after": "- 动态 SQL 参数安全吗？\n- 值参数可绑定，表名等标识符不能随意绑定，必须使用服务端白名单。\n- 拼接外部文本会扩大注入面。\n- 改变业务规则后，数据库过程与服务代码怎样一起发布和回退？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-40",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "result"
+      ],
+      "before": "返回 Ana 的 101、102 两笔订单；DELIMITER 是客户端指令，不属于存储过程本身。Go 服务的业务规则仍需明确归属。",
+      "after": "- 返回 Ana 的 101、102 两笔订单。\n- DELIMITER 是客户端指令，不属于存储过程本身。\n- Go 服务的业务规则仍需明确归属。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-069",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "这个过程只读取顾客。真实过程可以接参数、执行多步 SQL；创建时常需客户端设置分隔符，DELIMITER 是客户端命令，不是服务器 SQL。",
+      "after": "- 这个过程只读取顾客。\n- 真实过程可以接参数、执行多步 SQL。\n- 创建时常需客户端设置分隔符，DELIMITER 是客户端命令，不是服务器 SQL。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-070",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "在 MySQL Workbench 里创建过程，最终也会向服务器提交 CREATE PROCEDURE。先看生成 SQL，再确认连接的是哪台服务器；图形按钮不会改变语法和权限。",
+      "after": "- 在 MySQL Workbench 里创建过程，最终也会向服务器提交 CREATE PROCEDURE。\n- 先看生成 SQL，再确认连接的是哪台服务器。\n- 图形按钮不会改变语法和权限。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-073",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "MySQL 8.4 过程参数不直接写 DEFAULT。可允许调用者传 NULL，再在过程内部用 COALESCE 选默认值；这不等于跳过参数。",
+      "after": "- MySQL 8.4 过程参数不直接写 DEFAULT。\n- 可允许调用者传 NULL，再在过程内部用 COALESCE 选默认值。\n- 这不等于跳过参数。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-076",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "DECLARE 声明局部变量，常用于保存中间结果。变量作用域在 BEGIN ... END 中；与调用者会话变量 @n 不是同一种东西。",
+      "after": "- DECLARE 声明局部变量，常用于保存中间结果。\n- 变量作用域在 BEGIN ... END 中。\n- 与调用者会话变量 @n 不是同一种东西。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-41",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "审计触发器能直接发外部消息吗？ 数据库内记录可跟事务一起提交，外部发送不天然共享事务；采用 Outbox 记录再投递，并处理重复。 插入一行时触发器又修改其他表，排查锁等待应看哪些 SQL？",
+      "after": "- 审计触发器能直接发外部消息吗？\n- 数据库内记录可跟事务一起提交，外部发送不天然共享事务。\n- 采用 Outbox 记录再投递，并处理重复。\n- 插入一行时触发器又修改其他表，排查锁等待应看哪些 SQL？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-41",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "删除触发器就能回滚吗？ 已产生的数据不会自动撤销；回退要区分停止新副作用与修复历史记录。 外部消息无法随数据库事务回滚，怎样避免事务回滚后消息已发出？",
+      "after": "- 删除触发器就能回滚吗？\n- 已产生的数据不会自动撤销。\n- 回退要区分停止新副作用与修复历史记录。\n- 外部消息无法随数据库事务回滚，怎样避免事务回滚后消息已发出？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-082",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "订单状态从 draft 变 paid，可把 OLD.status 和 NEW.status 写进审计表。需先建审计表，再定义 AFTER UPDATE 触发器；权限和保留期也要设计。",
+      "after": "- 订单状态从 draft 变 paid，可把 OLD.status 和 NEW.status 写进审计表。\n- 需先建审计表，再定义 AFTER UPDATE 触发器。\n- 权限和保留期也要设计。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-083",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "事件调度器可按时间执行 SQL，例如清理过期临时数据。开启前要明确运行时间、失败重试和保留政策；很多业务更适合由应用任务系统调度。",
+      "after": "- 事件调度器可按时间执行 SQL，例如清理过期临时数据。\n- 开启前要明确运行时间、失败重试和保留政策。\n- 很多业务更适合由应用任务系统调度。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "InnoDB 一致性读使用 Read View 与 undo 版本；加锁读和写操作读取并锁定当前记录。混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "after": "- InnoDB 一致性读使用 Read View 与 undo 版本。\n- 加锁读和写操作读取并锁定当前记录。\n- 混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "InnoDB 一致性读使用 Read View 与 undo 版本；加锁读和写操作读取并锁定当前记录。混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "after": "- InnoDB 一致性读使用 Read View 与 undo 版本。\n- 加锁读和写操作读取并锁定当前记录。\n- 混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "InnoDB 一致性读使用 Read View 与 undo 版本；加锁读和写操作读取并锁定当前记录。混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "after": "- InnoDB 一致性读使用 Read View 与 undo 版本。\n- 加锁读和写操作读取并锁定当前记录。\n- 混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "InnoDB 一致性读使用 Read View 与 undo 版本；加锁读和写操作读取并锁定当前记录。混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "after": "- InnoDB 一致性读使用 Read View 与 undo 版本。\n- 加锁读和写操作读取并锁定当前记录。\n- 混用时必须明确语义，不能用快照余额直接保证扣款。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "sqlLesson",
+        "sections",
+        2,
+        "why"
+      ],
+      "before": "隔离级别决定事务之间何时看见对方的修改。MySQL InnoDB 默认 REPEATABLE READ；先弄清读到旧值是否允许。",
+      "after": "- 隔离级别决定事务之间何时看见对方的修改。\n- MySQL InnoDB 默认 REPEATABLE READ。\n- 先弄清读到旧值是否允许。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "Next-Key Lock 锁什么？ 它结合索引记录锁和间隙锁，范围访问在相应隔离级别下可能锁住区间以抑制幻影；锁范围取决于索引和查询形态。 同一事务两次普通查询与 SELECT FOR UPDATE 可能读到不同版本吗？",
+      "after": "- Next-Key Lock 锁什么？\n- 它结合索引记录锁和间隙锁，范围访问在相应隔离级别下可能锁住区间以抑制幻影。\n- 锁范围取决于索引和查询形态。\n- 同一事务两次普通查询与 SELECT FOR UPDATE 可能读到不同版本吗？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "死锁怎样处理？ 查死锁图和双方持锁顺序，缩短事务并统一访问顺序；被回滚的事务整体有限重试，不能只补最后一条 SQL。 构造相反加锁顺序，观察死锁后为什么应重试整个事务。",
+      "after": "- 死锁怎样处理？\n- 查死锁图和双方持锁顺序，缩短事务并统一访问顺序。\n- 被回滚的事务整体有限重试，不能只补最后一条 SQL。\n- 构造相反加锁顺序，观察死锁后为什么应重试整个事务。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-42",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "隔离级别决定事务之间何时看见对方的修改。MySQL InnoDB 默认 REPEATABLE READ；先弄清读到旧值是否允许。",
+      "after": "- 隔离级别决定事务之间何时看见对方的修改。\n- MySQL InnoDB 默认 REPEATABLE READ。\n- 先弄清读到旧值是否允许。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-087",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "两个人同时改同一订单，数据库要协调。SELECT ... FOR UPDATE 可在事务中锁住目标行，再检查状态、修改；锁持有时间要短。",
+      "after": "- 两个人同时改同一订单，数据库要协调。\n- SELECT ... FOR UPDATE 可在事务中锁住目标行，再检查状态、修改。\n- 锁持有时间要短。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-088",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "脏读是读到别人未提交的修改；不可重复读是同一事务两次读到不同值；幻读是条件查询出现新行。隔离级别决定允许什么现象，不能只靠页面按钮防并发。",
+      "after": "- 脏读是读到别人未提交的修改。\n- 不可重复读是同一事务两次读到不同值。\n- 幻读是条件查询出现新行。\n- 隔离级别决定允许什么现象，不能只靠页面按钮防并发。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-090",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "事务 A 改了还没提交，事务 B 在 READ UNCOMMITTED 下可能读到这个值；A 随后回滚，B 刚才看到的值就从未真正成立。",
+      "after": "- 事务 A 改了还没提交，事务 B 在 READ UNCOMMITTED 下可能读到这个值。\n- A 随后回滚，B 刚才看到的值就从未真正成立。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-094",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "事务 A 锁住订单 1 等订单 2，事务 B 锁住订单 2 等订单 1，就可能死锁。数据库会终止其中一个；应用要识别错误、回滚并有界重试。统一加锁顺序能降低概率。",
+      "after": "- 事务 A 锁住订单 1 等订单 2，事务 B 锁住订单 2 等订单 1，就可能死锁。\n- 数据库会终止其中一个。\n- 应用要识别错误、回滚并有界重试。\n- 统一加锁顺序能降低概率。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "DECIMAL 存精确十进制数，适合按明确精度记账；DOUBLE 存近似值，适合允许误差的计算。类型要结合范围、舍入和溢出策略。",
+      "after": "- DECIMAL 存精确十进制数，适合按明确精度记账。\n- DOUBLE 存近似值，适合允许误差的计算。\n- 类型要结合范围、舍入和溢出策略。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "DECIMAL 存精确十进制数，适合按明确精度记账；DOUBLE 存近似值，适合允许误差的计算。类型要结合范围、舍入和溢出策略。",
+      "after": "- DECIMAL 存精确十进制数，适合按明确精度记账。\n- DOUBLE 存近似值，适合允许误差的计算。\n- 类型要结合范围、舍入和溢出策略。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "DECIMAL 存精确十进制数，适合按明确精度记账；DOUBLE 存近似值，适合允许误差的计算。类型要结合范围、舍入和溢出策略。",
+      "after": "- DECIMAL 存精确十进制数，适合按明确精度记账。\n- DOUBLE 存近似值，适合允许误差的计算。\n- 类型要结合范围、舍入和溢出策略。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "DECIMAL 存精确十进制数，适合按明确精度记账；DOUBLE 存近似值，适合允许误差的计算。类型要结合范围、舍入和溢出策略。",
+      "after": "- DECIMAL 存精确十进制数，适合按明确精度记账。\n- DOUBLE 存近似值，适合允许误差的计算。\n- 类型要结合范围、舍入和溢出策略。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "DECIMAL 与 DOUBLE 怎样选？ DECIMAL 存精确十进制数，适合按明确精度记账；DOUBLE 存近似值，适合允许误差的计算。类型要结合范围、舍入和溢出策略。 为金额设计边界样本，覆盖最大值、负值、税费和多次相加。",
+      "after": "- DECIMAL 与 DOUBLE 怎样选？\n- DECIMAL 存精确十进制数，适合按明确精度记账。\n- DOUBLE 存近似值，适合允许误差的计算。\n- 类型要结合范围、舍入和溢出策略。\n- 为金额设计边界样本，覆盖最大值、负值、税费和多次相加。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "TIMESTAMP 与 DATETIME 有何区别？ 时间语义、取值范围和会话时区处理不同；先定义存瞬间还是当地日历时间，再统一序列化与查询时区。 比较 0.1+0.2 在 DOUBLE 与 DECIMAL 下的精确金额语义。",
+      "after": "- TIMESTAMP 与 DATETIME 有何区别？\n- 时间语义、取值范围和会话时区处理不同。\n- 先定义存瞬间还是当地日历时间，再统一序列化与查询时区。\n- 比较 0.1+0.2 在 DOUBLE 与 DECIMAL 下的精确金额语义。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-43",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "JSON 会替代列吗？ 高频过滤、关联和约束字段优先独立列；JSON 留给变动属性，需要查询时再设计生成列或表达式索引。 一个 JSON 字段频繁用于筛选，何时应改为显式列或建立索引？",
+      "after": "- JSON 会替代列吗？\n- 高频过滤、关联和约束字段优先独立列。\n- JSON 留给变动属性，需要查询时再设计生成列或表达式索引。\n- 一个 JSON 字段频繁用于筛选，何时应改为显式列或建立索引？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-098",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "DECIMAL(10,2) 明确保留两位小数，适合金额。FLOAT、DOUBLE 适合近似计算；不要要求二进制浮点精确表示所有十进制金额。",
+      "after": "- DECIMAL(10,2) 明确保留两位小数，适合金额。\n- FLOAT、DOUBLE 适合近似计算。\n- 不要要求二进制浮点精确表示所有十进制金额。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-099",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "BOOLEAN 是 TINYINT(1) 的别名；数据库不自动保证只能写 0 或 1。需要严格限制时加 CHECK，读写时约定 0/1 的含义。",
+      "after": "- BOOLEAN 是 TINYINT(1) 的别名。\n- 数据库不自动保证只能写 0 或 1。\n- 需要严格限制时加 CHECK，读写时约定 0/1 的含义。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-103",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "少量变化快的属性可以放 JSON；经常用来连接、筛选和保证唯一性的核心字段，仍应建成明确列或表。JSON_EXTRACT 可读取其中一个路径。",
+      "after": "- 少量变化快的属性可以放 JSON。\n- 经常用来连接、筛选和保证唯一性的核心字段，仍应建成明确列或表。\n- JSON_EXTRACT 可读取其中一个路径。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-44",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "规范化为什么还要冗余成交价？ 规范化减少可更新事实的重复；订单成交价是交易时的事实，不应跟当前标价一起变化。冗余前明确它是快照还是可同步副本。 用订单明细保存数量和成交单价，商品表保存当前状态。",
+      "after": "- 规范化为什么还要冗余成交价？\n- 规范化减少可更新事实的重复。\n- 订单成交价是交易时的事实，不应跟当前标价一起变化。\n- 冗余前明确它是快照还是可同步副本。\n- 用订单明细保存数量和成交单价，商品表保存当前状态。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-44",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "外键和服务端检查取舍？ 外键提供库内引用完整性，但会增加迁移和写入约束；不用外键则必须补孤儿检测和修复机制。 商品改价后，为什么历史订单金额不能跟着重算？",
+      "after": "- 外键和服务端检查取舍？\n- 外键提供库内引用完整性，但会增加迁移和写入约束。\n- 不用外键则必须补孤儿检测和修复机制。\n- 商品改价后，为什么历史订单金额不能跟着重算？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-44",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "怎么给多租户设计唯一键？ 业务唯一键常含 tenant_id，关联和查询也带租户范围；仅全局自增主键不能自动防止越权读取。 多租户唯一键遗漏 tenant_id 会导致什么冲突或数据串用？",
+      "after": "- 怎么给多租户设计唯一键？\n- 业务唯一键常含 tenant_id，关联和查询也带租户范围。\n- 仅全局自增主键不能自动防止越权读取。\n- 多租户唯一键遗漏 tenant_id 会导致什么冲突或数据串用？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-107",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "把“顾客下单”落实为 orders.customer_id 指向 customers.customer_id；把“订单含商品”落实为 order_items。每个关系都能用键检查。",
+      "after": "- 把“顾客下单”落实为 orders.customer_id 指向 customers.customer_id。\n- 把“订单含商品”落实为 order_items。\n- 每个关系都能用键检查。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-110",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "orders.customer_id 记录订单属于哪位顾客。外键约束阻止订单指向不存在的顾客；它不负责检查这个用户是否有权限看该订单。",
+      "after": "- orders.customer_id 记录订单属于哪位顾客。\n- 外键约束阻止订单指向不存在的顾客。\n- 它不负责检查这个用户是否有权限看该订单。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-115",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "订单明细若用 (order_id, product_id) 作主键，商品名称只由 product_id 决定，不该在每条明细里重复存；把名称放 products。",
+      "after": "- 订单明细若用 (order_id, product_id) 作主键，商品名称只由 product_id 决定，不该在每条明细里重复存。\n- 把名称放 products。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-116",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "如果顾客表同时存城市编号和城市名称，名称只由城市编号决定，改名时容易不一致。确有独立城市资料时拆城市表；别为了形式把小数据拆到难以使用。",
+      "after": "- 如果顾客表同时存城市编号和城市名称，名称只由城市编号决定，改名时容易不一致。\n- 确有独立城市资料时拆城市表。\n- 别为了形式把小数据拆到难以使用。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-121",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "接手已有数据库时，先看 SHOW CREATE TABLE，再画关系图。工具画出的图只能反映已有约束；缺失的业务规则还得从服务代码和数据里核对。",
+      "after": "- 接手已有数据库时，先看 SHOW CREATE TABLE，再画关系图。\n- 工具画出的图只能反映已有约束。\n- 缺失的业务规则还得从服务代码和数据里核对。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-122",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "订票至少涉及乘客、航班、预订。先问一人能订几班、一个预订能包含几位乘客、座位如何唯一，再决定表和约束；不要先抄小店表结构。",
+      "after": "- 订票至少涉及乘客、航班、预订。\n- 先问一人能订几班、一个预订能包含几位乘客、座位如何唯一，再决定表和约束。\n- 不要先抄小店表结构。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-123",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "乘客发起预订，预订关联某个航班；一个航班有许多预订。若允许一单多位乘客，预订与乘客还需要中间关系。先用具体两人同行的例子验证。",
+      "after": "- 乘客发起预订，预订关联某个航班。\n- 一个航班有许多预订。\n- 若允许一单多位乘客，预订与乘客还需要中间关系。\n- 先用具体两人同行的例子验证。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-124",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "flights、passengers、bookings 是起点；bookings.flight_id 是外键。座位若必须唯一，可给 (flight_id, seat_no) 加唯一约束；改签与取消仍需单独定义状态规则。",
+      "after": "- flights、passengers、bookings 是起点。\n- bookings.flight_id 是外键。\n- 座位若必须唯一，可给 (flight_id, seat_no) 加唯一约束。\n- 改签与取消仍需单独定义状态规则。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-127",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "movies、copies、customers、rentals 四类表。rentals 指向具体 copy，并记录借出和归还时间；“当前未归还的库存不能再次租出”要有并发下的业务校验。",
+      "after": "- movies、copies、customers、rentals 四类表。\n- rentals 指向具体 copy，并记录借出和归还时间。\n- “当前未归还的库存不能再次租出”要有并发下的业务校验。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-128",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "CREATE DATABASE 新建容器，DROP DATABASE 删除整个库及其表。示例只演示创建；删除是高风险操作，要备份、审核并确认连接环境。",
+      "after": "- CREATE DATABASE 新建容器，DROP DATABASE 删除整个库及其表。\n- 示例只演示创建。\n- 删除是高风险操作，要备份、审核并确认连接环境。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-133",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "utf8mb4 可存完整 Unicode；排序规则决定大小写、重音等比较行为。唯一索引也按排序规则判断“相同”，上线前用真实姓名与编号样本测试。",
+      "after": "- utf8mb4 可存完整 Unicode。\n- 排序规则决定大小写、重音等比较行为。\n- 唯一索引也按排序规则判断“相同”，上线前用真实姓名与编号样本测试。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "eli5",
+        "mechanism"
+      ],
+      "before": "B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始；范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "after": "- B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始。\n- 范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "principles",
+        0
+      ],
+      "before": "B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始；范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "after": "- B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始。\n- 范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "principles",
+        1
+      ],
+      "before": "InnoDB 二级索引携带主键，需要其他列时再查聚簇索引；若查询列都可从索引取得，可减少回表，但更宽索引增加存储与写入成本。",
+      "after": "- InnoDB 二级索引携带主键，需要其他列时再查聚簇索引。\n- 若查询列都可从索引取得，可减少回表，但更宽索引增加存储与写入成本。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "principles",
+        2
+      ],
+      "before": "关注访问类型、key、rows、filtered、Extra；EXPLAIN ANALYZE 的实际行数、循环与时间可检查估算偏差，它会真正执行查询。",
+      "after": "- 关注访问类型、key、rows、filtered、Extra。\n- EXPLAIN ANALYZE 的实际行数、循环与时间可检查估算偏差，它会真正执行查询。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "interviewSummary",
+        "boundary"
+      ],
+      "before": "B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始；范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "after": "- B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始。\n- 范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始；范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "after": "- B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始。\n- 范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "interviewSummary",
+        "questions",
+        1,
+        "answer"
+      ],
+      "before": "InnoDB 二级索引携带主键，需要其他列时再查聚簇索引；若查询列都可从索引取得，可减少回表，但更宽索引增加存储与写入成本。",
+      "after": "- InnoDB 二级索引携带主键，需要其他列时再查聚簇索引。\n- 若查询列都可从索引取得，可减少回表，但更宽索引增加存储与写入成本。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "interviewSummary",
+        "questions",
+        2,
+        "answer"
+      ],
+      "before": "关注访问类型、key、rows、filtered、Extra；EXPLAIN ANALYZE 的实际行数、循环与时间可检查估算偏差，它会真正执行查询。",
+      "after": "- 关注访问类型、key、rows、filtered、Extra。\n- EXPLAIN ANALYZE 的实际行数、循环与时间可检查估算偏差，它会真正执行查询。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "sqlLesson",
+        "sections",
+        1,
+        "result"
+      ],
+      "before": "看 EXPLAIN 的 key、rows 和 Extra；三行样本太小，优化器可能仍选全表扫描。真实决策要用接近线上规模的数据。",
+      "after": "- 看 EXPLAIN 的 key、rows 和 Extra。\n- 三行样本太小，优化器可能仍选全表扫描。\n- 真实决策要用接近线上规模的数据。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "联合索引最左前缀是什么？ B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始；范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。 设计 tenant_id、status、created_at、id 顺序前先列实际查询。",
+      "after": "- 联合索引最左前缀是什么？\n- B+Tree 按组合键字典序排列，能直接利用的范围通常从前导列开始。\n- 范围条件后的列是否用于排序或过滤要看计划，不能背成万能口诀。\n- 设计 tenant_id、status、created_at、id 顺序前先列实际查询。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "回表和覆盖索引差在哪？ InnoDB 二级索引携带主键，需要其他列时再查聚簇索引；若查询列都可从索引取得，可减少回表，但更宽索引增加存储与写入成本。 按 a,b 建索引后，分别解释 a 等值、a 范围、仅 b 条件的扫描。",
+      "after": "- 回表和覆盖索引差在哪？\n- InnoDB 二级索引携带主键，需要其他列时再查聚簇索引。\n- 若查询列都可从索引取得，可减少回表，但更宽索引增加存储与写入成本。\n- 按 a,b 建索引后，分别解释 a 等值、a 范围、仅 b 条件的扫描。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "EXPLAIN 看哪些证据？ 关注访问类型、key、rows、filtered、Extra；EXPLAIN ANALYZE 的实际行数、循环与时间可检查估算偏差，它会真正执行查询。 EXPLAIN ANALYZE 会执行语句，怎样选择可安全验证的查询？",
+      "after": "- EXPLAIN 看哪些证据？\n- 关注访问类型、key、rows、filtered、Extra。\n- EXPLAIN ANALYZE 的实际行数、循环与时间可检查估算偏差，它会真正执行查询。\n- EXPLAIN ANALYZE 会执行语句，怎样选择可安全验证的查询？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-45",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "result"
+      ],
+      "before": "看 EXPLAIN 的 key、rows 和 Extra；三行样本太小，优化器可能仍选全表扫描。真实决策要用接近线上规模的数据。",
+      "after": "- 看 EXPLAIN 的 key、rows 和 Extra。\n- 三行样本太小，优化器可能仍选全表扫描。\n- 真实决策要用接近线上规模的数据。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-140",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "FULLTEXT 可用于文本搜索；它的分词、停用词和语言支持有边界。要做复杂语义检索，先核对全文搜索是否满足，再考虑其他检索系统。",
+      "after": "- FULLTEXT 可用于文本搜索。\n- 它的分词、停用词和语言支持有边界。\n- 要做复杂语义检索，先核对全文搜索是否满足，再考虑其他检索系统。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-141",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "经常按顾客筛选并按订单编号排序，可考虑 (customer_id, order_id)。它与两个单列索引不完全等价；用真实查询验证。",
+      "after": "- 经常按顾客筛选并按订单编号排序，可考虑 (customer_id, order_id)。\n- 它与两个单列索引不完全等价。\n- 用真实查询验证。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-142",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "(customer_id, order_id) 通常适合先按 customer_id 查询；只按 order_id 查，未必能得到相同收益。MySQL 某些场景有跳跃扫描等优化，仍以 EXPLAIN 为准。",
+      "after": "- (customer_id, order_id) 通常适合先按 customer_id 查询。\n- 只按 order_id 查，未必能得到相同收益。\n- MySQL 某些场景有跳跃扫描等优化，仍以 EXPLAIN 为准。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "principles",
+        2
+      ],
+      "before": "传递 context、关闭 rows、检查 Scan 与 rows.Err；事务所有查询使用同一个 tx，错误时回滚，提交失败还需判断重试语义。",
+      "after": "- 传递 context、关闭 rows、检查 Scan 与 rows.Err。\n- 事务所有查询使用同一个 tx，错误时回滚，提交失败还需判断重试语义。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "interviewSummary",
+        "questions",
+        2,
+        "answer"
+      ],
+      "before": "传递 context、关闭 rows、检查 Scan 与 rows.Err；事务所有查询使用同一个 tx，错误时回滚，提交失败还需判断重试语义。",
+      "after": "- 传递 context、关闭 rows、检查 Scan 与 rows.Err。\n- 事务所有查询使用同一个 tx，错误时回滚，提交失败还需判断重试语义。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "sqlLesson",
+        "sections",
+        1,
+        "result"
+      ],
+      "before": "shop_reader 能读 orders，但不能直接改它；连库所需的其他表权限需要逐项补齐。不要在共享数据库随手执行账号管理命令。",
+      "after": "- shop_reader 能读 orders，但不能直接改它。\n- 连库所需的其他表权限需要逐项补齐。\n- 不要在共享数据库随手执行账号管理命令。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "参数绑定为什么还不够？ 绑定能防值被当 SQL 语法，但租户过滤、表列权限和业务授权仍由服务端完成；数据库账号应采用最小权限。 表名排序字段走白名单，用户值走占位符。",
+      "after": "- 参数绑定为什么还不够？\n- 绑定能防值被当 SQL 语法，但租户过滤、表列权限和业务授权仍由服务端完成。\n- 数据库账号应采用最小权限。\n- 表名排序字段走白名单，用户值走占位符。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "连接池怎样定大小？ 以数据库可承载并发和请求耗时为基础，观察等待次数与等待时间；盲目增大连接数可能把排队推到数据库。 连接数加倍后吞吐下降，如何用等待、锁和数据库负载定位原因？",
+      "after": "- 连接池怎样定大小？\n- 以数据库可承载并发和请求耗时为基础，观察等待次数与等待时间。\n- 盲目增大连接数可能把排队推到数据库。\n- 连接数加倍后吞吐下降，如何用等待、锁和数据库负载定位原因？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "Go 查询要收尾哪些地方？ 传递 context、关闭 rows、检查 Scan 与 rows.Err；事务所有查询使用同一个 tx，错误时回滚，提交失败还需判断重试语义。 取消请求后检查连接归还；提交返回错误时如何避免盲目重放写操作？",
+      "after": "- Go 查询要收尾哪些地方？\n- 传递 context、关闭 rows、检查 Scan 与 rows.Err。\n- 事务所有查询使用同一个 tx，错误时回滚，提交失败还需判断重试语义。\n- 取消请求后检查连接归还。\n- 提交返回错误时如何避免盲目重放写操作？",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-46",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "result"
+      ],
+      "before": "shop_reader 能读 orders，但不能直接改它；连库所需的其他表权限需要逐项补齐。不要在共享数据库随手执行账号管理命令。",
+      "after": "- shop_reader 能读 orders，但不能直接改它。\n- 连库所需的其他表权限需要逐项补齐。\n- 不要在共享数据库随手执行账号管理命令。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-148",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "CREATE USER 建立身份，GRANT 再授权。账号名包含主机范围；密码应通过安全渠道设置和保存，不要写入教材、代码库或日志。",
+      "after": "- CREATE USER 建立身份，GRANT 再授权。\n- 账号名包含主机范围。\n- 密码应通过安全渠道设置和保存，不要写入教材、代码库或日志。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "supplement-sql-video-151",
+      "path": [
+        "sqlPageLesson",
+        "explanation"
+      ],
+      "before": "ALTER USER 可改密码。实际轮换要安排应用配置、连接池重连、旧凭证失效和故障回退；不要在可被保存的终端记录中暴露真实密码。",
+      "after": "- ALTER USER 可改密码。\n- 实际轮换要安排应用配置、连接池重连、旧凭证失效和故障回退。\n- 不要在可被保存的终端记录中暴露真实密码。",
+      "reason": "仅排版分句：保留原意，将独立说明拆成要点"
+    },
+    {
+      "unitId": "chapter-36",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "GROUP BY 分组；HAVING 过滤汇总后的组。LEFT JOIN 配合 COALESCE，让没订单的人显示 0。",
+      "after": "- GROUP BY 将记录分组，HAVING 筛选汇总后的组。\n- LEFT JOIN 保留无订单顾客，COALESCE 将空金额转成 0。\n- 下面的查询还会用 HAVING 筛选消费超过 100 的顾客。Cy 的消费是 0，因此不会出现在最终结果中。",
+      "reason": "第二轮独立复查补充条件和术语解释"
+    },
+    {
+      "unitId": "chapter-25",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "换模型后原 token 预算能照搬吗？ 词表、聊天模板和工具定义编码都可能不同。网关保留实际用量，迁移时用固定请求对比，不能只替换模型名。 记录模型版本、输入类别和用量，定位费用上涨来自哪里。",
+      "after": "- 换模型后原 token 预算能照搬吗？ 词表、聊天模板和工具定义编码都可能不同。\n- 网关保留实际用量，迁移时用固定请求对比，不能只替换模型名。\n- 记录模型版本、输入类别和用量，定位费用上涨来自哪里。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-27",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "流式输出能收到半个对象就执行吗？ 不能。先收齐工具参数，检查完成原因，完整解析并验证，再申请执行。展示给用户的增量文字和执行命令应走不同通道。 断线时保留草稿，不把未完成 JSON 当成成功动作。",
+      "after": "- 流式输出能收到半个对象就执行吗？ 不能。\n- 先收齐工具参数，检查完成原因，完整解析并验证，再申请执行。\n- 展示给用户的增量文字和执行命令应走不同通道。\n- 断线时保留草稿，不把未完成 JSON 当成成功动作。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-28",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "MoE 怎样省计算？ 路由器为 token 选择少数专家参与前馈计算，而非每次遍历全部专家。总权重仍需存储或分布部署，跨设备专家通信也有成本。 专家稀疏激活为什么不意味着一张小显卡就能装下全部模型？",
+      "after": "- MoE 怎样省计算？ 路由器为 token 选择少数专家参与前馈计算，而非每次遍历全部专家。\n- 总权重仍需存储或分布部署，跨设备专家通信也有成本。\n- 专家稀疏激活为什么不意味着一张小显卡就能装下全部模型？",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "更多推理计算一定更好吗？ 不一定。复杂约束题可能受益，简单路由和格式转换可能只增加延迟。按任务类型设置推理预算，用正确率、延迟和成本共同验收。 当成功率提高一点而尾延迟翻倍，产品如何定门槛？",
+      "after": "- 更多推理计算一定更好吗？ 不一定。\n- 复杂约束题可能受益，简单路由和格式转换可能只增加延迟。\n- 按任务类型设置推理预算，用正确率、延迟和成本共同验收。\n- 当成功率提高一点而尾延迟翻倍，产品如何定门槛？",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-29",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "怎样在多个步骤间分配模型？ 便宜模型做分类与抽取，复杂规划用更强模型，最终写入由确定性规则与授权控制。切换模型前要检查工具能力和数据可用范围。 分类置信不足时升级模型，还是追问用户？给出条件。",
+      "after": "- 怎样在多个步骤间分配模型？ 便宜模型做分类与抽取，复杂规划用更强模型，最终写入由确定性规则与授权控制。\n- 切换模型前要检查工具能力和数据可用范围。\n- 分类置信不足时升级模型，还是追问用户？给出条件。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-31",
+      "path": [
+        "deepDive",
+        "items",
+        2
+      ],
+      "before": "多模态模型能直接替代所有解析器吗？ 图片理解有用，但细小文字、坐标、表格计算仍可能出错。保存图片来源和识别不确定性，关键金额与判分规则由专门解析及程序复核。 同一截图缩放后答案不同，怎样设置回归样本？",
+      "after": "- 多模态模型能直接替代所有解析器吗？ 图片理解有用，但细小文字、坐标、表格计算仍可能出错。\n- 保存图片来源和识别不确定性，关键金额与判分规则由专门解析及程序复核。\n- 同一截图缩放后答案不同，怎样设置回归样本？",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-39",
+      "path": [
+        "deepDive",
+        "items",
+        1
+      ],
+      "before": "视图能独自保证权限吗？ 权限还受 SQL SECURITY、定义者与调用者权限影响，要审核视图暴露的列与对象，不能只靠前端隐藏。 把过滤写在视图外层，执行计划是否仍能提前筛选？",
+      "after": "- 视图能独自保证权限吗？ 权限还受 SQL SECURITY、定义者与调用者权限影响，要审核视图暴露的列与对象，不能只靠前端隐藏。\n- 把过滤写在视图外层，执行计划是否仍能提前筛选？",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-41",
+      "path": [
+        "deepDive",
+        "items",
+        0
+      ],
+      "before": "触发器为什么难排障？ 一条表面上的 UPDATE 可能触发额外读写和锁。把触发器视作事务的一部分，记录依赖和执行成本，避免隐藏核心业务流程。 用批量写入样本对比开启前后耗时和锁等待。",
+      "after": "- 触发器为什么难排障？ 一条表面上的 UPDATE 可能触发额外读写和锁。\n- 把触发器视作事务的一部分，记录依赖和执行成本，避免隐藏核心业务流程。\n- 用批量写入样本对比开启前后耗时和锁等待。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    }
+  ]
+}

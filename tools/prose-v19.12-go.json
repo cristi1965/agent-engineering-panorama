@@ -1,0 +1,5099 @@
+{
+  "reviewedUnits": [
+    "chapter-1",
+    "supplement-go-control-flow-declarations",
+    "supplement-go-real-test-file",
+    "chapter-2",
+    "supplement-go-utf8-string-byte-rune",
+    "supplement-go-strict-json-contract",
+    "chapter-3",
+    "supplement-go-container-contracts",
+    "chapter-4",
+    "supplement-go-interface-typed-nil",
+    "supplement-go-generics-when-useful",
+    "chapter-5",
+    "supplement-go-module-diagnostics",
+    "supplement-go-workspace-boundaries",
+    "chapter-6",
+    "supplement-go-error-chain",
+    "supplement-go-defer-panic-recover",
+    "supplement-go-testing-fuzz-cleanup",
+    "chapter-7",
+    "supplement-go-memory-model-race",
+    "supplement-go-sync-tool-choice",
+    "chapter-8",
+    "supplement-go-goroutine-lifecycle",
+    "chapter-9",
+    "supplement-go-io-boundaries",
+    "supplement-go-http-client-server",
+    "supplement-go-httptest-contract",
+    "supplement-backend-09-authn-oidc",
+    "supplement-backend-09-object-authz",
+    "supplement-backend-09-http-boundary",
+    "chapter-10",
+    "supplement-backend-10-tenant-defense",
+    "chapter-11",
+    "supplement-backend-11-transaction-helper",
+    "supplement-backend-11-isolation-locks",
+    "supplement-backend-11-connection-pool",
+    "supplement-backend-11-outbox-inbox",
+    "chapter-12",
+    "chapter-13",
+    "supplement-backend-13-worker-pool",
+    "supplement-backend-13-resilience",
+    "chapter-14",
+    "supplement-backend-14-stream-slow-client",
+    "chapter-15",
+    "supplement-go-benchmark-profile-trace",
+    "supplement-backend-15-observability-slo",
+    "chapter-16",
+    "supplement-go-daily-tooling-gate",
+    "supplement-go-lifecycle-graceful-shutdown",
+    "supplement-backend-16-config-container",
+    "supplement-backend-16-deploy-restore",
+    "supplement-backend-16-release-gates",
+    "supplement-go-ai-01",
+    "supplement-go-ai-02",
+    "supplement-go-ai-03",
+    "supplement-go-ai-04",
+    "supplement-go-ai-05",
+    "supplement-go-ai-06",
+    "supplement-go-ai-07",
+    "supplement-go-ai-08"
+  ],
+  "edits": [
+    {
+      "unitId": "chapter-1",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "函数名后的 price 和 paid 是输入，int64 说明它们都是整数。调用 settle(7, 10) 时，两个数分别交给这两个参数，函数才能计算应收和实收之间的差额。",
+      "after": "- price 和 paid 是两个输入参数，类型都是 int64 整数。\n- 调用 settle(7, 10) 时，price 得到 7，paid 得到 10。\n- 函数用付款额减去价格，算出找零。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-1",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 main 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 main 怎样调用 settle：传入价格和付款额，接收找零和错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-1",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-1",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 main 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 settle 返回的找零和错误，以及 main 打印的结果。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-1",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-control-flow-declarations",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "外层已经有 result，进入 if 的代码块后再写 result := value，可能声明另一份局部变量。分支结束后，那份变量离开作用域，外层 result 仍保持原值。",
+      "after": "外层已有 result 时，在 if 的内层代码块写 result := value，会声明一个同名局部变量。分支内修改的是这个新变量。离开分支后，读取的仍是没有改变的外层 result。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-control-flow-declarations",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 classify 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 classify 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-control-flow-declarations",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-control-flow-declarations",
+      "path": [
+        "codeGuides",
+        2
+      ],
+      "before": "最后核对 classify 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 classify 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-control-flow-declarations",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "短暂把期望找零改成明显错误的数值，再运行对应测试，应看到该用例失败。随后恢复期望，这一步用于检查断言是否真管到结果，不能把故意改坏的版本留在提交中。",
+      "after": "- 临时把期望找零改成错误数值，运行对应测试。\n- 确认测试失败，检查断言是否执行、是否比较了结果。\n- 恢复正确期望。提交前必须撤销这次故意修改。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 TestSettle 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 TestSettle 怎样列出价格、付款额、预期找零和预期错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再看四组输入：刚好付清、需要找零、付款不足和价格无效。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 TestSettle 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对测试是否同时断言错误类别和找零金额。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-2",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "struct 是具有命名字段的类型。AmountCents 保存以分计的金额，Category 保存分类；把它们放在一个请求类型里，函数就能明确自己接收哪些材料，而不是随意接收一堆字符串。",
+      "after": "- struct 把有名字的字段组合成一个类型。\n- CreateBillRequest 用 AmountCents 保存以分计的金额。\n- Category 保存分类。\n- 函数接收这个请求类型，就能确定字段及其类型。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-2",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Validate 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Validate 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-2",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-2",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 Validate 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Validate 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-2",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-utf8-string-byte-rune",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "若需求明确按 Unicode 码点截取，可以先检查编码，再转换成 rune 切片并检查长度。这样避开切断单个码点的字节序列，但转换会产生另一份表示，也不能越界切片。",
+      "after": "- 按 Unicode 码点截取时，先验证 UTF-8 编码。\n- 再转成 rune 切片，检查长度后截取。这样不会切断单个码点的字节序列。\n- 转换会产生另一份数据表示，截取下标也不能越界。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-utf8-string-byte-rune",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 inspect 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 inspect 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-utf8-string-byte-rune",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 inspect 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 inspect 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-utf8-string-byte-rune",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-strict-json-contract",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "解码器负责把 JSON 转成 Go 值，不会自动证明金额为正，也不会替接口决定是否接受多余字段。应先限制正文大小，再把格式检查和金额等业务规则分别执行。",
+      "after": "- JSON 解码器把输入转换成 Go 值，不检查金额是否为正。\n- 接口要自己决定能否接受多余字段。\n- 先限制请求正文大小，再检查 JSON 格式和允许字段。\n- 最后检查金额等业务规则。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-strict-json-contract",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 decodeBill 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 decodeBill 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-strict-json-contract",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-strict-json-contract",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 decodeBill 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 decodeBill 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-strict-json-contract",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-3",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "把 names 赋给另一个变量，只会复制切片描述信息，两者仍可能指向同一个数组。此时修改已有位置的名字，另一份列表也可能看到变化，这正是列表快照意外被改的来源。",
+      "after": "- 把 names 赋给另一个变量，复制的是切片的地址、长度和容量，不是数组中的元素。\n- 两个切片仍可能共用底层数组，修改其中一个已有元素，另一个也会看到变化。\n- 因此直接赋值不能得到独立快照。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-3",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 main 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 main 怎样创建 names，再保存 append 返回的切片。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-3",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 main 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 main 打印的姓名列表，以及 map 查找得到的分数和 ok。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-3",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-container-contracts",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "把切片变量赋给另一处，只复制描述信息，底层数组仍可能共享。调用方修改返回列表里的元素时，内部数据可能一起变化；需要隔离就分配新数组并复制元素。",
+      "after": "- 返回切片时，调用方拿到的不只是元素，还可能拿到内部数组的访问方式。\n- 只复制切片变量，两者仍共用数组。\n- 调用方修改元素就可能影响内部数据。\n- 需要隔离修改时，应分配新数组并复制元素。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-container-contracts",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 sortedKeys 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 sortedKeys 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-container-contracts",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 sortedKeys 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 sortedKeys 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-container-contracts",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-4",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "测试时可以传入假的 Reader，让 Get 固定返回一个名称或一次失败，以检查 readName 是否正确传递结果。这样的测试不用启动数据库，能够快速覆盖调用方的处理分支。",
+      "after": "测试可以传入假的 Reader，让 Get 返回指定名称或错误，再断言 readName 是否原样传递结果。这样不用启动数据库，就能检查调用方如何处理成功和失败。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-4",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Get 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Get 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-4",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-4",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 Get 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Get 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-4",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-interface-typed-nil",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "一个接口值不仅保存具体值，也保存它的动态类型。将值为 nil 的 *Problem 放进 error 时，类型仍是 *Problem，所以接口本身不等于 nil。",
+      "after": "接口值同时保存动态类型和具体值。把值为 nil 的 *Problem 赋给 error 后，接口仍保存着 *Problem 这个类型，因此整个 error 接口不等于 nil。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-interface-typed-nil",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Error 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Error 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-interface-typed-nil",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-interface-typed-nil",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 Error 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Error 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-interface-typed-nil",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-generics-when-useful",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "比较改动前后的调用代码：读者是否还看得出正在取键、创建或撤销订单。若多出大量类型参数、回调与开关才能表达原动作，保留独立函数可能更容易维护。",
+      "after": "从调用代码判断是否值得抽象：读者能否一眼看出是在取键、创建订单还是撤销订单？如果表达原来的动作需要大量类型参数、回调和开关，保留几个独立函数往往更清楚。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-generics-when-useful",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 keys 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 keys 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-generics-when-useful",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 keys 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 keys 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-generics-when-useful",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-5",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "main 读取配置、创建数据库连接，再把存储对象传给订单服务，把服务传给 HTTP 处理器。这样的连接过程称为依赖注入，意思是由外部提供需要的对象，而不是在业务内部偷偷创建。",
+      "after": "- main 先读取配置、创建数据库连接。\n- 再用存储对象创建订单服务，把服务交给 HTTP 处理器。\n- 由外部创建并传入所需对象，称为依赖注入。业务方法不必自行创建数据库连接。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-5",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-module-diagnostics",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "go mod why -m 用来说明某模块为何被需要，go mod graph 展示模块之间的关系。两者可以把一个陌生模块连回直接依赖，而不是凭依赖名字判断是否应该删除。",
+      "after": "go mod why -m 说明为什么需要某个模块，go mod graph 列出模块间的依赖关系。结合两者，可以查到哪个直接依赖引入了它，而不必凭名字猜测能否删除。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-module-diagnostics",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-workspace-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "工作区通过说明这些本地模块能一起工作，独立模块通过说明脱离工作区后依赖仍完整。前者不能替代后者，发布前应说明具体验证了哪个模块和哪种环境。",
+      "after": "- 工作区测试通过，说明这些本地模块组合起来能够工作。\n- 关闭工作区后各模块单独通过，才说明它们不依赖这份本地组合。\n- 发布前应记录测试了哪些模块、是否启用工作区。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-workspace-boundaries",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "存储层无需知道 HTTP 状态码，它返回可识别的原因。处理器再把原因映射成状态码和公开错误码，内部排查信息留在日志中，客户端只收到适合公开的说明。",
+      "after": "存储层返回可识别的错误原因，不需要知道 HTTP 状态码。处理器收到错误后，再决定状态码和公开错误码。内部诊断信息写入日志，客户端只收到可以公开的说明。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 mapError 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 mapError 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 mapError 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 mapError 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "errors.Is 用于识别约定的错误类别，例如 ErrMissing。需要读取结构化错误中的字段时使用 errors.As，并检查是否匹配，避免假定外层错误就是目标具体类型。",
+      "after": "用 errors.Is 判断错误链中是否包含约定的错误，例如 ErrMissing。需要读取某类错误的字段时，用 errors.As 提取，并检查是否匹配。不要假定最外层就是该具体类型。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 load 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 load 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 load 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 load 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-defer-panic-recover",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "defer 登记的动作在函数退出前执行，多个动作按后登记先执行。资源有依赖关系时，先创建的底层资源通常要等使用它的对象清理完，再结束自己的生命期。",
+      "after": "defer 登记的调用会在函数退出前执行，顺序与登记顺序相反。资源相互依赖时，应先清理使用者，再清理它依赖的资源，例如先结束查询，再关闭数据库连接。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-defer-panic-recover",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 boundary 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 boundary 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-defer-panic-recover",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-defer-panic-recover",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 boundary 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 boundary 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-defer-panic-recover",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-testing-fuzz-cleanup",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "用 f.Add 放入空串、中文和边界长度作为起点，再让 Fuzz 检查更多输入。生成了很多数据却没有结果断言，不会自动变成有效检查；捕获并忽略所有 panic 也只会隐藏故障。",
+      "after": "用 f.Add 把空串、中文和长度边界加入种子，再让 Fuzz 尝试更多输入。每次都要断言结果。仅生成大量数据不能检查对错，捕获后忽略所有 panic 也会把故障藏起来。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-testing-fuzz-cleanup",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 FuzzRoundTrip 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 FuzzRoundTrip 怎样添加种子，再让测试框架生成字符串输入。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-testing-fuzz-cleanup",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再看每次调用 roundTrip 后，是否先检查错误再比较结果。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-testing-fuzz-cleanup",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 FuzzRoundTrip 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对往返结果是否等于输入；这段测试检查规律，不返回业务结果。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-testing-fuzz-cleanup",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "只有 WaitGroup 而没有锁，虽然能等所有任务结束，却仍可能丢失更新。只有锁而不等待，主流程可能在任务执行前就返回计数；两者不能互相替代。",
+      "after": "- WaitGroup 等任务结束，不保护 total 的修改。单独使用仍可能少计。\n- Mutex 保护共享访问，不等待任务完成。单独使用时主流程可能过早返回。\n- 这里需要同时使用两者。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 count 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 count 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 count 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 count 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-memory-model-race",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "需要复现两个任务都读到旧值时，可以用通道握手让它们到达同一阶段再继续。这样表达的是执行条件，不是猜某台机器需要等多少毫秒，负载变化时也较容易核对。",
+      "after": "要稳定复现两个任务读到同一旧值，可以让它们各自读完后通过通道报告，再统一放行后续写入。测试直接控制关键执行阶段，比猜测需要 sleep 多少毫秒更可靠。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-memory-model-race",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 publish 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 publish 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-memory-model-race",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 publish 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 publish 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-memory-model-race",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "先列出每份数据由谁修改，以及哪些字段必须一起保持正确。金额与次数如果共同构成统计结果，就要让读取者看到一致组合，不能只保证两个字段分别写入不会被拆开。",
+      "after": "- 先列出谁会修改数据。\n- 再确定哪些字段必须一起更新、一起读取。\n- 金额和次数共同表示一份统计时，不能读到新金额配旧次数。分别保证单个字段安全还不够。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Get 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Get 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 Get 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Get 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-8",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "context.Context 携带取消信号与截止时间，Done 返回的通道在取消后关闭。关闭使等待它的接收操作就绪，执行代码才能发现调用方不再需要结果。",
+      "after": "context.Context 传递取消信号和截止时间。调用取消函数或到达期限后，Done 返回的通道会关闭。等待该通道的接收操作随即就绪，任务便有机会发现取消并退出。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-8",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 stream 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 stream 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-8",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-8",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 stream 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 stream 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-8",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-goroutine-lifecycle",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "发出取消后，还要用 WaitGroup 或相应等待机制确认任务结束。若立即关闭任务仍在使用的资源，会把本来可控的取消变成另一场读写失败，甚至掩盖原来的退出原因。",
+      "after": "调用 cancel 后，还要用 WaitGroup 等机制确认任务已经退出，再关闭它使用的资源。否则任务可能仍在读写，提前清理会引发新的错误，甚至掩盖最初的取消原因。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-goroutine-lifecycle",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 produce 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 produce 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-goroutine-lifecycle",
+      "path": [
+        "codeGuides",
+        2
+      ],
+      "before": "最后核对 produce 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 produce 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-goroutine-lifecycle",
+      "path": [
+        "volume",
+        "description"
+      ],
+      "before": "从读懂一段函数开始，建立类型、接口、错误与并发的肌肉记忆。",
+      "after": "从一段函数开始，逐步理解类型、接口、错误处理和并发。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "输入有效后，Handler 把身份、命令和标准请求 Context 传给 Service。Context 使数据库等下游能观察客户端取消或超时，业务层无需依赖 Gin 的协议对象。",
+      "after": "- 输入检查通过后，Handler 把可信身份和创建命令传给 Service。\n- 同时传入标准请求 Context，让数据库调用能感知取消或超时。\n- 业务层不必依赖 Gin 的请求对象。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Create 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Create 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 Create 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Create 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "Reader 的 Read 可以同时返回 n 大于零和终止错误，调用方应先处理这些字节，再判断结束原因。先看到 EOF 就直接退出，会丢掉最后一段已经成功读取的内容。",
+      "after": "Reader.Read 可能同时返回 n > 0 和一个错误，包括 io.EOF。调用方必须先处理这 n 个字节，再判断错误是否意味着结束，否则会漏掉最后一段已读到的数据。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 copyLimited 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 copyLimited 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 copyLimited 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 copyLimited 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "拿到响应后安排 Body.Close，成功与失败路径都要覆盖。小的错误正文可以在限制内读到末尾，再关闭；为了复用连接而无上限地排空正文，会让错误处理反过来占住资源。",
+      "after": "收到响应后就安排 Body.Close，成功和失败都要关闭。错误正文较小时，可以在大小上限内读完，再关闭。不能为了复用连接，无限制地读取一个可能永远发不完的正文。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 fetch 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 fetch 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 fetch 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 fetch 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-httptest-contract",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "正文里出现订单编号不代表请求成功，错误页也可能带同一编号。先断言状态码和 Content-Type，再解码 JSON 并核对稳定字段，避免仅搜索一段文字就放行。",
+      "after": "- 错误页也可能包含订单编号，不能凭编号判定成功。\n- 先断言状态码和 Content-Type。\n- 再解码 JSON，核对接口承诺的字段和值。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-httptest-contract",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 TestHealth 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 TestHealth 怎样创建 GET /health 请求，并直接调用 healthHandler。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-httptest-contract",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再看测试如何取得响应，并安排关闭响应体。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-httptest-contract",
+      "path": [
+        "codeGuides",
+        2
+      ],
+      "before": "最后核对 TestHealth 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对状态码是否为 200；此处未检查正文，也未经过真实路由。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "令牌里的 kid 用来选择公钥，公钥集合可以缓存。若每遇到陌生编号都立即请求身份服务，攻击者就能制造随机编号，把一次入口请求放大成一次外部查询。",
+      "after": "- kid 是令牌中的密钥编号，验证器用它从缓存的公钥集合中选钥。\n- 如果每个陌生 kid 都立即触发远程查询，攻击者只需不断变换编号，就能让身份服务承受大量额外请求。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Verify 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Verify 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 Verify 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Verify 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "先读订单再判断权限，期间订单可能转给另一个人。若随后只按编号更新，刚才成立的许可已经失效，写入仍可能成功，因此关键修改还要约束当前归属或版本。",
+      "after": "- 读出订单并通过权限检查后，订单仍可能在写入前被转给别人。\n- 如果更新只按编号匹配，过期的授权判断就可能放行写入。\n- 关键修改应同时约束当前归属或版本。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Get 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Get 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 Get 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Get 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "请求编号应在崩溃恢复之前建立，恢复逻辑才能给错误附上同一编号。随后完成身份验证、限流和输入边界检查，再进入处理器，避免拒绝之后仍继续执行写账。",
+      "after": "- 先建立请求编号，再安装崩溃恢复处理。恢复逻辑就能用同一编号记录错误。\n- 随后执行认证、限流和输入检查，通过后才进入处理器。\n- 任何拒绝都应停止后续写入。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 newServer 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 newServer 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 newServer 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 newServer 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "Service 接收 Context、Principal 和 CreateBill。Principal 表示已确认的身份，CreateBill 表示本次想创建的内容；二者分开，能避免把客户端字段当成可信授权。",
+      "after": "- Service 接收 Context、Principal 和 CreateBill。\n- Principal 保存认证流程确认的身份。\n- CreateBill 保存客户端提出的创建内容。\n- 将两者分开，避免把客户端自报的身份当成授权依据。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Create 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Create 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 Create 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Create 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-10-tenant-defense",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "连接池会把同一物理连接交给不同请求。若连接上保存了租户会话变量，设置、使用和清理必须绑定正确的连接或事务，否则后一个请求可能继承前一个租户的条件。",
+      "after": "- 连接池会把同一物理连接依次交给不同请求。\n- 如果连接保存了租户会话变量，设置、查询和清理就必须使用正确的连接或事务。\n- 否则下一个请求可能沿用前一个租户的状态。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-10-tenant-defense",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Get 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Get 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-10-tenant-defense",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 Get 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Get 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "Status 表示操作处于处理中、成功或其他已定义状态，ResultRef 指向已经创建的结果。成功重放时返回原订单，不重新生成编号；处理中也不应被另一个请求当作全新操作接管。",
+      "after": "- Status 记录处理中、成功等已定义状态，ResultRef 指向已创建的结果。\n- 重复请求若已成功，就返回原订单。\n- 若仍在处理，就返回约定的处理中结果，不能另起一次创建或重新生成编号。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Create 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Create 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "codeGuides",
+        5
+      ],
+      "before": "最后核对 Create 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Create 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "业务计算报错且回滚完成，可以说明这组修改没有提交。但提交命令发出后网络中断，只能说明确认丢失；数据库可能已经提交，也可能没有，不能凭一个错误选择再次扣款。",
+      "after": "业务执行失败且事务已回滚，才能确认这组修改未提交。如果 Commit 发出后网络断开，丢失的可能只是回执，数据库是否提交仍未知。不能看到错误就再次扣款。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 WithTx 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 WithTx 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 WithTx 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 WithTx 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "死锁或序列化失败可能要求重新开始整个事务，因为原先读取的状态已经失效。只重放最后一条更新会沿用过时判断，无法保证原有业务条件仍然成立。",
+      "after": "死锁或序列化失败后，通常需要重新执行整个事务，包括读取和业务判断。只重试最后一条更新会继续使用旧状态，无法确认之前判断的条件现在仍然成立。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 UpdateBill 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 UpdateBill 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 UpdateBill 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 UpdateBill 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-connection-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "连接忙时，请求可能尚未执行 SQL 就已经在池外排队。因此查询必须携带截止时间，同时观察连接使用数与等待时间，才能区分慢查询和根本拿不到连接。",
+      "after": "连接池耗尽时，请求可能还没执行 SQL，就已在等待可用连接。给查询设置截止时间，并同时观察连接占用和等待耗时，才能分清是 SQL 执行慢，还是请求一直没拿到连接。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-connection-pool",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 ConfigurePool 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 ConfigurePool 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-connection-pool",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "最后核对 ConfigurePool 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 ConfigurePool 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "发送成功后，确认或发件箱标记仍可能丢失，因此发送者可能再次投递。接收方用事件编号的唯一约束认出重复，并把收件记录与本地修改放进同一个事务。",
+      "after": "- 消息发送成功后，确认响应或发件箱状态更新仍可能失败，因此同一事件可能再次送达。\n- 接收方用事件编号的唯一约束识别重复，并在同一事务中保存收件记录和本地业务修改。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 createBill 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 createBill 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 createBill 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 createBill 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "CachedBill 除了 Bill，还保存 Membership、Policy、ObjectACL 和 Data 等版本。它们分别表示成员关系、策略、对象权限和数据状态；版本变化意味着旧副本的依据可能已经过时。",
+      "after": "- CachedBill 保存 Bill 和几类版本。\n- Membership、Policy 分别对应成员关系和策略。\n- ObjectACL、Data 分别对应对象权限和数据状态。\n- 任一版本变化，都可能使缓存不再适合当前读取。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 GetBill 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 GetBill 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 GetBill 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 GetBill 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "任务返回错误也必须归还名额，因此常用 defer 释放。Context 已取消时应尽早退出；若 fn 忽略取消一直等待下游，即使外层请求离开，名额仍然被实际运行的任务占用。",
+      "after": "任务成功或报错后都必须归还名额，通常用 defer 保证释放。Context 取消时应尽快退出。但如果 fn 不响应取消，仍在等待下游，就必须继续占用名额，因为实际工作尚未结束。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 NewGate 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 NewGate 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 NewGate 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 NewGate 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-13-worker-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "单个任务异常时处理者应记录任务编号并按规则报告失败，避免一个坏任务让整个处理池失去人数。恢复异常也不意味着任务成功，业务结果与运行错误都需要有出口。",
+      "after": "- 单个任务发生异常时，处理者应记录任务编号并报告失败，按约定决定能否继续处理后续任务。\n- 捕获异常只是避免处理者直接退出，不能把该任务标成成功。\n- 业务失败和运行异常都要明确报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-13-resilience",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "多层各重试几次会让调用次数相乘，下游越慢额外流量越多。由外层统一限制总次数、总耗时与额外请求量，再把剩余期限传下去，避免每层重新开始一份完整预算。",
+      "after": "- 入口和下游各自重试，会让实际调用次数相乘。\n- 外层应统一限制总次数、总耗时和额外请求量。\n- 把剩余期限传给内层，不能每层重新获得完整预算。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "请求 Context 在连接结束时会取消，处理器应据此停止发送并释放订阅。这个信号说明页面不再接收，不应直接解释成用户撤销了一笔已经提交的业务任务。",
+      "after": "连接关闭时，请求 Context 会取消，处理器应停止写入并释放订阅。它只说明页面不再接收消息，不能据此把已经提交的后台任务改成取消。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Stream 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Stream 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 Stream 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Stream 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-14-stream-slow-client",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "SSE 的心跳帮助发现失效连接，禁用不合适的缓存与代理缓冲才能让事件及时抵达。连接关闭后必须释放监听器与待发队列，反复重连不能留下越来越多残余订阅。",
+      "after": "- SSE 心跳可以帮助发现失效连接。\n- 还要关闭不合适的缓存和代理缓冲，事件才能及时到达。\n- 断开后应释放监听器和待发队列，否则页面反复重连会不断积累无用订阅。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-14-stream-slow-client",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Stream 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Stream 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-14-stream-slow-client",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-14-stream-slow-client",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 Stream 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Stream 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "tracer.Start 建立订单创建片段，并返回新的 Context。把这个 Context 传给 repo.Save，存储调用才能继续关联到当前追踪；若换成无关的后台 Context，链路可能从这里断开。",
+      "after": "- tracer.Start 创建订单操作的 span，返回携带追踪信息的新 Context。\n- 把这个 Context 传给 repo.Save，让存储调用归入同一条追踪。\n- 换成无关的后台 Context，可能丢失这种关联。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Create 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Create 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 Create 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Create 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-benchmark-profile-trace",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "CPU profile 通过采样帮助定位消耗计算时间的位置，堆分析则关注分配或存活对象。读到热点后还需回到源码判断为什么发生，不能把采样图上的函数名直接当成修复方案。",
+      "after": "- CPU profile 通过采样，指出哪些代码消耗计算时间。\n- 堆分析帮助检查对象分配和存活情况。\n- 找到热点后，还要回到源码分析原因。图上出现某个函数，不代表应该直接重写它。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-benchmark-profile-trace",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 BenchmarkDecode 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 BenchmarkDecode 怎样准备固定 JSON，再重置计时器。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-benchmark-profile-trace",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再看 b.N 次循环中，是否每次都解码到新建的 Bill。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-benchmark-profile-trace",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 BenchmarkDecode 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后比较基准输出的耗时和分配指标；它不返回订单结果。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "零样本、过旧数据和错版目标都不能证明服务稳定。小范围发布先确认统计输入与版本正确，再比较同步接口和异步完成目标，任何关键目标缺证据都应停止继续放量。",
+      "after": "- 没有样本、数据过旧或目标配置版本不符，都不足以判断服务稳定。\n- 小范围发布时，先检查统计数据和版本。\n- 再核对同步响应与异步完成目标。\n- 关键目标缺少有效结果时，应停止放量。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 AllowCanary 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 AllowCanary 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 AllowCanary 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 AllowCanary 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "新旧程序同时运行时，数据库结构必须兼容双方。可以先添加新字段并保留旧字段，逐步回填和切换读取，确认稳定后再删除旧结构，这比一次改名或删除更容易控制影响。",
+      "after": "- 新旧程序并行运行时，数据库结构必须让两者都能工作。\n- 先加新字段并保留旧字段，再分批回填、切换读取。\n- 确认不再需要旧结构后才删除。直接改名或删除字段，会缩小可回退的范围。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-daily-tooling-gate",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "自动检查应针对明确的提交执行并保存日志，源码或目标改变后，旧结果不能替新版本背书。缓存也要对应工具与输入，不能仅凭上次出现过绿色标记就放行。",
+      "after": "- 自动检查要针对明确的提交执行，并保存对应日志。\n- 源码或检查目标变了，就重新判断哪些检查应运行。\n- 缓存结果必须匹配工具版本和输入，不能凭旧的绿色标记放行。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-lifecycle-graceful-shutdown",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "撤就绪、排空、通知任务、等待结束和关闭资源可以有分阶段期限，但相加不能超过总预算。一个阶段超时后仍要继续执行可行的清理，不能遇到第一处失败就直接跳过剩余资源。",
+      "after": "- 撤下就绪状态、等待请求、通知任务退出和关闭资源，可以分别设期限。\n- 各阶段总耗时不能超过停机预算。\n- 一处超时后，仍要继续可执行的清理，不能跳过其余资源。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-lifecycle-graceful-shutdown",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 run 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 run 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-lifecycle-graceful-shutdown",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-lifecycle-graceful-shutdown",
+      "path": [
+        "codeGuides",
+        4
+      ],
+      "before": "最后核对 run 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 run 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "文件、环境变量与启动参数同时提供配置时，需要固定优先级。启动阶段把端口、连接上限等转成明确类型并校验，不能等第一笔业务到达才发现数字写错或必填值缺失。",
+      "after": "- 文件、环境变量和启动参数可能设置同一项配置，必须明确谁覆盖谁。\n- 启动时就把端口、连接上限等转成对应类型并检查。\n- 必填项缺失或格式错误应直接报告，不能等请求到达才发现。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "codeGuides",
+        0
+      ],
+      "before": "先看 Validate 的输入和返回值：它接什么，最后必须交回什么。",
+      "after": "先看 Validate 的输入和返回值：调用时传入什么，执行后返回什么。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "codeGuides",
+        1
+      ],
+      "before": "再找守门条件：哪些坏输入会被立刻请出去。",
+      "after": "再找输入检查：哪些值不合法，函数会返回什么错误。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "codeGuides",
+        3
+      ],
+      "before": "最后核对 Validate 的出口：成功交回什么，失败留下什么证据。",
+      "after": "最后核对 Validate 的结果：成功时返回什么，失败时如何报告。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-16-deploy-restore",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "备份文件存在只能证明生成过某个文件，不证明完整、可解密或依赖齐全。需要在隔离环境真正恢复，并让应用读取与核对数据，测量恢复耗时和可能损失的时间范围。",
+      "after": "- 备份文件存在，不代表数据完整、能够解密或依赖齐全。\n- 在隔离环境实际恢复，让应用读取并核对数据。\n- 测量恢复耗时，以及最多可能损失多长时间的数据。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-16-release-gates",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "让接口返回接收成功后暂停处理者、阻塞发件箱或丢失回执，观察任务能否在约定期限达到终态。这能发现入口正常但后半程停摆的情况，避免发布只盯着响应码。",
+      "after": "- 先让接口成功接收任务，再暂停处理者、阻塞发件箱或模拟回执丢失，检查任务能否在期限内结束。\n- 这样可以发现 HTTP 入口正常、后台流程却已停止的问题，不能只看响应码。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-01",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "业务代码需要的是生成供应商账单说明的能力，不是某家模型客户端的所有参数。通过统一接口接收请求、期限和身份，才能在替换供应商时保留同一套业务约束。",
+      "after": "- 业务代码只需要生成供应商账单说明，不需要了解某家 SDK 的全部参数。\n- 用统一接口接收业务请求、期限和身份，把供应商差异留在适配器里，替换供应商时才能继续遵守相同规则。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-02",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "数字能解码不代表数值合理，文字存在也不代表它属于允许选项。金额范围、分类枚举与必填说明需要由确定性代码判断，不能再次询问模型是否愿意接受自己给出的值。",
+      "after": "数值能解码，不代表它在允许范围内。字符串非空，也不代表它是合法选项。金额、分类和必填说明应由确定性代码检查，不能再让模型判断自己的回答是否合格。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-03",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "任务从排队到运行再到结束，每次变化写入递增事件。事件编号帮助恢复页面与排查先后，不能用当前最后状态替代过程中发生过的审批、重试和失败。",
+      "after": "任务从排队、运行到结束，每次状态变化都保存一条有序事件。递增编号可用于页面恢复和排查执行先后。只保存最终状态，会丢掉审批、重试和失败的经过。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-04",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "字段类型正确仍可能指向越界文件或别人的订单。执行前核对租户、任务、对象、动作和路径范围，把可信身份与参数中的自报身份分开，不能让模型改一个编号就换人执行。",
+      "after": "- 参数类型正确，也可能指向别人的订单或不允许访问的文件。\n- 执行器必须核对租户、任务、对象、动作和路径范围。\n- 执行时使用服务端确认的身份，不能接受模型在参数里自报的身份。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-05",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "领取成功时递增代号，并把它交给当前尝试。完成更新必须同时核对任务状态和代号，旧处理者拿旧值回来时，即使结果看起来合理，也不能写入当前任务。",
+      "after": "- 任务每次被接管时都递增执行代号，并把新代号交给当前处理者。\n- 提交结果时同时检查任务状态和代号。\n- 旧处理者即使恢复并算出结果，也不能用旧代号覆盖当前任务。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-06",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "客户端可能已经收到事件，却在确认之前断线，服务器补发时就会再次发送。页面按事件编号去重，才能避免同一段文字或同一步状态在重连后被重复追加。",
+      "after": "页面可能已收到事件，却在确认之前断线，补发时就会再次收到同一条。客户端应按事件编号去重，避免重连后重复追加文字或重复显示同一次状态变化。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-07",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "比较前固定数据集与评分规则，再明确本次只改变提示词还是模型。若同时换题目、模型与评分口径，分数上升无法说明究竟是哪项改动带来了收益。",
+      "after": "比较效果前，先固定数据集和评分规则，再决定本次只改提示词还是只换模型。如果题目、模型和评分方法一起改变，分数变高也无法说明哪项改动有效。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "记录代码、配置、工具及模型版本，并把每个关键风险对应到检查结果。失败项与未验证项分开列出，前者已有反例，后者缺少条件；两者都不应被写成已经通过。",
+      "after": "- 记录代码、配置、工具和模型版本。\n- 逐项列出关键风险的检查结果。\n- 失败项表示已经发现问题，未验证项表示尚缺验证条件。应分别说明，两者都不能算通过。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "title"
+      ],
+      "before": "让断言接受一次反向核对",
+      "after": "故意改错一次，确认测试能发现问题",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-strict-json-contract",
+      "path": [
+        "dialogue",
+        1,
+        "text"
+      ],
+      "before": "默认解码可能接受重复键；“解码成功”不是合同检查通过。",
+      "after": "默认解码可能接受重复键；解析成功，还不代表字段符合接口要求。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-container-contracts",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "title"
+      ],
+      "before": "返回列表也在交付修改权限",
+      "after": "返回切片后，谁能修改底层数据",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-interface-typed-nil",
+      "path": [
+        "nextHook"
+      ],
+      "before": "接口的 nil 边界收住后，还要判断重复代码究竟是共同算法，还是不同业务碰巧长得像。",
+      "after": "分清接口与内部指针是否为 nil 后，再看哪些重复代码适合抽成共同算法。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "title"
+      ],
+      "before": "从数据规则开始选择",
+      "after": "先列出需要一起读写的数据",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "title"
+      ],
+      "before": "投递重复由接收事务消化",
+      "after": "接收方在事务中识别重复消息",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-13-worker-pool",
+      "path": [
+        "engineeringArticle",
+        "title"
+      ],
+      "before": "固定人数处理任务：队列满了怎么办",
+      "after": "固定数量的处理者如何应对队列满",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "dialogue",
+        5,
+        "text"
+      ],
+      "before": "样本为零或最终完成率掉线时，小范围发布停住，别被 202 的速度骗了。",
+      "after": "没有样本或最终完成率未达标时，就停止放量，不能只看 202 返回得快。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-backend-16-release-gates",
+      "path": [
+        "engineeringArticle",
+        "lead"
+      ],
+      "before": "新版本单元检查全部通过，但消息处理者停摆，完整发布检查仍必须挡住它。",
+      "after": "新版本的单元测试全部通过，但消息处理者停止工作，上线前的检查仍应发现问题并阻止发布。",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "engineeringArticle",
+        "title"
+      ],
+      "before": "交付前，测完订单 AI 服务的关键风险",
+      "after": "上线前检查订单 AI 服务的关键风险",
+      "reason": "明确动作和因果，减少抽象说法"
+    },
+    {
+      "unitId": "chapter-1",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "这段代码只计算，不修改账户或数据库。这样的函数容易核对：同一组输入应得到相同结果，失败也不会留下一半扣款。真正写账要在调用方确认结果后另行处理。",
+      "after": "- 这段代码只计算，不修改账户或数据库。\n- 这样的函数容易核对：同一组输入应得到相同结果，失败也不会留下一半扣款。\n- 真正写账要在调用方确认结果后另行处理。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "文件位置、包名和构建条件都会影响是否发现测试。看到绿色结果时，还要确认输出涉及预期的包和用例；没有测试可运行与所有预期用例通过，并不是相同的证据。",
+      "after": "- 文件位置、包名和构建条件都会影响是否发现测试。\n- 看到绿色结果时，还要确认输出涉及预期的包和用例；没有测试可运行与所有预期用例通过，并不是相同的证据。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-real-test-file",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "成功用例核对金额且要求错误为空；失败用例识别具体错误类别。只断言错误不为空，会把付款不足与内部故障混在一起；只看金额，又会把合法的零找零当成失败。",
+      "after": "- 成功用例核对金额且要求错误为空；失败用例识别具体错误类别。\n- 只断言错误不为空，会把付款不足与内部故障混在一起；只看金额，又会把合法的零找零当成失败。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-2",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "因此 nil 和数值零可以分开处理。本例的业务规则要求正金额，两者最终都会拒绝，但拒绝前仍知道它们不是同一种输入。显式 null 也会得到 nil，若要区分它与缺失，还需额外记录字段是否出现。",
+      "after": "- 因此 nil 和数值零可以分开处理。\n- 本例的业务规则要求正金额，两者最终都会拒绝，但拒绝前仍知道它们不是同一种输入。\n- 显式 null 也会得到 nil，若要区分它与缺失，还需额外记录字段是否出现。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-2",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "把结构体编码回 JSON 时，标签仍决定字段名字。接口不应直接输出所有数据库字段，创建请求、内部订单和公开响应各有不同职责，分开类型可以减少内部字段意外暴露。",
+      "after": "- 把结构体编码回 JSON 时，标签仍决定字段名字。\n- 接口不应直接输出所有数据库字段，创建请求、内部订单和公开响应各有不同职责，分开类型可以减少内部字段意外暴露。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-utf8-string-byte-rune",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "一个可见表情可能包含多个码点，组合符也可能与前一个码点共同显示。按 rune 截取仍可能拆开显示组合，因此产品所说的几个字，需要先明确是码点还是可见字符。",
+      "after": "- 一个可见表情可能包含多个码点，组合符也可能与前一个码点共同显示。\n- 按 rune 截取仍可能拆开显示组合，因此产品所说的几个字，需要先明确是码点还是可见字符。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-strict-json-contract",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "DisallowUnknownFields 可以拒绝不认识的结构体字段，但不完整解决重复键和大小写别名。若不同处理层取了不同的值，同一正文就会被解释出不同含义，签名核对也会失去一致基础。",
+      "after": "- DisallowUnknownFields 可以拒绝不认识的结构体字段，但不完整解决重复键和大小写别名。\n- 若不同处理层取了不同的值，同一正文就会被解释出不同含义，签名核对也会失去一致基础。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-3",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "需要独立快照时，应分配新切片并复制元素。本例的元素是字符串；如果元素中还有切片、映射或指针，仅复制外层元素仍可能共享更深的数据，需要按真实修改范围决定复制方式。",
+      "after": "- 需要独立快照时，应分配新切片并复制元素。\n- 本例的元素是字符串；如果元素中还有切片、映射或指针，仅复制外层元素仍可能共享更深的数据，需要按真实修改范围决定复制方式。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-3",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "页面展示顺序适合切片，按稳定订单编号检索适合映射。映射遍历不保证固定顺序，若要按时间显示，应另外排序；姓名可能重复，也不适合直接充当真实订单的唯一编号。",
+      "after": "- 页面展示顺序适合切片，按稳定订单编号检索适合映射。\n- 映射遍历不保证固定顺序，若要按时间显示，应另外排序；姓名可能重复，也不适合直接充当真实订单的唯一编号。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-3",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "这些集合本身不会自动协调多个请求。普通映射在并发读写时需要同步，切片共享数组也可能产生冲突。本章例子只有单条执行路径，并不能证明共享到整个服务后仍然正确。",
+      "after": "- 这些集合本身不会自动协调多个请求。\n- 普通映射在并发读写时需要同步，切片共享数组也可能产生冲突。\n- 本章例子只有单条执行路径，并不能证明共享到整个服务后仍然正确。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-4",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "当前错误文字适合观察问题，但不适合让上层稳定判断错误类别。若接口需要把找不到映射成特定响应，应约定可识别错误，而不是依赖字符串里是否出现某个单词。",
+      "after": "- 当前错误文字适合观察问题，但不适合让上层稳定判断错误类别。\n- 若接口需要把找不到映射成特定响应，应约定可识别错误，而不是依赖字符串里是否出现某个单词。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-4",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "接口只检查方法形状，不保证行为一致。内存实现成功不代表真实 SQL、连接中断和查询取消都正确；替换存储后仍需验证实现本身，尤其要统一找不到和读取失败的含义。",
+      "after": "- 接口只检查方法形状，不保证行为一致。\n- 内存实现成功不代表真实 SQL、连接中断和查询取消都正确；替换存储后仍需验证实现本身，尤其要统一找不到和读取失败的含义。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-generics-when-useful",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "先比较不变量、错误和副作用。创建与撤销可能分别要求新增记录和补偿历史；合并成类型参数加大量分支会隐藏业务差异。真正相同的容器操作才有稳定抽象边界。",
+      "after": "- 先比较不变量、错误和副作用。\n- 创建与撤销可能分别要求新增记录和补偿历史；合并成类型参数加大量分支会隐藏业务差异。\n- 真正相同的容器操作才有稳定抽象边界。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-generics-when-useful",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "创建与撤销订单即使都有三步，也可能有不同权限、错误和副作用。把它们塞进一个泛型函数，再按类型分支选择规则，只是把原来清楚的业务入口藏进抽象内部。",
+      "after": "- 创建与撤销订单即使都有三步，也可能有不同权限、错误和副作用。\n- 把它们塞进一个泛型函数，再按类型分支选择规则，只是把原来清楚的业务入口藏进抽象内部。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-generics-when-useful",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "可比较也不等于满足业务等价性，例如大小写不同的编号是否视为相同，需要领域规则决定。容器算法按语言比较规则工作，不会自动完成编号规范化或验证合法范围。",
+      "after": "- 可比较也不等于满足业务等价性，例如大小写不同的编号是否视为相同，需要领域规则决定。\n- 容器算法按语言比较规则工作，不会自动完成编号规范化或验证合法范围。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-5",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "业务方法因此可以只接收自己需要的能力。测试时换一个存储实现，不必同时替换服务器启动逻辑；配置出错或数据库不可用，也能在启动阶段明确失败，而不是等第一笔订单才暴露。",
+      "after": "- 业务方法因此可以只接收自己需要的能力。\n- 测试时换一个存储实现，不必同时替换服务器启动逻辑；配置出错或数据库不可用，也能在启动阶段明确失败，而不是等第一笔订单才暴露。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-5",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "解决循环依赖应找到真正需要共享的类型或能力，再决定归属。把所有东西塞进 common 虽然可能消除导入环，却会让无关功能再次绑在一起；包边界应缩小改动的影响。",
+      "after": "- 解决循环依赖应找到真正需要共享的类型或能力，再决定归属。\n- 把所有东西塞进 common 虽然可能消除导入环，却会让无关功能再次绑在一起；包边界应缩小改动的影响。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-module-diagnostics",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "先在两处环境比较实际解析到的模块，再检查差异是否来自本地路径替换、工作区或版本记录。定位后用相同配置重新执行目标检查，确认变化作用于真正使用的依赖。",
+      "after": "- 先在两处环境比较实际解析到的模块，再检查差异是否来自本地路径替换、工作区或版本记录。\n- 定位后用相同配置重新执行目标检查，确认变化作用于真正使用的依赖。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-workspace-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "如果依赖修复仅存在未发布目录，独立构建就缺少同一份代码。应先确定依赖版本如何被目标环境获取，再更新引用；不能把开发者电脑上的路径当成所有机器都有的目录。",
+      "after": "- 如果依赖修复仅存在未发布目录，独立构建就缺少同一份代码。\n- 应先确定依赖版本如何被目标环境获取，再更新引用；不能把开发者电脑上的路径当成所有机器都有的目录。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-workspace-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "故意关闭工作区再运行目标测试，若失败就沿导入路径查到缺失模块。修正依赖声明后重新核对，不要为了保持本地绿色结果，把隐藏的目录依赖继续留在发布路径上。",
+      "after": "- 故意关闭工作区再运行目标测试，若失败就沿导入路径查到缺失模块。\n- 修正依赖声明后重新核对，不要为了保持本地绿色结果，把隐藏的目录依赖继续留在发布路径上。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "找不到是业务结果，超时是执行未及时完成，取消则说明调用方已经不再等待。它们需要不同处理，尤其不能把请求取消后无法写响应，误记成又一次业务保存失败。",
+      "after": "- 找不到是业务结果，超时是执行未及时完成，取消则说明调用方已经不再等待。\n- 它们需要不同处理，尤其不能把请求取消后无法写响应，误记成又一次业务保存失败。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "同一个错误不必在每一层重复打印。中间层增加操作信息并返回，真正处理或结束请求的边界记录一次，才能把一次失败看成一条完整经过，而不是许多看似独立的告警。",
+      "after": "- 同一个错误不必在每一层重复打印。\n- 中间层增加操作信息并返回，真正处理或结束请求的边界记录一次，才能把一次失败看成一条完整经过，而不是许多看似独立的告警。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "超时并不证明写入没发生：数据库可能提交成功，只是回执没及时到达。创建订单超时后若直接重做，可能产生重复记录，应通过请求编号查询结果或使用去重约定。",
+      "after": "- 超时并不证明写入没发生：数据库可能提交成功，只是回执没及时到达。\n- 创建订单超时后若直接重做，可能产生重复记录，应通过请求编号查询结果或使用去重约定。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-6",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "因此错误映射不能简单等同于重试策略。格式错误需要修改输入，授权拒绝需要停止，临时读取失败才可能有限重试；每种动作都应结合操作是否会产生副作用来决定。",
+      "after": "- 因此错误映射不能简单等同于重试策略。\n- 格式错误需要修改输入，授权拒绝需要停止，临时读取失败才可能有限重试；每种动作都应结合操作是否会产生副作用来决定。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "interviewSummary",
+        "questions",
+        1,
+        "answer"
+      ],
+      "before": "同一次失败会产生多条近似告警，掩盖真正发生次数。中间层补操作背景，负责终止或转换请求的边界记录一次，并带关联编号；重试日志应说明尝试号而非伪装成多个独立故障。",
+      "after": "- 同一次失败会产生多条近似告警，掩盖真正发生次数。\n- 中间层补操作背景，负责终止或转换请求的边界记录一次，并带关联编号；重试日志应说明尝试号而非伪装成多个独立故障。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "只把原错误格式化成文字再新建错误，通常会丢失可识别的链路。文案调整、增加编号或翻译都可能改变字符串，所以不能依靠包含“找不到”来决定返回哪种响应。",
+      "after": "- 只把原错误格式化成文字再新建错误，通常会丢失可识别的链路。\n- 文案调整、增加编号或翻译都可能改变字符串，所以不能依靠包含“找不到”来决定返回哪种响应。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-error-chain",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "将底层错误包装给上层，也是在暴露可判断的行为。哪些类别属于稳定约定，应在适配边界明确；内部实现更换时，不应无意迫使所有调用方跟着识别新的存储细节。",
+      "after": "- 将底层错误包装给上层，也是在暴露可判断的行为。\n- 哪些类别属于稳定约定，应在适配边界明确；内部实现更换时，不应无意迫使所有调用方跟着识别新的存储细节。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-defer-panic-recover",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "写入可能先成功而缓冲刷新或关闭失败。必须明确 Close 错误怎样影响返回值，已有主错误也不能被清理错误无声覆盖；对写入完整性要求高的路径同时验证两种失败。",
+      "after": "- 写入可能先成功而缓冲刷新或关闭失败。\n- 必须明确 Close 错误怎样影响返回值，已有主错误也不能被清理错误无声覆盖；对写入完整性要求高的路径同时验证两种失败。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-defer-panic-recover",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "核对正常返回、普通错误和 panic 三条路径是否都清理资源。关闭或刷新也可能失败，应明确它们如何影响返回值，不能用清理错误无声覆盖原始故障，也不能一律忽略。",
+      "after": "- 核对正常返回、普通错误和 panic 三条路径是否都清理资源。\n- 关闭或刷新也可能失败，应明确它们如何影响返回值，不能用清理错误无声覆盖原始故障，也不能一律忽略。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-testing-fuzz-cleanup",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "自动生成输入前，先明确怎样判断结果对错。例如对支持的字符串，编码再解码应得到原值。若协议只支持有效 UTF-8，就需要明确无效编码应被拒绝，不能把输入范围留空。",
+      "after": "- 自动生成输入前，先明确怎样判断结果对错。\n- 例如对支持的字符串，编码再解码应得到原值。\n- 若协议只支持有效 UTF-8，就需要明确无效编码应被拒绝，不能把输入范围留空。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-testing-fuzz-cleanup",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "找到失败输入后先保存反例，修复后让它成为稳定回归检查。记录具体输入和触发条件，比只保留一次终端报错更有价值，下一次修改才能确认同一问题没有回来。",
+      "after": "- 找到失败输入后先保存反例，修复后让它成为稳定回归检查。\n- 记录具体输入和触发条件，比只保留一次终端报错更有价值，下一次修改才能确认同一问题没有回来。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "锁应保护所有共享访问，而不只是写入那一行。真实订单若要求“余额足够才扣减”，检查余额和修改余额也需一起协调；单独把计数器改成原子加法，不能自动保护整笔业务。",
+      "after": "- 锁应保护所有共享访问，而不只是写入那一行。\n- 真实订单若要求“余额足够才扣减”，检查余额和修改余额也需一起协调；单独把计数器改成原子加法，不能自动保护整笔业务。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "go test -race 会跟踪运行路径中的内存访问及同步关系，帮助发现数据竞争。它需要代码真的执行到冲突路径，因此测试次数、并发数量和输入场景都会影响发现问题的机会。",
+      "after": "- go test -race 会跟踪运行路径中的内存访问及同步关系，帮助发现数据竞争。\n- 它需要代码真的执行到冲突路径，因此测试次数、并发数量和输入场景都会影响发现问题的机会。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "没有竞争报告也不代表业务正确，例如锁保护下重复处理同一订单仍可能多计。应同时核对总数和唯一订单数；锁内避免慢网络调用，以免所有任务长时间等待同一把锁。",
+      "after": "- 没有竞争报告也不代表业务正确，例如锁保护下重复处理同一订单仍可能多计。\n- 应同时核对总数和唯一订单数；锁内避免慢网络调用，以免所有任务长时间等待同一把锁。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-memory-model-race",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "修正后既运行竞争检查，也断言最终余额与成功次数对应。只查看没有警告会漏掉逻辑错误，只查看一个最终数值又可能错过未同步访问，两类证据要各自保留。",
+      "after": "- 修正后既运行竞争检查，也断言最终余额与成功次数对应。\n- 只查看没有警告会漏掉逻辑错误，只查看一个最终数值又可能错过未同步访问，两类证据要各自保留。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "sync.Once 适用于只执行一次的动作，初始化返回错误后，不会因此自动在下一次调用重新执行。若业务需要重试，应显式设计状态和并发规则，而不是复制或重置已用对象。",
+      "after": "- sync.Once 适用于只执行一次的动作，初始化返回错误后，不会因此自动在下一次调用重新执行。\n- 若业务需要重试，应显式设计状态和并发规则，而不是复制或重置已用对象。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "含锁结构一旦使用，就不要通过值复制制造另一把看似相同的锁。数据可能仍共享，锁却变成两份，读写于是失去共同保护；通常通过指针传递持有同步状态的对象。",
+      "after": "- 含锁结构一旦使用，就不要通过值复制制造另一把看似相同的锁。\n- 数据可能仍共享，锁却变成两份，读写于是失去共同保护；通常通过指针传递持有同步状态的对象。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-sync-tool-choice",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "验证统计时同时读取金额和次数，检查是否可能出现只更新一半的组合。再检查每个访问点是否都拿同一把锁，不能只修写入侧，而让读取侧继续直接访问共享字段。",
+      "after": "- 验证统计时同时读取金额和次数，检查是否可能出现只更新一半的组合。\n- 再检查每个访问点是否都拿同一把锁，不能只修写入侧，而让读取侧继续直接访问共享字段。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-8",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "这里创建的是无缓冲通道，每次发送都需要接收者配对。如果使用有缓冲通道，也只是允许暂存一定数量；缓冲耗尽后仍会等待，不能靠扩大容量解决接收者永久离开的情况。",
+      "after": "- 这里创建的是无缓冲通道，每次发送都需要接收者配对。\n- 如果使用有缓冲通道，也只是允许暂存一定数量；缓冲耗尽后仍会等待，不能靠扩大容量解决接收者永久离开的情况。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-8",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "还要允许取消和发送同时就绪时可能再发送一个值，select 不承诺取消优先。若要求取消后绝无新副作用，需在业务提交处另行定义边界，不能仅靠这个结果通道作保证。",
+      "after": "- 还要允许取消和发送同时就绪时可能再发送一个值，select 不承诺取消优先。\n- 若要求取消后绝无新副作用，需在业务提交处另行定义边界，不能仅靠这个结果通道作保证。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-goroutine-lifecycle",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "确认以后不再发送的一方负责关闭通道；有多个发送者时，需要协调所有发送者结束后再关闭。关闭不是取消任务的通用手段，错误关闭会把正常的提前离开变成 panic。",
+      "after": "- 确认以后不再发送的一方负责关闭通道；有多个发送者时，需要协调所有发送者结束后再关闭。\n- 关闭不是取消任务的通用手段，错误关闭会把正常的提前离开变成 panic。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "请求正文来自客户端，金额、分类都需要检查。用户和租户身份则不能靠正文里自报的编号决定，否则修改一个字段就可能冒充别人；PrincipalFrom 应读取已经由认证流程确认的身份。",
+      "after": "- 请求正文来自客户端，金额、分类都需要检查。\n- 用户和租户身份则不能靠正文里自报的编号决定，否则修改一个字段就可能冒充别人；PrincipalFrom 应读取已经由认证流程确认的身份。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "身份有效仍不等于允许任何操作。授权要判断这个用户是否有创建能力、能否操作目标资源；这些约束应在业务路径中继续检查，不能因为请求经过登录中间件就默认放行。",
+      "after": "- 身份有效仍不等于允许任何操作。\n- 授权要判断这个用户是否有创建能力、能否操作目标资源；这些约束应在业务路径中继续检查，不能因为请求经过登录中间件就默认放行。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "正文解码负责检查格式和字段类型，输入校验负责检查金额范围与分类。失败时应返回合适的请求错误，不调用 Service；客户端因此知道应修改输入，而不是不断重试相同内容。",
+      "after": "- 正文解码负责检查格式和字段类型，输入校验负责检查金额范围与分类。\n- 失败时应返回合适的请求错误，不调用 Service；客户端因此知道应修改输入，而不是不断重试相同内容。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "还要明确正文大小和多余数据的处理规则。只成功解出第一个 JSON 值，不必然意味着整段请求都符合约定；未知字段是否拒绝，也应由接口设计决定，而不是各处理器随机采用不同规则。",
+      "after": "- 还要明确正文大小和多余数据的处理规则。\n- 只成功解出第一个 JSON 值，不必然意味着整段请求都符合约定；未知字段是否拒绝，也应由接口设计决定，而不是各处理器随机采用不同规则。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-9",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "Service 返回后再生成响应。成功响应应包含已确定的结果，失败按错误类别转换；中途写过错误后必须结束处理，避免同一次请求既输出拒绝，又继续写入或追加成功结果。",
+      "after": "- Service 返回后再生成响应。\n- 成功响应应包含已确定的结果，失败按错误类别转换；中途写过错误后必须结束处理，避免同一次请求既输出拒绝，又继续写入或追加成功结果。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "正文大小上限应在读取和解码前建立，否则全部内容已经进入内存，后面的长度判断只能拒绝结果，无法阻止资源被占用。流式读取也仍需总量限制，不能只限制单次缓冲区。",
+      "after": "- 正文大小上限应在读取和解码前建立，否则全部内容已经进入内存，后面的长度判断只能拒绝结果，无法阻止资源被占用。\n- 流式读取也仍需总量限制，不能只限制单次缓冲区。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "读满上限不一定意味着原文超限，输入可能恰好这么大。可以检查额外一个字节或使用明确报告超限的机制，区分完整输入与更长输入的前缀，避免把截断数据当作全部正文。",
+      "after": "- 读满上限不一定意味着原文超限，输入可能恰好这么大。\n- 可以检查额外一个字节或使用明确报告超限的机制，区分完整输入与更长输入的前缀，避免把截断数据当作全部正文。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "写入也可能只完成一部分，不能假定一次 Write 就搬完所有字节。搬运数据可优先使用 io.Copy 等标准工具，并检查返回的数量和错误；失败时不能把部分结果描述成完整成功。",
+      "after": "- 写入也可能只完成一部分，不能假定一次 Write 就搬完所有字节。\n- 搬运数据可优先使用 io.Copy 等标准工具，并检查返回的数量和错误；失败时不能把部分结果描述成完整成功。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-io-boundaries",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "拿到文件或响应体后，明确由哪段代码负责关闭，并在所有返回路径执行。读取失败也不能跳过清理；写入完整性还可能受刷新和关闭错误影响，需要按用途处理。",
+      "after": "- 拿到文件或响应体后，明确由哪段代码负责关闭，并在所有返回路径执行。\n- 读取失败也不能跳过清理；写入完整性还可能受刷新和关闭错误影响，需要按用途处理。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "复用配置好的客户端和传输层有助于利用连接池，为每次请求设置合适的 context 与超时。若反复创建独立 Transport，连接复用会被打断；只重建包装对象也不等于一定有新连接池。",
+      "after": "- 复用配置好的客户端和传输层有助于利用连接池，为每次请求设置合适的 context 与超时。\n- 若反复创建独立 Transport，连接复用会被打断；只重建包装对象也不等于一定有新连接池。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "正文超过上限时停止读取并关闭，接受连接可能无法复用。保留的错误片段也应有限，不能把巨大正文或敏感信息原样塞进日志，让一次失败扩散成内存与记录压力。",
+      "after": "- 正文超过上限时停止读取并关闭，接受连接可能无法复用。\n- 保留的错误片段也应有限，不能把巨大正文或敏感信息原样塞进日志，让一次失败扩散成内存与记录压力。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "测试服务分别返回失败状态、延迟响应和超大正文，核对客户端的分类、期限与读取上限。状态失败是否重试还取决于操作能否安全重发，不能只按数字统一重试。",
+      "after": "- 测试服务分别返回失败状态、延迟响应和超大正文，核对客户端的分类、期限与读取上限。\n- 状态失败是否重试还取决于操作能否安全重发，不能只按数字统一重试。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-http-client-server",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "整体超时可能覆盖响应体读取，因此长时间流式响应需要单独设计期限。验证时分别记录网络错误、HTTP 失败和正文读取失败，才能知道实际卡在哪一步，而不是统一报调用失败。",
+      "after": "- 整体超时可能覆盖响应体读取，因此长时间流式响应需要单独设计期限。\n- 验证时分别记录网络错误、HTTP 失败和正文读取失败，才能知道实际卡在哪一步，而不是统一报调用失败。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-httptest-contract",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "如果直接调用某个处理器，它可能绕过真实路由和中间件。这样的结果只能证明被调用的函数行为，不能证明实际路径可达，也不能证明鉴权和方法限制已经参与处理。",
+      "after": "- 如果直接调用某个处理器，它可能绕过真实路由和中间件。\n- 这样的结果只能证明被调用的函数行为，不能证明实际路径可达，也不能证明鉴权和方法限制已经参与处理。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-httptest-contract",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "NewServer 提供临时服务地址，可以挂载真实路由并通过客户端发送请求。它使用临时监听地址而非约定固定端口，因此可以并行核对，不需要把开发服务占用的端口腾出来。",
+      "after": "- NewServer 提供临时服务地址，可以挂载真实路由并通过客户端发送请求。\n- 它使用临时监听地址而非约定固定端口，因此可以并行核对，不需要把开发服务占用的端口腾出来。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-httptest-contract",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "使用真实路径、方法和请求头，再检查响应是否来自预期入口。若涉及重定向，还要明确客户端是否跟随跳转，否则看到的可能是跳转后的成功，最初的状态已经被默认行为掩盖。",
+      "after": "- 使用真实路径、方法和请求头，再检查响应是否来自预期入口。\n- 若涉及重定向，还要明确客户端是否跟随跳转，否则看到的可能是跳转后的成功，最初的状态已经被默认行为掩盖。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "JWT 的正文可以被读取，里面出现用户和租户编号，不代表内容已经可信。客户端甚至可以自己拼出相同字段，因此解析成功只完成了格式转换，不能直接交给业务层使用。",
+      "after": "- JWT 的正文可以被读取，里面出现用户和租户编号，不代表内容已经可信。\n- 客户端甚至可以自己拼出相同字段，因此解析成功只完成了格式转换，不能直接交给业务层使用。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "验证器需要限定签名算法，确认签名、签发方、接收方和有效时间都符合服务约定。合法签名的令牌也可能是发给另一个服务的，遗漏接收方检查就会扩大凭证的用途。",
+      "after": "- 验证器需要限定签名算法，确认签名、签发方、接收方和有效时间都符合服务约定。\n- 合法签名的令牌也可能是发给另一个服务的，遗漏接收方检查就会扩大凭证的用途。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "未知编号只能触发受限刷新，刷新失败也不能跳过签名检查。换钥期间哪些旧钥仍可信应有明确时间范围，不能因为旧令牌暂时还能解码，就让已停用密钥继续有效。",
+      "after": "- 未知编号只能触发受限刷新，刷新失败也不能跳过签名检查。\n- 换钥期间哪些旧钥仍可信应有明确时间范围，不能因为旧令牌暂时还能解码，就让已停用密钥继续有效。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-authn-oidc",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "凭证应通过加密连接和可信代理边界接收。失败统一输出稳定认证错误，排查只记录必要指纹与关联编号；原始令牌若进入日志，就可能被日志读取者再次拿去使用。",
+      "after": "- 凭证应通过加密连接和可信代理边界接收。\n- 失败统一输出稳定认证错误，排查只记录必要指纹与关联编号；原始令牌若进入日志，就可能被日志读取者再次拿去使用。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "认证之后按主体、租户、动作与资源关系授权，并在带租户条件的查询或更新中执行。仅隐藏按钮或验证登录都挡不住直接请求；不存在与不可见的响应策略还应避免枚举泄露。",
+      "after": "- 认证之后按主体、租户、动作与资源关系授权，并在带租户条件的查询或更新中执行。\n- 仅隐藏按钮或验证登录都挡不住直接请求；不存在与不可见的响应策略还应避免枚举泄露。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "可以在事务中锁定并重新检查，或者用包含租户、归属和版本条件的更新表达约定。条件不再满足就停止写入，不能把授权失败当作可以无限重试的数据库小故障。",
+      "after": "- 可以在事务中锁定并重新检查，或者用包含租户、归属和版本条件的更新表达约定。\n- 条件不再满足就停止写入，不能把授权失败当作可以无限重试的数据库小故障。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "无权访问与确实不存在是否都返回找不到，需要由接口固定规则。否则响应状态、正文甚至批量结果都可能帮助别人猜出订单存在；拒绝响应不能附带订单内容。",
+      "after": "- 无权访问与确实不存在是否都返回找不到，需要由接口固定规则。\n- 否则响应状态、正文甚至批量结果都可能帮助别人猜出订单存在；拒绝响应不能附带订单内容。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-object-authz",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "用户降权、离开租户或订单转移后，授权缓存需要按约定失效。审计保留动作、关联编号和策略版本，既能说明为何拒绝，也避免把原始凭证或敏感订单复制到日志。",
+      "after": "- 用户降权、离开租户或订单转移后，授权缓存需要按约定失效。\n- 审计保留动作、关联编号和策略版本，既能说明为何拒绝，也避免把原始凭证或敏感订单复制到日志。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "请求编号与基础日志应覆盖鉴权失败，恢复边界应覆盖其内层处理。顺序反了可能漏记拒绝请求或漏接 panic；用进入和退出标记验证嵌套，而非凭注册列表猜执行顺序。",
+      "after": "- 请求编号与基础日志应覆盖鉴权失败，恢复边界应覆盖其内层处理。\n- 顺序反了可能漏记拒绝请求或漏接 panic；用进入和退出标记验证嵌套，而非凭注册列表猜执行顺序。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "请求头超时只约束头部到达，不能约束随后缓慢发送的正文。普通接口还需要正文大小、读取时限和业务截止时间；任何一个无限等待都可能长期占住连接或处理资源。",
+      "after": "- 请求头超时只约束头部到达，不能约束随后缓慢发送的正文。\n- 普通接口还需要正文大小、读取时限和业务截止时间；任何一个无限等待都可能长期占住连接或处理资源。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "收到关闭信号后先撤下就绪状态，并给流量入口传播留出有限时间。随后用有限期限等待普通请求完成；把就绪改为失败并不意味着所有代理已经立刻停止转发。",
+      "after": "- 收到关闭信号后先撤下就绪状态，并给流量入口传播留出有限时间。\n- 随后用有限期限等待普通请求完成；把就绪改为失败并不意味着所有代理已经立刻停止转发。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-09-http-boundary",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "已经接管的连接和独立订阅需要登记并单独关闭，后台工作也要有自己的退出协议。超过停机期限后留下明确结果与错误，不能把进程消失解释为所有订单都已处理完成。",
+      "after": "- 已经接管的连接和独立订阅需要登记并单独关闭，后台工作也要有自己的退出协议。\n- 超过停机期限后留下明确结果与错误，不能把进程消失解释为所有订单都已处理完成。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "Create 先判断能否写账，再调用 NewBill 检查并建立领域对象。领域对象是满足订单约束的数据表示；任一步失败就返回错误，只有构造成功才调用保存，不把错误输入交给存储碰碰运气。",
+      "after": "- Create 先判断能否写账，再调用 NewBill 检查并建立领域对象。\n- 领域对象是满足订单约束的数据表示；任一步失败就返回错误，只有构造成功才调用保存，不把错误输入交给存储碰碰运气。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "测试可用假的 Repository 记录 Save 是否被调用：无权限和非法输入不应保存，有效输入则传入预期订单。这样的检查证明职责与顺序，但真实 SQL 是否正确仍要由存储实现的测试确认。",
+      "after": "- 测试可用假的 Repository 记录 Save 是否被调用：无权限和非法输入不应保存，有效输入则传入预期订单。\n- 这样的检查证明职责与顺序，但真实 SQL 是否正确仍要由存储实现的测试确认。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "动手前写一份输入契约：项目、环境、现象和已有线索。把最终交付定为证据位置、判断与缺口。缺少部署映射就返回待核对状态，不能为了输出完整而补造版本。沿着材料目录找出 PRD、前后端代码和日志各自回答什么。",
+      "after": "- 动手前写一份输入契约：项目、环境、现象和已有线索。\n- 把最终交付定为证据位置、判断与缺口。\n- 缺少部署映射就返回待核对状态，不能为了输出完整而补造版本。\n- 沿着材料目录找出 PRD、前后端代码和日志各自回答什么。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "再把逻辑分成模型接口、材料读取和会话保存三层。当前本地参考使用 Provider 接口接模型，材料只读，状态写本地文件。CLI 是入口；它没有生产 HTTP 服务、任务队列或用户登录，不能拿本地运行成功证明这些能力已经具备。",
+      "after": "- 再把逻辑分成模型接口、材料读取和会话保存三层。\n- 当前本地参考使用 Provider 接口接模型，材料只读，状态写本地文件。\n- CLI 是入口；它没有生产 HTTP 服务、任务队列或用户登录，不能拿本地运行成功证明这些能力已经具备。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "给每轮任务建立 context，让模型请求使用同一个取消链。后续接入日志平台时，也把 context 传给其 HTTP 请求。每个外部调用必须有截止时间，错误返回给编排层决定是否继续，工具层不要自行无限重试。",
+      "after": "- 给每轮任务建立 context，让模型请求使用同一个取消链。\n- 后续接入日志平台时，也把 context 传给其 HTTP 请求。\n- 每个外部调用必须有截止时间，错误返回给编排层决定是否继续，工具层不要自行无限重试。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "待读者实现一个受控慢服务：收到请求后等到请求取消才退出。测试启动调用后取消 context，检查客户端及时返回，慢服务观察到取消。再统计多轮调用前后的活动任务，确认超时没有留下持续工作的后台请求。",
+      "after": "- 下一步可以实现一个受控慢服务：收到请求后等到请求取消才退出。\n- 测试启动调用后取消 context，检查客户端及时返回，慢服务观察到取消。\n- 再统计多轮调用前后的活动任务，确认超时没有留下持续工作的后台请求。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "读取不到日志时，保存已取得的 PRD 和代码证据，再写明缺少日志。把资料不存在、无权读取、模型超时分开表示，调用方才能决定补资料还是停止。不要把三者都变成空字符串，否则模型会误以为资料证明没有异常。",
+      "after": "- 读取不到日志时，保存已取得的 PRD 和代码证据，再写明缺少日志。\n- 把资料不存在、无权读取、模型超时分开表示，调用方才能决定补资料还是停止。\n- 不要把三者都变成空字符串，否则模型会误以为资料证明没有异常。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "待读者扩展错误类型与错误映射，用固定错误码配上脱敏说明，并通过包装保留原始原因。测试相同任务分别触发文件缺失和外部超时，预期输出的缺口不同，已确认来源仍可定位；终端不能泄露凭证或完整敏感日志。",
+      "after": "- 尚未实现的扩展错误类型与错误映射，用固定错误码配上脱敏说明，并通过包装保留原始原因。\n- 测试相同任务分别触发文件缺失和外部超时，预期输出的缺口不同，已确认来源仍可定位；终端不能泄露凭证或完整敏感日志。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "服务化是后续任务：新增任务入口只接受明确范围，返回 run_id；查询接口按身份和资源范围读取状态。并发队列满时应明确拒绝，不能先返回已接受再静默丢任务。本地文件方案暂不支撑多个服务进程共享写入。",
+      "after": "- 服务化是后续任务：新增任务入口只接受明确范围，返回 run_id；查询接口按身份和资源范围读取状态。\n- 并发队列满时应明确拒绝，不能先返回已接受再静默丢任务。\n- 本地文件方案暂不支撑多个服务进程共享写入。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "验收先用同一任务跑离线参考，再给未来服务层注入慢模型、取消与队列满三个条件。记录接受数、完成数、取消数和拒绝数，要求总数对得上。只演示一次正常回答不够，生命周期与错误可解释才是这部分的交付。",
+      "after": "- 验收先用同一任务跑离线参考，再给未来服务层注入慢模型、取消与队列满三个条件。\n- 记录接受数、完成数、取消数和拒绝数，要求总数对得上。\n- 只演示一次正常回答不够，生命周期与错误可解释才是这部分的交付。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-10-tenant-defense",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "这条约束要覆盖读取、修改和删除，也要覆盖列表、批量处理与后台任务。只在页面查询时加租户条件，其他写入路径仍会越界，隐藏按钮也不会限制直接调用接口。",
+      "after": "- 这条约束要覆盖读取、修改和删除，也要覆盖列表、批量处理与后台任务。\n- 只在页面查询时加租户条件，其他写入路径仍会越界，隐藏按钮也不会限制直接调用接口。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-10-tenant-defense",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "关联表的外键还要保证双方属于同一租户，不能只验证订单编号存在。行权限可以再加一层保护，但不能代替业务权限；同租户内不同主人仍可能具有不同操作范围。",
+      "after": "- 关联表的外键还要保证双方属于同一租户，不能只验证订单编号存在。\n- 行权限可以再加一层保护，但不能代替业务权限；同租户内不同主人仍可能具有不同操作范围。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-10-tenant-defense",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "跨租户运维应走独立授权入口、角色和审计，不能给普通接口留一个随意关闭隔离的开关。隔离验证要故意复用连接，才能发现只在连续请求之间出现的身份残留。",
+      "after": "- 跨租户运维应走独立授权入口、角色和审计，不能给普通接口留一个随意关闭隔离的开关。\n- 隔离验证要故意复用连接，才能发现只在连续请求之间出现的身份残留。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "幂等表示同一操作重复提交不会再次产生相同副作用。客户端为一次创建提供稳定的 Key，服务器把它和租户、用户、动作一起确定作用范围，不能只拿一个全局字符串混用所有请求。",
+      "after": "- 幂等表示同一操作重复提交不会再次产生相同副作用。\n- 客户端为一次创建提供稳定的 Key，服务器把它和租户、用户、动作一起确定作用范围，不能只拿一个全局字符串混用所有请求。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "记录中的 RequestHash 是输入摘要，用来判断同一 Key 是否仍代表同样内容。同键同输入可返回已有状态，同键却改变金额应报告冲突；否则一次失败重试可能悄悄变成另一笔账。",
+      "after": "- 记录中的 RequestHash 是输入摘要，用来判断同一 Key 是否仍代表同样内容。\n- 同键同输入可返回已有状态，同键却改变金额应报告冲突；否则一次失败重试可能悄悄变成另一笔账。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "先查有没有记录再插入，并不能阻止两个并发请求同时查到不存在。数据库唯一约束负责在最终写入时只允许一个相同作用域的键，其他请求再按约定读取已有操作。",
+      "after": "- 先查有没有记录再插入，并不能阻止两个并发请求同时查到不存在。\n- 数据库唯一约束负责在最终写入时只允许一个相同作用域的键，其他请求再按约定读取已有操作。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "金额以整数分保存，订单与去重记录需要保持一致。事务把相关数据库修改作为一组提交或回滚，避免订单已经存在，却因为请求记录丢失而在下一次重发时又创建一笔。",
+      "after": "- 金额以整数分保存，订单与去重记录需要保持一致。\n- 事务把相关数据库修改作为一组提交或回滚，避免订单已经存在，却因为请求记录丢失而在下一次重发时又创建一笔。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "如果提交后连接断开，调用方可能不知道事务是否成功。这是结果未知，而不是已经证明失败；应根据稳定请求键查询数据库记录，不能立即再做一次写入来赌上次没有成功。",
+      "after": "- 如果提交后连接断开，调用方可能不知道事务是否成功。\n- 这是结果未知，而不是已经证明失败；应根据稳定请求键查询数据库记录，不能立即再做一次写入来赌上次没有成功。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-11",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "发送程序重启时可能再次投递，因此 Outbox 并不保证接收方只收到一次。消费者仍要用稳定事件编号去重；本章创建请求的幂等和消息消费的去重，是两处分别需要验证的边界。",
+      "after": "- 发送程序重启时可能再次投递，因此 Outbox 并不保证接收方只收到一次。\n- 消费者仍要用稳定事件编号去重；本章创建请求的幂等和消息消费的去重，是两处分别需要验证的边界。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "创建订单和记录幂等结果必须通过同一个事务对象执行。某个存储方法若偷偷使用连接池直接写入，就会脱离这组提交，即使外层回滚也不能撤回那一次独立写入。",
+      "after": "- 创建订单和记录幂等结果必须通过同一个事务对象执行。\n- 某个存储方法若偷偷使用连接池直接写入，就会脱离这组提交，即使外层回滚也不能撤回那一次独立写入。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "事务助手负责开始、业务失败后的回滚和最终提交，并在异常退出时安排清理。调用方仍需明确哪些写入必须一起成功，助手无法从函数名字自动推断完整的业务边界。",
+      "after": "- 事务助手负责开始、业务失败后的回滚和最终提交，并在异常退出时安排清理。\n- 调用方仍需明确哪些写入必须一起成功，助手无法从函数名字自动推断完整的业务边界。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "把这类操作记为结果未知，使用原幂等键查询持久结果，并按既定核对流程收敛。一次暂时查不到也不自动证明永远没提交，重试规则必须结合数据库状态和操作记录判断。",
+      "after": "- 把这类操作记为结果未知，使用原幂等键查询持久结果，并按既定核对流程收敛。\n- 一次暂时查不到也不自动证明永远没提交，重试规则必须结合数据库状态和操作记录判断。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "事务中等待外部网络会延长持锁和占用连接的时间，外部成功也不能被数据库回滚撤销。先在事务中保存待执行状态或发件箱记录，提交后再调用外部服务更容易核对。",
+      "after": "- 事务中等待外部网络会延长持锁和占用连接的时间，外部成功也不能被数据库回滚撤销。\n- 先在事务中保存待执行状态或发件箱记录，提交后再调用外部服务更容易核对。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-transaction-helper",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "记录事务耗时、业务回滚原因和未知提交数量，能区分数据库忙与结果确认链路故障。日志只保留关联信息，不复制敏感参数；恢复时仍沿原操作编号追查，而不是生成新编号重做。",
+      "after": "- 记录事务耗时、业务回滚原因和未知提交数量，能区分数据库忙与结果确认链路故障。\n- 日志只保留关联信息，不复制敏感参数；恢复时仍沿原操作编号追查，而不是生成新编号重做。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "更新零行可能表示编号不存在、租户不对、主人不对或版本变化，不能直接把这些情况都翻译成版本冲突。先按可信租户与主人范围查找，才知道调用方是否有资格讨论版本。",
+      "after": "- 更新零行可能表示编号不存在、租户不对、主人不对或版本变化，不能直接把这些情况都翻译成版本冲突。\n- 先按可信租户与主人范围查找，才知道调用方是否有资格讨论版本。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "需要锁定时，在事务中读取并锁住当前订单，再检查版本。不可见与不存在按同一约定返回找不到，避免错误详情泄露另一个租户或另一个主人是否真的拥有这笔账。",
+      "after": "- 需要锁定时，在事务中读取并锁住当前订单，再检查版本。\n- 不可见与不存在按同一约定返回找不到，避免错误详情泄露另一个租户或另一个主人是否真的拥有这笔账。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "预期版本表示调用者基于哪份订单作出修改。若当前版本已经变成 4，继续覆盖就可能抹掉别人刚保存的内容，应返回明确冲突，让调用者重新读取并决定如何合并。",
+      "after": "- 预期版本表示调用者基于哪份订单作出修改。\n- 若当前版本已经变成 4，继续覆盖就可能抹掉别人刚保存的内容，应返回明确冲突，让调用者重新读取并决定如何合并。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "已经锁定对象且条件仍成立时，更新应影响约定的一行。若此时出现零行或多行，应作为内部一致性问题调查，不能继续返回普通冲突，从而把错误的查询条件藏起来。",
+      "after": "- 已经锁定对象且条件仍成立时，更新应影响约定的一行。\n- 若此时出现零行或多行，应作为内部一致性问题调查，不能继续返回普通冲突，从而把错误的查询条件藏起来。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-isolation-locks",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "自动重试仅接受已知错误类别，并限制次数与总时间。版本冲突通常需要用户重新决定，提交结果未知需要先核对；这两种情况都不能混入数据库暂时冲突的重试名单。",
+      "after": "- 自动重试仅接受已知错误类别，并限制次数与总时间。\n- 版本冲突通常需要用户重新决定，提交结果未知需要先核对；这两种情况都不能混入数据库暂时冲突的重试名单。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-connection-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "一个连接池的上限只约束当前进程，十个副本的额度会相加。滚动发布期间新旧副本还会短暂共存，若只按稳定副本数计算，发布本身就可能把数据库连接全部占满。",
+      "after": "- 一个连接池的上限只约束当前进程，十个副本的额度会相加。\n- 滚动发布期间新旧副本还会短暂共存，若只按稳定副本数计算，发布本身就可能把数据库连接全部占满。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-connection-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "最大打开数控制并发连接，空闲数影响保留的连接，寿命和空闲期限负责轮换。不要让大量连接同一时刻到期；分散轮换能减少突然重连对数据库和认证流程的冲击。",
+      "after": "- 最大打开数控制并发连接，空闲数影响保留的连接，寿命和空闲期限负责轮换。\n- 不要让大量连接同一时刻到期；分散轮换能减少突然重连对数据库和认证流程的冲击。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-connection-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "结果集、预编译语句和事务都有各自的清理责任。遍历提前退出或错误返回时漏关结果集，连接就可能持续占用；仅在正常读完的路径释放，压力升高时仍会耗尽池。",
+      "after": "- 结果集、预编译语句和事务都有各自的清理责任。\n- 遍历提前退出或错误返回时漏关结果集，连接就可能持续占用；仅在正常读完的路径释放，压力升高时仍会耗尽池。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-connection-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "池外等待也要有上限，过载时按约定拒绝或降级，不能不断启动协程等一个有限资源。增加上限之前先查泄漏和长事务，否则只是让故障发生得晚一些、影响范围更大。",
+      "after": "- 池外等待也要有上限，过载时按约定拒绝或降级，不能不断启动协程等一个有限资源。\n- 增加上限之前先查泄漏和长事务，否则只是让故障发生得晚一些、影响范围更大。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "业务订单与待发消息放在同一个数据库事务中，事务成功便同时留下两者。这样发送进程即使稍后退出，也能根据发件箱继续发送，不依赖内存里是否还记得这次通知。",
+      "after": "- 业务订单与待发消息放在同一个数据库事务中，事务成功便同时留下两者。\n- 这样发送进程即使稍后退出，也能根据发件箱继续发送，不依赖内存里是否还记得这次通知。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "发送者只认领有限数量的消息，多个发送者可跳过别人已经锁住的记录。发送失败后记录下次可用时间，而不是拿着数据库锁无限等待网络，阻塞其他可发送事件。",
+      "after": "- 发送者只认领有限数量的消息，多个发送者可跳过别人已经锁住的记录。\n- 发送失败后记录下次可用时间，而不是拿着数据库锁无限等待网络，阻塞其他可发送事件。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "若先记已处理再修改，崩溃会留下永远跳过的工作；若先修改再记编号，重投就会重复副作用。需要调用外部系统时，接收事务也应先落本地待发记录，而不是假定跨系统能一起回滚。",
+      "after": "- 若先记已处理再修改，崩溃会留下永远跳过的工作；若先修改再记编号，重投就会重复副作用。\n- 需要调用外部系统时，接收事务也应先落本地待发记录，而不是假定跨系统能一起回滚。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "同一订单的事件带对象编号和递增序号，前一条失败时不能越过它发送后一条。跳过被锁记录本身并不保证业务顺序，认领条件还必须遵守同一对象的先后关系。",
+      "after": "- 同一订单的事件带对象编号和递增序号，前一条失败时不能越过它发送后一条。\n- 跳过被锁记录本身并不保证业务顺序，认领条件还必须遵守同一对象的先后关系。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-11-outbox-inbox",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "长期失败事件移入待处理区域，并记录错误、次数和租户。人工重放仍沿用原事件身份，重新核对权限与幂等规则；换一个新编号会绕过去重，把补发变成一次新的业务操作。",
+      "after": "- 长期失败事件移入待处理区域，并记录错误、次数和租户。\n- 人工重放仍沿用原事件身份，重新核对权限与幂等规则；换一个新编号会绕过去重，把补发变成一次新的业务操作。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "示例只在明确未命中时回源，缓存读取故障会记录指标并返回错误。缓存键还包含租户与订单编号，避免不同租户误用同一个副本；返回前必须检查当前用户能否读取目标。",
+      "after": "- 示例只在明确未命中时回源，缓存读取故障会记录指标并返回错误。\n- 缓存键还包含租户与订单编号，避免不同租户误用同一个副本；返回前必须检查当前用户能否读取目标。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "命中缓存只说明找到了值。服务仍需把缓存版本与可信的当前状态核对，不匹配时重新读取或拒绝使用；若版本来源本身也长期陈旧，版本比较并不能凭空提供及时授权。",
+      "after": "- 命中缓存只说明找到了值。\n- 服务仍需把缓存版本与可信的当前状态核对，不匹配时重新读取或拒绝使用；若版本来源本身也长期陈旧，版本比较并不能凭空提供及时授权。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "写库成功后删除缓存，是一种常见做法。但一个较早开始的读取可能稍后把旧值重新放回缓存，所以“先写库再删缓存”并不意味着所有后续读取一定看到最新数据。",
+      "after": "- 写库成功后删除缓存，是一种常见做法。\n- 但一个较早开始的读取可能稍后把旧值重新放回缓存，所以“先写库再删缓存”并不意味着所有后续读取一定看到最新数据。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "过期时间可以限制旧值停留，但不能保证零陈旧。对于金额结算或刚变更的访问资格，应明确是否直接查可信数据源；需要立即一致的操作不能只依靠等待缓存过期。",
+      "after": "- 过期时间可以限制旧值停留，但不能保证零陈旧。\n- 对于金额结算或刚变更的访问资格，应明确是否直接查可信数据源；需要立即一致的操作不能只依靠等待缓存过期。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "热点键过期时，许多请求可能一起访问数据库。可以合并相同键的并发读取，让一次查询服务多个等待者；还需限制等待时间，避免数据库变慢后所有请求无限堆积。",
+      "after": "- 热点键过期时，许多请求可能一起访问数据库。\n- 可以合并相同键的并发读取，让一次查询服务多个等待者；还需限制等待时间，避免数据库变慢后所有请求无限堆积。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-12",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "不存在的编号也可能被反复查询，可短时缓存不存在结果，但必须带正确范围并避免长期遮住刚创建的数据。命中率之外，还应观察回源数、错误率和旧值持续时间，才能判断缓存是否真的改善服务。",
+      "after": "- 不存在的编号也可能被反复查询，可短时缓存不存在结果，但必须带正确范围并避免长期遮住刚创建的数据。\n- 命中率之外，还应观察回源数、错误率和旧值持续时间，才能判断缓存是否真的改善服务。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "如果满额后仍然阻塞等待，Gate 就同时变成一个隐含队列。大量请求可能占住连接和内存，等轮到它们时客户端早已超时；示例选择立即拒绝，让调用方知道当前没有处理能力。",
+      "after": "- 如果满额后仍然阻塞等待，Gate 就同时变成一个隐含队列。\n- 大量请求可能占住连接和内存，等轮到它们时客户端早已超时；示例选择立即拒绝，让调用方知道当前没有处理能力。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "拒绝应转换成清楚的过载结果，而非普通未知错误。客户端可以稍后有限重试，但需要分散重试时间；所有客户端同步重发，会使刚恢复的服务再次被同一批请求压满。",
+      "after": "- 拒绝应转换成清楚的过载结果，而非普通未知错误。\n- 客户端可以稍后有限重试，但需要分散重试时间；所有客户端同步重发，会使刚恢复的服务再次被同一批请求压满。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "不能为了让计数好看就提前释放名额，否则后续任务会进入，而旧任务还在执行，真实并发就超过上限。限制应围绕真正消耗资源的操作，而不只是围绕某个很快返回的启动函数。",
+      "after": "- 不能为了让计数好看就提前释放名额，否则后续任务会进入，而旧任务还在执行，真实并发就超过上限。\n- 限制应围绕真正消耗资源的操作，而不只是围绕某个很快返回的启动函数。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "如果业务确实需要排队，应单独设计队列长度、最长等待时间和取消行为。限速控制到达频率，并发门控制正在执行数量，持久队列保存待处理任务，这三件事不能由一个无限通道包办。",
+      "after": "- 如果业务确实需要排队，应单独设计队列长度、最长等待时间和取消行为。\n- 限速控制到达频率，并发门控制正在执行数量，持久队列保存待处理任务，这三件事不能由一个无限通道包办。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-worker-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "缓冲通道只负责暂存任务，不会自动限制每项任务内部又创建多少并发。池的资源预算要同时考虑处理者数量、队列长度，以及每项任务可能持有的输入和下游连接。",
+      "after": "- 缓冲通道只负责暂存任务，不会自动限制每项任务内部又创建多少并发。\n- 池的资源预算要同时考虑处理者数量、队列长度，以及每项任务可能持有的输入和下游连接。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-worker-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "入口返回已接收，只能说明任务进入约定的处理范围，不代表已经执行成功。纯内存队列在进程退出后可能丢失；需要持久承诺时，应在持久保存成功后才确认接收。",
+      "after": "- 入口返回已接收，只能说明任务进入约定的处理范围，不代表已经执行成功。\n- 纯内存队列在进程退出后可能丢失；需要持久承诺时，应在持久保存成功后才确认接收。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-worker-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "提交遇到队列满时应按约定立即拒绝，或在调用者期限内等待。调用者取消后要能退出等待，不能再偷偷把任务接进去，让对方误以为提交失败却又发生后台副作用。",
+      "after": "- 提交遇到队列满时应按约定立即拒绝，或在调用者期限内等待。\n- 调用者取消后要能退出等待，不能再偷偷把任务接进去，让对方误以为提交失败却又发生后台副作用。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-worker-pool",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "关闭者先停止接收，再选择排空或中止队列，并在期限内等待所有处理者。结果通道只能由确认不会再发送的一方关闭，调用方若提前离开，结果发送也必须能够取消。",
+      "after": "- 关闭者先停止接收，再选择排空或中止队列，并在期限内等待所有处理者。\n- 结果通道只能由确认不会再发送的一方关闭，调用方若提前离开，结果发送也必须能够取消。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-resilience",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "令牌桶约束一段时间进入多少请求，并允许约定范围的短时突发。并发闸门约束正在执行的数量，队列约束等候数量；三者解决不同问题，不能只设一个就认为资源有了上限。",
+      "after": "- 令牌桶约束一段时间进入多少请求，并允许约定范围的短时突发。\n- 并发闸门约束正在执行的数量，队列约束等候数量；三者解决不同问题，不能只设一个就认为资源有了上限。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-resilience",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "排队过长时，新请求即使最终能执行，也可能早已超过用户期限。入口应明确返回过载状态和合理等待提示，而不是无限接收，靠越来越多的协程替系统隐藏积压。",
+      "after": "- 排队过长时，新请求即使最终能执行，也可能早已超过用户期限。\n- 入口应明确返回过载状态和合理等待提示，而不是无限接收，靠越来越多的协程替系统隐藏积压。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-resilience",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "只重试可安全重复的暂时错误，错误输入不应重试，提交结果未知应先核对。退避逐步拉长间隔并加入随机差异，让许多调用者不会在同一时刻一起冲回刚恢复的服务。",
+      "after": "- 只重试可安全重复的暂时错误，错误输入不应重试，提交结果未知应先核对。\n- 退避逐步拉长间隔并加入随机差异，让许多调用者不会在同一时刻一起冲回刚恢复的服务。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-13-resilience",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "熔断不能代替单次超时，已经进入下游的调用仍需要退出期限。用户主动取消也不应直接统计成下游故障，否则大量离开页面的用户会错误触发熔断，影响其他正常请求。",
+      "after": "- 熔断不能代替单次超时，已经进入下游的调用仍需要退出期限。\n- 用户主动取消也不应直接统计成下游故障，否则大量离开页面的用户会错误触发熔断，影响其他正常请求。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "后台任务需要自己的持久状态与取消入口，记录等待、执行、成功或失败等变化。页面重新打开时读取这些状态，而不是因为上次连接丢失就从头再处理同一笔账。",
+      "after": "- 后台任务需要自己的持久状态与取消入口，记录等待、执行、成功或失败等变化。\n- 页面重新打开时读取这些状态，而不是因为上次连接丢失就从头再处理同一笔账。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "如果事件已超出保留范围，应返回当前任务快照或明确要求重新同步，不能假装补发了全部历史。状态快照告诉当前结果，事件序列说明变化经过，两者有不同用途。",
+      "after": "- 如果事件已超出保留范围，应返回当前任务快照或明确要求重新同步，不能假装补发了全部历史。\n- 状态快照告诉当前结果，事件序列说明变化经过，两者有不同用途。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "权限也可能在连接期间变化。若团队成员资格被撤销，应按约定停止后续通知，而不能只检查连接建立时的一次身份；关闭时还要释放监听器和发送资源，避免每次重连留下残余工作。",
+      "after": "- 权限也可能在连接期间变化。\n- 若团队成员资格被撤销，应按约定停止后续通知，而不能只检查连接建立时的一次身份；关闭时还要释放监听器和发送资源，避免每次重连留下残余工作。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-14-stream-slow-client",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "需要保留完整事件时，可以断开慢连接，让客户端凭事件编号重连补发。恢复位置过期则重新取得快照，不假装补齐历史；客户端还应去重，因为断线前最后一条可能被再次发送。",
+      "after": "- 需要保留完整事件时，可以断开慢连接，让客户端凭事件编号重连补发。\n- 恢复位置过期则重新取得快照，不假装补齐历史；客户端还应去重，因为断线前最后一条可能被再次发送。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-14-stream-slow-client",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "断线不等于取消后台订单处理，任务状态仍由持久业务流程管理。用户主动取消应调用明确的订单接口并保存结果，不能依赖浏览器关闭这一瞬间作为可靠的取消命令。",
+      "after": "- 断线不等于取消后台订单处理，任务状态仍由持久业务流程管理。\n- 用户主动取消应调用明确的订单接口并保存结果，不能依赖浏览器关闭这一瞬间作为可靠的取消命令。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "请求编号标记一次 HTTP 往返，任务编号标记跨多次请求仍存在的后台工作，追踪编号连接一次调用经过的多个服务。它们可能有关联，但不能因为都像随机字符串就混成同一个字段。",
+      "after": "- 请求编号标记一次 HTTP 往返，任务编号标记跨多次请求仍存在的后台工作，追踪编号连接一次调用经过的多个服务。\n- 它们可能有关联，但不能因为都像随机字符串就混成同一个字段。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "指标标签应采用有限分类，如路由模板和错误类别。把每个订单号、用户号都当标签会制造大量时间序列，消耗存储与查询资源；这些个体细节更适合放在日志和追踪中。",
+      "after": "- 指标标签应采用有限分类，如路由模板和错误类别。\n- 把每个订单号、用户号都当标签会制造大量时间序列，消耗存储与查询资源；这些个体细节更适合放在日志和追踪中。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "日志记录具体事件，如订单保存开始、数据库超时和请求被拒绝。带上请求或追踪编号，才能从一条失败找到相关片段，而不是仅按时间在所有服务输出里猜测关联。",
+      "after": "- 日志记录具体事件，如订单保存开始、数据库超时和请求被拒绝。\n- 带上请求或追踪编号，才能从一条失败找到相关片段，而不是仅按时间在所有服务输出里猜测关联。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-15",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "排查时先用指标确定范围，再抽取对应追踪定位慢步骤，最后用日志核对原因。避免记录完整敏感正文；足够的事件名、错误类别和关联编号通常比一大段未经筛选的输入更有用。",
+      "after": "- 排查时先用指标确定范围，再抽取对应追踪定位慢步骤，最后用日志核对原因。\n- 避免记录完整敏感正文；足够的事件名、错误类别和关联编号通常比一大段未经筛选的输入更有用。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-benchmark-profile-trace",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "比较前后要固定机器、代码版本与负载条件，并保留多次测量的波动。一次更快可能来自缓存预热或背景负载变化，只有可重复的差异才适合用来判断改动方向。",
+      "after": "- 比较前后要固定机器、代码版本与负载条件，并保留多次测量的波动。\n- 一次更快可能来自缓存预热或背景负载变化，只有可重复的差异才适合用来判断改动方向。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-benchmark-profile-trace",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "某个纯函数基准变快，不代表线上尾延迟同步改善。请求可能仍被网络、连接池或锁等待主导，因此局部指标与完整路径需要分别记录，不能用一个数字代替所有性能结论。",
+      "after": "- 某个纯函数基准变快，不代表线上尾延迟同步改善。\n- 请求可能仍被网络、连接池或锁等待主导，因此局部指标与完整路径需要分别记录，不能用一个数字代替所有性能结论。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-benchmark-profile-trace",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "每次只围绕已确认的瓶颈做改动，再用相同输入重测时间与分配，并核对结果正确。没有基线或无法重现时，应保留待验证结论，不凭代码看起来更短就宣称提升。",
+      "after": "- 每次只围绕已确认的瓶颈做改动，再用相同输入重测时间与分配，并核对结果正确。\n- 没有基线或无法重现时，应保留待验证结论，不凭代码看起来更短就宣称提升。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "请求可能被入口错误过滤，或统计漏掉超时与拒绝。先固定有效请求分母、成功定义和观察窗口，再看吞吐、延迟与业务结果；只看服务内部成功码会漏掉用户失败。",
+      "after": "- 请求可能被入口错误过滤，或统计漏掉超时与拒绝。\n- 先固定有效请求分母、成功定义和观察窗口，再看吞吐、延迟与业务结果；只看服务内部成功码会漏掉用户失败。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "HTTP 接收成功和任务最终成功分别计量。任务超过约定期限仍没有结束，要按目标规则计为未达标，不能只统计已经完成的任务，从而让永远挂起的任务从报表消失。",
+      "after": "- HTTP 接收成功和任务最终成功分别计量。\n- 任务超过约定期限仍没有结束，要按目标规则计为未达标，不能只统计已经完成的任务，从而让永远挂起的任务从报表消失。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "处理耗时不能只测处理者真正运行的那一小段，队列等待也属于用户等待。完成时间从接收算到成功或失败结束，同时观察中位数与较慢的一部分，避免平均数掩盖长尾。",
+      "after": "- 处理耗时不能只测处理者真正运行的那一小段，队列等待也属于用户等待。\n- 完成时间从接收算到成功或失败结束，同时观察中位数与较慢的一部分，避免平均数掩盖长尾。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-15-observability-slo",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "观察多个时间窗口的超限速度，可以分辨突然恶化与持续消耗。触发停止后沿任务编号查队列、追踪和日志，找到停在哪一步；把接收速度恢复正常不等于旧积压已经解决。",
+      "after": "- 观察多个时间窗口的超限速度，可以分辨突然恶化与持续消耗。\n- 触发停止后沿任务编号查队列、追踪和日志，找到停在哪一步；把接收速度恢复正常不等于旧积压已经解决。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "先复制 go.mod 与 go.sum 再下载依赖，可以利用构建缓存；复制源码后再编译。运行阶段接收编译产物，减少不需要的构建工具，但仍需验证目标环境兼容性，不能只以编译成功代替运行检查。",
+      "after": "- 先复制 go.mod 与 go.sum 再下载依赖，可以利用构建缓存；复制源码后再编译。\n- 运行阶段接收编译产物，减少不需要的构建工具，但仍需验证目标环境兼容性，不能只以编译成功代替运行检查。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "配置说明端口、依赖地址和运行模式，密钥应通过受控渠道提供，不写进镜像或公开日志。必需配置缺失时应明确启动失败，避免服务看似正常却在第一笔写账时才暴露错误。",
+      "after": "- 配置说明端口、依赖地址和运行模式，密钥应通过受控渠道提供，不写进镜像或公开日志。\n- 必需配置缺失时应明确启动失败，避免服务看似正常却在第一笔写账时才暴露错误。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "存活检查判断进程是否还在工作，就绪检查判断它是否能够接收业务请求。二者不能混用：数据库暂时不可达时，可能需要暂停接流量，而不一定通过反复重启进程解决。",
+      "after": "- 存活检查判断进程是否还在工作，就绪检查判断它是否能够接收业务请求。\n- 二者不能混用：数据库暂时不可达时，可能需要暂停接流量，而不一定通过反复重启进程解决。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "持久任务要记录进度并允许其他实例接手，不能仅在内存中记住已经处理到哪一笔。超出收尾期限时如何中断，也要有明确结果，避免重启后把未完成误报成功或再次执行已经提交的写入。",
+      "after": "- 持久任务要记录进度并允许其他实例接手，不能仅在内存中记住已经处理到哪一笔。\n- 超出收尾期限时如何中断，也要有明确结果，避免重启后把未完成误报成功或再次执行已经提交的写入。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "切回旧镜像不能恢复已经删除的列或覆盖的数据。因此发布前需分别说明程序版本、数据库变更和数据恢复办法；放量后用错误率和耗时等指标判断是否继续，而不是只看进程有没有启动。",
+      "after": "- 切回旧镜像不能恢复已经删除的列或覆盖的数据。\n- 因此发布前需分别说明程序版本、数据库变更和数据恢复办法；放量后用错误率和耗时等指标判断是否继续，而不是只看进程有没有启动。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "待读者建立 ReleaseManifest，记录代码提交、模型标识、提示词摘要、工具契约版本、状态格式与评测集版本。密钥不进入清单，只记录配置来源和必要范围。固定这些输入，才知道某次效果改变来自哪里。",
+      "after": "- 下一步可以建立 ReleaseManifest，记录代码提交、模型标识、提示词摘要、工具契约版本、状态格式与评测集版本。\n- 密钥不进入清单，只记录配置来源和必要范围。\n- 固定这些输入，才知道某次效果改变来自哪里。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "本地参考提供离线与真实配置路径，没有发布系统。先保存一次离线运行的版本清单，再仅修改策略重跑，核对差异被记录。模型别名可能漂移，若供应商不能固定版本，就把实际返回信息与测试日期作为限制写清。",
+      "after": "- 本地参考提供离线与真实配置路径，没有发布系统。\n- 先保存一次离线运行的版本清单，再仅修改策略重跑，核对差异被记录。\n- 模型别名可能漂移，若供应商不能固定版本，就把实际返回信息与测试日期作为限制写清。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "待读者将构建检查、协议故障测试、恢复与越权测试、真实模型评测列为不同门槛。mock 通过不代表真实密钥与网络可用，真实调用一次也不代表恢复可靠。没有生产身份和沙箱时，对应能力不得标为已交付。",
+      "after": "- 下一步可以将构建检查、协议故障测试、恢复与越权测试、真实模型评测列为不同门槛。\n- mock 通过不代表真实密钥与网络可用，真实调用一次也不代表恢复可靠。\n- 没有生产身份和沙箱时，对应能力不得标为已交付。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "用候选版本运行固定任务集，硬失败先阻断，再看质量、延迟和消耗。验收记录必须能回到具体输出，不能只留一个“全通过”。缺真实环境就注明未测，决定允许进入哪一阶段，不能默默当成成功继续放量。",
+      "after": "- 用候选版本运行固定任务集，硬失败先阻断，再看质量、延迟和消耗。\n- 验收记录必须能回到具体输出，不能只留一个“全通过”。\n- 缺真实环境就注明未测，决定允许进入哪一阶段，不能默默当成成功继续放量。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "待读者先只放只读任务，按可信用户或项目选择小范围，而非随机把敏感资料发给未核对的新模型。为失败率、越权和费用设置停止条件，保存每个任务实际用了哪个版本；运行中的任务如何升级也要明确。",
+      "after": "- 下一步可以先只放只读任务，按可信用户或项目选择小范围，而非随机把敏感资料发给未核对的新模型。\n- 为失败率、越权和费用设置停止条件，保存每个任务实际用了哪个版本；运行中的任务如何升级也要明确。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "故障实验给新版本注入更高解析失败率，预期自动停止新增任务进入该版本，旧版本仍可接任务。该机制需要路由与观测支持，当前 CLI 没有。不要把改一个环境变量称为已经完成灰度发布。",
+      "after": "- 故障实验给新版本注入更高解析失败率，预期自动停止新增任务进入该版本，旧版本仍可接任务。\n- 该机制需要路由与观测支持，当前 CLI 没有。\n- 不要把改一个环境变量称为已经完成灰度发布。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        3,
+        "paragraphs",
+        0
+      ],
+      "before": "代码回退之前检查旧版本能否读取新状态格式。待读者为格式变化提供向后兼容读或明确迁移计划，备份原状态，先在副本验证。取消新增流量不等于撤销已完成效果，未来写工具还需单独对账。",
+      "after": "- 代码回退之前检查旧版本能否读取新状态格式。\n- 下一步可以为格式变化提供向后兼容读或明确迁移计划，备份原状态，先在副本验证。\n- 取消新增流量不等于撤销已完成效果，未来写工具还需单独对账。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-16",
+      "path": [
+        "modulePractice",
+        "article",
+        "sections",
+        3,
+        "paragraphs",
+        1
+      ],
+      "before": "验收完整演练：候选版本接任务、触发停止、切回旧版、恢复未完成会话、核对证据和预算。记录恢复耗时与丢失窗口，不能只展示进程重新启动。生产执行、数据迁移和正式发布仍需在真实环境单独审批与验证。",
+      "after": "- 验收完整演练：候选版本接任务、触发停止、切回旧版、恢复未完成会话、核对证据和预算。\n- 记录恢复耗时与丢失窗口，不能只展示进程重新启动。\n- 生产执行、数据迁移和正式发布仍需在真实环境单独审批与验证。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-daily-tooling-gate",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "把命令和工具版本放在可重复入口中，明确哪些必须在合并前通过。耗时检查可以分阶段，但不能因为本地没运行就默认为通过，也不能让后一条成功覆盖前一条失败状态。",
+      "after": "- 把命令和工具版本放在可重复入口中，明确哪些必须在合并前通过。\n- 耗时检查可以分阶段，但不能因为本地没运行就默认为通过，也不能让后一条成功覆盖前一条失败状态。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-daily-tooling-gate",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "govulncheck 用来检查调用路径涉及的已知漏洞，还应结合依赖变更审查。它不证明不存在未知问题，因此结果要写清检查范围，而不是把所有工具绿色概括成代码绝对安全。",
+      "after": "- govulncheck 用来检查调用路径涉及的已知漏洞，还应结合依赖变更审查。\n- 它不证明不存在未知问题，因此结果要写清检查范围，而不是把所有工具绿色概括成代码绝对安全。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-daily-tooling-gate",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "支持多个平台或构建条件时，按改动选择对应目标核对，本机测试不会自动覆盖全部组合。任一必需项失败就保留原因并阻止合并，让检查入口真正承担约定的门槛。",
+      "after": "- 支持多个平台或构建条件时，按改动选择对应目标核对，本机测试不会自动覆盖全部组合。\n- 任一必需项失败就保留原因并阻止合并，让检查入口真正承担约定的门槛。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-lifecycle-graceful-shutdown",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "main 创建监听器、数据库与后台任务时，就要明确各自怎样清理以及依赖谁。关闭时先结束使用资源的工作，再关闭底层连接，避免任务仍在写账，连接却已被提前断开。",
+      "after": "- main 创建监听器、数据库与后台任务时，就要明确各自怎样清理以及依赖谁。\n- 关闭时先结束使用资源的工作，再关闭底层连接，避免任务仍在写账，连接却已被提前断开。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-lifecycle-graceful-shutdown",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "就绪状态表示现在能否接新流量，存活状态表示进程是否需要重启。排空或暂时无法接流量时撤下就绪，不应把所有依赖波动都解释成进程死亡，否则会反复重启而失去收尾机会。",
+      "after": "- 就绪状态表示现在能否接新流量，存活状态表示进程是否需要重启。\n- 排空或暂时无法接流量时撤下就绪，不应把所有依赖波动都解释成进程死亡，否则会反复重启而失去收尾机会。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-lifecycle-graceful-shutdown",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "Server.Shutdown 会停止接收新连接并等待普通在途请求，但不会替程序结束所有后台任务。SSE 等持续请求可能长期不结束，需要应用自己的通知与退出策略，不能只等待客户端自行离开。",
+      "after": "- Server.Shutdown 会停止接收新连接并等待普通在途请求，但不会替程序结束所有后台任务。\n- SSE 等持续请求可能长期不结束，需要应用自己的通知与退出策略，不能只等待客户端自行离开。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "报错说明字段和违反的规则即可，不应打印完整配置。配置指纹与版本可以帮助判断两个副本是否使用同一份配置，但指纹生成与展示也要避免暴露秘密原值。",
+      "after": "- 报错说明字段和违反的规则即可，不应打印完整配置。\n- 配置指纹与版本可以帮助判断两个副本是否使用同一份配置，但指纹生成与展示也要避免暴露秘密原值。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "发布配置保存密钥引用，运行时由受控渠道取得必要明文，并只交给需要它的组件。把秘密换一个文件名仍然打进镜像，并没有减少旧镜像与构建层长期保存它的风险。",
+      "after": "- 发布配置保存密钥引用，运行时由受控渠道取得必要明文，并只交给需要它的组件。\n- 把秘密换一个文件名仍然打进镜像，并没有减少旧镜像与构建层长期保存它的风险。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "轮换需要明确新旧凭证的生效窗口，以及连接如何切换。日志、异常输出、进程诊断和指标标签都可能再次泄露明文，因此只检查仓库文件不够，还要检查实际启动与失败路径。",
+      "after": "- 轮换需要明确新旧凭证的生效窗口，以及连接如何切换。\n- 日志、异常输出、进程诊断和指标标签都可能再次泄露明文，因此只检查仓库文件不够，还要检查实际启动与失败路径。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "使用非特权用户、只读根目录和必要权限，可以缩小进程能修改的范围。需要写临时文件的路径应单独规划容量与清理，不能为了一个临时目录就开放整个文件系统。",
+      "after": "- 使用非特权用户、只读根目录和必要权限，可以缩小进程能修改的范围。\n- 需要写临时文件的路径应单独规划容量与清理，不能为了一个临时目录就开放整个文件系统。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-config-container",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "内存上限不仅装业务对象，还要装队列、连接和运行时开销。处理者数量与连接池应结合限制配置；镜像能启动只证明入口可运行，仍需检查受限资源下的请求、轮换和退出行为。",
+      "after": "- 内存上限不仅装业务对象，还要装队列、连接和运行时开销。\n- 处理者数量与连接池应结合限制配置；镜像能启动只证明入口可运行，仍需检查受限资源下的请求、轮换和退出行为。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-deploy-restore",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "回填按批推进并保存进度，允许暂停与重新执行，再核对数量和业务一致性。只有确认旧程序和旧数据格式不再需要，才进入删除阶段；这一步可能改变能够回退的范围。",
+      "after": "- 回填按批推进并保存进度，允许暂停与重新执行，再核对数量和业务一致性。\n- 只有确认旧程序和旧数据格式不再需要，才进入删除阶段；这一步可能改变能够回退的范围。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-deploy-restore",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "多个服务副本同时启动时，不能各自无条件执行同一次迁移。独立迁移任务通过锁协调执行，并限制等锁和语句时间，避免发布一直卡住或长时间阻塞在线写入。",
+      "after": "- 多个服务副本同时启动时，不能各自无条件执行同一次迁移。\n- 独立迁移任务通过锁协调执行，并限制等锁和语句时间，避免发布一直卡住或长时间阻塞在线写入。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-deploy-restore",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "发布异常先移走问题实例，再根据迁移进度判断旧程序是否兼容。若旧列已被删除，切旧镜像可能立即失败，此时需要既定恢复方案或向前修复，不能把镜像切换视为万能撤销。",
+      "after": "- 发布异常先移走问题实例，再根据迁移进度判断旧程序是否兼容。\n- 若旧列已被删除，切旧镜像可能立即失败，此时需要既定恢复方案或向前修复，不能把镜像切换视为万能撤销。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-deploy-restore",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "恢复数据库还会影响已经发出的外部消息。旧事件再次出现时仍需靠幂等记录与对账防止重复副作用，因此恢复方案要包含外部状态核对，而不只是把数据库进程重新启动。",
+      "after": "- 恢复数据库还会影响已经发出的外部消息。\n- 旧事件再次出现时仍需靠幂等记录与对账防止重复副作用，因此恢复方案要包含外部状态核对，而不只是把数据库进程重新启动。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-release-gates",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "真实依赖检查要记录数据库、缓存、消息系统和程序版本，包含新旧程序共同运行的组合。替身返回成功只说明调用方处理了这条分支，不能替真实身份或真实存储作结论。",
+      "after": "- 真实依赖检查要记录数据库、缓存、消息系统和程序版本，包含新旧程序共同运行的组合。\n- 替身返回成功只说明调用方处理了这条分支，不能替真实身份或真实存储作结论。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-release-gates",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "并发与安全检查还要覆盖跨租户输入、重复请求、资源释放和未知结果恢复。故障恢复后核对业务账与事件，而不仅看错误数量下降；错误消失也可能只是请求被错误拦截。",
+      "after": "- 并发与安全检查还要覆盖跨租户输入、重复请求、资源释放和未知结果恢复。\n- 故障恢复后核对业务账与事件，而不仅看错误数量下降；错误消失也可能只是请求被错误拦截。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-release-gates",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "目标阈值、统计窗口与停止条件来自有版本的配置，同时检查样本够不够、数据是否新鲜。零样本不是零错误，异步链路尚未完成时也不能把快速接收当作最终成功。",
+      "after": "- 目标阈值、统计窗口与停止条件来自有版本的配置，同时检查样本够不够、数据是否新鲜。\n- 零样本不是零错误，异步链路尚未完成时也不能把快速接收当作最终成功。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-backend-16-release-gates",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "关键目标超限便停止放量，按数据兼容性选择回退或修复后继续。记录已验证的版本、场景和仍缺的证据，发布者才能知道结论覆盖哪里，而不把局部通过扩大成整个系统可靠。",
+      "after": "- 关键目标超限便停止放量，按数据兼容性选择回退或修复后继续。\n- 记录已验证的版本、场景和仍缺的证据，发布者才能知道结论覆盖哪里，而不把局部通过扩大成整个系统可靠。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-01",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "上游可能已处理并计费，本地只丢了响应。限定总期限与重试次数，记录调用编号和未知状态；涉及工具动作的后续链路必须去重，不能把网络超时等同于未执行。",
+      "after": "- 上游可能已处理并计费，本地只丢了响应。\n- 限定总期限与重试次数，记录调用编号和未知状态；涉及工具动作的后续链路必须去重，不能把网络超时等同于未执行。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-01",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "适配器负责把统一输入转成供应商协议，再把响应与错误转回应用约定。不同服务的空结果、限流与错误格式可能不同，不能把适配成功直接理解为业务解释已经完成。",
+      "after": "- 适配器负责把统一输入转成供应商协议，再把响应与错误转回应用约定。\n- 不同服务的空结果、限流与错误格式可能不同，不能把适配成功直接理解为业务解释已经完成。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-01",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "日志不保存原始敏感供应商账单，也不把完整凭证放进错误文字。适配器的本地检查只能证明应用如何处理这些出口，真实供应商的响应速度与限流行为仍需单独验证。",
+      "after": "- 日志不保存原始敏感供应商账单，也不把完整凭证放进错误文字。\n- 适配器的本地检查只能证明应用如何处理这些出口，真实供应商的响应速度与限流行为仍需单独验证。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-02",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "先完成全部校验，再把结果交给工具或持久存储。若前两个字段通过就先执行一半，最后发现第三个字段无效，解析失败也已经留下副作用，无法用一句报错撤回。",
+      "after": "- 先完成全部校验，再把结果交给工具或持久存储。\n- 若前两个字段通过就先执行一半，最后发现第三个字段无效，解析失败也已经留下副作用，无法用一句报错撤回。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-03",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "入口编号需要和租户一起确定作用域，完整业务还要包含用户与动作。若只有一个全局编号，不同租户或不同操作恰好使用同值时，就可能互相命中不该共享的任务。",
+      "after": "- 入口编号需要和租户一起确定作用域，完整业务还要包含用户与动作。\n- 若只有一个全局编号，不同租户或不同操作恰好使用同值时，就可能互相命中不该共享的任务。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-03",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "先查询再插入不能阻止两个并发请求同时创建，最终仍需唯一约束或原子条件写入。只有一个创建成功，另一个读取已有记录，才能把并发重发收敛到同一任务。",
+      "after": "- 先查询再插入不能阻止两个并发请求同时创建，最终仍需唯一约束或原子条件写入。\n- 只有一个创建成功，另一个读取已有记录，才能把并发重发收敛到同一任务。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-03",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "为规范化后的输入及执行设置保存摘要，同编号同内容才返回旧任务。若金额、模型设置或工具范围变化，应报告冲突，不能把旧结果冒充这次新要求的执行结果。",
+      "after": "- 为规范化后的输入及执行设置保存摘要，同编号同内容才返回旧任务。\n- 若金额、模型设置或工具范围变化，应报告冲突，不能把旧结果冒充这次新要求的执行结果。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-03",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "命中记录之后仍要检查当前可见范围。用户可能已降权或离开项目，去重只说明找到了同一操作，不能自动授予查看权，更不能把同租户其他人的任务内容一起返回。",
+      "after": "- 命中记录之后仍要检查当前可见范围。\n- 用户可能已降权或离开项目，去重只说明找到了同一操作，不能自动授予查看权，更不能把同租户其他人的任务内容一起返回。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-03",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "同一次状态更新与事件记录要保持一致，否则可能任务已成功而历史还停在运行。响应丢失后根据原编号查询持久结果，不另建任务猜测重做，让重复请求有明确恢复路径。",
+      "after": "- 同一次状态更新与事件记录要保持一致，否则可能任务已成功而历史还停在运行。\n- 响应丢失后根据原编号查询持久结果，不另建任务猜测重做，让重复请求有明确恢复路径。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-04",
+      "path": [
+        "interviewSummary",
+        "questions",
+        0,
+        "answer"
+      ],
+      "before": "名称不包含调用者权限、资源范围和参数约束。服务端按可信主体校验具体动作，绑定工具版本与审批内容，预检查通过后才进入唯一执行器；模型的许可声明不能替代授权。",
+      "after": "- 名称不包含调用者权限、资源范围和参数约束。\n- 服务端按可信主体校验具体动作，绑定工具版本与审批内容，预检查通过后才进入唯一执行器；模型的许可声明不能替代授权。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-04",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "文件路径还要防止通过上级目录或链接逃出允许位置。检查应围绕实际访问目标，不只看字符串是否带了允许前缀；拒绝结果也不应透露目标文件究竟是否存在。",
+      "after": "- 文件路径还要防止通过上级目录或链接逃出允许位置。\n- 检查应围绕实际访问目标，不只看字符串是否带了允许前缀；拒绝结果也不应透露目标文件究竟是否存在。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-04",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "越权建议留下工具名、操作摘要和拒绝原因，便于判断模型是否持续尝试突破边界。审计使用受控编号，不复制敏感参数或目标内容，避免把拒绝变成另一个泄露渠道。",
+      "after": "- 越权建议留下工具名、操作摘要和拒绝原因，便于判断模型是否持续尝试突破边界。\n- 审计使用受控编号，不复制敏感参数或目标内容，避免把拒绝变成另一个泄露渠道。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-04",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "只有通过检查的调用才交给执行器，执行结果再以固定调用编号返回。不要把模型说已经完成当作工具回执；没有实际执行证据时，只能说明建议被提出或被拒绝。",
+      "after": "- 只有通过检查的调用才交给执行器，执行结果再以固定调用编号返回。\n- 不要把模型说已经完成当作工具回执；没有实际执行证据时，只能说明建议被提出或被拒绝。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-05",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "任务领取通过状态和版本的条件更新，只有满足当前条件的一方获得处理权。普通先读后写不能避免两个处理者同时看到待领取，随后都认为自己已经拥有任务。",
+      "after": "- 任务领取通过状态和版本的条件更新，只有满足当前条件的一方获得处理权。\n- 普通先读后写不能避免两个处理者同时看到待领取，随后都认为自己已经拥有任务。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-05",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "代号需要由权威存储原子更新，不由处理者自行挑选。只比较本地时间会受到时钟与暂停影响，无法明确哪个执行者在接管顺序上更新，递增版本则能表达这层关系。",
+      "after": "- 代号需要由权威存储原子更新，不由处理者自行挑选。\n- 只比较本地时间会受到时钟与暂停影响，无法明确哪个执行者在接管顺序上更新，递增版本则能表达这层关系。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-05",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "拒绝旧代号只能保护检查该代号的写入位置。旧处理者若已经调用外部转账接口，任务表里的拒绝不能撤销转账；外部动作还需要固定调用编号与自己的去重边界。",
+      "after": "- 拒绝旧代号只能保护检查该代号的写入位置。\n- 旧处理者若已经调用外部转账接口，任务表里的拒绝不能撤销转账；外部动作还需要固定调用编号与自己的去重边界。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-05",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "恢复时按原动作编号查结果，而不是把新处理者接管理解为允许重新执行所有步骤。记录每次领取、续约和拒绝，才能说明重复尝试存在，却没有被误算成两次合法完成。",
+      "after": "- 恢复时按原动作编号查结果，而不是把新处理者接管理解为允许重新执行所有步骤。\n- 记录每次领取、续约和拒绝，才能说明重复尝试存在，却没有被误算成两次合法完成。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-06",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "每个任务内的事件编号递增，客户端保存已确认位置。重连时带回最后编号，服务器在授权后读取后续事件，不能只按时间猜测，因为多条事件可能拥有相同时间。",
+      "after": "- 每个任务内的事件编号递增，客户端保存已确认位置。\n- 重连时带回最后编号，服务器在授权后读取后续事件，不能只按时间猜测，因为多条事件可能拥有相同时间。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-06",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "恢复编号必须与任务范围绑定，另一个任务的编号不能直接使用。入口先核对当前用户是否仍可见这个任务，再返回事件，不能因为客户端记得旧位置就绕过新的权限判断。",
+      "after": "- 恢复编号必须与任务范围绑定，另一个任务的编号不能直接使用。\n- 入口先核对当前用户是否仍可见这个任务，再返回事件，不能因为客户端记得旧位置就绕过新的权限判断。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-06",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "事件保留有期限，恢复位置过旧时应明确要求重新同步或取得任务快照。快照说明当前结果，不能假装重现完整历史；协议要让调用方区分补齐事件和重建当前页面。",
+      "after": "- 事件保留有期限，恢复位置过旧时应明确要求重新同步或取得任务快照。\n- 快照说明当前结果，不能假装重现完整历史；协议要让调用方区分补齐事件和重建当前页面。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-06",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "断线后取消针对该连接的等待和写入，并移除订阅资源。后台任务仍按产品规则继续，浏览器离开不等于用户已经发出了可靠取消命令，更不能据此猜测写入成败。",
+      "after": "- 断线后取消针对该连接的等待和写入，并移除订阅资源。\n- 后台任务仍按产品规则继续，浏览器离开不等于用户已经发出了可靠取消命令，更不能据此猜测写入成败。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-06",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "每个订阅使用有限缓冲，慢页面达到上限后按约定断开或合并。事件存在持久流中时，断开后可以恢复，任务执行者因此不必永远等待一个已经停止读取的页面。",
+      "after": "- 每个订阅使用有限缓冲，慢页面达到上限后按约定断开或合并。\n- 事件存在持久流中时，断开后可以恢复，任务执行者因此不必永远等待一个已经停止读取的页面。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-07",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "一次调用保留输入摘要、任务编号、提示词版本和实际模型通道，帮助核对是否确实处理了同一份材料。只记录一句成功或失败，无法判断改动来自输入还是执行配置。",
+      "after": "- 一次调用保留输入摘要、任务编号、提示词版本和实际模型通道，帮助核对是否确实处理了同一份材料。\n- 只记录一句成功或失败，无法判断改动来自输入还是执行配置。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-07",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "摘要不是原文备份，不能用它还原全部内容。必要来源指针应受权限保护，原始隐私不应因为排查方便就复制到普通日志；查看审计本身也要遵守租户与用户范围。",
+      "after": "- 摘要不是原文备份，不能用它还原全部内容。\n- 必要来源指针应受权限保护，原始隐私不应因为排查方便就复制到普通日志；查看审计本身也要遵守租户与用户范围。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-07",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        0
+      ],
+      "before": "错误要能沿任务、步骤和调用编号找到当时配置，区分模型格式错误、工具拒绝与业务冲突。重现时使用受控数据和隔离能力，避免为了复现一次失败再次产生生产写入。",
+      "after": "- 错误要能沿任务、步骤和调用编号找到当时配置，区分模型格式错误、工具拒绝与业务冲突。\n- 重现时使用受控数据和隔离能力，避免为了复现一次失败再次产生生产写入。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-07",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "发布判断写清哪些是替身验证、哪些接过真实供应商、哪些仍未检查。没有实际记录就不能声称外部服务已经稳定，证据缺口应成为限制条件，而不是用模型解释补齐。",
+      "after": "- 发布判断写清哪些是替身验证、哪些接过真实供应商、哪些仍未检查。\n- 没有实际记录就不能声称外部服务已经稳定，证据缺口应成为限制条件，而不是用模型解释补齐。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "interviewSummary",
+        "questions",
+        1,
+        "answer"
+      ],
+      "before": "选会改变持久状态或产生副作用的窗口：审批后调用前、下游提交后回执前、任务换主后旧者写回。断言无重复动作、可恢复未知结果和审计完整，而非只断言返回错误。",
+      "after": "- 选会改变持久状态或产生副作用的窗口：审批后调用前、下游提交后回执前、任务换主后旧者写回。\n- 断言无重复动作、可恢复未知结果和审计完整，而非只断言返回错误。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        0
+      ],
+      "before": "正常请求返回说明只是一个出口，重复提交、跨租户访问与结果未知也都需要明确行为。先列出关键承诺，再为每项寻找执行记录，不能只凭服务启动成功判断已经可交付。",
+      "after": "- 正常请求返回说明只是一个出口，重复提交、跨租户访问与结果未知也都需要明确行为。\n- 先列出关键承诺，再为每项寻找执行记录，不能只凭服务启动成功判断已经可交付。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        0,
+        "paragraphs",
+        1
+      ],
+      "before": "功能检查与并发检查关注不同问题。没有数据竞争不等于不会重复创建订单，功能断言还要核对唯一操作与最终状态；并发路径未实际运行，也无法被竞争检查自动证明。",
+      "after": "- 功能检查与并发检查关注不同问题。\n- 没有数据竞争不等于不会重复创建订单，功能断言还要核对唯一操作与最终状态；并发路径未实际运行，也无法被竞争检查自动证明。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        0
+      ],
+      "before": "在模型适配器、任务领取、事件推送和订单写入边界制造超时或中断。每次检查不仅看错误被返回，还要确认资源释放、审批与额度处理，以及旧任务是否能按原编号恢复。",
+      "after": "- 在模型适配器、任务领取、事件推送和订单写入边界制造超时或中断。\n- 每次检查不仅看错误被返回，还要确认资源释放、审批与额度处理，以及旧任务是否能按原编号恢复。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        1,
+        "paragraphs",
+        1
+      ],
+      "before": "本地替身适合稳定重现某种失败，但只能说明应用处理了这条分支。真实供应商的认证、限流、费用和网络表现仍需单独证据，不能把替身延迟当成外部服务承诺。",
+      "after": "- 本地替身适合稳定重现某种失败，但只能说明应用处理了这条分支。\n- 真实供应商的认证、限流、费用和网络表现仍需单独证据，不能把替身延迟当成外部服务承诺。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "supplement-go-ai-08",
+      "path": [
+        "engineeringArticle",
+        "sections",
+        2,
+        "paragraphs",
+        1
+      ],
+      "before": "恢复检查应确认任务终态和业务账一致，而不只是重启后接口能访问。若还有结果未知的写入，就保留对账位置与处理责任，避免交付时把未完成动作藏在正常响应之后。",
+      "after": "- 恢复检查应确认任务终态和业务账一致，而不只是重启后接口能访问。\n- 若还有结果未知的写入，就保留对账位置与处理责任，避免交付时把未完成动作藏在正常响应之后。",
+      "reason": "保留原句和因果词，按完整句子分点，避免大段连排"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "article",
+        "verification",
+        1,
+        "expected"
+      ],
+      "before": "明确拒绝且数量守恒；此入口待读者实现",
+      "after": "明确拒绝且数量守恒；此入口下一步可以实现",
+      "reason": "去掉生硬的写作提示，改成直接操作说明"
+    },
+    {
+      "unitId": "chapter-10",
+      "path": [
+        "modulePractice",
+        "implementation",
+        "limits",
+        0
+      ],
+      "before": "CLI 与单进程文件边界；服务入口、并发队列和取消压力测试待读者实现。",
+      "after": "CLI 与单进程文件边界；服务入口、并发队列和取消压力测试下一步可以实现。",
+      "reason": "去掉生硬的写作提示，改成直接操作说明"
+    },
+    {
+      "unitId": "chapter-7",
+      "path": [
+        "accept"
+      ],
+      "before": "非法 limit 立即返回；并发峰值不超过上限；失败与取消都能让所有 goroutine 收口，race 检测通过。",
+      "after": "非法 limit 立即返回；并发峰值不超过上限；失败或取消后，所有 goroutine 都能退出；race 检测通过。",
+      "reason": "去掉生硬的写作提示，改成直接操作说明"
+    },
+    {
+      "unitId": "chapter-13",
+      "path": [
+        "accept"
+      ],
+      "before": "active 不超上限；准入时已取消则不启动；准入后取消由 fn 收口；过载与取消可区分。",
+      "after": "active 不超上限；接收任务前已取消，就不启动；启动后取消，由 fn 响应并结束；分别返回过载与取消错误。",
+      "reason": "去掉生硬的写作提示，改成直接操作说明"
+    },
+    {
+      "unitId": "chapter-14",
+      "path": [
+        "scene"
+      ],
+      "before": "用户已经关掉页面，模型还在吐字，数据库连接也迟迟不归还。陈平安这才明白，流式体验的另一半，是断线后的收口。",
+      "after": "用户已经关掉页面，模型还在输出，数据库连接也没有归还。页面断开后，怎样停止后台任务并释放连接？",
+      "reason": "去掉生硬的写作提示，改成直接操作说明"
+    }
+  ]
+}

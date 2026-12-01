@@ -483,3 +483,12 @@ body.dark .primary-button { background:#5eead4; color:#102a24; border-color:#5ee
 /* Continuous articles: each heading starts a new, clearly spaced section. */
 #technicalCard .engineering-section + .engineering-section { margin-top:44px; padding-top:8px; }
 #technicalCard .engineering-section { scroll-margin-top:170px; }
+
+/* Authored short points, including safe inline hosts in captions and table cells. */
+.prose-block,.prose-list,.prose-line,.prose-item { display:block; }
+.prose-list { margin:8px 0; padding:0; }
+.prose-item { position:relative; padding-left:18px; margin:8px 0; line-height:1.85; }
+.prose-item::before { content:'•'; position:absolute; left:1px; color:var(--muted); }
+.prose-line + .prose-list,.prose-list + .prose-line { margin-top:12px; }
+.engineering-section .prose-item { margin-block:10px; }
+.diagram-detail .prose-item,.diagram-caption .prose-item { margin-block:5px; line-height:1.7; }

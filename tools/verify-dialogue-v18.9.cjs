@@ -30,7 +30,7 @@ for (const chapter of book.chapters) {
     assert(!seen.has(unit.id), `duplicate unit: ${unit.id}`);
     seen.add(unit.id);
     expected.forEach((line, index) => {
-      assert.strictEqual(unit.dialogue[index].text, require('./mixue-scenario.cjs').businessText(line), `stale dialogue: ${unit.id}.${index}`);
+      assert.strictEqual(unit.dialogue[index].text, require('./prose-v19.12.cjs').rewriteDialogue(unit.id,index,require('./mixue-scenario.cjs').businessText(line)), `stale dialogue: ${unit.id}.${index}`);
       assert(unit.dialogue[index].speaker, `missing speaker: ${unit.id}.${index}`);
       assert(line.trim(), `empty dialogue: ${unit.id}.${index}`);
       assert(!/学习|补页|闯祸现场|练拳铸胚/.test(line), `old wording: ${unit.id}.${index}`);

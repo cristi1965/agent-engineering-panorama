@@ -1,0 +1,33 @@
+{
+  "version": "19.12.0",
+  "units": 275,
+  "changedUnits": 176,
+  "edits": 2046,
+  "pointPassages": 1623,
+  "groups": [
+    {
+      "group": "go",
+      "inventoried": 60,
+      "changedUnits": 60,
+      "edits": 422
+    },
+    {
+      "group": "agent",
+      "inventoried": 38,
+      "changedUnits": 38,
+      "edits": 1286
+    },
+    {
+      "group": "model-sql",
+      "inventoried": 177,
+      "changedUnits": 78,
+      "edits": 338
+    }
+  ],
+  "bookSha256": "24bb72c0ce429ca22f8fe3ebcbe8b1d658d64e87ab1b98d26196f7be17390ac9",
+  "runnerContracts": {
+    "runner/exercises.json": "b123ac0ab6392ae1153efb6363c0376f50ace6bde9b82bef112e473a15d80fe8",
+    "runner/rubrics.json": "4bd1dbb64f71d06d192a5952405caac1eecaaa9a11f22854f43196d272a4980b",
+    "runner/reference-solutions-v18.9.json": "080fd9cb281244f6cfbc44ec6e1d76907eb49edbb1d35b9b22360a5ab4731b4f"
+  }
+}

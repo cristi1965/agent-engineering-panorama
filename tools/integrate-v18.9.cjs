@@ -127,6 +127,7 @@ for (const unit of book.chapters.flatMap((chapter) => [chapter, ...chapter.suppl
 if (Object.keys(allReferences).length !== codeExerciseCount) throw new Error('unused reference answer');
 
 require('./mixue-scenario.cjs').applyMixueScenario(book);
+require('./prose-v19.12.cjs').applyPlainProse(book);
 book.version = '19.2.0';
 function copyTree(from, to) {
   fs.mkdirSync(to, {recursive:true});
