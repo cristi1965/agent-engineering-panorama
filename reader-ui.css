@@ -96,9 +96,9 @@ a { text-underline-offset:4px; }
 
 /* 3. Article rhythm and focused sections */
 .unit-view h1,.unit-view h2,.unit-view h3,.unit-view h4 { font-family:inherit; letter-spacing:-.015em; }
-.unit-header { position:relative; align-items:flex-start; padding-bottom:22px; border-bottom:1px solid var(--line); margin-bottom:0; }
+.unit-header { position:relative; align-items:flex-start; padding-bottom:0; border-bottom:0; margin-bottom:24px; }
 .unit-header h1 { margin:10px 0 0; font-family:inherit; font-size:32px; font-weight:700; line-height:1.4; }
-.unit-header .eyebrow { padding-right:80px; margin:0; min-height:30px; font-size:12px; letter-spacing:0; color:var(--blue); }
+.unit-header .eyebrow { padding-right:180px; margin:0; min-height:36px; font-size:12px; letter-spacing:0; color:var(--blue); }
 .unit-actions { position:absolute; top:-5px; right:0; display:flex; gap:2px; }
 .unit-actions .icon-button { width:36px; height:36px; }
 #unitView .unit-meta,#lkj,#unitGoal { display:none; }
@@ -255,7 +255,7 @@ body.dark .primary-button { background:#5eead4; color:#102a24; border-color:#5ee
  .sidebar { top:60px; height:calc(100dvh - 60px); }.sidebar-overlay { top:60px; }
  .main-content { padding:18px 18px 56px; }
  .unit-header h1 { font-size:26px; line-height:1.45; }
- .unit-header .eyebrow { padding-right:76px; }
+ .unit-header .eyebrow { padding-right:165px; }
  .reading-sections { gap:20px; }
  .reading-sections a { font-size:12px; padding-block:13px 11px; }
  .engineering-article .article-lead { font-size:16px; }
@@ -492,3 +492,16 @@ body.dark .primary-button { background:#5eead4; color:#102a24; border-color:#5ee
 .prose-line + .prose-list,.prose-list + .prose-line { margin-top:12px; }
 .engineering-section .prose-item { margin-block:10px; }
 .diagram-detail .prose-item,.diagram-caption .prose-item { margin-block:5px; line-height:1.7; }
+
+/* Clear component seams: one boundary per surface, no square rule over rounded tabs. */
+.unit-header > div:first-child { min-width:0; width:100%; }
+.unit-header h1 { overflow-wrap:anywhere; }
+.reader-panel > :first-child { margin-top:0; }
+.reader-panel > :last-child { margin-bottom:0; }
+.unit-actions .icon-button:disabled { opacity:.4; cursor:default; }
+@media(max-width:420px) {
+ .unit-header .eyebrow { padding-right:0; }
+ .unit-actions { position:static; align-self:flex-start; margin-top:10px; }
+ .unit-header { gap:0; }
+ .unit-header h1 { margin-top:8px; }
+}

@@ -1,4 +1,4 @@
-import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.12.0';
+import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.12.1';
 
 function readStoredJSON(key, fallback, validate) {
   try {
@@ -1089,7 +1089,7 @@ function renderSearch(query) {
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.12.0', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.12.1', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
   knowledgeSearch=createKnowledgeSearch(state.data.chapters.flatMap(chapter=>[chapter,...chapter.supplements]));
