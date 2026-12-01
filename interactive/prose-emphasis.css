@@ -1,0 +1,8 @@
+/* Quiet emphasis: no fill, no links, and no changes to code/editor typography. */
+:root { --prose-field:#245ea5; --prose-mechanism:#0f766e; --prose-constraint:#a74732; }
+body.dark { --prose-field:#94bfff; --prose-mechanism:#75d5c5; --prose-constraint:#f3aa92; }
+.prose-emphasis { font-weight:650; background:none; padding:0; border:0; }
+.prose-emphasis--field { color:var(--prose-field); }
+.prose-emphasis--mechanism { color:var(--prose-mechanism); }
+.prose-emphasis--constraint { color:var(--prose-constraint); }
+@media print { .prose-emphasis { color:inherit; font-weight:700; } }

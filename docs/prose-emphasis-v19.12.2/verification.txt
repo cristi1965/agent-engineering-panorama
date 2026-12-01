@@ -1,0 +1,5 @@
+PASS prose emphasis: chapter17 37 marks; 2 widths × 2 themes; text/code preserved; repeated calls stable; 3 marks maximum per short point; emphasis contrast >=4.5:1; links, buttons and options untouched; aggregate answers share emphasis; no overflow/page errors.
+PASS 275 routes × 3 true tabs + all-expanded (1100 states), 390px: panel isolation, complete dialogue, reference visibility, restricted wording, no overflow/page errors
+PASS 5 widths x 2 themes: outline, route retention, focus, code clipboard, toast contrast, mobile menu/Escape, no overflow/page errors
+Screenshots checked: chapter17 at 1440px and 390px, light and dark.
+Data: interactive/data/book.json and runner contracts unchanged.
