@@ -1,4 +1,4 @@
-import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.11.0';
+import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.11.1';
 
 function readStoredJSON(key, fallback, validate) {
   try {
@@ -108,7 +108,7 @@ function renderPrediction(unit){
 }
 function setReaderTab(tab,focus=false){
  if(!focusPanels[tab])return;readerTab=tab;
- const guide=$('#readerViewHint');if(guide)guide.textContent=readerAll?'当前合并显示正文、练习和问答。点击“分开查看”恢复三个入口。':({read:'正文连续显示，向下阅读即可；用本章目录可直接跳到某个小节。',practice:'当前是练习。这里提供任务、代码和结果检查；正文在左侧入口。',reference:'当前是问答。点击问题展开回答，参考资料在页面下方。'}[tab]);
+ const guide=$('#readerViewHint');if(guide)guide.textContent=readerAll?'当前合并显示正文、练习和问答。点击“分开查看”恢复三个入口。':({read:'正文连续显示，向下阅读即可；用本章目录可直接跳到某个小节。',practice:'当前是练习。这里提供任务、代码和结果检查；可从上方切回正文。',reference:'当前是问答。点击问题展开回答，参考资料在页面下方。'}[tab]);
  for(const panel of document.querySelectorAll('[data-reader-panel]'))panel.hidden=!readerAll&&panel.dataset.readerPanel!==tab;
  document.querySelectorAll('[data-reader-tab]').forEach(button=>{const active=button.dataset.readerTab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;});
  $('#unitView').dataset.readerTab=tab;$('#unitView').classList.toggle('reader-all',readerAll);updateArticlePage();
@@ -912,7 +912,15 @@ function openUnit(id, stage = 'understand') {
   }
   setStage(unit.sqlVideoPart ? 'read' : stage, false);
   renderLabRoute(unit);collectReferences();renderReadingSections();renderOutline();syncQuestionReview();
-  if(unit.businessScenario){const note=document.createElement('aside');note.className='scenario-note';note.innerHTML=`<b>${esc(unit.businessScenario.name)}</b><p>${esc(unit.businessScenario.note)}${esc(unit.businessScenario.detail||'')}</p><details><summary>示例字段说明</summary><p>${esc(state.data.businessScenario.codeCompatibility)}</p></details>`;note.dataset.readerExtra='';$('#reader-panel-read').prepend(note);}enhanceArticleCode();ReaderDiagrams.bind($('#technicalCard'));
+  if(unit.businessScenario){
+    const note=document.createElement('aside');note.className='scenario-note';
+    note.innerHTML=`<details><summary>${esc(unit.businessScenario.name)}<span>示例说明</span></summary><div><p>${esc(unit.businessScenario.note)}</p>${unit.businessScenario.detail?`<p>${esc(unit.businessScenario.detail)}</p>`:''}<p>${esc(state.data.businessScenario.codeCompatibility)}</p></div></details>`;
+    note.dataset.readerExtra='';
+    // Legacy exercises may use store data even when the article covers a different project.
+    const articleText=$('#technicalCard').querySelector('.engineering-article')?.textContent||'';
+    const storeArticle=unit.sqlLesson||unit.sqlVideoPart||/蜜雪|奶茶|门店|饮品|找零|收款/.test(articleText);
+    $(storeArticle?'#reader-panel-read':'#reader-panel-practice').prepend(note);
+  }enhanceArticleCode();ReaderDiagrams.bind($('#technicalCard'));
   $('#completeButton').innerHTML = state.completed.has(unit.id) ? '本节已完成 <span>✓</span>' : '标记本节完成 <span>✓</span>';
   $('#continueUnitButton').classList.toggle('hidden', !state.completed.has(unit.id) || index === state.units.length - 1);
   $('#prevButton').disabled = index === 0; $('#nextButton').disabled = index === state.units.length - 1;
@@ -1081,7 +1089,7 @@ function renderSearch(query) {
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.11.0', {cache: 'no-store'});
+  const response = await fetch('data/book.json?v=19.11.1', {cache: 'no-store'});
   state.data = await response.json();
   state.units = flattenUnits(state.data);
   knowledgeSearch=createKnowledgeSearch(state.data.chapters.flatMap(chapter=>[chapter,...chapter.supplements]));
