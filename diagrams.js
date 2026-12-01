@@ -42,7 +42,7 @@
  function showSequence(figure,graph){
   stop(figure);
   figure.dataset.view='sequence';figure.dataset.sequenceReady='pending';updateHeading(figure,graph,true);
-  figure.querySelector('[data-diagram-detail]').textContent=graph.sequence.caption;
+  figure.querySelector('[data-diagram-detail]').textContent=graph.sequence.caption;window.ReaderProse?.enhance(figure.querySelector('[data-diagram-detail]'));
   figure.querySelector('.diagram-reading-note').textContent='从上到下读消息先后 · 分支与循环按框内条件执行';
   sequenceQueue=sequenceQueue.catch(()=>{}).then(async()=>{
    if(!figure.isConnected||figure.dataset.view!=='sequence')return;
@@ -126,6 +126,7 @@
   figure.querySelectorAll('[data-diagram-node]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.diagramNode===id)));
   figure.querySelectorAll('.diagram-edge').forEach(e=>e.classList.toggle('active',graph.kind==='relationship'&&(e.dataset.edgeFrom===id||e.dataset.edgeTo===id)));
   figure.querySelector('[data-diagram-detail]').innerHTML=`<b>${esc(node.label)}</b><span>${esc(node.detail)}</span>`;
+  window.ReaderProse?.enhance(figure.querySelector('[data-diagram-detail]'));
   const routes=figure.querySelector('[data-diagram-routes]');
   const choices=graph.edges.map((e,i)=>({e,i})).filter(({e})=>e.from===id);
   routes.innerHTML=graph.kind==='relationship'?'':choices.map(({e,i})=>`<button type="button" data-diagram-route="${i}"><span>${esc(e.label||'继续')}</span> → ${esc(graph.nodes.find(n=>n.id===e.to).label)}</button>`).join('');
