@@ -27,3 +27,16 @@ spacex 为本书业务化名，与 SpaceX 公司无关。对照依据为 2026-12
 ## 构建修复
 
 本轮重建发现旧版 plain-language 层无法识别已改写的 chapter-7 验收文字。已用现有逐字 before/after 映射恢复匹配，不按选项位置猜答案。重建前后对话、题目、代码练习和 runner 文件摘要一致。
+
+## 文档与关系图谱追加核查
+
+依据为用户提供的两张界面截图。以下功能入口可以确认，后台算法、存储和执行效果未验证。教材以订单案例讲机制，不把截图中的作业业务混作研发 Agent 的主项目。
+
+| 功能 | 新增内容 | 教材位置 |
+|---|---|---|
+| 业务关系图谱 | 实体类型、条件边、来源、版本、冲突与权限 | supplement-agent-module-context / spacex-business-graph |
+| 查找关系路径 | 实体定位、有限扩展、路径方向、引用核对；区分连通和因果 | supplement-agent-module-context / spacex-graph-query |
+| 文档状态流程 | 状态、时间、锁、展示标记分开；事务、并发与事件 | supplement-agent-module-orchestration / spacex-document-state |
+| 当前文档 Agent | 当前范围、引用版本、图源、讨论与正式规则 | supplement-agent-module-context / spacex-document-assistant |
+
+总计 17 节平台机制内容，原有单元和练习数量不变。
