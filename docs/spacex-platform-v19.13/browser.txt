@@ -1,0 +1,1 @@
+PASS new Computer Use and scheduling sections visible at 1440/390; code rendered; no overflow/page errors.

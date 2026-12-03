@@ -527,14 +527,14 @@ function applyPlainLanguage(book) {
     if (chapter.id === 'chapter-24') {
       delete chapter.frontierNote;
       chapter.sourceRefs = (chapter.sourceRefs || []).filter((ref) => !/cristi1965\/agent-workbench|Wails|OSS|小海智能体案例/.test(`${ref.url} ${ref.label} ${ref.use}`));
-      chapter.platformVisual = {type: 'sequence', title: '小海智能体平台：一次任务怎样走完', nodes: [
+      chapter.platformVisual = {type: 'sequence', title: 'spacex 平台：一次任务怎样走完', nodes: [
         {label: '对话与项目', detail: '用户提出目标，选项目和工作区；任务必须知道自己可以读写哪些文件。'},
         {label: '组装上下文', detail: '按需取规则、技能、记忆和企业知识；每份资料带来源、范围和新鲜度。'},
         {label: '决定下一步', detail: '模型回答、追问或提出工具调用；Harness 限制步数、预算和可用工具。'},
         {label: '审批与执行', detail: '写文件、运行命令或访问外部系统前检查权限；需要批准的动作先等批准。'},
         {label: '审查与继续', detail: '保存工具回执、文件差异和任务状态；中断后从已确认的步骤接着做。'},
       ]};
-      chapter.deepDive = {title: '小海智能体平台：把入口连成一条线', items: [
+      chapter.deepDive = {title: 'spacex 平台：把入口连成一条线', items: [
         '对话是任务入口：用户说清目标，系统保留消息和工具结果；新对话与继续旧任务不能混用同一份状态。',
         '项目工作区限定文件范围：文件、Git Diff、终端、任务和独立工作区分别用于查看、修改、执行与隔离。',
         '技能库放可复用做法，信息本放当前任务要记的事实，记忆库放跨会话可复用信息；三者都不能替代原始会话记录。',
@@ -607,7 +607,14 @@ function applyPlainLanguage(book) {
         if (field.label === '再做动作') field.label = '接着怎么做';
         if (field.label === '最后留证据') field.label = '最后检查结果';
         field.options = field.options.map((option) => option === oldGoal ? goal : option);
-        const correctValue = index < 8 ? [goal, chapter.task, chapter.accept][fieldIndex] : field.options.find((option) => !option.startsWith('把“') && !option.startsWith('跳过“'));
+        let correctValue = index < 8 ? [goal, chapter.task, chapter.accept][fieldIndex] : field.options.find((option) => !option.startsWith('把“') && !option.startsWith('跳过“'));
+        // The generated seed may already contain later prose edits. Match only an
+        // explicit authored before/after pair; never guess a quiz answer by position.
+        if (index < 8 && !field.options.includes(correctValue)) {
+          const edits = ['go','agent','model-sql'].flatMap(name => require(`./prose-v19.12-${name}.json`).edits);
+          const pair = edits.find(edit => edit.unitId === chapter.id && edit.after === correctValue && field.options.includes(edit.before));
+          if (pair) correctValue = pair.before;
+        }
         if (!correctValue || field.options.filter((option) => option === correctValue).length !== 1) throw new Error(`cannot identify answer: ${chapter.id}.${fieldIndex}`);
         if (index >= 8) field.label = workshopCopy[index][0][fieldIndex];
         const correctDisplay = index < 8 ? workshopCopy[index][0][fieldIndex] : workshopCopy[index][1][fieldIndex];

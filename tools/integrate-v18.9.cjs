@@ -128,6 +128,7 @@ if (Object.keys(allReferences).length !== codeExerciseCount) throw new Error('un
 
 require('./mixue-scenario.cjs').applyMixueScenario(book);
 require('./prose-v19.12.cjs').applyPlainProse(book);
+require('./spacex-platform-v19.13.cjs').applySpacexPlatform(book);
 book.version = '19.2.0';
 function copyTree(from, to) {
   fs.mkdirSync(to, {recursive:true});

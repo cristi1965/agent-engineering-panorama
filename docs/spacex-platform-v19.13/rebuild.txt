@@ -1,0 +1,1 @@
+PASS repeated integration produces identical book.json SHA256 ca9a59c90465e598aa2f71461d4812a76319deb516e9fb78a339517fee28df6b

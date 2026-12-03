@@ -1,0 +1,6 @@
+{
+  "chapters": 55,
+  "supplements": 220,
+  "turns": 586,
+  "longest": 60
+}
