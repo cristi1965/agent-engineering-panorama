@@ -1,14 +1,22 @@
-# Agent 工程全景
+# Agent 工程全景 · Agent Engineering Panorama
 
 版本 `19.13.1`。这是可运行的 HTML 教材、课程 JSON、Go 运行器和实验代码快照，不包含原稿生成器、PDF 或依赖包。课程数据已生成在 `interactive/data/book.json`；v18.9 新增内容可由 `source/` 和 `tools/integrate-v18.9.cjs` 重建，但旧版主线原稿仍不在本快照中。
 
+Version `19.13.1`. This repository contains the HTML reader, generated course JSON, Go runner and lab source snapshot. It excludes the original manuscript generator, PDFs and dependency bundles. The v18.9 additions can be rebuilt from `source/` through `tools/integrate-v18.9.cjs`; the original earlier manuscript is not included.
+
 本版覆盖六卷、55 章与 220 个专题；智能体工程围绕公司内部 PRD、各端代码与生产日志展开。
+
+This edition contains six volumes, 55 chapters and 220 supplementary topics. The development-agent material centers on internal product requirements, client/server source code and production logs.
 
 本版保留第 20 章的 Agent Workbench 可撤销上下文与能力证据分级，并新增 8 个 DeepSeek Harness / 得物 Agent ELI5 工程专题、16 篇得物原文书架及对应 Go 固定练习。移动端目录、桌面折叠回流和 320px 顶部栏也已完成交互回归。来源提交、文件哈希和“已实现/仅设计”边界见 `provenance/`、`source/` 与 `specs/`。
 
-## 本地运行
+The material includes revocable context, capability evidence levels, DeepSeek Harness and Dewu Agent topics, original-source references and fixed Go exercises. Provenance, file hashes and implementation/design boundaries are documented in `provenance/`, `source/` and `specs/`. The latest platform-mechanism additions cover Computer Use, scheduling, recovery, business graphs and document agents; see the [coverage map](docs/spacex-platform-v19.13/coverage.md).
+
+## 本地运行 / Run locally
 
 需要 Go 1.24+ 和 macOS（运行器使用 `sandbox-exec` 隔离学员代码）。在本目录运行：
+
+Requires Go 1.24+ and macOS. The runner uses `sandbox-exec` to constrain submitted code. Run the following from the repository root:
 
 ```sh
 cd runner && go test ./... && cd ..
@@ -17,13 +25,23 @@ cd runner && go test ./... && cd ..
 
 打开 <http://127.0.0.1:4173/>，并用 <http://127.0.0.1:4173/api/health> 核对版本与项目根目录。保持终端服务运行；直接打开 `index.html` 无法调用代码运行与验收接口。`labs/` 是运行器使用的实验源码，`interactive/labs/` 是浏览器可阅读的副本。
 
+Open <http://127.0.0.1:4173/> and check <http://127.0.0.1:4173/api/health> for the running version and project root. Keep the preview service running. Opening `index.html` directly does not provide the code-execution or verification endpoints. The `interactive/labs/` directory is a generated reading copy of `labs/`.
+
 本地代码执行器仅适合在可信电脑上个人使用。它没有面向公网部署的隔离保证；不要把服务绑定到公网上。其他操作系统应重新审计沙箱与进程限制后再使用。
+
+The local runner is intended for personal use on a trusted computer. Its isolation is not designed for public hosting. Bind it to loopback; review sandbox and process limits separately before using other operating systems.
 
 工程验收和原稿重建的现状见[交接文档](docs/manga-go-v18-handoff.md)。
 
+See the [handoff notes](docs/manga-go-v18-handoff.md) for verification and manuscript reconstruction status.
+
 当前阅读交互见 [v19.10 验收记录](docs/reader-v19.10/report.md)，蜜雪冰城虚构门店案例与全书检查见 [场景检查报告](docs/mixue-scenario/report.md)。
 
+See the [reader verification record](docs/reader-v19.10/report.md) and [fictional store scenario audit](docs/mixue-scenario/report.md) for their respective checks.
+
 门店案例贯穿订单与 MySQL 内容；内部研发 Agent 仍围绕 PRD、前后端源码及生产日志组织。配套项目位于 `labs/`，网页可读副本位于 `interactive/labs/`。
+
+The fictional store scenario connects the order-service and MySQL material. The internal development agent uses requirements, frontend/backend code and production logs. `labs/` contains the lab sources; `interactive/labs/` contains generated browser-readable copies.
 
 ## 一封留在主页上的信 · A Note Left Here
 
