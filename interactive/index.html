@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#f5f1e9">
   <title>Agent 工程全景 · Go 后端与 Agent 工程</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=19.13.1">
-  <link rel="stylesheet" href="reader-ui.css?v=19.13.1">
-  <link rel="stylesheet" href="prose-emphasis.css?v=19.13.1">
-  <link rel="stylesheet" href="diagram-playback.css?v=19.13.1">
+  <link rel="stylesheet" href="styles.css?v=19.14.0">
+  <link rel="stylesheet" href="reader-ui.css?v=19.14.0">
+  <link rel="stylesheet" href="prose-emphasis.css?v=19.14.0">
+  <link rel="stylesheet" href="diagram-playback.css?v=19.14.0">
 </head>
 <body>
   <header class="topbar">
@@ -26,7 +26,7 @@
   <div class="app-shell" id="top">
     <aside class="sidebar" id="chapterSidebar" aria-label="能力导航">
       <div class="sidebar-head"><span id="navCaption" class="sr-only">目录</span><button class="sidebar-collapse" id="sidebarCollapse" title="收起目录" aria-label="收起目录" aria-controls="chapterNav" aria-expanded="true">‹</button></div>
-      <div class="navigation-views" role="group" aria-label="目录视图"><button data-navigation-view="capability" aria-pressed="true">按能力模块</button><button data-navigation-view="progression" aria-pressed="false">按进阶顺序</button></div><div class="nav-filter"><label class="sr-only" for="navFilter">搜索章节与知识点</label><span aria-hidden="true">⌕</span><input id="navFilter" type="search" placeholder="搜索知识点，如 LangChain…" maxlength="200" autocomplete="off"><button id="clearNavFilter" aria-label="清空知识点搜索" hidden>×</button></div><p id="navFilterStatus" class="nav-filter-status" role="status" hidden></p><div id="chapterNav" class="chapter-nav"></div>
+      <div class="navigation-views" role="group" aria-label="目录视图"><button data-navigation-view="capability" aria-pressed="true">按能力模块</button><button data-navigation-view="progression" aria-pressed="false">按进阶顺序</button></div><div class="nav-filter"><label class="sr-only" for="navFilter">搜索章节与知识点</label><span aria-hidden="true">⌕</span><input id="navFilter" type="search" placeholder="搜索知识点，如 LangChain…" maxlength="200" autocomplete="off"><button id="clearNavFilter" aria-label="清空知识点搜索" hidden>×</button></div><p id="navFilterStatus" class="nav-filter-status" role="status" hidden></p><div id="chapterNav" class="chapter-nav"></div><nav class="model-guide-links" aria-label="模型原理扩展"><a href="model-guide/index.html">模型原理主线 · 12 节 ↗</a><a href="model-guide/library.html">原理与 Python 演练 · 48 节 ↗</a></nav>
       <div class="sidebar-foot"><span class="status-dot"></span><span id="savedStatus">进度保存在本机</span></div>
     </aside>
     <button class="sidebar-overlay" id="sidebarOverlay" aria-label="关闭目录"></button>
@@ -45,6 +45,7 @@
         <aside class="welcome-overview" aria-label="研发 Agent 工作链路"><p class="eyebrow">从问题到可核对的结果</p><h2>一条完整的工程链路</h2><ol><li><span>01</span><div><b>找到依据</b><small>PRD · 代码 · 生产日志</small></div></li><li><span>02</span><div><b>决定下一步</b><small>模型提议 · 程序校验 · 工具执行</small></div></li><li><span>03</span><div><b>留下可恢复的状态</b><small>会话 · 记忆 · 上下文</small></div></li><li><span>04</span><div><b>证明结果可靠</b><small>评测 · 追踪 · 发布治理</small></div></li></ol><p>十二个能力模块，串成一个研发 Agent。</p></aside>
       </section>
 
+      <section class="model-guide-entry"><h2>模型怎样工作</h2><p>从数据和训练，到 Transformer 与 GPT。12 节主线串起概念，48 节资料库提供分步图解、源码与 Python 演练。</p><p><a href="model-guide/index.html">进入模型原理主线 →</a>　<a href="model-guide/library.html">按知识点查原理与代码 →</a></p></section>
       <div class="reading-layout" id="readingLayout">
       <section class="unit-view hidden" id="unitView">
         <div class="unit-header"><div><p class="eyebrow" id="unitVolume"></p><h1 id="unitTitle"></h1><div class="unit-meta" id="unitMeta"></div><p id="lkj" class="transition-in"></p><p id="unitGoal" class="unit-goal"></p></div><div class="unit-actions"><button class="icon-button" id="prevButton" title="上一篇" aria-label="上一篇">← 上一篇</button><button class="icon-button" id="nextButton" title="下一篇" aria-label="下一篇">下一篇 →</button></div></div>
@@ -79,8 +80,8 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="vendor/dagre/dagre-1.1.5.min.js"></script>
   <script src="vendor/mermaid/mermaid-10.9.3.min.js"></script>
-  <script src="prose-layout.js?v=19.13.1"></script>
-  <script src="diagrams.js?v=19.13.1"></script>
-  <script src="app.js?v=19.13.1" type="module"></script>
+  <script src="prose-layout.js?v=19.14.0"></script>
+  <script src="diagrams.js?v=19.14.0"></script>
+  <script src="app.js?v=19.14.0" type="module"></script>
 </body>
 </html>

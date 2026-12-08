@@ -1,8 +1,8 @@
 # Agent 工程全景 · Agent Engineering Panorama
 
-版本 `19.13.1`。这是可运行的 HTML 教材、课程 JSON、Go 运行器和实验代码快照，不包含原稿生成器、PDF 或依赖包。课程数据已生成在 `interactive/data/book.json`；v18.9 新增内容可由 `source/` 和 `tools/integrate-v18.9.cjs` 重建，但旧版主线原稿仍不在本快照中。
+版本 `19.14.0`。这是可运行的 HTML 教材、课程 JSON、Go 运行器和实验代码快照，不包含原稿生成器、PDF 或依赖包。课程数据已生成在 `interactive/data/book.json`；v18.9 新增内容可由 `source/` 和 `tools/integrate-v18.9.cjs` 重建，但旧版主线原稿仍不在本快照中。
 
-Version `19.13.1`. This repository contains the HTML reader, generated course JSON, Go runner and lab source snapshot. It excludes the original manuscript generator, PDFs and dependency bundles. The v18.9 additions can be rebuilt from `source/` through `tools/integrate-v18.9.cjs`; the original earlier manuscript is not included.
+Version `19.14.0`. This repository contains the HTML reader, generated course JSON, Go runner and lab source snapshot. It excludes the original manuscript generator, PDFs and dependency bundles. The v18.9 additions can be rebuilt from `source/` through `tools/integrate-v18.9.cjs`; the original earlier manuscript is not included.
 
 本版覆盖六卷、55 章与 220 个专题；智能体工程围绕公司内部 PRD、各端代码与生产日志展开。
 
@@ -11,6 +11,22 @@ This edition contains six volumes, 55 chapters and 220 supplementary topics. The
 本版保留第 20 章的 Agent Workbench 可撤销上下文与能力证据分级，并新增 8 个 DeepSeek Harness / 得物 Agent ELI5 工程专题、16 篇得物原文书架及对应 Go 固定练习。移动端目录、桌面折叠回流和 320px 顶部栏也已完成交互回归。来源提交、文件哈希和“已实现/仅设计”边界见 `provenance/`、`source/` 与 `specs/`。
 
 The material includes revocable context, capability evidence levels, DeepSeek Harness and Dewu Agent topics, original-source references and fixed Go exercises. Provenance, file hashes and implementation/design boundaries are documented in `provenance/`, `source/` and `specs/`. The latest platform-mechanism additions cover Computer Use, scheduling, recovery, business graphs and document agents; see the [coverage map](docs/spacex-platform-v19.13/coverage.md).
+
+## 模型原理已合并 / Model foundations merged
+
+原 `ml-learning-guide` 的 12 节主线和 48 节深入资料库现已并入本仓库：包括分步图解、模型机制、Python 编辑器、练习和参考答案。首页、侧栏及第 25–31 章都可进入。它们是主线与资料库两个层次，不是 60 个互不重复的主题。
+
+The former model guide is now maintained here, including its 12-lesson route and 48-lesson library, diagrams, Python editor, exercises and solutions. Enter through the home page, sidebar or chapters 25–31. The route references the library; these are not 60 non-overlapping topics.
+
+- [模型原理主线 / Model route](interactive/model-guide/index.html)
+- [原理与 Python / Foundations and Python](interactive/model-guide/library.html)
+- [运行、来源与记录迁移 / Runtime, attribution and record migration](interactive/model-guide/README.md)
+
+合并验收与运行限制见[合并报告](docs/model-guide-merge/report.md)。Merge checks and runtime limits are documented in the [merge report](docs/model-guide-merge/report.md).
+
+主教材的 275 个单元、Go 练习与记录保留。Python 首次执行需联网下载固定运行环境。旧站浏览器记录不能自动跨域迁移；旧仓库暂保留备份，后续内容在这里维护。
+
+Existing textbook IDs, Go exercises and saved records are preserved. Python needs a network download on first execution. Browser records cannot migrate automatically across origins. The old repository remains a backup; future updates belong here.
 
 ## 本地运行 / Run locally
 

@@ -505,3 +505,9 @@ body.dark .primary-button { background:#5eead4; color:#102a24; border-color:#5ee
  .unit-header { gap:0; }
  .unit-header h1 { margin-top:8px; }
 }
+
+/* Model foundations are maintained in the same repository, with their own runtime. */
+.model-guide-links{border-top:1px solid var(--line);padding:16px 8px;display:grid;gap:10px;font-size:13px}
+.model-guide-entry{max-width:100%;padding:24px;border:1px solid var(--line);border-radius:12px;margin-bottom:32px;background:var(--paper-strong)}
+.model-guide-entry h2{font-size:22px;margin:0 0 12px}.model-guide-entry p{line-height:1.8;margin:10px 0;overflow-wrap:anywhere}
+body:has(#welcome.hidden) main > .model-guide-entry{display:none}

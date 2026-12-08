@@ -1,0 +1,11 @@
+{
+  "stable": true,
+  "sha256": {
+    "interactive/model-guide/index.html": "ec949fa7334a88c48bfff95acd779abad6b2e85fc5d6d8017a540546c1a94c5f",
+    "interactive/model-guide/library.html": "27da7f2208bf6a3e56cbc3322639ebdab6190005462b7b71c24b33b5eaef198b",
+    "interactive/model-guide/course.html": "f5279a6975775420b66d18c9214f1bbf03c23ae745d03216a5b32879bc77b781",
+    "interactive/model-guide/library-offline.html": "f0032f00b558ff13b1b878a2cec3443b97f0123316f942f613d79adaf15095d5",
+    "interactive/model-guide/content.js": "368413f2879a65c31e72e763658b38e209b2a8419fd01177ee9c7b1e6a191792",
+    "interactive/model-guide/mainline-data.js": "470591489ff9e8f4c4e401680eb66a1f526681fd4d9722b98c8579d37e47a56c"
+  }
+}

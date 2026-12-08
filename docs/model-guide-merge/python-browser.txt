@@ -1,0 +1,3 @@
+starter: 尚未通过。
+Python首次加载超时，请检查网络后重试。
+PASS real browser Python: fail/pass/reference separation/persistence/stale proof/timeout/output cap
