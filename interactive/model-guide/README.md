@@ -49,3 +49,9 @@ node tools/merge-model-guide.cjs
 Rebuilding the editor requires the pinned development dependencies. Reading the module needs no npm installation.
 
 完整源码行号校验需设置 `ML_SOURCE_ROOT`，指向上述固定版本的上游源码目录。Full source-line verification requires `ML_SOURCE_ROOT` pointing to the pinned upstream checkout.
+
+## 奶茶店案例 / Milk-tea shop examples
+
+12 节主线与 48 节资料库统一使用虚构奶茶店业务说明机制。价格、促销与退款规则均为示例。小数杯数为标准杯折算量。真实上游源码、数据集名与行号保留，不能将教学算例当成已部署门店系统。
+
+The guided route and library use fictional milk-tea shop examples. Prices, promotions and refund rules are illustrative. Fractional quantities represent standard-cup equivalents. Upstream code, dataset names and source-line references retain their original meaning.

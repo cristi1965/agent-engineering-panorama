@@ -4,7 +4,7 @@
     "title": "先数行列：NumPy shape 与 reshape",
     "group": "项目课程 · 数学与NumPy",
     "goal": "把 6 个数按指定行列重新排好",
-    "example": "[1,2,3,4,5,6] 排成 2 行 3 列，得到 [[1,2,3],[4,5,6]]。",
+    "example": "记录 2 家奶茶店各 3 个时段的销量：[1,2,3,4,5,6] 排成 [[1,2,3],[4,5,6]]。2×3 和 3×2 都有 6 个元素。",
     "mechanism": "shape 描述每个轴的长度；reshape 改变布局解释，元素总数必须不变。",
     "walk": [
       {
@@ -91,7 +91,7 @@
       ]
     },
     "lab": {
-      "goal": "把 6 个数按指定行列重新排好。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：把 6 个数按指定行列重新排好。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def reshape(values, rows, cols):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def reshape(values, rows, cols):\n    if rows < 0 or cols < 0 or rows * cols != len(values):\n        raise ValueError(\"shape mismatch\")\n    return [values[i*cols:(i+1)*cols] for i in range(rows)]\n",
       "tests": "assert reshape([1,2,3,4,5,6],2,3)==[[1,2,3],[4,5,6]]\nassert reshape([],0,3)==[]\ntry:\n    reshape([1,2],2,2)\n    assert False, \"必须拒绝元素数不符\"\nexcept ValueError:\n    pass",
@@ -104,7 +104,7 @@
     "title": "每行加同一份：广播",
     "group": "项目课程 · 数学与NumPy",
     "goal": "给矩阵每行加上同一偏置向量",
-    "example": "[[4,5,6],[7,8,9]] 加 [1,2,3] 得 [[5,7,9],[8,10,12]]。",
+    "example": "两家奶茶店三种饮品的销量为 [[4,5,6],[7,8,9]]。给每家店加同一份活动增量 [1,2,3]，得到 [[5,7,9],[8,10,12]]。",
     "mechanism": "广播从末尾轴比较：大小相同或其中一个为 1 才兼容。它不是任意形状自动匹配。",
     "walk": [
       {
@@ -183,7 +183,7 @@
       ]
     },
     "lab": {
-      "goal": "给矩阵每行加上同一偏置向量。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：给矩阵每行加上同一偏置向量。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def add_bias(matrix, bias):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def add_bias(matrix, bias):\n    if any(len(row)!=len(bias) for row in matrix):\n        raise ValueError(\"width mismatch\")\n    return [[x+b for x,b in zip(row,bias)] for row in matrix]\n",
       "tests": "assert add_bias([[4,5,6],[7,8,9]],[1,2,3])==[[5,7,9],[8,10,12]]\nassert add_bias([], [1])==[]\nassert add_bias([[-1,2]],[1,-2])==[[0,0]]",
@@ -196,7 +196,7 @@
     "title": "转置与点积：把方向对齐",
     "group": "项目课程 · 数学与NumPy",
     "goal": "计算矩阵每行与向量的点积",
-    "example": "[[1,2],[3,4]] 乘 [10,20]，两行分别为 50 和 110。",
+    "example": "两笔奶茶订单的饮品数量为 [[1,2],[3,4]]，单价向量为 [10,20]。每行与单价点积，总价分别为 50 和 110。",
     "mechanism": "点积先对应相乘再求和；转置把行列交换，(2,3) 变 (3,2)，不等同于 reshape。",
     "walk": [
       {
@@ -279,7 +279,7 @@
       ]
     },
     "lab": {
-      "goal": "计算矩阵每行与向量的点积。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：计算矩阵每行与向量的点积。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def matvec(matrix, vector):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def matvec(matrix, vector):\n    if not matrix or any(len(row)!=len(vector) for row in matrix):\n        return -1\n    return [sum(x*y for x,y in zip(row,vector)) for row in matrix]\n",
       "tests": "assert matvec([[1,2],[3,4]],[10,20])==[50,110]\nassert matvec([],[])==-1\nassert matvec([[1,2]],[1])==-1",
@@ -292,7 +292,7 @@
     "title": "用差值看导数",
     "group": "项目课程 · 数学与NumPy",
     "goal": "用中心差分估计平方函数的斜率",
-    "example": "x=3，取 3.001² 与 2.999²，差除以 0.002，约为 6。",
+    "example": "奶茶店用 x² 表示一个简化成本函数，x 是标准杯折算量。x=3 时，用 3.001² 与 2.999² 的差估算变化率，约为 6。它不是真实成本曲线。",
     "mechanism": "导数描述局部变化率；中心差分 [f(x+h)-f(x-h)]/(2h) 可核对解析导数。",
     "walk": [
       {
@@ -351,7 +351,7 @@
       ]
     },
     "lab": {
-      "goal": "用中心差分估计平方函数的斜率。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：用中心差分估计平方函数的斜率。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def central_diff(f, x, h=0.001):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def central_diff(f, x, h=0.001):\n    if h<=0:\n        raise ValueError(\"h must be positive\")\n    return (f(x+h)-f(x-h))/(2*h)\n",
       "tests": "assert abs(central_diff(lambda x:x*x,3)-6)<1e-6\nassert abs(central_diff(lambda x:x*x,-2)+4)<1e-6\nassert abs(central_diff(lambda x:7,0))<1e-6\nassert abs(central_diff(lambda x:x**3,2)-12)<1e-4",
@@ -364,7 +364,7 @@
     "title": "一起涨多少：协方差到 PCA",
     "group": "项目课程 · 数学与NumPy",
     "goal": "计算两个特征的样本协方差",
-    "example": "x=[1,2,3]、y=[2,4,6]，偏差乘积之和为 4，除以 n-1=2 得 2。",
+    "example": "三天奶茶销量 x=[1,2,3]、柠檬茶销量 y=[2,4,6]。偏差乘积之和为 4，除以 n−1=2 得协方差 2；单位随两列数值定义。",
     "mechanism": "协方差记录共同变化；PCA 在协方差矩阵上寻找方差最大的方向。原实现先标准化，再返回主方向，不是投影后的样本。",
     "walk": [
       {
@@ -471,7 +471,7 @@
       ]
     },
     "lab": {
-      "goal": "计算两个特征的样本协方差。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：计算两个特征的样本协方差。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def covariance(x, y):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def covariance(x, y):\n    if len(x)!=len(y) or len(x)<2:\n        raise ValueError(\"need paired samples\")\n    mx, my = sum(x)/len(x), sum(y)/len(y)\n    return sum((a-mx)*(b-my) for a,b in zip(x,y))/(len(x)-1)\n",
       "tests": "assert covariance([1,2,3],[2,4,6])==2\nassert covariance([1,2,3],[6,4,2])==-2\nassert covariance([2,2],[1,5])==0",
@@ -484,7 +484,7 @@
     "title": "线性回归：亲手更新一次权重",
     "group": "项目课程 · 传统ML",
     "goal": "实现无截距一元回归的一次梯度更新",
-    "example": "x=[1,2]，y=[2,4]，w=0，误差 [-2,-4]，平均 x*误差=-5；学习率 0.1 得 w=0.5。",
+    "example": "两笔奶茶订单杯数 x=[1,2]、金额 y=[2,4]。模型 w=0 时误差为 [−2,−4]，平均 x×误差=−5；按本页损失约定更新后 w=0.5。",
     "mechanism": "使用半均方误差时梯度为 mean(x*(w*x-y))。源代码梯度没有系数 2，对应此损失约定。",
     "walk": [
       {
@@ -563,7 +563,7 @@
       ]
     },
     "lab": {
-      "goal": "实现无截距一元回归的一次梯度更新。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：实现无截距一元回归的一次梯度更新。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def step(x, y, weight, rate):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def step(x, y, weight, rate):\n    grad=sum(a*(weight*a-b) for a,b in zip(x,y))/len(x)\n    return weight-rate*grad\n",
       "tests": "assert abs(step([1,2],[2,4],0,0.1)-0.5)<1e-9\nassert step([1,2],[2,4],2,0.1)==2\nassert step([0],[8],3,0.2)==3",
@@ -576,7 +576,7 @@
     "title": "逻辑回归：分数变概率",
     "group": "项目课程 · 传统ML",
     "goal": "把线性分数变成二分类标签",
-    "example": "权重 [1,1]、样本 [1,1] 得分 2，sigmoid≈0.881，预测 1；[-1,-1] 得约 0.119。",
+    "example": "奶茶店把订单特征标准化后做异常分类。权重 [1,1]、特征 [1,1] 得分 2，sigmoid≈0.881；特征 [−1,−1] 时约为 0.119。",
     "mechanism": "sigmoid 把实数映射到 (0,1)，再与阈值比较。它是模型概率输出，不自动保证校准准确。",
     "walk": [
       {
@@ -643,7 +643,7 @@
       ]
     },
     "lab": {
-      "goal": "把线性分数变成二分类标签。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：把线性分数变成二分类标签。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def classify(x, weights, bias):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def classify(x, weights, bias):\n    import math\n    z=sum(a*b for a,b in zip(x,weights))+bias\n    p=1/(1+math.exp(-z)) if z>=0 else math.exp(z)/(1+math.exp(z))\n    return int(p>=0.5)\n",
       "tests": "assert classify([1,1],[1,1],0)==1\nassert classify([-1,-1],[1,1],0)==0\nassert classify([0],[1],0)==1\nassert classify([-1000],[1],0)==0",
@@ -656,7 +656,7 @@
     "title": "KNN：让最近邻投票",
     "group": "项目课程 · 传统ML",
     "goal": "完成一维 K 近邻分类",
-    "example": "训练点 0:A、2:A、5:B，查询 4，k=1 选 B，k=3 则 A 以 2:1 胜出。",
+    "example": "奶茶店按已标准化的购买频次给顾客分为 A、B 两组。训练点 0:A、2:A、5:B；查询点 4，k=1 选 B，k=3 时 A 以 2:1 获胜。",
     "mechanism": "KNN 保存训练样本，预测时计算距离、选最近 k 项再投票。",
     "walk": [
       {
@@ -739,7 +739,7 @@
       ]
     },
     "lab": {
-      "goal": "完成一维 K 近邻分类。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：完成一维 K 近邻分类。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def knn(points, labels, query, k):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def knn(points, labels, query, k):\n    if not 1<=k<=len(points):\n        raise ValueError(\"invalid k\")\n    indices=sorted(range(len(points)),key=lambda i:(abs(points[i]-query),i))[:k]\n    votes=[labels[i] for i in indices]\n    return min(set(votes),key=lambda label:(-votes.count(label),label))\n",
       "tests": "assert knn([0,2,5],[\"A\",\"A\",\"B\"],4,1)==\"B\"\nassert knn([0,2,5],[\"A\",\"A\",\"B\"],4,3)==\"A\"\nassert knn([0,2],[\"B\",\"A\"],1,2)==\"A\"",
@@ -752,7 +752,7 @@
     "title": "KMeans：分配后重算中心",
     "group": "项目课程 · 传统ML",
     "goal": "执行一维 KMeans 的一轮分配与更新",
-    "example": "点 [0,2,8,10]，初始中心 [0,10]；分为 [0,2] 与 [8,10] 后中心变成 [1,9]。",
+    "example": "奶茶店用活动期间的购买次数 [0,2,8,10] 聚类。初始中心 [0,10]；分为 [0,2] 和 [8,10] 后，中心变成 [1,9]。",
     "mechanism": "无监督聚类交替执行最近中心分配和均值更新；中心编号不是类别语义。",
     "walk": [
       {
@@ -871,7 +871,7 @@
       ]
     },
     "lab": {
-      "goal": "执行一维 KMeans 的一轮分配与更新。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：执行一维 KMeans 的一轮分配与更新。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def kmeans_step(points, centers):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def kmeans_step(points, centers):\n    groups=[[] for _ in centers]\n    for p in points:\n        i=min(range(len(centers)),key=lambda i:abs(p-centers[i]))\n        groups[i].append(p)\n    return [sum(g)/len(g) if g else centers[i] for i,g in enumerate(groups)]\n",
       "tests": "assert kmeans_step([0,2,8,10],[0,10])==[1,9]\nassert kmeans_step([1,2],[0,100])==[1.5,100]\nassert kmeans_step([],[3,9])==[3,9]",
@@ -884,7 +884,7 @@
     "title": "决策树：用熵衡量混杂",
     "group": "项目课程 · 传统ML",
     "goal": "计算标签集合的熵",
-    "example": "[0,0,1,1] 一半一半，熵为 1 bit；[1,1,1,1] 已纯，熵为 0。",
+    "example": "奶茶店订单标签 0 为正常、1 为异常。[0,0,1,1] 一半一半，熵为 1 bit；[1,1,1,1] 全是同类，熵为 0。",
     "mechanism": "熵为 -Σp log₂p。信息增益是父节点熵减去按样本数加权的子节点熵，而非只看一个子节点。",
     "walk": [
       {
@@ -1003,7 +1003,7 @@
       ]
     },
     "lab": {
-      "goal": "计算标签集合的熵。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：计算标签集合的熵。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def entropy(labels):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def entropy(labels):\n    import math\n    if not labels:\n        return 0.0\n    probs=[labels.count(v)/len(labels) for v in set(labels)]\n    return -sum(p*math.log2(p) for p in probs)\n",
       "tests": "assert abs(entropy([0,0,1,1])-1)<1e-9\nassert entropy([1,1,1])==0\nassert entropy([])==0\nassert abs(entropy([0,1,2,3])-2)<1e-9",
@@ -1016,7 +1016,7 @@
     "title": "朴素贝叶斯：给未出现留余地",
     "group": "项目课程 · 传统ML",
     "goal": "计算二元特征的拉普拉斯平滑概率",
-    "example": "某类 3 个样本里某词出现 0 次，加一平滑后 P(出现|类别)=(0+1)/(3+2)=0.2。",
+    "example": "奶茶店给顾客评论分类。某类 3 条评论里，“甜”字出现 0 次；把它看作出现/未出现的二元特征，加一平滑后概率为 (0+1)/(3+2)=0.2。",
     "mechanism": "伯努利朴素贝叶斯在给定类别时假设特征条件独立，联合分数可把对数概率相加。出现和未出现都提供证据。",
     "walk": [
       {
@@ -1127,7 +1127,7 @@
       ]
     },
     "lab": {
-      "goal": "计算二元特征的拉普拉斯平滑概率。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：计算二元特征的拉普拉斯平滑概率。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def smooth_probability(present, total, alpha=1.0):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def smooth_probability(present, total, alpha=1.0):\n    if alpha<=0 or not 0<=present<=total:\n        raise ValueError(\"invalid counts\")\n    return (present+alpha)/(total+2*alpha)\n",
       "tests": "assert smooth_probability(0,3)==0.2\nassert smooth_probability(3,3)==0.8\nassert smooth_probability(0,0)==0.5\nassert smooth_probability(1,4,2)==0.375",
@@ -1140,7 +1140,7 @@
     "title": "SVM：正确还要留间隔",
     "group": "项目课程 · 传统ML",
     "goal": "实现单样本 hinge loss",
-    "example": "标签 y=1、分数 s=0.2：分类正确但间隔不足，损失 max(0,1-0.2)=0.8；s=2 时损失 0。",
+    "example": "奶茶店异常订单模型中，真实标签 y=1、分数 s=0.2。方向正确但间隔不足，hinge loss=0.8；s=2 时为 0。",
     "mechanism": "带符号间隔 y*s 衡量是否在正确侧并离边界足够远。此处标签为 -1/+1。原仓库 svm.py 只有题目描述，没有训练实现。",
     "walk": [
       {
@@ -1211,7 +1211,7 @@
       ]
     },
     "lab": {
-      "goal": "实现单样本 hinge loss。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：实现单样本 hinge loss。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def hinge(label, score):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def hinge(label, score):\n    if label not in (-1,1):\n        raise ValueError(\"labels must be -1 or 1\")\n    return max(0.0,1-label*score)\n",
       "tests": "assert abs(hinge(1,0.2)-0.8)<1e-9\nassert hinge(-1,-2)==0\nassert hinge(1,-2)==3\nassert hinge(1,1)==0",
@@ -1224,7 +1224,7 @@
     "title": "缩放：训练集决定尺子",
     "group": "项目课程 · 传统ML",
     "goal": "用给定训练集范围做 min-max 缩放",
-    "example": "训练值 [10,20,30] 确定最小 10、最大 30；20→0.5，测试值 40→1.5。",
+    "example": "奶茶店训练集订单金额为 [10,20,30]，据此确定最小值 10、最大值 30。20 缩放成 0.5，新订单 40 缩放成 1.5。",
     "mechanism": "缩放参数必须只从训练集拟合，再应用于测试集。测试数据超出训练范围时，结果可以超出 [0,1]。",
     "walk": [
       {
@@ -1295,7 +1295,7 @@
       ]
     },
     "lab": {
-      "goal": "用给定训练集范围做 min-max 缩放。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：用给定训练集范围做 min-max 缩放。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def minmax(values, train_min, train_max):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def minmax(values, train_min, train_max):\n    if train_max==train_min:\n        return [0.0 for _ in values]\n    return [(v-train_min)/(train_max-train_min) for v in values]\n",
       "tests": "assert minmax([10,20,30],10,30)==[0,0.5,1]\nassert minmax([40],10,30)==[1.5]\nassert minmax([5,5],5,5)==[0,0]\nassert minmax([],0,1)==[]",
@@ -1308,7 +1308,7 @@
     "title": "评估：先数混淆矩阵",
     "group": "项目课程 · 传统ML",
     "goal": "按真实与预测标签统计 TN、FP、FN、TP",
-    "example": "四对 (预测,真实) 为 (0,0),(1,0),(0,1),(1,1)，每个格子各 1。",
+    "example": "奶茶店核对异常订单预测：四对 (预测,真实) 为 (0,0)、(1,0)、(0,1)、(1,1)，混淆矩阵的四个格子各有 1 笔。",
     "mechanism": "准确率看整体，precision=TP/(TP+FP) 看报出的正类有多准，recall=TP/(TP+FN) 看实际正类找回多少。",
     "walk": [
       {
@@ -1435,7 +1435,7 @@
       ]
     },
     "lab": {
-      "goal": "按真实与预测标签统计 TN、FP、FN、TP。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：按真实与预测标签统计 TN、FP、FN、TP。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def confusion(pairs):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def confusion(pairs):\n    result=[[0,0],[0,0]]\n    for pred,true in pairs:\n        result[true][pred]+=1\n    return result\n",
       "tests": "assert confusion([(0,0),(1,0),(0,1),(1,1)])==[[1,1],[1,1]]\nassert confusion([(0,1),(0,1),(1,1)])==[[0,0],[2,1]]\nassert confusion([])==[[0,0],[0,0]]",
@@ -1448,7 +1448,7 @@
     "title": "训练与测试：把答案留到最后",
     "group": "项目课程 · 传统ML",
     "goal": "按指定测试索引拆分样本和标签",
-    "example": "样本 [10,20,30,40]、标签 [0,0,1,1]，测试索引 [1,3] 留出 20、40，训练保留 10、30。",
+    "example": "奶茶店四笔订单金额为 [10,20,30,40]，异常标签为 [0,0,1,1]。测试索引 [1,3] 留出 20 和 40；这里只演示索引拆分，真实时序任务应按时间防止泄漏。",
     "mechanism": "划分必须保持样本与标签配对；训练集用来拟合，验证集选方案，最终测试集只评价。源 KNN 示例使用分层随机拆分。",
     "walk": [
       {
@@ -1535,7 +1535,7 @@
       ]
     },
     "lab": {
-      "goal": "按指定测试索引拆分样本和标签。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：按指定测试索引拆分样本和标签。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def split_data(x, y, test_indices):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def split_data(x, y, test_indices):\n    selected=set(test_indices)\n    train=[i for i in range(len(x)) if i not in selected]\n    test=[i for i in range(len(x)) if i in selected]\n    return ([x[i] for i in train],[x[i] for i in test],[y[i] for i in train],[y[i] for i in test])\n",
       "tests": "assert split_data([10,20,30,40],[0,0,1,1],[1,3])==([10,30],[20,40],[0,1],[0,1])\nassert split_data([5],[9],[])==([5],[],[9],[])\nassert split_data([5],[9],[0])==([],[5],[],[9])",
@@ -1548,7 +1548,7 @@
     "title": "正则化：拟合误差之外的代价",
     "group": "项目课程 · 传统ML",
     "goal": "计算均方误差加 L2 权重惩罚",
-    "example": "预测 [1,3]、真实 [2,2] 的 MSE=1；权重 [2,-1] 平方和 5，alpha=0.1，总损失 1.5。",
+    "example": "奶茶店销量预测为 [1,3]、真实为 [2,2]，MSE=1。权重 [2,−1] 平方和为 5，alpha=0.1，总损失为 1.5。",
     "mechanism": "L2 惩罚让大权重付出额外代价。更强正则化可能减少过拟合，也可能导致欠拟合，应在验证集选择强度。",
     "walk": [
       {
@@ -1619,7 +1619,7 @@
       ]
     },
     "lab": {
-      "goal": "计算均方误差加 L2 权重惩罚。此处只练核心步骤；原仓库依赖不在浏览器运行。",
+      "goal": "奶茶店演练：计算均方误差加 L2 权重惩罚。此处只练核心步骤；原仓库依赖不在浏览器运行。",
       "starter": "def ridge_loss(predictions, targets, weights, alpha):\n    # TODO：替换占位返回值\n    return 0\n",
       "solution": "def ridge_loss(predictions, targets, weights, alpha):\n    mse=sum((p-t)**2 for p,t in zip(predictions,targets))/len(targets)\n    return mse+alpha*sum(w*w for w in weights)\n",
       "tests": "assert ridge_loss([1,3],[2,2],[2,-1],0.1)==1.5\nassert ridge_loss([1,3],[2,2],[2,-1],0)==1\nassert ridge_loss([2],[2],[0],10)==0\nassert ridge_loss([2],[2],[-2],0.5)==2",

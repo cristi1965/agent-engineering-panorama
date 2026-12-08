@@ -1,0 +1,1 @@
+Independent semantic review identified three issues: stale kg unit, ambiguous delivery fee term, inconsistent LayerNorm input. All corrected in authored sources and regenerated. Mainline browser checks repeated successfully after corrections.

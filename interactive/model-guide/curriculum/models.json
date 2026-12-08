@@ -4,7 +4,7 @@
     "title": "一个神经元怎样知道该改哪一个权重",
     "group": "项目课程 · 神经网络",
     "goal": "算出 sigmoid + MSE 的单样本权重和偏置梯度。",
-    "example": "x=2、w=0、b=0、y=1：预测为0.5，误差平方0.25，权重梯度为−0.5。",
+    "example": "奶茶店用一个神经元判断订单是否异常。特征 x=2、w=0、b=0、标签 y=1，预测 0.5；按本页 sigmoid+MSE 规则，权重梯度为 −0.5。",
     "mechanism": "先计算预测与目标之差，再乘 sigmoid 的局部导数，最后乘输入；这就是链式法则在反向传播中的具体用途。",
     "walk": [
       {
@@ -103,7 +103,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：算出 sigmoid + MSE 的单样本权重和偏置梯度。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：算出 sigmoid + MSE 的单样本权重和偏置梯度。",
       "starter": "def gradients(x, w, b, y):\n    # TODO: 补齐本课的教学计算\n    return (0, 0)\n",
       "solution": "def gradients(x, w, b, y):\n    import math\n    p = 1 / (1 + math.exp(-(w*x+b)))\n    delta = 2*(p-y)*p*(1-p)\n    return delta*x, delta\n",
       "tests": "assert gradients(2,0,0,1) == (-0.5,-0.25)\nassert gradients(3,0,0,0) == (0.75,0.25)\nimport math\ndef loss(w,b):\n    probability=1/(1+math.exp(-(w*2+b)))\n    return (probability-1)**2\nh=1e-5\ngw,gb=gradients(2,0.4,-0.1,1)\nassert abs(gw-(loss(0.4+h,-0.1)-loss(0.4-h,-0.1))/(2*h))<1e-7\nassert abs(gb-(loss(0.4,-0.1+h)-loss(0.4,-0.1-h))/(2*h))<1e-7\n",
@@ -116,7 +116,7 @@
     "title": "记住梯度：Momentum 到 Adam",
     "group": "项目课程 · 神经网络",
     "goal": "实现从零状态出发的 Adam 第一步。",
-    "example": "梯度2时，一阶矩m=0.2、二阶矩v=0.004；偏差修正后分别为2和4。",
+    "example": "更新奶茶店预测模型时，本轮梯度设为 2。一阶矩 m=0.2、二阶矩 v=0.004；偏差修正后得到 2 和 4，再按 Adam 规则更新。",
     "mechanism": "Momentum 平滑梯度方向；Adam 还平滑梯度平方，并用其平方根缩放更新。v是二阶原点矩，不直接等于方差。",
     "walk": [
       {
@@ -207,7 +207,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：实现从零状态出发的 Adam 第一步。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：实现从零状态出发的 Adam 第一步。",
       "starter": "def adam_first(parameter, gradient, rate):\n    # TODO: 补齐本课的教学计算\n    return 0\n",
       "solution": "def adam_first(parameter, gradient, rate):\n    m = 0.1*gradient\n    v = 0.001*gradient**2\n    return parameter-rate*(m/0.1)/((v/0.001)**0.5+1e-8)\n",
       "tests": "assert abs(adam_first(1,2,0.1)-0.9)<1e-8\nassert abs(adam_first(1,-2,0.1)-1.1)<1e-8",
@@ -220,12 +220,12 @@
     "title": "归一化与 Dropout：数值稳定和随机屏蔽",
     "group": "项目课程 · 神经网络",
     "goal": "用一组特征计算 LayerNorm，再解释 Dropout 的保留缩放。",
-    "example": "[2,4]均值3、方差1，归一化得到约[−1,1]；p=0.5时保留下来的激活乘2。",
+    "example": "奶茶订单某一层的特征为 [1,3]，均值 2、总体方差 1，归一化约为 [−1,1]。Dropout 的保留率为 0.5 时，保留激活乘 2。",
     "mechanism": "LayerNorm 对同一个样本的特征归一化；Dropout 在训练期间随机屏蔽且除以保留概率，二者解决不同问题。",
     "walk": [
       {
         "title": "把尺度移到中心",
-        "body": "[2,4]减3得到[−1,1]，平方平均为1。"
+        "body": "[1,3]减2得到[−1,1]，平方平均为1。"
       },
       {
         "title": "除以稳定的分母",
@@ -327,7 +327,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：用一组特征计算 LayerNorm，再解释 Dropout 的保留缩放。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：用一组特征计算 LayerNorm，再解释 Dropout 的保留缩放。",
       "starter": "def normalize(values, eps=1e-5):\n    # TODO: 补齐本课的教学计算\n    return [0 for _ in values]\n",
       "solution": "def normalize(values, eps=1e-5):\n    mean = sum(values)/len(values)\n    var = sum((x-mean)**2 for x in values)/len(values)\n    return [(x-mean)/(var+eps)**0.5 for x in values]\n",
       "tests": "out=normalize([2,4])\nassert len(out)==2, \"必须为每个输入返回一个结果\"\nassert all(abs(a-b)<1e-5 for a,b in zip(out,[-1,1]))\nassert normalize([5,5]) == [0,0]\nthird=normalize([1,2,3])\nassert len(third)==3 and abs(sum(third))<1e-8 and third[0]<0<third[2]",
@@ -340,7 +340,7 @@
     "title": "训练循环：清梯度、更新、统计要各司其职",
     "group": "项目课程 · 神经网络",
     "goal": "按每轮样本量计算独立的平均损失。",
-    "example": "第一轮两个批次：(损失2,样本2)、(损失8,样本1)，样本平均损失是4，不是5。",
+    "example": "奶茶销量模型一轮有两个批次：平均损失 2、样本 2；平均损失 8、样本 1。该轮按样本数加权的平均损失是 4，不是 5。",
     "mechanism": "模型梯度与日志累计是两套状态；每步清梯度，每轮重置统计，最后按实际样本量归一化。",
     "walk": [
       {
@@ -439,7 +439,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：按每轮样本量计算独立的平均损失。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：按每轮样本量计算独立的平均损失。",
       "starter": "def epoch_means(epochs):\n    # TODO: 补齐本课的教学计算\n    return []\n",
       "solution": "def epoch_means(epochs):\n    return [sum(loss*n for loss,n in batches)/sum(n for _,n in batches) for batches in epochs]\n",
       "tests": "assert epoch_means([[(2,2),(8,1)],[(1,2)]]) == [4,1]\nassert epoch_means([[(3,1),(5,1)]]) == [4]",
@@ -458,7 +458,7 @@
     "title": "卷积和池化：小窗口如何压缩图像",
     "group": "项目课程 · 神经网络",
     "goal": "计算2×2窗口与卷积核的逐元素乘积和。",
-    "example": "窗口[[1,2],[3,4]]与核[[1,0],[−1,1]]得到1−3+4=2；同窗口最大池化得到4。",
+    "example": "奶茶杯贴图片的局部窗口为 [[1,2],[3,4]]，卷积核为 [[1,0],[−1,1]]。逐元素乘积和为 2，最大池化结果为 4。",
     "mechanism": "深度学习中的Conv2d通常执行互相关，不翻转核；池化对窗口做固定汇总，不学习卷积权重。",
     "walk": [
       {
@@ -597,7 +597,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：计算2×2窗口与卷积核的逐元素乘积和。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：计算2×2窗口与卷积核的逐元素乘积和。",
       "starter": "def window_dot(window, kernel):\n    # TODO: 补齐本课的教学计算\n    return 0\n",
       "solution": "def window_dot(window, kernel):\n    return sum(a*b for row,krow in zip(window,kernel) for a,b in zip(row,krow))\n",
       "tests": "assert window_dot([[1,2],[3,4]],[[1,0],[-1,1]]) == 2\nassert window_dot([[2,2],[2,2]],[[1,1],[1,1]]) == 8",
@@ -610,7 +610,7 @@
     "title": "RNN：把上一时刻带到下一时刻",
     "group": "项目课程 · 神经网络",
     "goal": "实现单维递归状态更新。",
-    "example": "输入[1,0]、h0=0、Wx=Wh=1：h1=tanh(1)≈0.7616，h2=tanh(0.7616)≈0.6420。",
+    "example": "将奶茶店两个时段的销量特征设为 [1,0]，h0=0，Wx=Wh=1。递归计算 h1≈0.7616、h2≈0.6420；这些是模型特征，不是杯数。",
     "mechanism": "同一组参数在每个时间步重复使用，隐藏状态是先前输入的压缩表示；不是把所有输入求平均。",
     "walk": [
       {
@@ -701,7 +701,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：实现单维递归状态更新。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：实现单维递归状态更新。",
       "starter": "def recurrent(xs, wx=1, wh=1, bias=0):\n    # TODO: 补齐本课的教学计算\n    return 0\n",
       "solution": "def recurrent(xs, wx=1, wh=1, bias=0):\n    import math\n    h = 0.0\n    for x in xs:\n        h = math.tanh(wx*x+wh*h+bias)\n    return h\n",
       "tests": "import math\nassert abs(recurrent([1,0])-math.tanh(math.tanh(1)))<1e-12\nassert recurrent([0,0]) == 0",
@@ -714,7 +714,7 @@
     "title": "LSTM：用三道门控制记忆",
     "group": "项目课程 · 神经网络",
     "goal": "计算给定门值下的LSTM细胞状态和隐藏输出。",
-    "example": "旧记忆2，遗忘门0.5，输入门0.25，候选记忆0.8：新记忆1.2；输出门0.5时隐藏值约0.4168。",
+    "example": "奶茶销量模型的旧记忆为 2，遗忘门 0.5、输入门 0.25、候选记忆 0.8，得到新记忆 1.2；输出门 0.5 时隐藏值约 0.4168。",
     "mechanism": "遗忘门保留旧记忆，输入门写入候选值，输出门控制可见状态；门值来自sigmoid，并非人工永久固定。",
     "walk": [
       {
@@ -817,7 +817,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：计算给定门值下的LSTM细胞状态和隐藏输出。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：计算给定门值下的LSTM细胞状态和隐藏输出。",
       "starter": "def cell(previous, forget, incoming, candidate, output):\n    # TODO: 补齐本课的教学计算\n    return (0, 0)\n",
       "solution": "def cell(previous, forget, incoming, candidate, output):\n    import math\n    c = forget*previous+incoming*candidate\n    return c, output*math.tanh(c)\n",
       "tests": "import math\nc,h=cell(2,0.5,0.25,0.8,0.5)\nassert abs(c-1.2)<1e-12 and abs(h-0.5*math.tanh(1.2))<1e-12\nassert cell(2,1,0,0.8,0)[0] == 2",
@@ -830,7 +830,7 @@
     "title": "Embedding 与位置：同一个字为何能有不同输入",
     "group": "项目课程 · 神经网络",
     "goal": "查token向量并逐位置加上位置向量。",
-    "example": "token 1查得[2,3]；位置0是[0,1]，合成[2,4]；同token到位置1加[1,0]得到[3,3]。",
+    "example": "玩具订单词表中，token 1 代表“奶茶”，查得向量 [2,3]。位置 0 加 [0,1] 得 [2,4]；位置 1 加 [1,0] 得 [3,3]。真实分词器不保证把整词分成一个 token。",
     "mechanism": "token ID只是索引，不是大小有意义的数值特征；可学习embedding矩阵把索引映射到向量，位置表提供序列位置。",
     "walk": [
       {
@@ -909,7 +909,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：查token向量并逐位置加上位置向量。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：查token向量并逐位置加上位置向量。",
       "starter": "def embed(tokens, table, positions):\n    # TODO: 补齐本课的教学计算\n    return []\n",
       "solution": "def embed(tokens, table, positions):\n    return [[a+b for a,b in zip(table[token],positions[i])] for i,token in enumerate(tokens)]\n",
       "tests": "assert embed([1,1],[[0,0],[2,3]],[[0,1],[1,0]]) == [[2,4],[3,3]]\nassert embed([0],[[4,5]],[[0,0]]) == [[4,5]]",
@@ -922,7 +922,7 @@
     "title": "Attention 与多头：先算权重，再混合信息",
     "group": "项目课程 · 神经网络",
     "goal": "对分数做稳定softmax并加权求值。",
-    "example": "两个分数[0,ln(3)]产生权重[0.25,0.75]；值[2,6]的混合结果为5。",
+    "example": "模型处理奶茶订单的两个位置，匹配分数设为 [0,ln(3)]，权重为 [0.25,0.75]。信息值 [2,6] 加权后为 5，不是订单金额。",
     "mechanism": "Q和K的点积经sqrt(head_dim)缩放后形成分数；softmax使权重和为1，再加权V。多头分别计算后拼接并投影。",
     "walk": [
       {
@@ -1001,7 +1001,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：对分数做稳定softmax并加权求值。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：对分数做稳定softmax并加权求值。",
       "starter": "def attend(scores, values):\n    # TODO: 补齐本课的教学计算\n    return 0\n",
       "solution": "def attend(scores, values):\n    import math\n    peak = max(scores)\n    weights = [math.exp(s-peak) for s in scores]\n    return sum(w*v for w,v in zip(weights,values))/sum(weights)\n",
       "tests": "import math\nassert abs(attend([0,math.log(3)],[2,6])-5)<1e-12\nassert attend([1000,1000],[2,4]) == 3",
@@ -1014,7 +1014,7 @@
     "title": "Encoder 与 Decoder：谁可以看见未来",
     "group": "项目课程 · 神经网络",
     "goal": "生成允许关注当前位置及过去的因果掩码。",
-    "example": "长度3的序列中，第0行只能看0，第1行看0、1，第2行可看0、1、2。",
+    "example": "将订单玩具序列设为“奶茶、少糖、去冰”，共 3 个 token。预测下一个 token 时，位置 0 只能看 0，位置 1 看 0 和 1，位置 2 看 0 到 2。",
     "mechanism": "Encoder通常能双向读取输入；自回归Decoder用因果自注意力屏蔽未来；编码器—解码器结构还用cross-attention读取源序列。",
     "walk": [
       {
@@ -1137,7 +1137,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：生成允许关注当前位置及过去的因果掩码。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：生成允许关注当前位置及过去的因果掩码。",
       "starter": "def causal(length):\n    # TODO: 补齐本课的教学计算\n    return []\n",
       "solution": "def causal(length):\n    return [[j<=i for j in range(length)] for i in range(length)]\n",
       "tests": "assert causal(3) == [[True,False,False],[True,True,False],[True,True,True]]\nassert causal(1) == [[True]]",
@@ -1147,10 +1147,10 @@
   },
   {
     "id": 42,
-    "title": "MicroGPT：从下一个字符损失到名字生成",
+    "title": "MicroGPT：用饮品代号解释下一字符预测",
     "group": "项目课程 · 模型与论文",
     "goal": "计算真实下一token概率的平均负对数似然。",
-    "example": "两处真实字符概率是0.5与0.25，损失为(ln2+ln4)/2≈1.0397；全部预测正确概率为1时损失为0。",
+    "example": "用奶茶店饮品代号序列演示下一字符训练。两个正确字符的预测概率为 0.5、0.25，平均负对数似然约 1.0397；上游 MicroGPT 仍使用人名数据。",
     "mechanism": "训练把token序列错开一位形成输入与目标，平均各位置交叉熵，再反传并以vanilla SGD更新；生成则从BOS逐个采样。",
     "walk": [
       {
@@ -1277,7 +1277,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：计算真实下一token概率的平均负对数似然。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：计算真实下一token概率的平均负对数似然。",
       "starter": "def next_token_loss(probabilities):\n    # TODO: 补齐本课的教学计算\n    return 0\n",
       "solution": "def next_token_loss(probabilities):\n    import math\n    return -sum(math.log(p) for p in probabilities)/len(probabilities)\n",
       "tests": "import math\nassert abs(next_token_loss([0.5,0.25])-1.5*math.log(2))<1e-12\nassert next_token_loss([1,1]) == 0",
@@ -1293,10 +1293,10 @@
   },
   {
     "id": 43,
-    "title": "MNIST 从零：784个像素怎样进入分类器",
+    "title": "杯贴取餐号识别：从输入像素到分类器（对照 MNIST）",
     "group": "项目课程 · 模型与论文",
     "goal": "计算全连接网络参数数目，并核对输入输出尺寸。",
-    "example": "784→30→10网络：第一层784×30+30=23550，第二层30×10+10=310，共23860参数。",
+    "example": "奶茶杯贴上的手写取餐号可作为数字识别场景。用 28×28 灰度输入、30 个隐藏单元、10 个数字类别计算参数，共 23860 个。引用的上游 MNIST 使用公开手写数字数据，并非门店实拍图片。",
     "mechanism": "每层权重矩阵是输出维×输入维，偏置一维对应一个输出神经元；784来源于28×28灰度图展平。",
     "walk": [
       {
@@ -1375,7 +1375,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：计算全连接网络参数数目，并核对输入输出尺寸。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：计算全连接网络参数数目，并核对输入输出尺寸。",
       "starter": "def parameter_count(sizes):\n    # TODO: 补齐本课的教学计算\n    return 0\n",
       "solution": "def parameter_count(sizes):\n    return sum(a*b+b for a,b in zip(sizes,sizes[1:]))\n",
       "tests": "assert parameter_count([784,30,10]) == 23860\nassert parameter_count([2,3,1]) == 13",
@@ -1391,10 +1391,10 @@
   },
   {
     "id": 44,
-    "title": "同一MNIST任务：PyTorch与TensorFlow怎样对齐",
+    "title": "取餐号分类：对齐 PyTorch 与 TensorFlow（对照 MNIST）",
     "group": "项目课程 · 模型与论文",
     "goal": "在相同logits上核对索引标签与one-hot交叉熵一致。",
-    "example": "logits=[0,ln3]对应概率[0.25,0.75]；类别1与one-hot[0,1]应都得到−ln0.75。",
+    "example": "奶茶取餐号识别的教学计算用相同 logits=[0,ln3]，概率为 [0.25,0.75]；类别 1 与 one-hot [0,1] 都应得到 −ln(0.75)。上游两个框架示例的真实数据集仍是 MNIST。",
     "mechanism": "PyTorch本例输出原始logits、CrossEntropyLoss接收整数类别；TensorFlow notebook末层softmax、categorical_crossentropy接收one-hot。接口不同，任务可以相同。",
     "walk": [
       {
@@ -1489,7 +1489,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：在相同logits上核对索引标签与one-hot交叉熵一致。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：在相同logits上核对索引标签与one-hot交叉熵一致。",
       "starter": "def classification_loss(logits, target):\n    # TODO: 补齐本课的教学计算\n    return 0\n",
       "solution": "def classification_loss(logits, target):\n    import math\n    peak = max(logits)\n    log_z = peak+math.log(sum(math.exp(v-peak) for v in logits))\n    if isinstance(target, int):\n        return log_z-logits[target]\n    return sum(weight*(log_z-value) for weight,value in zip(target,logits))\n",
       "tests": "import math\nassert abs(classification_loss([0,math.log(3)],1)+math.log(0.75))<1e-12\nassert abs(classification_loss([1000,1000],0)-math.log(2))<1e-10\nassert abs(classification_loss([0,math.log(3)],[0,1])-classification_loss([0,math.log(3)],1))<1e-12\nassert abs(classification_loss([1000,1000],[1,0])-math.log(2))<1e-10",
@@ -1508,7 +1508,7 @@
     "title": "读ResNet论文：把整条映射拆成残差",
     "group": "项目课程 · 模型与论文",
     "goal": "实现残差加法后的ReLU并验证负值边界。",
-    "example": "输入x=[2,−1]、残差分支F(x)=[−0.5,0.2]，相加得[1.5,−0.8]，ReLU后为[1.5,0]。",
+    "example": "奶茶杯贴图片模型的特征 x=[2,−1]，残差 F(x)=[−0.5,0.2]。相加得 [1.5,−0.8]，ReLU 后为 [1.5,0]；不是把两张原始图片直接相加。",
     "mechanism": "残差块学习对输入的修正F(x)，捷径把输入直接送到相加处；需要降采样时捷径也必须投影以对齐形状。",
     "walk": [
       {
@@ -1591,7 +1591,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：实现残差加法后的ReLU并验证负值边界。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：实现残差加法后的ReLU并验证负值边界。",
       "starter": "def residual_relu(x, correction):\n    # TODO: 补齐本课的教学计算\n    return []\n",
       "solution": "def residual_relu(x, correction):\n    return [max(0,a+b) for a,b in zip(x,correction)]\n",
       "tests": "assert residual_relu([2,-1],[-0.5,0.2]) == [1.5,0]\nassert residual_relu([1,3],[0,0]) == [1,3]",
@@ -1610,7 +1610,7 @@
     "title": "读感知机论文：错一次才移动一次边界",
     "group": "项目课程 · 模型与论文",
     "goal": "实现一次误分类驱动的感知机参数更新。",
-    "example": "x=[1,2]、y=1、预测0、学习率0.1：权重[0,0]更新为[0.1,0.2]，偏置变0.1。",
+    "example": "奶茶异常订单的特征 x=[1,2]，标签 y=1、预测 0。按本页感知机更新规则，学习率 0.1 将权重 [0,0] 改为 [0.1,0.2]，偏置改为 0.1。",
     "mechanism": "感知机用硬阈值做分类，在错误样本上按学习率×(目标−预测)×输入更新权重；这是学习规则，不是通过阶跃函数反传。",
     "walk": [
       {
@@ -1713,7 +1713,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：实现一次误分类驱动的感知机参数更新。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：实现一次误分类驱动的感知机参数更新。",
       "starter": "def perceptron_step(weights, bias, x, target, prediction, rate):\n    # TODO: 补齐本课的教学计算\n    return ([], 0)\n",
       "solution": "def perceptron_step(weights, bias, x, target, prediction, rate):\n    update = rate*(target-prediction)\n    return [w+update*v for w,v in zip(weights,x)], bias+update\n",
       "tests": "assert perceptron_step([0,0],0,[1,2],1,0,0.1) == ([0.1,0.2],0.1)\nassert perceptron_step([1,2],3,[2,4],1,1,0.1) == ([1,2],3)",
@@ -1732,7 +1732,7 @@
     "title": "结业复现：提交可以被别人重算的结果",
     "group": "项目课程 · 模型与论文",
     "goal": "构建含固定种子、数据指纹和独立测试准确率的微型复现记录。",
-    "example": "测试标签[0,1,1,0]、预测[0,1,0,0]：正确3/4=0.75；同数据同种子应重建同一拆分顺序。",
+    "example": "奶茶店订单异常检测的测试标签为 [0,1,1,0]，预测为 [0,1,0,0]，正确率 3/4=0.75。保存数据指纹、拆分和随机种子，让别人能重算结果。",
     "mechanism": "可复现交付不是一张高准确率截图，而是入口、源码版本、环境、数据指纹、配置、划分和原始结果共同构成的证据。",
     "walk": [
       {
@@ -1843,7 +1843,7 @@
       ]
     },
     "lab": {
-      "goal": "教学计算（Python 标准库，不运行上游完整模型）：构建含固定种子、数据指纹和独立测试准确率的微型复现记录。",
+      "goal": "奶茶店演练：教学计算（Python 标准库，不运行上游完整模型）：构建含固定种子、数据指纹和独立测试准确率的微型复现记录。",
       "starter": "def report(labels, predictions, seed):\n    # TODO: 补齐本课的教学计算\n    return {\"order\": [], \"data_hash\": \"\", \"accuracy\": 0}\n",
       "solution": "def report(labels, predictions, seed):\n    import random, hashlib, json\n    order = list(range(len(labels)))\n    random.Random(seed).shuffle(order)\n    digest = hashlib.sha256(json.dumps(labels).encode()).hexdigest()\n    accuracy = sum(a==b for a,b in zip(labels,predictions))/len(labels)\n    return {\"order\":order,\"data_hash\":digest,\"accuracy\":accuracy}\n",
       "tests": "import hashlib, json\nlabels=[0,1,1,0]\na=report(labels,[0,1,0,0],42)\nassert a[\"accuracy\"] == 0.75\nassert a == report(labels,[0,1,0,0],42)\nassert a[\"order\"] == [2,1,3,0], \"seed=42时四项排列应可复现\"\nassert a[\"data_hash\"] == hashlib.sha256(json.dumps(labels).encode()).hexdigest()\nb=report(labels,[0,1,1,0],7)\nassert b[\"order\"] == [3,1,0,2], \"应真正使用传入的种子\"\nassert b[\"accuracy\"] == 1 and b[\"data_hash\"] == a[\"data_hash\"]\nc=report([1,0],[1,0],7)\nassert sorted(c[\"order\"]) == [0,1]\nassert c[\"data_hash\"] != a[\"data_hash\"]",

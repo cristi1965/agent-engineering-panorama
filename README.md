@@ -1,8 +1,8 @@
 # Agent 工程全景 · Agent Engineering Panorama
 
-版本 `19.14.0`。这是可运行的 HTML 教材、课程 JSON、Go 运行器和实验代码快照，不包含原稿生成器、PDF 或依赖包。课程数据已生成在 `interactive/data/book.json`；v18.9 新增内容可由 `source/` 和 `tools/integrate-v18.9.cjs` 重建，但旧版主线原稿仍不在本快照中。
+版本 `19.14.1`。这是可运行的 HTML 教材、课程 JSON、Go 运行器和实验代码快照，不包含原稿生成器、PDF 或依赖包。课程数据已生成在 `interactive/data/book.json`；v18.9 新增内容可由 `source/` 和 `tools/integrate-v18.9.cjs` 重建，但旧版主线原稿仍不在本快照中。
 
-Version `19.14.0`. This repository contains the HTML reader, generated course JSON, Go runner and lab source snapshot. It excludes the original manuscript generator, PDFs and dependency bundles. The v18.9 additions can be rebuilt from `source/` through `tools/integrate-v18.9.cjs`; the original earlier manuscript is not included.
+Version `19.14.1`. This repository contains the HTML reader, generated course JSON, Go runner and lab source snapshot. It excludes the original manuscript generator, PDFs and dependency bundles. The v18.9 additions can be rebuilt from `source/` through `tools/integrate-v18.9.cjs`; the original earlier manuscript is not included.
 
 本版覆盖六卷、55 章与 220 个专题；智能体工程围绕公司内部 PRD、各端代码与生产日志展开。
 
