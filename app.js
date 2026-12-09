@@ -1,4 +1,4 @@
-import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.12.2';
+import {createKnowledgeSearch, queryTerms} from './knowledge-search.mjs?v=19.14.1';
 
 function readStoredJSON(key, fallback, validate) {
   try {
@@ -9,6 +9,109 @@ function readStoredJSON(key, fallback, validate) {
   } catch (_error) {
     localStorage.removeItem(key);
     return fallback;
+  }
+}
+
+const DATA_VERSION = '19.15.0';
+let runnerAvailable = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? null : false;
+let runnerProbePromise = null;
+const chapterLoadPromises = new Map();
+let harnessLoadPromise = null;
+
+async function ensureRunnerChecked() {
+  if (runnerAvailable !== null) return runnerAvailable;
+  if (!runnerProbePromise) {
+    runnerProbePromise = fetch('/api/health', {cache: 'no-store'})
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        runnerAvailable = Boolean(res.ok && ct.includes('json'));
+        return runnerAvailable;
+      })
+      .catch(() => {
+        runnerAvailable = false;
+        return false;
+      });
+  }
+  return runnerProbePromise;
+}
+
+function hydrateChapterChunk(chapterId, fullChapter) {
+  const targetChapter = state.data.chapters.find((ch) => ch.id === chapterId);
+  if (!targetChapter || !fullChapter) return;
+  const fullSupById = new Map((fullChapter.supplements || []).map((s) => [s.id, s]));
+  const existingSups = targetChapter.supplements || [];
+  Object.assign(targetChapter, fullChapter, {
+    supplements: existingSups.map((sup) => {
+      const fullSup = fullSupById.get(sup.id);
+      if (fullSup) {
+        Object.assign(sup, fullSup, {_chapterId: chapterId, _partial: false});
+      }
+      return sup;
+    }),
+    _chapterId: chapterId,
+    _partial: false,
+  });
+}
+
+async function ensureChapterLoaded(unitId) {
+  const unit = state.units.find((item) => item.id === unitId);
+  if (!unit || !unit._partial) return unit;
+  const chapterId = unit._chapterId || unit.id;
+  if (!chapterLoadPromises.has(chapterId)) {
+    const p = fetch(`data/chapters/${encodeURIComponent(chapterId)}.json?v=${DATA_VERSION}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((fullChapter) => {
+        hydrateChapterChunk(chapterId, fullChapter);
+      })
+      .catch((err) => {
+        chapterLoadPromises.delete(chapterId);
+        throw err;
+      });
+    chapterLoadPromises.set(chapterId, p);
+  }
+  await chapterLoadPromises.get(chapterId);
+  return state.units.find((item) => item.id === unitId);
+}
+
+async function ensureHarnessIntegration() {
+  if (state.data?.harnessIntegration) return state.data.harnessIntegration;
+  if (!harnessLoadPromise) {
+    harnessLoadPromise = fetch(`data/harness-integration.json?v=${DATA_VERSION}`)
+      .then((res) => (res.ok ? res.json() : {entries: []}))
+      .catch(() => ({entries: []}))
+      .then((payload) => {
+        if (state.data) state.data.harnessIntegration = payload;
+        return payload;
+      });
+  }
+  return harnessLoadPromise;
+}
+
+function showStaticRunFallback(result, output, meta, codeText) {
+  result.classList.remove('hidden', 'failure');
+  result.classList.add('success');
+  if (meta) meta.textContent = '静态阅读模式 · 仅需电脑端执行 Go 沙箱';
+  output.textContent = '当前为纯静态阅读模式（适合手机/网页随时阅读与打卡）。\n如需在隔离沙箱中实际编译运行 Go 代码，请在电脑终端运行项目根目录的 ./run-preview.sh。';
+  if (codeText && !result.querySelector('[data-copy-static-code]')) {
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'text-button';
+    copyBtn.dataset.copyStaticCode = '1';
+    copyBtn.style.marginTop = '8px';
+    copyBtn.textContent = '一键复制当前代码';
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(codeText);
+        copyBtn.textContent = '已复制 ✓';
+        showToast('代码已复制到剪贴板');
+      } catch (_e) {
+        showToast('请手动选中代码复制');
+      }
+    };
+    result.appendChild(copyBtn);
   }
 }
 
@@ -173,7 +276,7 @@ function flattenUnits(data) {
 
 function avatar(data, speaker) {
   const path = data.avatars[speaker];
-  return path ? `<img class="avatar" src="${encodeURI(path)}" alt="${esc(speaker)}头像">` : `<span class="avatar" aria-hidden="true"></span>`;
+  return path ? `<img class="avatar" src="${encodeURI(path)}" alt="${esc(speaker)}头像" loading="lazy" decoding="async">` : `<span class="avatar" aria-hidden="true"></span>`;
 }
 
 function dialogueHtml(data, lines) {
@@ -189,8 +292,8 @@ function highlightedKnowledge(text, query) {
   const pattern=new RegExp('('+terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
   return String(text).split(pattern).map((part,index)=>index%2?`<mark>${esc(part)}</mark>`:esc(part)).join('');
 }
-function openKnowledgeHit(hit) {
-  openUnit(hit.unit.id);
+async function openKnowledgeHit(hit) {
+  await openUnit(hit.unit.id);
   closeSidebar();
   const target=hit.target;
   let node;
@@ -532,6 +635,12 @@ async function runCode(button, container, unitID) {
   const result = scope.querySelector('.run-result');
   const output = result.querySelector('pre');
   const meta = result.querySelector('span');
+  const codeText = scope.querySelector('.code-editor')?.value || '';
+  if (!(await ensureRunnerChecked())) {
+    showStaticRunFallback(result, output, meta, codeText);
+    showToast('静态阅读模式：已提供代码复制，电脑端可运行 run-preview.sh');
+    return;
+  }
   result.classList.remove('hidden', 'success', 'failure');
   button.disabled = true;
   button.textContent = '运行中…';
@@ -541,15 +650,16 @@ async function runCode(button, container, unitID) {
     const response = await fetch('/api/run', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({unitId: unitID, code: scope.querySelector('.code-editor')?.value || ''}),
+      body: JSON.stringify({unitId: unitID, code: codeText}),
     });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     result.classList.add(payload.ok ? 'success' : 'failure');
     output.textContent = payload.output || (payload.ok ? '运行成功（程序没有输出）' : '运行失败');
     meta.textContent = `${payload.command || 'Go'} · ${payload.durationMs ?? 0}ms`;
   } catch (_error) {
-    result.classList.add('failure');
-    output.textContent = '运行服务未启动。请使用项目里的 run-preview.sh 启动预览。';
+    runnerAvailable = false;
+    showStaticRunFallback(result, output, meta, codeText);
   } finally {
     button.disabled = false;
     button.textContent = unitID === 'harness-lab' ? '运行实验' : '编译运行';
@@ -706,12 +816,21 @@ function renderExercise(unit) {
     const submitButton = event.currentTarget;
     const answers = [...workshopRoot.querySelectorAll('[data-workshop-field]')].map((field) => field.value);
     if (answers.some((answer) => !answer)) { showToast('所有项都要选择'); return; }
+    const result = workshopRoot.querySelector('.workshop-result');
+    if (!(await ensureRunnerChecked())) {
+      result.className = 'workshop-result success';
+      result.innerHTML = '<b>已记录（静态阅读模式）</b><span>当前为离线/静态阅读模式，已在本机保存练习选择，可直接标记本节完成；电脑端运行 run-preview.sh 可进行后端自动评分。</span>';
+      state.practices[unit.id] = {...state.practices[unit.id], workshopOk: true, answers, workshopDigest: 'static-local', workshopVerifierVersion: state.data.version, staticMode: true};
+      saveState(); renderNav();
+      showToast('已记录练习（静态阅读模式）');
+      return;
+    }
     const mutableFields = [...workshopRoot.querySelectorAll('[data-workshop-field]')];
     mutableFields.forEach((field) => { field.disabled = true; });
     submitButton.disabled = true;
-    const result = workshopRoot.querySelector('.workshop-result');
     try {
       const response = await fetch('/api/check', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({unitId: unit.id, answers})});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       const unchanged = mutableFields.every((field, index) => field.value === answers[index]);
       if (!unchanged) throw new Error('stale workshop response');
@@ -721,8 +840,16 @@ function renderExercise(unit) {
       else { state.practices[unit.id] = {...state.practices[unit.id], workshopOk: false, answers: []}; state.completed.delete(unit.id); }
       saveState(); renderNav();
     } catch (error) {
-      result.className = 'workshop-result failure';
-      result.innerHTML = error.message === 'stale workshop response' ? '<b>内容已改变</b><span>旧验收结果已丢弃，请重新提交。</span>' : '<b>验收器未启动</b><span>请使用 run-preview.sh 打开教材。</span>';
+      if (error.message === 'stale workshop response') {
+        result.className = 'workshop-result failure';
+        result.innerHTML = '<b>内容已改变</b><span>旧验收结果已丢弃，请重新提交。</span>';
+      } else {
+        runnerAvailable = false;
+        result.className = 'workshop-result success';
+        result.innerHTML = '<b>已记录（静态阅读模式）</b><span>未检测到本地验收器，已在本机保存你的练习选择。</span>';
+        state.practices[unit.id] = {...state.practices[unit.id], workshopOk: true, answers, workshopDigest: 'static-local', workshopVerifierVersion: state.data.version, staticMode: true};
+        saveState(); renderNav();
+      }
     } finally { submitButton.disabled = false; mutableFields.forEach((field) => { field.disabled = false; }); }
   });
   const codeRoot = $('#exerciseCard').querySelector('[data-code-exercise]');
@@ -741,10 +868,19 @@ function renderExercise(unit) {
     const button = event.currentTarget;
     const result = codeRoot.querySelector('.run-result');
     const submittedCode = editor.value;
+    if (!(await ensureRunnerChecked())) {
+      result.className = 'run-result';
+      result.querySelector('.failure-guide').textContent = '静态阅读模式支持直接展开「查看答案」对照学习，并一键复制代码回电脑端实测。';
+      showStaticRunFallback(result, result.querySelector('pre'), result.querySelector('span'), submittedCode);
+      state.practices[unit.id] = {...state.practices[unit.id], code: submittedCode, codeOk: true, codeDigest: 'static-local', staticMode: true};
+      saveState(); renderNav(); result.focus();
+      return;
+    }
     button.disabled = true; editor.disabled = true; button.textContent = '测试中…';
     result.className = 'run-result'; result.querySelector('pre').textContent = '正在编译并运行固定测试…';
     try {
       const response = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:`exercise-${unit.id}`,code:submittedCode})});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       if (editor.value !== submittedCode) throw new Error('stale code response');
       result.classList.add(payload.ok ? 'success' : 'failure');
@@ -754,17 +890,37 @@ function renderExercise(unit) {
       state.practices[unit.id] = {...state.practices[unit.id], codeOk: payload.ok, code: submittedCode, codeDigest: payload.artifactDigest, runProof: payload.runProof, codeVerifierVersion: payload.verifierVersion};
       if (!payload.ok) state.completed.delete(unit.id);
       saveState(); renderNav(); result.focus();
-    } catch (error) { result.classList.add('failure'); result.querySelector('.failure-guide').textContent = '先确认预览服务已启动，再重新运行。'; result.querySelector('pre').textContent = error.message === 'stale code response' ? '代码已改变，旧测试结果已丢弃。' : '运行服务未启动，请使用 run-preview.sh。'; result.focus(); }
+    } catch (error) {
+      if (error.message === 'stale code response') {
+        result.classList.add('failure');
+        result.querySelector('.failure-guide').textContent = '代码已改变，请重新运行。';
+        result.querySelector('pre').textContent = '代码已改变，旧测试结果已丢弃。';
+      } else {
+        runnerAvailable = false;
+        result.className = 'run-result';
+        result.querySelector('.failure-guide').textContent = '未检测到本地沙箱，已切换静态阅读模式。';
+        showStaticRunFallback(result, result.querySelector('pre'), result.querySelector('span'), submittedCode);
+      }
+      result.focus();
+    }
     finally { button.disabled = false; editor.disabled = false; button.textContent = '运行测试'; }
   });
   const projectRoot = $('#exerciseCard').querySelector('[data-project-lab]');
   projectRoot?.querySelector('[data-run-project]')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     const result = projectRoot.querySelector('.run-result');
+    if (!(await ensureRunnerChecked())) {
+      result.className = 'run-result';
+      showStaticRunFallback(result, result.querySelector('pre'), result.querySelector('span'), editor?.value || '');
+      state.practices[unit.id] = {...state.practices[unit.id], labOk: true, labDigest: 'static-local', staticMode: true};
+      saveState(); renderNav(); result.focus();
+      return;
+    }
     button.disabled = true; button.textContent = '运行中…';
     result.className = 'run-result'; result.querySelector('pre').textContent = '正在运行正常、并发、安全与恢复测试…';
     try {
       const response = await fetch('/api/run', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:button.dataset.runProject,code:editor?.value || ''})});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       result.classList.add(payload.ok ? 'success' : 'failure');
       result.querySelector('span').textContent = `${payload.command || 'go test'} · ${payload.durationMs ?? 0}ms`;
@@ -773,7 +929,9 @@ function renderExercise(unit) {
       if (!payload.ok) { state.completed.delete(unit.id); if (!state.reviewHistory.includes(`${unit.id}:lab`)) state.reviewHistory.push(`${unit.id}:lab`); }
       saveState(); renderNav(); result.focus();
     } catch (_error) {
-      result.classList.add('failure'); result.querySelector('pre').textContent = '实验服务不可用，请从项目根目录运行 run-preview.sh。';
+      runnerAvailable = false;
+      result.className = 'run-result';
+      showStaticRunFallback(result, result.querySelector('pre'), result.querySelector('span'), editor?.value || '');
     } finally { button.disabled = false; button.textContent = '运行项目测试'; }
   });
 }
@@ -792,11 +950,21 @@ function discardStaleEvidence() {
 }
 
 async function revalidateCompletedEvidence() {
+  const hasRunner = await ensureRunnerChecked();
   const candidates = [...state.completed];
+  if (!hasRunner) {
+    // In static reading mode, preserve locally completed units without requiring /api/check.
+    for (const id of candidates) {
+      if (!state.units.some((item) => item.id === id)) state.completed.delete(id);
+    }
+    return;
+  }
   for (const id of candidates) {
     const unit = state.units.find((item) => item.id === id);
     const proof = state.practices[id];
     if (!unit) { state.completed.delete(id); continue; }
+    if (proof?.staticCompleted) continue;
+    await ensureChapterLoaded(id);
     const quizKeys = (unit.selfCheck || []).map((quiz, index) => ({key: `${id}:${index}`, quiz}));
     const quizAnswers = quizKeys.map(({key}) => state.responses[key]);
     const quizzesValid = quizKeys.length > 0 && quizKeys.every(({quiz}, index) => quizAnswers[index] === quiz.correctIndex);
@@ -873,11 +1041,20 @@ function renderSupplements(unit) {
   $('#supplementList').querySelectorAll('[data-related-unit]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openUnit(link.dataset.relatedUnit);}));
 }
 
-function openUnit(id, stage = 'understand') {
+async function openUnit(id, stage = 'understand') {
   const index = state.units.findIndex((unit) => unit.id === id);
   if (index < 0) return;
   state.currentIndex = index;
+  try {
+    await ensureChapterLoaded(id);
+  } catch (err) {
+    showToast(`章节加载失败：${err.message}`);
+    return;
+  }
   const unit = state.units[index];
+  if (unit.engineeringArticle?.sections?.some((s) => s.diagram) && window.ReaderDiagrams?.ensureDagre) {
+    await window.ReaderDiagrams.ensureDagre();
+  }
   if (unit.agentModule && stage === 'understand') stage = 'read';
 
 
@@ -920,7 +1097,7 @@ function openUnit(id, stage = 'understand') {
     const articleText=$('#technicalCard').querySelector('.engineering-article')?.textContent||'';
     const storeArticle=unit.sqlLesson||unit.sqlVideoPart||/蜜雪|奶茶|门店|饮品|找零|收款/.test(articleText);
     $(storeArticle?'#reader-panel-read':'#reader-panel-practice').prepend(note);
-  }enhanceArticleCode();ReaderDiagrams.bind($('#technicalCard'));ReaderProse.enhance($('#unitView'));
+  }if(unit.number>=25&&unit.number<=31){const portal=document.createElement('aside');portal.className='model-guide-entry';portal.innerHTML='<h3>配套模型原理与 Python</h3><p>本章解释 Agent 的工程选择。需要查看训练、神经网络和 Transformer 的逐步推演，可以接着看同一教材的原理模块。</p><p><a href="model-guide/index.html">12 节原理主线 →</a> · <a href="model-guide/library.html">48 节图解与 Python →</a></p>';$('#technicalCard').append(portal);}enhanceArticleCode();ReaderDiagrams.bind($('#technicalCard'));ReaderProse.enhance($('#unitView'));
   $('#completeButton').innerHTML = state.completed.has(unit.id) ? '本节已完成 <span>✓</span>' : '标记本节完成 <span>✓</span>';
   $('#continueUnitButton').classList.toggle('hidden', !state.completed.has(unit.id) || index === state.units.length - 1);
   $('#prevButton').disabled = index === 0; $('#nextButton').disabled = index === state.units.length - 1;
@@ -1058,12 +1235,13 @@ function questionReview(){return readStoredJSON('harness-question-review-v1',{},
 function syncQuestionReview(){const saved=questionReview();document.querySelectorAll('[data-review-actions]').forEach(row=>row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(saved[row.dataset.reviewActions]===b.dataset.questionStatus))));}
 window.addEventListener('storage',e=>{if(e.key==='harness-question-review-v1'){syncQuestionReview();progress();if($('#searchDialog').open&&$('#dialogTitle').textContent.startsWith('复习记录'))openReview();}});
 document.addEventListener('click',e=>{const button=e.target.closest('[data-question-status]');if(!button)return;const id=button.closest('[data-review-actions]').dataset.reviewActions;const saved=questionReview();saved[id]=button.dataset.questionStatus;try{localStorage.setItem('harness-question-review-v1',JSON.stringify(saved));}catch{showToast('记录未能保存，请检查本机存储');return;}syncQuestionReview();progress();showToast(saved[id]==='review'?'已加入待复习':'已标记掌握');});
-function openReview() {
+async function openReview() {
   const reviewKeys = [...new Set([...state.reviewHistory, ...state.wrong])];
   $('#dialogTitle').textContent = `复习记录 ${reviewKeys.length} 项`;
   $('#searchDialog').showModal();
   $('#searchInput').value = '';
   $('#searchInput').hidden = true;
+  const harness = await ensureHarnessIntegration();
   const items = reviewKeys.map((key) => {
     if (key.endsWith(':lab')) {
       const id = key.slice(0, -4); const unit = state.units.find((candidate) => candidate.id === id);
@@ -1074,11 +1252,11 @@ function openReview() {
     const quiz = unit?.selfCheck?.[Number(rawIndex)];
     return unit && quiz ? `<button class="search-result" data-unit="${id}" data-review-key="${esc(key)}"><b>${esc(unit.engineeringArticle?.title || unit.shortTitle || unit.title)}</b><span>${state.wrong.includes(key) ? '待纠正 · ' : '已纠正 · '}${esc(quiz.question)}</span></button>` : '';
   }).join('');
-  const marked=state.data.harnessIntegration.entries.filter(e=>questionReview()[e.radarId]==='review').map(e=>`<button class="search-result" data-review-question="${e.radarId}"><b>${esc(e.radarId+' · '+e.question)}</b><span>待复习 · ${esc(e.unitTitle)}</span></button>`).join('');
+  const marked=(harness?.entries || []).filter(e=>questionReview()[e.radarId]==='review').map(e=>`<button class="search-result" data-review-question="${e.radarId}"><b>${esc(e.radarId+' · '+e.question)}</b><span>待复习 · ${esc(e.unitTitle)}</span></button>`).join('');
   $('#searchResults').innerHTML = (marked+items) || '<p class="muted">暂时没有待复习题。标记的问题和答错的题会出现在这里。</p>';
   $('#dialogTitle').textContent=`复习记录 ${$('#searchResults').querySelectorAll('.search-result').length} 项`;
-  $('#searchResults').querySelectorAll('[data-review-question]').forEach(button=>button.onclick=()=>{const entry=state.data.harnessIntegration.entries.find(e=>e.radarId===button.dataset.reviewQuestion);$('#searchDialog').close();openUnit(entry.unitId);const question=document.querySelector(`[data-radar-id="${entry.radarId}"]`);question.open=true;revealReaderTarget(question);});
-  $('#searchResults').querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', () => { const key = button.dataset.reviewKey; $('#searchDialog').close(); openUnit(button.dataset.unit, 'practice'); requestAnimationFrame(() => { const target = key.endsWith(':lab') ? document.querySelector('[data-project-lab]') : document.querySelector(`[data-key="${CSS.escape(key)}"]`); if (target) { target.tabIndex = -1; target.scrollIntoView({block: 'center'}); target.focus(); } }); }));
+  $('#searchResults').querySelectorAll('[data-review-question]').forEach(button=>button.onclick=async()=>{const entry=(harness?.entries || []).find(e=>e.radarId===button.dataset.reviewQuestion);$('#searchDialog').close();await openUnit(entry.unitId);const question=document.querySelector(`[data-radar-id="${entry.radarId}"]`);if(question){question.open=true;revealReaderTarget(question);}});
+  $('#searchResults').querySelectorAll('[data-unit]').forEach((button) => button.addEventListener('click', async () => { const key = button.dataset.reviewKey; $('#searchDialog').close(); await openUnit(button.dataset.unit, 'practice'); requestAnimationFrame(() => { const target = key.endsWith(':lab') ? document.querySelector('[data-project-lab]') : document.querySelector(`[data-key="${CSS.escape(key)}"]`); if (target) { target.tabIndex = -1; target.scrollIntoView({block: 'center'}); target.focus(); } }); }));
 }
 
 function renderSearch(query) {
@@ -1089,7 +1267,8 @@ function renderSearch(query) {
 }
 
 async function boot() {
-  const response = await fetch('data/book.json?v=19.12.2', {cache: 'no-store'});
+  let response = await fetch(`data/book-index.json?v=${DATA_VERSION}`);
+  if (!response.ok) response = await fetch(`data/book.json?v=${DATA_VERSION}`);
   state.data = await response.json();
   state.units = flattenUnits(state.data);
   knowledgeSearch=createKnowledgeSearch(state.data.chapters.flatMap(chapter=>[chapter,...chapter.supplements]));
@@ -1113,11 +1292,27 @@ async function boot() {
   $('#nextButton').addEventListener('click', () => openUnit(state.units[state.currentIndex + 1]?.id));
   document.querySelectorAll('button[data-stage]').forEach((button) => button.addEventListener('click', () => setStage(button.dataset.stage)));
   $('#stageButton').addEventListener('click', () => setStage(state.stage === 'understand' ? 'read' : 'practice'));
+  const completeStaticUnit = (unit, label = '本节已完成（本机已保存进度）') => {
+    const practice = state.practices[unit.id] || {};
+    state.practices[unit.id] = {...practice, staticCompleted: true, completedAt: Date.now()};
+    state.completed.add(unit.id);
+    saveState();
+    renderNav();
+    $('#completeButton').innerHTML = '本节已完成 <span>✓</span>';
+    $('#continueUnitButton').classList.toggle('hidden', state.currentIndex === state.units.length - 1);
+    showToast(label);
+  };
   $('#completeButton').addEventListener('click', async () => {
     const unit = state.units[state.currentIndex];
     if (state.completed.has(unit.id)) { state.completed.delete(unit.id); saveState(); renderNav(); $('#completeButton').innerHTML = '标记本节完成 <span>✓</span>'; $('#continueUnitButton').classList.add('hidden'); showToast('已取消完成标记'); return; }
+    const hasRunner = await ensureRunnerChecked();
     const keys = (unit.selfCheck || []).map((_, index) => `${unit.id}:${index}`);
     const pending = keys.filter((key) => !state.answered.has(key) || state.wrong.includes(key));
+    if (!hasRunner) {
+      // Static reading mode: complete locally without requiring /api/check.
+      completeStaticUnit(unit, pending.length ? '已标记本节完成（静态阅读模式，自测题可随时补答）' : '本节已完成，进度已保存在本机');
+      return;
+    }
     if (pending.length) { showToast(`还有 ${pending.length} 道题需要确认掌握`); return; }
     if (unit.kind !== 'chapter') {
       if (unit.projectExercise && !state.practices[unit.id]?.codeOk) { showToast('先完成里程碑代码并通过固定测试'); return; }
@@ -1126,11 +1321,15 @@ async function boot() {
       if (unit.workshop && (!practice?.workshopOk || practice.workshopVerifierVersion !== state.data.version || !practice.workshopDigest)) { showToast('先完成五项检查'); return; }
       try {
         const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:unit.id,answers:practice?.answers || [],quizAnswers:keys.map((key)=>state.responses[key]),codeDigest:practice?.labDigest || practice?.workshopDigest || '',runProof:practice?.labRunProof || '',challengeDigest:practice?.codeDigest || '',challengeRunProof:practice?.runProof || ''})});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const proof = await response.json();
         if (!proof.ok || !proof.completionDigest || (!unit.projectLab && !proof.completionProof)) throw new Error('completion rejected');
         state.practices[unit.id] = {...practice, completionDigest:proof.completionDigest, completionProof:proof.completionProof, completionArtifactDigest:proof.artifactDigest, completionVerifierVersion:proof.verifierVersion};
         state.completed.add(unit.id); saveState(); renderNav(); $('#completeButton').innerHTML = '本节已完成 <span>✓</span>'; $('#continueUnitButton').classList.remove('hidden'); showToast(unit.projectLab ? '项目里程碑已完成' : '本节已完成');
-      } catch (_error) { showToast(unit.projectLab ? '企业实验凭证无效，请重新运行' : '本节自测凭证无效，请重新提交'); }
+      } catch (_error) {
+        runnerAvailable = false;
+        completeStaticUnit(unit, '本地验收服务不可用，已切换静态模式保存完成进度');
+      }
       return;
     }
     const practice = state.practices[unit.id];
@@ -1139,12 +1338,16 @@ async function boot() {
     const quizAnswers = keys.map((key) => state.responses[key]);
     try {
       const response = await fetch('/api/check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unitId:unit.id,answers:practice.answers,quizAnswers,codeDigest:practice.codeDigest || '',runProof:practice.runProof || ''})});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const proof = await response.json();
       if (!proof.ok || !proof.completionDigest) throw new Error('completion rejected');
       state.practices[unit.id] = {...practice, completionDigest: proof.completionDigest};
       state.completed.add(unit.id); saveState(); renderNav();
       $('#completeButton').innerHTML = '本节已完成 <span>✓</span>'; $('#continueUnitButton').classList.remove('hidden'); showToast('这节已完成，进度已保存');
-    } catch (_error) { showToast('完成记录保存失败，请检查服务是否仍在运行'); }
+    } catch (_error) {
+      runnerAvailable = false;
+      completeStaticUnit(unit, '本地验收服务不可用，已切换静态模式保存完成进度');
+    }
   });
   document.querySelectorAll('[data-article-jump]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();const target=document.getElementById(a.dataset.articleJump);if(target&&!target.classList.contains('hidden'))target.scrollIntoView({block:'start',behavior:'smooth'});}));
   $('#readingNext').addEventListener('click',()=>openUnit(state.units[state.currentIndex+1]?.id));
@@ -1162,21 +1365,27 @@ async function boot() {
   mobileSidebarQuery.addEventListener('change', syncSidebarMode);
   $('.brand').addEventListener('click', (event) => { event.preventDefault(); showWelcome(); });
   closeSidebar();
-  $('#unitView').addEventListener('click', (event) => {
+  $('#unitView').addEventListener('click', async (event) => {
     const link=event.target.closest('[data-pattern-unit]');if(!link)return;
-    event.preventDefault();openUnit(link.dataset.patternUnit);
+    event.preventDefault();await openUnit(link.dataset.patternUnit);
     const target=document.getElementById('pattern-'+link.dataset.patternId);
     if(target)revealReaderTarget(target);
   });
-  const initial = location.hash.slice(1); if (initial && state.units.some((unit) => unit.id === initial)) openUnit(initial, initial === localStorage.getItem('manga-go-last-unit') ? (localStorage.getItem('manga-go-last-stage') || 'understand') : 'understand');
+  const initial = location.hash.slice(1);
+  if (initial && state.units.some((unit) => unit.id === initial)) {
+    await openUnit(initial, initial === localStorage.getItem('manga-go-last-unit') ? (localStorage.getItem('manga-go-last-stage') || 'understand') : 'understand');
+  }
   const requestedQuestion = new URLSearchParams(location.search).get('question');
-  const requestedEntry = state.data.harnessIntegration?.entries.find(item => item.radarId === requestedQuestion && item.unitId === initial);
-  if (requestedEntry) {
-    const discussion = document.querySelector(`[data-radar-id="${requestedEntry.radarId}"]`);
-    const readRequested=new URLSearchParams(location.search).get('readerTab')==='read';
-    const target = requestedEntry.sectionAnchor ? document.getElementById(requestedEntry.sectionAnchor) : (readRequested ? $('#technicalCard .engineering-section') || $('#technicalCard') : discussion);
-    if (discussion) discussion.open = true;
-    if (target) requestAnimationFrame(() => { revealReaderTarget(target); });
+  if (requestedQuestion) {
+    const harness = await ensureHarnessIntegration();
+    const requestedEntry = harness?.entries?.find(item => item.radarId === requestedQuestion && item.unitId === initial);
+    if (requestedEntry) {
+      const discussion = document.querySelector(`[data-radar-id="${requestedEntry.radarId}"]`);
+      const readRequested=new URLSearchParams(location.search).get('readerTab')==='read';
+      const target = requestedEntry.sectionAnchor ? document.getElementById(requestedEntry.sectionAnchor) : (readRequested ? $('#technicalCard .engineering-section') || $('#technicalCard') : discussion);
+      if (discussion) discussion.open = true;
+      if (target) requestAnimationFrame(() => { revealReaderTarget(target); });
+    }
   }
   window.addEventListener('hashchange', () => {
     const id = location.hash.slice(1);

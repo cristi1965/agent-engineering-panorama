@@ -5,7 +5,30 @@
  const timers=new Map();
  const visibility=new Map();
  const diagrams=new Map();let sequenceQueue=Promise.resolve();
- mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',sequence:{useMaxWidth:false,mirrorActors:false,actorMargin:32,messageMargin:24,width:128,height:46,diagramMarginX:14,diagramMarginY:14},themeVariables:{fontFamily:'system-ui, sans-serif',fontSize:'14px',actorFontSize:'14px',messageFontSize:'13px',noteFontSize:'13px',primaryColor:'#edf6f3',primaryTextColor:'#1c2423',primaryBorderColor:'#5a6765',lineColor:'#0f766e'}});
+ const scriptPromises=new Map();
+ function loadScriptOnce(src){
+  if(scriptPromises.has(src))return scriptPromises.get(src);
+  const promise=new Promise((resolve,reject)=>{
+   const tag=document.createElement('script');tag.src=src;tag.async=true;
+   tag.onload=()=>resolve();tag.onerror=()=>reject(new Error('Failed to load '+src));
+   document.head.appendChild(tag);
+  });
+  scriptPromises.set(src,promise);
+  return promise;
+ }
+ let mermaidInitialized=false;
+ async function ensureMermaid(){
+  if(!window.mermaid)await loadScriptOnce('vendor/mermaid/mermaid-10.9.3.min.js');
+  if(!mermaidInitialized){
+   window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',sequence:{useMaxWidth:false,mirrorActors:false,actorMargin:32,messageMargin:24,width:128,height:46,diagramMarginX:14,diagramMarginY:14},themeVariables:{fontFamily:'system-ui, sans-serif',fontSize:'14px',actorFontSize:'14px',messageFontSize:'13px',noteFontSize:'13px',primaryColor:'#edf6f3',primaryTextColor:'#1c2423',primaryBorderColor:'#5a6765',lineColor:'#0f766e'}});
+   mermaidInitialized=true;
+  }
+  return window.mermaid;
+ }
+ async function ensureDagre(){
+  if(!window.dagre)await loadScriptOnce('vendor/dagre/dagre-1.1.5.min.js');
+  return window.dagre;
+ }
  const kindNames={flow:'运行流程',state:'状态变化',data:'数据流向',relationship:'结构关系'};
  function svg(diagram,key){
   const g=new dagre.graphlib.Graph({multigraph:true}).setGraph({rankdir:'LR',nodesep:28,ranksep:52,edgesep:18,marginx:24,marginy:24}).setDefaultEdgeLabel(()=>({}));
@@ -46,9 +69,14 @@
   figure.querySelector('.diagram-reading-note').textContent='从上到下读消息先后 · 分支与循环按框内条件执行';
   sequenceQueue=sequenceQueue.catch(()=>{}).then(async()=>{
    if(!figure.isConnected||figure.dataset.view!=='sequence')return;
-   try{const {svg:markup}=await mermaid.render('sequence-'+(++serial),graph.sequence.source);
+   const canvas=figure.querySelector('.diagram-canvas');
+   try{
+    if(!window.mermaid){canvas.innerHTML='<p class="muted" style="padding:18px;text-align:center">正在按需加载时序图引擎…</p>';}
+    const m=await ensureMermaid();
     if(!figure.isConnected||figure.dataset.view!=='sequence')return;
-    const canvas=figure.querySelector('.diagram-canvas');canvas.innerHTML=markup;
+    const {svg:markup}=await m.render('sequence-'+(++serial),graph.sequence.source);
+    if(!figure.isConnected||figure.dataset.view!=='sequence')return;
+    canvas.innerHTML=markup;
     const node=canvas.querySelector('svg');node.classList.add('sequence-svg');node.style.maxWidth='none';node.style.width=node.viewBox.baseVal.width+'px';node.setAttribute('role','img');node.setAttribute('aria-label',graph.title+'时序图');
     figure.dataset.sequenceReady='true';
     const available=canvas.clientWidth-40,native=node.viewBox.baseVal.width;
@@ -177,5 +205,5 @@
  }
  function reset(){for(const figure of timers.keys())stop(figure);for(const observer of visibility.values())observer.disconnect();visibility.clear();diagrams.clear();}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const figure of timers.keys())stop(figure);});
- window.ReaderDiagrams={render,bind,reset,ready:()=>sequenceQueue};
+ window.ReaderDiagrams={render,bind,reset,ensureDagre,ensureMermaid,ready:()=>sequenceQueue};
 })();

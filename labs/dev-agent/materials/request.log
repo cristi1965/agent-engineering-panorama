@@ -1,2 +1,0 @@
-2026-06-01T10:00:00Z env=staging request_id=t-42 version=web-a1 POST /api/publish body={"display_state":"ready"} ui_toast="发布成功"
-2026-06-01T10:00:00Z env=staging request_id=t-42 version=api-b2 POST /api/publish status=400 error=FIELD_MISSING
